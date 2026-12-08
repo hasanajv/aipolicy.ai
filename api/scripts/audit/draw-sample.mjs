@@ -145,6 +145,18 @@ const recordEvidence = (ds, id) => {
   if (ds === 'law-and-standards' && lawDetail?.[id]) for (const e of lawDetail[id].evidence || []) out.push({ field: e.field, url: e.url, quote: e.quote, archive_url: e.archive_url, origin: 'published record (evidence)' });
   return out;
 };
+// Fallback for records imported without a per-line report (e.g. the Commitments batches): the research line whose text
+// carries the record's exact title or quoted promise, with that line's sources and quotes.
+const researchLines = files.filter((f) => f.endsWith('.jsonl') && !/leads|flags|backfill|adjudication|judge/.test(f))
+  .flatMap((f) => fs.readFileSync(f, 'utf8').split('\n').map((l, i) => ({ l, at: path.relative(REPO, f) + ':' + (i + 1) })));
+const lineEvidence = (r) => {
+  const keys = [r.promise_quote, r.title].filter((v) => typeof v === 'string' && v.length > 25).map((v) => JSON.stringify(v).slice(1, -1));
+  for (const k of keys) { const org = r.organisation_name ? JSON.stringify(r.organisation_name).slice(1, -1) : '';
+    const hit = researchLines.find((x) => x.l.includes(k) && (!org || x.l.includes(org)) && (!r.instrument_item || x.l.includes(JSON.stringify(String(r.instrument_item))))); if (!hit) continue;
+    let rec; try { rec = JSON.parse(hit.l); } catch { continue; }
+    return (rec.sources || []).map((s) => ({ field: s.supports || 'source', url: s.url, quote: s.quote, archive_url: s.archive_url, origin: hit.at })); }
+  return [];
+};
 const metaOf = (ds, id) => extra?.exact?.[`/v1/records/${ds}/${id}/meta`]?.record || null;
 
 // ---------------------------------------------------------------- the sample
@@ -154,6 +166,8 @@ const rows = []; const full = [];
 for (const p of picked) {
   const f = frame.find((r) => r.dataset === p.dataset && r.id === p.id); const r = byKey.get(p.dataset + '|' + p.id); const d = DS[p.dataset];
   const ev = [...recordEvidence(p.dataset, p.id), ...(evidence.get(p.id) || [])];
+  if (!ev.some((e) => e.origin.startsWith('api/data'))) ev.push(...lineEvidence(r));
+  const sourceUrls = [...new Set([f.source_url, ...ev.map((e) => e.url)].filter((u) => typeof u === 'string' && /^https?:/.test(u)))];
   // quotations kept as fields of the record itself (the promise quoted, the legal text quoted, the source's statement)
   for (const k of ['promise_quote', 'legal_basis_text', 'evidence_text']) if (r[k]) ev.unshift({ field: k, url: f.source_url, quote: r[k], archive_url: null, origin: 'published record (' + k + ')' });
   const quotes = ev.filter((e) => e.quote && String(e.quote).trim());
@@ -163,6 +177,7 @@ for (const p of picked) {
   rows.push({
     seed: SEED, sample_no: rows.length + 1, dataset: p.dataset, record_id: p.id, stratum_size: sizes[p.dataset], stratum_sample: alloc[p.dataset],
     public_url: SITE + f.public_path, title: f.title, source_url: f.source_url || m?.source?.url || '',
+    other_source_urls: sourceUrls.filter((u) => u !== f.source_url).join(' '),
     archive_url: archive[0] || '', archive_urls_count: archive.length,
     quote_recorded: quotes.length ? 'yes' : 'no', quotes_count: quotes.length, first_quote: quotes.length ? clip(quotes[0].quote, 400) : '',
     human_review: m?.verification?.human_review || r.verification || '', evidence_class: m?.evidence_class || r.verification_label || r.evidence_grade || '',

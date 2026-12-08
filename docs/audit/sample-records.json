@@ -1318,6 +1318,18 @@
      "quote": "If we update the RSP, we will publicly share the updated version prior to or on",
      "archive_url": null,
      "origin": "published record (promise_quote)"
+    },
+    {
+     "field": "source",
+     "url": "https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf",
+     "quote": "If we update the RSP, we will publicly share the updated version prior to or on",
+     "origin": "api/data/research-2026-12/commitments/batch-2.jsonl:46"
+    },
+    {
+     "field": "source",
+     "url": "https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf",
+     "quote": "Scaling Policy Version 3.4 Effective July 8, 2026",
+     "origin": "api/data/research-2026-12/commitments/batch-2.jsonl:46"
     }
    ]
   },
@@ -1411,6 +1423,12 @@
      "quote": "Continually invest in advancing their ability to implement commitments i-iv, including risk assessment and identification, thresholds definition, and mitigation effectiveness.",
      "archive_url": null,
      "origin": "published record (promise_quote)"
+    },
+    {
+     "field": "source",
+     "url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+     "quote": "Continually invest in advancing their ability to implement commitments i-iv, including risk assessment and identification, thresholds definition, and mitigation effectiveness.",
+     "origin": "api/data/research-2026-12/commitments/batch-1.jsonl:129"
     }
    ]
   },
@@ -1504,6 +1522,18 @@
      "quote": "Incent third-party discovery and reporting of issues and vulnerabilities […] They commit to establishing for systems within scope bounty systems, contests, or prizes to incent the responsible disclosure of weaknesses, such as unsafe behaviors, or to include AI systems in their existing bug bounty programs.",
      "archive_url": null,
      "origin": "published record (promise_quote)"
+    },
+    {
+     "field": "source",
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+     "quote": "President Biden is convening seven leading AI companies at the White House today – Amazon, Anthropic, Google, Inflection, Meta, Microsoft, and OpenAI",
+     "origin": "api/data/research-2026-12/commitments/batch-1.jsonl:296"
+    },
+    {
+     "field": "source",
+     "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/07/Ensuring-Safe-Secure-and-Trustworthy-AI.pdf",
+     "quote": "They commit to establishing for systems within scope bounty systems, contests, or prizes to incent the responsible disclosure of weaknesses, such as unsafe behaviors, or to include AI systems in their existing bug bounty programs.",
+     "origin": "api/data/research-2026-12/commitments/batch-1.jsonl:296"
     }
    ]
   },
@@ -1597,6 +1627,18 @@
      "quote": "we commit to further developing the associated threat models and advancing the science of capability measurement for the area, including by investing in the development of rigorous capability evaluations",
      "archive_url": null,
      "origin": "published record (promise_quote)"
+    },
+    {
+     "field": "source",
+     "url": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
+     "quote": "we commit to further developing the associated threat models and advancing the science of capability measurement for the area, including by investing in the development of rigorous capability evaluations",
+     "origin": "api/data/research-2026-12/commitments/batch-2.jsonl:99"
+    },
+    {
+     "field": "source",
+     "url": "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
+     "quote": "Version 2. Last updated: 15th April, 2025",
+     "origin": "api/data/research-2026-12/commitments/batch-2.jsonl:99"
     }
    ]
   },
@@ -1690,6 +1732,12 @@
      "quote": "Articulate how risk mitigations will be identified and implemented to keep risks within defined thresholds, including safety and security-related risk mitigations such as modifying system behaviours and implementing robust security controls for unreleased model weights.",
      "archive_url": null,
      "origin": "published record (promise_quote)"
+    },
+    {
+     "field": "source",
+     "url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+     "quote": "Articulate how risk mitigations will be identified and implemented to keep risks within defined thresholds, including safety and security-related risk mitigations such as modifying system behaviours and implementing robust security controls for unreleased model weights.",
+     "origin": "api/data/research-2026-12/commitments/batch-1.jsonl:215"
     }
    ]
   },
