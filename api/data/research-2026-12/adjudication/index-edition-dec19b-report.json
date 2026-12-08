@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "old_titles_found": 9,
+ "stale_computations_before": [
+  {
+   "id": "1",
+   "output": "comparison"
+  },
+  {
+   "id": "2",
+   "output": "signals"
+  },
+  {
+   "id": "3",
+   "output": "timelines"
+  }
+ ],
+ "previous_published": {
+  "id": 9,
+  "version": 9
+ },
+ "analysis": {
+  "run": 34,
+  "recomputed": [
+   "signals",
+   "early_warning",
+   "benchmark",
+   "effectiveness",
+   "policy_tech_gap",
+   "comparison",
+   "timelines",
+   "trends"
+  ],
+  "stale_deleted": [
+   {
+    "id": "1",
+    "output": "comparison"
+   },
+   {
+    "id": "2",
+    "output": "signals"
+   },
+   {
+    "id": "3",
+    "output": "timelines"
+   }
+  ],
+  "stale_after": []
+ },
+ "edition": {
+  "id": 10,
+  "edition": "2026-12-01",
+  "version": 10,
+  "status": "published",
+  "published_by": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19): approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update)",
+  "old_titles_in_it": 0,
+  "summary": {
+   "units": 61,
+   "countries": 55,
+   "us_states": 6,
+   "countries_scored": 0,
+   "indicator_values": 423,
+   "us_states_scored": 0
+  }
+ },
+ "score_changes_vs_previous": [],
+ "score_changes_vs_v2": [
+  {
+   "unit": "AR",
+   "name": "Argentina",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "GG",
+   "name": "GG",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "JE",
+   "name": "JE",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "JP",
+   "name": "Japan",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "LI",
+   "name": "Liechtenstein",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "MX",
+   "name": "Mexico",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "NG",
+   "name": "Nigeria",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "PE",
+   "name": "Peru",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "SG",
+   "name": "Singapore",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  },
+  {
+   "unit": "ZA",
+   "name": "South Africa",
+   "from": null,
+   "to": null,
+   "scored_from": false,
+   "scored_to": false
+  }
+ ]
+}
