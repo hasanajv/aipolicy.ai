@@ -13,6 +13,9 @@
 // 4. The held development OD-9CF96C24 (Treasury outbound investment rule, FR Doc. 2024-25422; its note said "a person
 //    decides" whether it duplicates the published OD-92676AC1): both judges opened the rule and reject it as the same
 //    official act. Rejected by recorded decision (kept, with the reason).
+// 6. Both judges of item 4 found the rule's notification tier (31 CFR 850.217(d), 10^23 operations) missing from the published
+//    OD-92676AC1 and proposed the same sentence, checked word for word in the rule: it is added to that record's summary as a
+//    correction in place (new record version, public change log line).
 // 5. EV-3E9EBCB9 and EV-8EE0AF16 already carried "Rejected under owner decision 17" as their reason but were still in
 //    the candidate state: the state is brought in line (rejected, by recorded decision).
 import fs from 'node:fs';
@@ -22,7 +25,7 @@ import { openDb } from '../src/open-db.js';
 import { audit } from '../src/admin/auth.js';
 import '../src/modules/datasets/index.js';
 import { observatory } from '../src/modules/observatory/registry.js';
-import { decideLinkByDecision, rejectByDecision } from '../src/modules/observatory/store.js';
+import { applyCheckCorrections, decideLinkByDecision, loadRecord, rejectByDecision } from '../src/modules/observatory/store.js';
 import { decideUpdateArticleByPanel, unpublishUpdateArticle } from '../src/news/update-articles.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -73,6 +76,17 @@ try {
     if (!dry && /owner decision 17/.test(e.state_reason ?? '')) r5.push(await rejectByDecision(db, observatory('evaluations')!, e.id, { by: BY, reason: e.state_reason, reference: 'owner decision 17 of 8 Dec 2026 (state brought in line with the recorded rejection)' }));
   }
   report.evaluation_states = { before: evs.map((e) => ({ id: e.id, state: e.state })), result: r5 };
+  // 6
+  const odDef = observatory('observatory-developments')!;
+  const pub = (await loadRecord(db, odDef, 'OD-92676AC1'))!;
+  const NOTE = 'Covered transactions that are not prohibited must be notified to Treasury where the AI system is trained with more than 10^23 operations, or is designed for any military, government intelligence or mass-surveillance end use, or is intended for cybersecurity applications, digital forensics tools, penetration testing tools or the control of robotic systems (31 CFR 850.217(d)).';
+  let r6: unknown = 'already present';
+  if (!String(pub.summary ?? '').includes('850.217')) {
+    const at = String(pub.summary).indexOf(' Instrument: ');
+    const summary = at > 0 ? `${String(pub.summary).slice(0, at)} ${NOTE}${String(pub.summary).slice(at)}` : `${pub.summary} ${NOTE}`;
+    if (!dry) r6 = await applyCheckCorrections(db, odDef, 'OD-92676AC1', { fields: { summary } }, PANEL, `Notification tier added (31 CFR 850.217(d)), checked in FR Doc. 2024-25422 by both judges (owner decision 17; ${REL})`, { allowPublished: true });
+  }
+  report.od_92676ac1_notification_tier = { result: r6 };
   if (!dry) await audit({ db }, STAFF, 'settled the last items waiting for a person (owner decisions 15 and 17; kept, not deleted)', 'final-cleanup-2026-12-08', report);
 } finally { await db.close(); }
 const out = path.resolve(HERE, '..', 'data/research-2026-12/adjudication', dry ? 'final-cleanup-decisions-dry-run.json' : 'final-cleanup-decisions-applied.json');

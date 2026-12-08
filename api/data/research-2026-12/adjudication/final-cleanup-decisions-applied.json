@@ -30,36 +30,45 @@
     }
   },
   "od_9cf96c24": {
-    "before": "candidate",
+    "before": "unpublished",
     "decision": "reject",
     "result": {
       "id": "OD-9CF96C24",
       "state": "unpublished",
-      "unchanged": false
+      "unchanged": true
     }
   },
   "evaluation_states": {
     "before": [
       {
         "id": "EV-3E9EBCB9",
-        "state": "candidate"
+        "state": "rejected"
       },
       {
         "id": "EV-8EE0AF16",
-        "state": "candidate"
+        "state": "rejected"
       }
     ],
     "result": [
       {
         "id": "EV-3E9EBCB9",
         "state": "rejected",
-        "unchanged": false
+        "unchanged": true
       },
       {
         "id": "EV-8EE0AF16",
         "state": "rejected",
-        "unchanged": false
+        "unchanged": true
       }
     ]
+  },
+  "od_92676ac1_notification_tier": {
+    "result": {
+      "changed": [
+        "summary"
+      ],
+      "sources": false,
+      "events": false
+    }
   }
 }
