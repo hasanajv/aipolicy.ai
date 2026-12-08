@@ -11,3 +11,4 @@ Git: inside the shared lock, `git pull -q --rebase --autostash` before `git push
 
 ## Log (append-only)
 - 8 Dec: started; helpers (fetch, text extraction, quote check) in the session scratchpad `r2apac/`.
+- 17:46 CN: law CN-001 (SPC AI disputes opinions), CN-002 (PIPL, C2), CN-003 (AI+health opinions, C4); enforcement CN-002 (CAC 2025 Qinglang AI-abuse campaign phase 1).
