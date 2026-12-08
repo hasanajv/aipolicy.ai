@@ -1,0 +1,1370 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (adjudication 2026-12-08, owner decision 17: independent judges, not yet reviewed by a person)",
+ "publisher": "Adjudication 2026-12-08 publication",
+ "input": "data/research-2026-12/adjudication/evals-remedy-final.jsonl",
+ "outcomes": [
+  {
+   "id": "EV-1F7702E9",
+   "line": 1,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "outcome_stated",
+     "from": "B",
+     "disposition": "applied: outcome_stated written"
+    },
+    {
+     "field": "outcome_basis",
+     "from": "B",
+     "disposition": "applied: outcome_basis written"
+    },
+    {
+     "field": "outcome_source",
+     "from": "B",
+     "disposition": "applied: outcome_source written"
+    },
+    {
+     "field": "results_text",
+     "from": "A+B",
+     "disposition": "applied: results_text written"
+    },
+    {
+     "field": "sources[0].publisher",
+     "from": "A",
+     "disposition": "already: publisher is National Institute of Standards and Technology (NIST)"
+    },
+    {
+     "field": "sources[0].source_type",
+     "from": "A",
+     "disposition": "already: the source is the evaluating authority's own publication, typed \"evaluation_report\" and marked as establishing the evaluation (the vocabulary has no other code for it)"
+    },
+    {
+     "field": "outcome (as stated by the report)",
+     "from": "A",
+     "disposition": "already: outcome_stated holds the same sentence"
+    }
+   ]
+  },
+  {
+   "id": "EV-6DB321A2",
+   "line": 2,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "title",
+    "tested_from",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "title",
+     "from": "B",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "tested_from",
+     "from": "B",
+     "disposition": "applied: tested_from written"
+    },
+    {
+     "field": "summary",
+     "from": "B",
+     "disposition": "applied: summary written"
+    },
+    {
+     "field": "links (proposed)",
+     "from": "tie-breaker",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): EV-717705FB (the later AISI report, alignment investigation of 23 Oct 2026)."
+    }
+   ]
+  },
+  {
+   "id": "EV-9692281F",
+   "line": 3,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "summary",
+    "methodology_status",
+    "methodology_text",
+    "methodology_source"
+   ],
+   "fixes": [
+    {
+     "field": "title",
+     "from": "B",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "summary",
+     "from": "B",
+     "disposition": "applied: summary written"
+    },
+    {
+     "field": "evaluator_name",
+     "from": "A+B",
+     "disposition": "applied: evaluator_name written"
+    },
+    {
+     "field": "evaluator_kind",
+     "from": "B",
+     "disposition": "applied: evaluator_kind written"
+    },
+    {
+     "field": "evaluator_source",
+     "from": "B",
+     "disposition": "applied: evaluator_source written"
+    },
+    {
+     "field": "evaluator_basis",
+     "from": "A+B",
+     "disposition": "applied: evaluator_basis written"
+    },
+    {
+     "field": "tested_status",
+     "from": "A+B",
+     "disposition": "applied: tested_status written"
+    },
+    {
+     "field": "tested_from",
+     "from": "B",
+     "disposition": "applied: tested_from written"
+    },
+    {
+     "field": "tested_to",
+     "from": "B",
+     "disposition": "applied: tested_to written"
+    },
+    {
+     "field": "tested_source",
+     "from": "B",
+     "disposition": "applied: tested_source written"
+    },
+    {
+     "field": "date_key",
+     "from": "B",
+     "disposition": "applied: date_key written"
+    },
+    {
+     "field": "published_on",
+     "from": "B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "category",
+     "from": "B",
+     "disposition": "applied: category written"
+    },
+    {
+     "field": "other_categories",
+     "from": "B",
+     "disposition": "applied: other_categories written"
+    },
+    {
+     "field": "sector",
+     "from": "B",
+     "disposition": "applied: sector written"
+    },
+    {
+     "field": "findings_status",
+     "from": "B",
+     "disposition": "applied: findings_status written"
+    },
+    {
+     "field": "findings_text",
+     "from": "B",
+     "disposition": "applied: findings_text written"
+    },
+    {
+     "field": "findings_source",
+     "from": "B",
+     "disposition": "applied: findings_source written"
+    },
+    {
+     "field": "groups_status",
+     "from": "B",
+     "disposition": "applied: groups_status written"
+    },
+    {
+     "field": "groups_text",
+     "from": "B",
+     "disposition": "applied: groups_text written"
+    },
+    {
+     "field": "groups_source",
+     "from": "B",
+     "disposition": "applied: groups_source written"
+    },
+    {
+     "field": "limitations_status",
+     "from": "B",
+     "disposition": "applied: limitations_status written"
+    },
+    {
+     "field": "limitations_text",
+     "from": "B",
+     "disposition": "applied: limitations_text written"
+    },
+    {
+     "field": "limitations_source",
+     "from": "B",
+     "disposition": "applied: limitations_source written"
+    },
+    {
+     "field": "independence",
+     "from": "A",
+     "disposition": "applied: independence written"
+    },
+    {
+     "field": "publisher_name",
+     "from": "A",
+     "disposition": "applied: publisher_name written"
+    },
+    {
+     "field": "evaluation stage (note)",
+     "from": "A",
+     "disposition": "already: the evaluation type is \"peer review\"; the stage (before deployment) has no field of its own and is not added to our text"
+    },
+    {
+     "field": "report_availability",
+     "from": "tie-breaker",
+     "disposition": "applied: report_availability written"
+    },
+    {
+     "field": "methodology_status",
+     "from": "A",
+     "disposition": "applied: methodology_status written"
+    },
+    {
+     "field": "methodology_text",
+     "from": "A",
+     "disposition": "applied: methodology_text written"
+    },
+    {
+     "field": "methodology_source",
+     "from": "tie-breaker",
+     "disposition": "applied: methodology_source written"
+    },
+    {
+     "field": "version_status, configuration_status, benchmark_status, sample_status, population_status, task_status, results_status, uncertainty_status, replication_status",
+     "from": "tie-breaker",
+     "disposition": "already: all nine are \"not_stated\" in the record"
+    }
+   ]
+  },
+  {
+   "id": "EV-EE875305",
+   "line": 4,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "findings_text"
+   ],
+   "fixes": [
+    {
+     "field": "independence",
+     "from": "A",
+     "disposition": "already: independence is \"not_stated\" (the bracketed explanation has no field; independence_text is for a quotation)"
+    },
+    {
+     "field": "results_status",
+     "from": "A",
+     "disposition": "applied: results_status written"
+    },
+    {
+     "field": "limitations_status / limitations_text",
+     "from": "A",
+     "disposition": "already: limitations stay \"not_stated\"; the summary says the post lists no vulnerabilities or figures"
+    },
+    {
+     "field": "findings_text",
+     "from": "A",
+     "disposition": "applied: findings_text written"
+    }
+   ]
+  },
+  {
+   "id": "EV-F9E9477D",
+   "line": 5,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Source re-opened 8 Dec 2026 by Judge A. The Vermont Agency of Digital Services 2026 Annual Report opened (HTTP 200) and does say, in the AI System Report for M365 Copilot, \"Recent test: https://www.sciencedirect.com/science/article/pii/S258975002300225X\". The report itself still cannot be opened "
+  },
+  {
+   "id": "AM-0173976A",
+   "line": 6,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    }
+   ]
+  },
+  {
+   "id": "AM-1B01BC3B",
+   "line": 7,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    }
+   ]
+  },
+  {
+   "id": "AM-1B8D8771",
+   "line": 8,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/02/ico-orders-serco-leisure-to-stop-using-facial-recognition-technology/].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "outcome_kind",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_date",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_status",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_amount",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_currency",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "people_covered",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "related_cases",
+     "from": "A",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): IM-18C4CB, EN-3A56592B."
+    },
+    {
+     "field": "practical_status",
+     "from": "A",
+     "disposition": "already: practical_status is \"not_assessed\""
+    }
+   ]
+  },
+  {
+   "id": "AM-248897B9",
+   "line": 9,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary",
+    "practical_status",
+    "practical_text",
+    "practical_source",
+    "practical_checked_on",
+    "time_limits_status",
+    "time_limits_text",
+    "eligibility_status",
+    "eligibility_text",
+    "status_as_of",
+    "title",
+    "time_limits_source",
+    "eligibility_source",
+    "procedure_status",
+    "procedure_text",
+    "procedure_source",
+    "sector_scope",
+    "sectors",
+    "sector_source"
+   ],
+   "fixes": [
+    {
+     "field": "summary",
+     "from": "B",
+     "disposition": "applied: summary written"
+    },
+    {
+     "field": "practical_status",
+     "from": "B",
+     "disposition": "applied: practical_status written"
+    },
+    {
+     "field": "practical_text",
+     "from": "B",
+     "disposition": "applied: practical_text written"
+    },
+    {
+     "field": "practical_source",
+     "from": "B",
+     "disposition": "applied: practical_source written"
+    },
+    {
+     "field": "practical_checked_on",
+     "from": "B",
+     "disposition": "applied: practical_checked_on written"
+    },
+    {
+     "field": "time_limits_status",
+     "from": "B",
+     "disposition": "applied: time_limits_status written"
+    },
+    {
+     "field": "time_limits_text",
+     "from": "B",
+     "disposition": "applied: time_limits_text written"
+    },
+    {
+     "field": "eligibility_status",
+     "from": "B",
+     "disposition": "applied: eligibility_status written"
+    },
+    {
+     "field": "eligibility_text",
+     "from": "B",
+     "disposition": "applied: eligibility_text written"
+    },
+    {
+     "field": "sector_scope",
+     "from": "B",
+     "disposition": "applied: sector_scope \"specific_sectors\", sectors public_administration"
+    },
+    {
+     "field": "status_as_of",
+     "from": "B",
+     "disposition": "applied: status_as_of written"
+    },
+    {
+     "field": "sources[url=https://www.ombudsman.europa.eu/en/make-a-complaint].role",
+     "from": "A",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "title",
+     "from": "A",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "procedure_status / procedure_text",
+     "from": "A",
+     "disposition": "applied: procedure_status \"stated\" with the quoted sentence and the page as its source"
+    },
+    {
+     "field": "sector_scope / sectors",
+     "from": "A",
+     "disposition": "applied: sector_scope \"specific_sectors\", sectors public_administration (EU institutions only, as the summary says)"
+    }
+   ]
+  },
+  {
+   "id": "AM-35F35A6A",
+   "line": 10,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "formal_status_source"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=1209272].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "formal_status_source",
+     "from": "A",
+     "disposition": "applied: formal_status_source written"
+    }
+   ]
+  },
+  {
+   "id": "AM-370EC0FE",
+   "line": 11,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://publications.europa.eu/resource/celex/02024R1689-20260727].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "formal_status_source",
+     "from": "A",
+     "disposition": "applied: formal_status_source written"
+    }
+   ]
+  },
+  {
+   "id": "AM-38081EDC",
+   "line": 12,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    }
+   ]
+  },
+  {
+   "id": "AM-3D91E028",
+   "line": 13,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "remedy_types",
+    "outcome_people_note",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.ftc.gov/system/files/ftc_gov/pdf/2323042_donotpay_decision_and_order_0.pdf].role",
+     "from": "B",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "remedy_types",
+     "from": "tie-breaker",
+     "disposition": "applied: remedy_types written"
+    },
+    {
+     "field": "sources[url=https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires].role",
+     "from": "A",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "summary (add subject's position)",
+     "from": "A",
+     "disposition": "applied: the company's position appended to the summary"
+    },
+    {
+     "field": "outcome_kind",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_date",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_status",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_amount",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_currency",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "people_covered",
+     "from": "A",
+     "disposition": "applied: outcome_people_note (no number is stated)"
+    },
+    {
+     "field": "related_cases",
+     "from": "A",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): IM-9305F1."
+    }
+   ]
+  },
+  {
+   "id": "AM-3FC049AE",
+   "line": 14,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "outcome_type",
+    "outcome_other_types",
+    "outcome_date",
+    "outcome_status",
+    "outcome_amount",
+    "outcome_currency",
+    "outcome_amount_note",
+    "outcome_people_note",
+    "outcome_source_url",
+    "outcome_source_quote",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://gordonlegal.com.au/wp-content/uploads/2026/06/Court-Order-Justice-Beach-23-June-2026_VID1252-2019.pdf].role",
+     "from": "A+B",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "summary",
+     "from": "B",
+     "disposition": "applied: \"pays\" replaced by \"is to pay up to\" (judgment: \"is to pay up to $548.5 million\")"
+    },
+    {
+     "field": "sources[url=https://www.judgments.fedcourt.gov.au/judgments/Judgments/fca/single/2026/2026fca1029]",
+     "from": "A",
+     "disposition": "applied: kept only as a citation of the court's address, marked not opened; its stored quote \"not opened\" and check mark removed"
+    },
+    {
+     "field": "sources[2].title / sources[3].title",
+     "from": "A",
+     "disposition": "applied: titles cite the court reference only, without the lead applicant's name"
+    },
+    {
+     "field": "summary (add)",
+     "from": "A",
+     "disposition": "applied: the funder's-share discrepancy appended to the summary"
+    },
+    {
+     "field": "outcome_kind",
+     "from": "A",
+     "disposition": "applied: outcome_type compensation (settlement as a further code)"
+    },
+    {
+     "field": "outcome_date",
+     "from": "A",
+     "disposition": "applied"
+    },
+    {
+     "field": "outcome_status",
+     "from": "A",
+     "disposition": "applied"
+    },
+    {
+     "field": "outcome_amount",
+     "from": "A",
+     "disposition": "applied: 475,000,000 as the amount; the total and the fixed payments in the amount note"
+    },
+    {
+     "field": "outcome_currency",
+     "from": "A",
+     "disposition": "applied"
+    },
+    {
+     "field": "people_covered",
+     "from": "A",
+     "disposition": "applied: outcome_people_note \"not stated\""
+    },
+    {
+     "field": "related_cases",
+     "from": "A",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): IM-DD9A26."
+    }
+   ]
+  },
+  {
+   "id": "AM-5A168153",
+   "line": 15,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://zoek.officielebekendmakingen.nl/dossier/kst-24724-250.pdf].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "remedies_text",
+     "from": "B",
+     "disposition": "already: remedies_text is that sentence (B: keep)"
+    },
+    {
+     "field": "sources[0].quote and remedies_text",
+     "from": "A",
+     "disposition": "already: the stored quotation and remedies_text are the sentence without the footnote mark, the same text as A's"
+    },
+    {
+     "field": "remedy_types (note)",
+     "from": "A",
+     "disposition": "already: remedy_types \"compensation_paid\" (labelled \"Compensation\"); outcome_status says the offer is announced and payments made so far are not stated"
+    },
+    {
+     "field": "outcome_kind",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_date",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_status",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_amount",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_currency",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "people_covered",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "related_cases",
+     "from": "A",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): IM-A8BB18, EN-58C4FD50."
+    }
+   ]
+  },
+  {
+   "id": "AM-5E1EF7FE",
+   "line": 16,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "remedy_types"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "remedy_types",
+     "from": "A",
+     "disposition": "applied: \"mediation\" removed (the release reports a consent decree settling a lawsuit, not mediation)"
+    },
+    {
+     "field": "institution_name / mechanism (note)",
+     "from": "A",
+     "disposition": "already: the institution stays the EEOC and the summary says the remedy is a consent decree settling its suit"
+    },
+    {
+     "field": "outcome_kind",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_date",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_status",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_amount",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_currency",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "people_covered",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "related_cases",
+     "from": "A",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): IM-02197F, EN-2A4534BD."
+    }
+   ]
+  },
+  {
+   "id": "AM-652F8684",
+   "line": 17,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "legal_basis_text"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://publications.europa.eu/resource/celex/02024R1689-20260727].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "legal_basis_text",
+     "from": "A+B",
+     "disposition": "applied: legal_basis_text written"
+    },
+    {
+     "field": "formal_status_source",
+     "from": "A",
+     "disposition": "applied: formal_status_source written"
+    }
+   ]
+  },
+  {
+   "id": "AM-6845A9D8",
+   "line": 18,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Source re-opened 8 Dec 2026 by Judge A. odpc.go.ke/file-a-complaint/ still returns a browser-check page (\"Radware\", \"Verifying your browser before proceeding...\") to a direct request and to the page-reading tool, so nothing on it can be confirmed, and the record has no quote. The route it stands "
+  },
+  {
+   "id": "AM-6E3EF2E8",
+   "line": 19,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "title",
+    "mechanism_type",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.rijksoverheid.nl/actueel/nieuws/2024/11/11/gecontroleerde-oud-studenten-met-uitwonendenbeurs-krijgen-geld-terug].role",
+     "from": "B",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "title",
+     "from": "B",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "mechanism_type",
+     "from": "A",
+     "disposition": "applied: mechanism_type \"other\" (a reversal by the government on its own initiative), other_types compensation"
+    },
+    {
+     "field": "sources[url=https://zoek.officielebekendmakingen.nl/dossier/kst-24724-250.pdf].role",
+     "from": "A",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "outcome_kind",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_date",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_status",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_amount",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_currency",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "people_covered",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "related_cases",
+     "from": "A",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): IM-A8BB18, EN-58C4FD50."
+    }
+   ]
+  },
+  {
+   "id": "AM-7786B254",
+   "line": 20,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.imy.se/globalassets/dokument/beslut/2025/beslut-tillsyn-forsakringskassan.pdf].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "remedy_types",
+     "from": "A",
+     "disposition": "already: remedy_types is \"other\"; the summary says the agency withdrew the system and the authority gave no order"
+    },
+    {
+     "field": "outcome_kind",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_date",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_status",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_amount",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_currency",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "people_covered",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "related_cases",
+     "from": "A",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): IM-812AEE."
+    }
+   ]
+  },
+  {
+   "id": "AM-A6AD6A20",
+   "line": 21,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary",
+    "practical_text",
+    "practical_checked_on",
+    "status_as_of",
+    "title",
+    "eligibility_status",
+    "eligibility_text",
+    "eligibility_source",
+    "time_limits_status",
+    "time_limits_text",
+    "time_limits_source"
+   ],
+   "fixes": [
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: summary written"
+    },
+    {
+     "field": "legal_basis_status",
+     "from": "B",
+     "disposition": "not applied: the only source naming the legal basis is the BfDI page, which is also the source of the practical availability; the database keeps the two apart (constraint acc_practice_separate_from_law: the practical source must not be the legal-basis source) and the official texts of the DSGVO and the BDSG were not opened by the judges. The legal basis stays \"not yet checked\"; the title names Art. 77 DSGVO and § 60 BDSG as the page does."
+    },
+    {
+     "field": "legal_basis_instrument",
+     "from": "B",
+     "disposition": "not applied: the only source naming the legal basis is the BfDI page, which is also the source of the practical availability; the database keeps the two apart (constraint acc_practice_separate_from_law: the practical source must not be the legal-basis source) and the official texts of the DSGVO and the BDSG were not opened by the judges. The legal basis stays \"not yet checked\"; the title names Art. 77 DSGVO and § 60 BDSG as the page does."
+    },
+    {
+     "field": "legal_basis_source",
+     "from": "B",
+     "disposition": "not applied: the only source naming the legal basis is the BfDI page, which is also the source of the practical availability; the database keeps the two apart (constraint acc_practice_separate_from_law: the practical source must not be the legal-basis source) and the official texts of the DSGVO and the BDSG were not opened by the judges. The legal basis stays \"not yet checked\"; the title names Art. 77 DSGVO and § 60 BDSG as the page does."
+    },
+    {
+     "field": "practical_text",
+     "from": "B",
+     "disposition": "applied: practical_text written"
+    },
+    {
+     "field": "practical_checked_on",
+     "from": "B",
+     "disposition": "applied: practical_checked_on written"
+    },
+    {
+     "field": "status_as_of",
+     "from": "B",
+     "disposition": "applied: status_as_of written"
+    },
+    {
+     "field": "sources[url=https://www.bfdi.bund.de/DE/Buerger/Inhalte/Allgemein/Datenschutz/BeschwerdeBeiDatenschutzbehoereden.html].role",
+     "from": "A",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "title",
+     "from": "A",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "legal_basis_status / legal_basis_instrument / legal_basis_provision",
+     "from": "A",
+     "disposition": "not applied: the only source naming the legal basis is the BfDI page, which is also the source of the practical availability; the database keeps the two apart (constraint acc_practice_separate_from_law: the practical source must not be the legal-basis source) and the official texts of the DSGVO and the BDSG were not opened by the judges. The legal basis stays \"not yet checked\"; the title names Art. 77 DSGVO and § 60 BDSG as the page does."
+    },
+    {
+     "field": "eligibility_status / eligibility_text",
+     "from": "A",
+     "disposition": "applied: stated, with the page's sentence on the bodies the BfDI is competent for"
+    },
+    {
+     "field": "time_limits_status / time_limits_text",
+     "from": "A",
+     "disposition": "applied: stated (the authority's duty to inform within three months; not a deadline for the complainant, as the summary says)"
+    }
+   ]
+  },
+  {
+   "id": "AM-AC6B1A6A",
+   "line": 22,
+   "decision": "reject",
+   "before": "in_review",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker checked the preview database (copy, 8 Dec 2026): the published record AM-A8B18EBB already covers C.R.S. 6-1-1705(1)(a) as enacted by Colorado SB26-189, with mechanism type human_review and other types right_to_explanation and access_to_information, and its summary states that the consume"
+  },
+  {
+   "id": "AM-B72EE208",
+   "line": 23,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "outcome_status",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.ftc.gov/news-events/news/press-releases/2023/12/rite-aid-banned-using-ai-facial-recognition-after-ftc-says-retailer-deployed-technology-without].role",
+     "from": "A+B",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "sources (add)",
+     "from": "B",
+     "disposition": "applied: the FTC case page added as a supporting source"
+    },
+    {
+     "field": "summary",
+     "from": "B",
+     "disposition": "applied: the sentence on the stipulated order of 8 March 2024 replaces \"that approval was not confirmed in this round\""
+    },
+    {
+     "field": "summary (add subject's position)",
+     "from": "A",
+     "disposition": "applied: the company's position appended to the summary"
+    },
+    {
+     "field": "outcome_kind",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_date",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_status",
+     "from": "A",
+     "disposition": "applied: A's wording, naming the stipulated order listed on the case page"
+    },
+    {
+     "field": "outcome_amount",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "outcome_currency",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "people_covered",
+     "from": "A",
+     "disposition": "already: the outcome fields (outcome_type, outcome_date, outcome_status, amount, currency, people covered) were filled from the same sources by the Phase 3 import on 8 Dec 2026 (owner decision 6, migration 391) and say the same; A's separate values are kept as the record holds them"
+    },
+    {
+     "field": "related_cases",
+     "from": "A",
+     "disposition": "noted: Related records named by the judges (not linked automatically: a proposed link waits for a person, and decision 17 keeps no review queue): IM-CD85B5."
+    }
+   ]
+  },
+  {
+   "id": "AM-BA4E9555",
+   "line": 24,
+   "decision": "reject",
+   "before": "in_review",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Source re-opened 8 Dec 2026 by Judge A. leg.colorado.gov now opens and the mechanism is real (section 6-1-1705 (1)(a)(II): \"AN OPPORTUNITY FOR MEANINGFUL HUMAN REVIEW AND RECONSIDERATION OF THE CONSEQUENTIAL DECISION, TO THE EXTENT COMMERCIALLY REASONABLE\"). Rejected as a duplicate: the same prov"
+  },
+  {
+   "id": "AM-DA166DA2",
+   "line": 25,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://publications.europa.eu/resource/celex/32024L2853].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    },
+    {
+     "field": "formal_status",
+     "from": "A",
+     "disposition": "already: formal_status \"adopted_not_yet_applicable\" with status_as_of 2026-12-08 (the change after 9 December 2026 is for the next check, not written ahead)"
+    }
+   ]
+  },
+  {
+   "id": "AM-DBDCBA65",
+   "line": 26,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "guidance_url",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.edps.europa.eu/artificial-intelligence/complaints-under-ai-act_en].role",
+     "from": "A+B",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "guidance_url",
+     "from": "A",
+     "disposition": "applied: guidance_url written"
+    }
+   ]
+  },
+  {
+   "id": "AM-ECA4180E",
+   "line": 27,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "sources[url=https://publications.europa.eu/resource/celex/32024L2831].role",
+     "from": "A+B",
+     "disposition": "already: role is establishes_status"
+    }
+   ]
+  },
+  {
+   "id": "AM-F292D1E7",
+   "line": 28,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://www.edps.europa.eu/data-protection/our-role-supervisor/complaints_en].role",
+     "from": "B",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "sources[url=https://publications.europa.eu/resource/celex/32018R1725].role",
+     "from": "A",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "summary (wording)",
+     "from": "A",
+     "disposition": "applied: the summary says compensation is claimed before the Court of Justice, not awarded by the EDPS"
+    }
+   ]
+  },
+  {
+   "id": "AM-FD4E084F",
+   "line": 29,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "sources[url=https://inforegulator.org.za/complaints/].role",
+     "from": "B",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "sources[url=https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf].role",
+     "from": "A",
+     "disposition": "applied: role = establishes_status"
+    },
+    {
+     "field": "remedy_types (note)",
+     "from": "A",
+     "disposition": "applied: remedy_types keeps compensation; the summary says it is a civil action for damages in court under section 99, not an award by the Regulator"
+    }
+   ]
+  }
+ ],
+ "after": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "counts_before": {
+  "evaluations": [
+   {
+    "state": "candidate",
+    "n": 4
+   },
+   {
+    "state": "published",
+    "n": 68
+   }
+  ],
+  "accountability": [
+   {
+    "state": "candidate",
+    "n": 4
+   },
+   {
+    "state": "in_review",
+    "n": 2
+   },
+   {
+    "state": "published",
+    "n": 66
+   }
+  ],
+  "holds_still_held": 6,
+  "open_review_tasks": [
+   {
+    "queue": "publication_held",
+    "n": 6
+   },
+   {
+    "queue": "observatory_evaluations",
+    "n": 2
+   },
+   {
+    "queue": "record_duplicate",
+    "n": 2
+   }
+  ]
+ },
+ "counts": {
+  "evaluations": [
+   {
+    "state": "candidate",
+    "n": 2
+   },
+   {
+    "state": "published",
+    "n": 69
+   },
+   {
+    "state": "rejected",
+    "n": 1
+   }
+  ],
+  "accountability": [
+   {
+    "state": "published",
+    "n": 69
+   },
+   {
+    "state": "rejected",
+    "n": 1
+   },
+   {
+    "state": "unpublished",
+    "n": 2
+   }
+  ],
+  "holds_still_held": 0,
+  "open_review_tasks": []
+ },
+ "totals": {
+  "publish": 25,
+  "reject": 4,
+  "fixes": 179,
+  "by_disposition": {
+   "applied": 98,
+   "already": 68,
+   "noted": 9,
+   "not applied": 4
+  }
+ }
+}

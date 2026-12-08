@@ -711,7 +711,7 @@ export async function withdrawForAudit(outer: Db, d: ObservatoryDef, id: string,
 /**
  * Reject a never-published candidate by a RECORDED DECISION that is not a person's review (owner decision 17 of 8 Dec 2026:
  * no human review queue; held records get a final decision from independent judges). candidate/in review → rejected, with
- * the reason; never deleted. The trail line names the system step and the decision (reference); a record version follows.
+ * the reason (a record withdrawn to review after an earlier publication → unpublished, with the reason); never deleted. The trail line names the system step and the decision (reference); a record version follows.
  */
 export async function rejectByDecision(outer: Db, d: ObservatoryDef, id: string, o: { by: string; reason: string; reference: string }) {
   const actor: Actor = { name: o.by, kind: 'system' };
@@ -719,12 +719,14 @@ export async function rejectByDecision(outer: Db, d: ObservatoryDef, id: string,
   if (!why) throw new ObservatoryError('reason_required', 400);
   return outer.transaction(async (db) => {
     const s = await stateOf(db, d, id);
-    if (s.state === 'rejected') return { id, state: 'rejected', unchanged: true };
+    // A record published before and since withdrawn to review (an audit; already listed publicly as withdrawn) is not
+    // "rejected" (it was public once): it becomes unpublished, with the reason. A published record is refused.
+    const to = s.first_published_at ? 'unpublished' : 'rejected';
+    if (s.state === to) return { id, state: to, unchanged: true };
     if (s.state !== 'candidate' && s.state !== 'in_review') throw new ObservatoryError('wrong_state', 409, { state: s.state });
-    if (s.first_published_at) throw new ObservatoryError('published_before', 409, { message: 'Published before: use unpublish with a reason.' });
-    await db.query(`UPDATE obs_records SET state = 'rejected', state_reason = $2, updated_at = now() WHERE id = $1`, [id, why]);
-    await afterWrite(db, d, id, actor, 'rejected', [{ field: 'state', from: s.state, to: 'rejected' }], `${why} (${o.reference})`.slice(0, 4000));
-    return { id, state: 'rejected', unchanged: false };
+    await db.query(`UPDATE obs_records SET state = $3, state_reason = $2, updated_at = now() WHERE id = $1`, [id, why, to]);
+    await afterWrite(db, d, id, actor, to, [{ field: 'state', from: s.state, to }], `${why} (${o.reference})`.slice(0, 4000));
+    return { id, state: to, unchanged: false };
   });
 }
 

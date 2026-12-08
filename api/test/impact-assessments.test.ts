@@ -305,6 +305,12 @@ describe('the publication rule and the public API (listed by migration 125)', ()
     expect(h.note).toContain('decision file line 1');
     expect((await rejectByDecision(ctx.db, IMPACT_ASSESSMENTS, r.id, { by: 'import (test)', reason: 'again', reference: 'x' })).unchanged).toBe(true);   // idempotent
     expect((await ctx.call('GET', `/v1/impact-assessments/records/${r.id}`)).status).toBe(404);
+    // a record published once and withdrawn to review by an audit becomes unpublished (not rejected), with the reason
+    const w = await createRecord(ctx.db, IMPACT_ASSESSMENTS, { key: 'test:reject-withdrawn', fields: COMPLETE, sources: SOURCES }, SYSTEM);
+    await ctx.db.query(`UPDATE obs_records SET state = 'in_review', first_published_at = now() - interval '1 day' WHERE id = $1`, [w.id]);
+    expect(await rejectByDecision(ctx.db, IMPACT_ASSESSMENTS, w.id, { by: 'import (test)', reason: 'Duplicate of a published record.', reference: 'decision file line 2' })).toMatchObject({ state: 'unpublished', unchanged: false });
+    expect((await ctx.db.query<any>(`SELECT state, state_reason FROM obs_records WHERE id = $1`, [w.id])).rows[0]).toEqual({ state: 'unpublished', state_reason: 'Duplicate of a published record.' });
+    expect((await rejectByDecision(ctx.db, IMPACT_ASSESSMENTS, w.id, { by: 'import (test)', reason: 'again', reference: 'x' })).unchanged).toBe(true);
   });
   it('a system cannot publish; a person publishes from review; the public API states the rules; listed; export behind the reader gate; rollback', async () => {
     const ctx = await setup();
