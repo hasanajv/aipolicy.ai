@@ -19,9 +19,14 @@ is marked "translation: aipolicy" and goes to the notes, never into name_en (the
 | ALG-5 | `us-federal-ai-inventory-2025`, `-cots`; a 2026 cycle when published (expected early 2027) | ombegov repositories (raw files) | a new cycle; corrections to the 2025 files |
 | ALG-6 | the other ingested registers (EU JRC PSTW, Québec, Ontario, Chile, Switzerland, Basque Country, Uruguay, Estonia, France, Vermont, Maryland, Washington, California, New Zealand, Brazil CNJ, NSW compendium) | each register's own file or page | new edition or rows |
 | ALG-7 | listed, not ingested: `de-maki` (needs a browser), `au-dta-ai-transparency-statements`, `us-sanjose-ai-inventory`, `us-federal-ai-inventory-2024` | first ingestion, all years, newest first | decide the unit first (Australia) |
+| ALG-8 | `us-seattle-ai-usage-report` (registered 8 Dec 2026) | the City Clerk's quarterly AI Usage Report PDF, Appendix A (AI Software, AI Pilots) | a new quarterly edition (Q4 2026 due 31 Dec 2026); compare by department + product name, never count an earlier edition twice |
+| ALG-9 | `au-abs-ai-use-case-register-foi` (registered 8 Dec 2026); other Australian agencies' FOI disclosure logs | the agency's FOI disclosure log page, then the released PDF | a newer release of an AI use case register; redacted names and placeholders are not carried |
+| ALG-10 | `us-ky-lrc-ai-report` (ingested 8 Dec 2026, kind oversight compendium); Kentucky COT annual inventory if posted | LRC research reports list; COT page | a newer report or an executive-branch inventory (a different source, not a new edition) |
 
 Watch (not a source yet): Canton of Zurich AES register (zh.ch, page opened 7 Dec 2026 says it is still being prepared;
 RRB Nr. 439/2026). Register it in `algo_sources` when the canton publishes it.
 
 Unreachable on 7 Dec 2026: www.digital.gov.au and www.dta.gov.au (no response), www.data.gouv.fr API (no response),
 www.kratid.ee (403), www.sanjoseca.gov (403), github.com organisation page (403), maki.beki.bund.de (drawn by script).
+
+Round 2 (8 Dec 2026): ALG-1..ALG-7 re-run for 32 of 36 ingested sources; ALG-8..ALG-10 added with three new sources (deep-r2-algorithm-register.md). Not reached on 8 Dec 2026: data.gouv.fr, data.jrc.ec.europa.eu, www.kratid.ee, watech.wa.gov, dir.texas.gov, www.genai.ca.gov, digital.gov.au, dta.gov.au, maki.beki.bund.de.

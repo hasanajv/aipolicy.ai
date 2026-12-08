@@ -232,6 +232,19 @@ describe('research importer: import under decision P', () => {
     expect(row.notes).toMatch(/English name \(translation: aipolicy\): Reminder letters/);
   });
 
+  it('algorithm register: entries sharing one PDF are not duplicates; same body + name is; short code forms map, unknown codes hold (deep research round 2)', async () => {
+    const { db } = await setup();
+    const pdf = (id: string, page: number, o: Record<string, unknown> = {}) => register(id, { source_id: 'x-sample-report', source_record_id: id, entry_url: `https://council.example.org/report.pdf#page=${page}`,
+      sources: [{ url: `https://council.example.org/report.pdf#page=${page}`, retrieved: '2026-12-08' }], ...o });
+    const r = await importResearchFile(db, 'algorithm-register', batch([pdf('p1', 18), pdf('p2', 18, { public_body_type: 'agency' }), pdf('p3', 19, { public_body_type: 'island_council' }),
+      pdf('p4', 19, { name_original: 'Sample system p1' })], 'passed'));
+    expect(r.counts).toMatchObject({ published: 2, held: 1, duplicate: 1 });
+    const rows = (await db.query<any>(`SELECT source_record_id, public_body_type, hidden_reason FROM algo_systems WHERE source_id = 'x-sample-report' ORDER BY source_record_id`)).rows;
+    expect(rows.map((x) => x.public_body_type)).toEqual([null, 'agency_or_regulator', null]);
+    expect(rows[2].hidden_reason).toMatch(/public_body_type "island_council" is not a register code/);
+    expect((await importResearchFile(db, 'algorithm-register', batch([pdf('p1', 18)], 'passed'))).counts).toMatchObject({ existing: 1, duplicate: 0 });
+  });
+
   it('law & standards: a proposal applied by the bulk publication actor, or left pending with its review reasons', async () => {
     const { db } = await setup();
     const r = await importResearchFile(db, 'law-standards', batch([law('l1'), law('l2', { check: { status: 'uncertain' } }), law('l3', { subtype: 'novel' })], 'passed'));

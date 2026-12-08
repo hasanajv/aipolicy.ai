@@ -31,6 +31,7 @@ const SOURCE_KINDS: Record<string, string> = {
   'us-federal-ai-inventory-2025-cots': 'commercial_ai_category',
   'cl-goblab-algoritmos-publicos': 'academic_repository',
   'au-nsw-ombudsman-adm-compendium': 'oversight_compendium',
+  'us-ky-lrc-ai-report': 'oversight_compendium',   // Kentucky LRC staff inventory (deep research round 2, 8 Dec 2026)
   'br-cnj-pesquisa-ia-2024': 'official_survey',
 };
 export const kindOf = (sourceId: string) => SOURCE_KINDS[sourceId] ?? 'official_register';

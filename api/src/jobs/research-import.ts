@@ -478,7 +478,13 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
     put((await db.query<any>(`SELECT case_id AS id, url FROM im_sources`)).rows);
     put((await db.query<any>(`SELECT id, title, date_key AS d, country AS j FROM im_cases`)).rows);
   } else if (t.kind === 'register' && await has('algo_systems')) {
-    put((await db.query<any>(`SELECT id, entry_url AS url, name_original AS title, start_date AS d, jurisdiction AS j FROM algo_systems`)).rows);
+    // A register entry is identified by its source and the source's own record id, and is the same system as an entry of
+    // the same body with the same name. Never by address: many entries share one PDF or one catalogue page whose
+    // fragment (#page=18, #id=17) is not part of the compared address (deep research round 2: 118 false duplicates).
+    for (const r of (await db.query<any>(`SELECT id, source_id, source_record_id, name_original, public_body, jurisdiction FROM algo_systems`)).rows) {
+      idx.refs!.set(r.id, `${r.source_id}|${r.source_record_id}`);
+      const k = registerKey(r); if (k && !idx.keys.has(k)) idx.keys.set(k, r.id);
+    }
   } else if (t.kind === 'law' && await has('intel_records')) {
     put((await db.query<any>(`SELECT id::text AS id, official_url AS url, title, coalesce(adopted_on, introduced_on, published_on, announced_on)::text AS d, country AS j, gazette_ref AS ref FROM intel_records WHERE deleted_at IS NULL`)).rows);
     put((await db.query<any>(`SELECT 'proposal:' || id::text AS id, fields->>'official_url' AS url, title, NULL AS d, country AS j, fields->>'gazette_ref' AS ref FROM intel_proposals WHERE action = 'create' AND status IN ('pending','needs_research')`)).rows);
@@ -490,8 +496,18 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
   }
   return idx;
 }
+/** Register entries: the same public body + system name + jurisdiction (normalised). */
+export const registerKey = (x: { jurisdiction?: unknown; public_body?: unknown; name_original?: unknown }) => {
+  const b = normTitle(x.public_body), n = normTitle(x.name_original), j = String(x.jurisdiction ?? '').trim().toUpperCase();
+  return b && n ? `register|${j}|${b}|${n}` : null;
+};
 /** The record a line repeats, or null. Same source address, or the same title + date + jurisdiction. */
 export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string | null {
+  if (t.kind === 'register') {
+    const k = registerKey(x as any), id = k ? idx.keys.get(k) : undefined;
+    // the same source record imported before is "existing" (writeRegister), not a duplicate
+    return id && idx.refs?.get(id) !== `${str(x.source_id)}|${str(x.source_record_id)}` ? id : null;
+  }
   const u = urlKey(primaryUrl(x));
   const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
   if (u && xr && idx.urls.has(`${u}#${xr}`)) return idx.urls.get(`${u}#${xr}`)!;
@@ -505,6 +521,7 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
   return k ? idx.keys.get(k) ?? null : null;
 }
 const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
+  if (t.kind === 'register') { const k = registerKey(x as any); if (k) { idx.keys.set(k, id); (idx.refs ??= new Map()).set(id, `${str(x.source_id)}|${str(x.source_record_id)}`); } return; }
   const u = urlKey(primaryUrl(x)); if (u && !idx.urls.has(u)) idx.urls.set(u, id);
   const rk = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
   if (rk) { (idx.refs ??= new Map()).set(id, rk); if (u) idx.urls.set(`${u}#${rk}`, id); }
@@ -765,9 +782,14 @@ export function mapRegisterField(f: string, v: unknown, NS: Set<string>, NC: Set
   return v;
 }
 
+/** Short forms the research uses for register codes (constants.ts ENUMS). */
+export const REGISTER_CODE_ALIASES: Record<string, Record<string, string>> = {
+  public_body_type: { agency: 'agency_or_regulator', regulator: 'agency_or_regulator', ministry: 'ministry_or_department', department: 'ministry_or_department' },
+};
+
 async function writeRegister(c: Ctx, x: ResearchLine, d: Decision, extraIssues: string[]) {
   const { stableId, norm } = await import('../algorithms/merge.js');
-  const { SPEC_FIELDS, kindOf } = await import('../algorithms/constants.js');
+  const { SPEC_FIELDS, ENUMS, kindOf } = await import('../algorithms/constants.js');
   const { insertSystems } = await import('../algorithms/store.js');
   const entry = cleanUrl(x.entry_url)!;
   const host = new URL(entry).hostname.replace(/^www\./, '');
@@ -791,6 +813,15 @@ async function writeRegister(c: Ctx, x: ResearchLine, d: Decision, extraIssues: 
   const NC = new Set(['policy_area', 'policy_area_basis', 'function', 'function_basis', 'technology_basis', 'automation_basis']);
   const row: Record<string, unknown> = { id, kind: kindOf(sourceId) };
   for (const f of SPEC_FIELDS) row[f] = mapRegisterField(f, x[f], NS, NC);
+  // Coded fields take only the register's codes: a known short form is mapped ("agency" → agency_or_regulator); any other
+  // value is never stored as a code — the field is left uncoded and the entry held for a person (deep research round 2).
+  for (const [f, codes] of Object.entries(ENUMS)) {
+    if (!(SPEC_FIELDS as readonly string[]).includes(f) || row[f] == null) continue;
+    const v = REGISTER_CODE_ALIASES[f]?.[String(row[f])] ?? String(row[f]);
+    if (v in codes) { row[f] = v; continue; }
+    extraIssues = [...extraIssues, `${f} "${row[f]}" is not a register code: left uncoded for a person`];
+    row[f] = NS.has(f) ? 'not_stated' : NC.has(f) ? 'not_coded' : null;
+  }
   // An English name the source does not give is aipolicy's translation: never stored as the source's English name (name_en =
   // "English name (if the source gives one)"); it goes to the notes, marked "translation: aipolicy" (Extra research rules).
   const tr = (x.translation && typeof x.translation === 'object' ? x.translation : null) as Record<string, unknown> | null;
