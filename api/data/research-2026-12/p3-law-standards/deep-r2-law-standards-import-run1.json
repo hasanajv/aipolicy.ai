@@ -1,0 +1,719 @@
+{
+ "dataset": "law-standards",
+ "file": "deep-r2-law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 83,
+ "counts": {
+  "published": 79,
+  "held": 4,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "held": 4,
+   "published": 79
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "proposal:1f7acfa0-f7ed-4f6c-8428-ab1c56110e18",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: overlaps the existing published record 'Harmonised standards for the AI Act (CEN-CENELEC JTC 21), incl. prEN 18286' (id 6be7665f-e831-485f-a4fa-bdf68657900a); a person should decide whether this is an update of that record or a separate record; the independent check: uncertain (Re-opened both jtc21.eu pages. Confirmed: dated 18 November 2026 (page and article:published_time); new numbers after a JTC 21 plenary decision approved by the CEN-CENELEC Technical Boards; EN 18229-1 to -8 (datasets, bias, logging, transparency, human oversight, accuracy, robustness, cybersecurity))"
+  },
+  {
+   "line": 2,
+   "id": "c5293834-0d94-4b9d-b950-fcd33ffb3e35",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "e844a6d0-989b-41da-908d-42c491ec2454",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "f316e124-3873-4571-afa9-417c4924e432",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "d413ebf1-082e-4581-abbf-1a56c2d67bdf",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "dea58c3a-af30-47e7-9b5f-ff51d2ddd008",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "cf09a90e-dbdf-458f-a1da-77e1aa21d62d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "51872b91-fd99-4cba-9b4a-ef229b2df183",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "proposal:2dec5030-06eb-4d7b-afdc-dfeea90bbcb2",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "not published: invalid status \"drafted\" for policy"
+  },
+  {
+   "line": 10,
+   "id": "proposal:b13fd770-a340-460b-923a-f3befb913e1f",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "not published: invalid status \"drafted\" for policy"
+  },
+  {
+   "line": 11,
+   "id": "a78fee0b-39ec-4b17-b83d-b937e25c3db2",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "52bd5efd-9615-472c-8deb-5bf13fe32d55",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "f25985ba-a2ee-4517-b476-2cbe34d2e494",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "proposal:084843d3-c0e9-42d5-a910-b815da06fc16",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "not in scope; the independent check: uncertain (Re-opened the NIST page (created 17 February 2026, updated 9 November 2026): the quoted sentences, the three pillars, the reference to a February 2026 press release and the three listed steps are on the page; the deadlines print day and month only. The facts match the page, but the item is a program)"
+  },
+  {
+   "line": 15,
+   "id": "ec4d1f56-cc16-4b22-9a71-ccb377e0bcda",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "5cf02deb-5900-4065-a877-77e4ff10022d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "8aa7fa5d-bcd1-4073-acb4-675fb1df39d8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "7ae15036-a95f-408c-81e1-b7aea5143a6d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "9b385990-4cb1-4bec-a491-084c258d79d3",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "425a620d-aafb-459f-a5d1-2c01b56c42ba",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "f05e912d-4b42-434e-9a95-5e067774823d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "688edf0a-7133-4fe3-9ee8-1f15b663453c",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "87bd95bd-7bc8-488f-b3f2-7666f6a5e4ca",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "99b79812-6ad6-4f32-a125-2e638f726ff9",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "8c5c016c-0159-4705-a5e3-05e21c7dd571",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "906ea1b2-3aff-4fe9-8681-9c36672bcdd1",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "d7420c9a-7c62-4d16-8686-708bd0e76615",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "d0736b30-528f-4cef-adac-f4c21d6aaaa1",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "f1a6b998-b24a-4018-ab29-c9bcf0701977",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "800ca2a1-9169-4232-afb6-8140206ac18d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "b77f64e0-a99b-4230-b19b-0efff54f1979",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": "578caac8-86fa-4e69-a8d4-21bcae5a04a1",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": "4c60885e-4ae3-4ab4-a12b-df1a3a32e807",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "e3e0b550-8c48-4f27-842f-e0b73aec608e",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "34f173de-6c48-4f89-9398-1791ad722560",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "1573b701-8fcc-4a1f-8357-3ff70d10f1f2",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": "c49a7683-26b0-4f15-af38-4e334e91f005",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "aec94a62-48dc-451e-8dee-7edf652ae50a",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "4ee527c5-d736-44e8-8281-960f8fd6c78c",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "0e85dc66-4e93-43d5-8bd0-eb9c8dc1ea28",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "b2a09096-52a2-42d8-ada6-257d3a0c89e8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": "bc0950df-ac5f-4112-94f5-11add9f0cf24",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "d2b4ea34-dbc3-41f3-a311-0c28d4325313",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "81c197d1-7c60-45ae-9e16-0afcad6bbbc6",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": "4784664b-3721-44e1-a6e6-f8f185136bb8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 46,
+   "id": "aa985ea7-3b08-4e17-8c43-a69877742313",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": "71398409-b3ad-4048-9962-4c81f4c57ef2",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "c461fdb3-b4b9-400e-b92f-7f4ed604d141",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": "bdcbdc87-b366-4c17-9ae9-dbf9831bf78f",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": "732515ab-3f3c-47ad-bc1f-9659b74fd207",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": "bfe71f33-813e-4722-8f05-decc19f2d609",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 52,
+   "id": "a7ae79ca-b168-40d8-96ff-d4403d5b88ea",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 53,
+   "id": "df6f6c7f-48a9-443d-b2f1-fd1a24f2b8dc",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 54,
+   "id": "5ce2ee1e-aa15-4b0f-87a2-b17981e4952d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 55,
+   "id": "5ca4a626-b854-49e3-a17e-5c58757f4a43",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 56,
+   "id": "a4240ae1-91f0-4ecb-8445-cea2726c5a85",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 57,
+   "id": "ae81e5bd-b6fa-4ef7-a6dc-2f6de114382d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 58,
+   "id": "51295563-a001-41bf-880c-91d54a336787",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 59,
+   "id": "891337f9-643b-4aba-ab72-e17df43fa415",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 60,
+   "id": "4c8e7aa9-3eb1-45ec-b9af-69befa62d29e",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 61,
+   "id": "f4f2814f-4b25-4590-89bd-21eef00d199e",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 62,
+   "id": "bded6abf-f6dd-4122-9462-9a19a1fe9613",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 63,
+   "id": "71ef7eac-a869-477c-9061-7ac1ee168908",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 64,
+   "id": "5021ccc5-312f-4d72-a9eb-cc2ced3d59bb",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 65,
+   "id": "a16a4520-7521-4834-b02f-fa1a1672536c",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 66,
+   "id": "71eed4d2-4177-41d5-812a-5ff492dab3a1",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 67,
+   "id": "0e04e90e-4046-4e4b-b941-6ee576d5ee56",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 68,
+   "id": "96616758-1e0f-47c7-a2eb-a3d69074db1e",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 69,
+   "id": "f85e3f57-935c-466f-8937-25a5b75cb4e6",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 70,
+   "id": "25535ddf-ac82-4931-8155-337c55dcc4fb",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 71,
+   "id": "94a081da-fdb8-49e2-9312-b7c1ae6af29e",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 72,
+   "id": "868239f2-d377-41b8-84ad-c4fa7c4ede92",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 73,
+   "id": "e59db604-5fab-45c6-ac8a-86db52cec89e",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 74,
+   "id": "1dd28828-0271-40fe-bc8f-244729f87f2c",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 75,
+   "id": "6cf890a3-b9d1-40d1-9edf-6f9ad6060eaf",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 76,
+   "id": "75e8d896-a1f6-4876-89a1-8abe23ff5f98",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 77,
+   "id": "0c8a3425-7782-477c-a1b6-162d4aa1af8c",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 78,
+   "id": "9c2c6356-f45a-48b9-b74f-3675ace02a04",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 79,
+   "id": "a0a80f6e-44ff-4f5d-a2f7-60a6043ed344",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 80,
+   "id": "5d8f5dd6-1c22-4a25-98ee-7389042edb33",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 81,
+   "id": "a29a1cc0-d93a-49a2-8b2c-8a4a15edba85",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 82,
+   "id": "afa83e81-7a50-4cf3-9374-0b757ac01303",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 83,
+   "id": "4f7c049a-d072-4908-b77e-bd56cde1eb80",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-law-standards-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "law-and-standards",
+    "proposed": 1,
+    "open": 1
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "law-and-standards",
+    "version": "2026-12-08.2",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T10:24:23.345Z",
+ "dropped_or_not_imported": []
+}

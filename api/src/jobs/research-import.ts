@@ -423,6 +423,8 @@ export function lawShape(x: ResearchLine): ResearchLine {
   if (out.responsibilities == null && str(out.responsible_body)) out.responsibilities = str(out.responsible_body);
   const kind = String(out.kind ?? '').trim().toLowerCase();
   if ((kind === 'policy' || kind === 'research') && String(out.status ?? '').trim().toLowerCase() === 'published') out.status = 'adopted';
+  // a published draft of a policy document (NIST "initial public draft") is "in preparation"; "drafted" is a law's status
+  if ((kind === 'policy' || kind === 'research') && String(out.status ?? '').trim().toLowerCase() === 'drafted') out.status = 'in_preparation';
   if (/\((state|province|territory|canton|land|region)\)/i.test(String(out.jurisdiction ?? ''))) {
     const tags = Array.isArray(out.tags) ? (out.tags as unknown[]).map(String) : [];
     if (!tags.includes('subnational')) out.tags = [...tags, 'subnational'];
@@ -790,7 +792,7 @@ export function blockStart(block: unknown): string | null {
 }
 
 // ------------------------------------------------------------------ writers per target
-type Ctx = { db: Db; file: string; n: number; key: string; checkedOn: string };
+type Ctx = { db: Db; file: string; n: number; key: string; checkedOn: string; recheck?: boolean };
 
 async function writeScaffold(c: Ctx, t: Target, x: ResearchLine, d: Decision, extraIssues: string[]): Promise<LineResult['outcome'] | { outcome: LineResult['outcome']; id: string; reason: string | null }> {
   const def = t.def!;
@@ -935,8 +937,11 @@ async function writeLaw(c: Ctx, x: ResearchLine, d: Decision, extraIssues: strin
   const { EDITABLE, applyProposal } = await import('../intel/records.js');
   const { KINDS, SUBTYPES } = await import('../intel/taxonomy.js');
   const { ensureLawReviews } = await import('../intel/review.js');
-  const prior = (await c.db.query<{ id: string; target_id: string | null }>(`SELECT id::text AS id, target_id::text AS target_id FROM intel_proposals WHERE extras->'research'->>'key' = $1 LIMIT 1`, [c.key])).rows[0];
-  if (prior) return { outcome: 'existing' as const, id: prior.target_id ?? `proposal:${prior.id}`, reason: null };
+  const prior = (await c.db.query<{ id: string; target_id: string | null; status: string; review_reasons: string[] | null }>(`SELECT id::text AS id, target_id::text AS target_id, status, review_reasons FROM intel_proposals WHERE extras->'research'->>'key' = $1 LIMIT 1`, [c.key])).rows[0];
+  // --recheck: a proposal this importer wrote that is still pending ONLY because publishing it failed ("not published: …",
+  // e.g. a status the kind does not take, since mapped) is re-mapped from its line and published; anything else stays.
+  const retry = !!prior && c.recheck && !prior.target_id && prior.status === 'pending' && (prior.review_reasons ?? []).some((r) => r.startsWith('not published:'));
+  if (prior && !retry) return { outcome: 'existing' as const, id: prior.target_id ?? `proposal:${prior.id}`, reason: null };
   const fields: Record<string, unknown> = {};
   for (const f of EDITABLE) if (x[f] != null && f !== 'institution_id' && f !== 'country') fields[f] = x[f];
   if (!fields.official_url) fields.official_url = primaryUrl(x);
@@ -952,7 +957,12 @@ async function writeLaw(c: Ctx, x: ResearchLine, d: Decision, extraIssues: strin
     }),
     ...(x.sources ?? []).filter((s) => s.quote && !Object.values(x.quotes ?? {}).includes(s.quote)).map((s) => ({ field: 'record', quote: s.quote, url: s.url, source_title: str(s.title), publisher: str(s.publisher), published_on: null })),
   ].filter((e) => e.url);
-  const p = (await c.db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons, status, origin)
+  if (retry) {
+    if (reasons.length) return { outcome: 'held' as const, id: `proposal:${prior!.id}`, reason: reasons.join('; ') };
+    await c.db.query(`UPDATE intel_proposals SET fields = $2::jsonb, kind = $3, review_reasons = array(SELECT r FROM unnest(review_reasons) r WHERE r NOT LIKE 'not published:%') WHERE id = $1::uuid`,
+      [prior!.id, JSON.stringify(fields), kind || 'legal']);
+  }
+  const p = retry ? prior!.id : (await c.db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons, status, origin)
     VALUES ('record','create',$1,$2,$3,$4::jsonb,$5::jsonb,$6::jsonb,$7::jsonb,$8,'normal',$9,'pending','import:research-2026-12') RETURNING id::text AS id`,
     [str(x.country)?.toUpperCase() === 'INT' ? null : str(x.country)?.toUpperCase() ?? null, kind || 'legal', String(x.title).slice(0, 500), JSON.stringify(fields),
       JSON.stringify({ research: { key: c.key, dataset: 'law-standards', file: path.basename(c.file), line: c.n, id: x.id ?? null, block: x.block ?? null, held_reason: x.held_reason ?? null, date_notes: x.date_notes ?? null, notes: str(x.notes) } }),
@@ -1105,12 +1115,20 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     // A line imported before is "existing" (idempotent), not a duplicate: look its key up first.
     const already = t.kind === 'scaffold' ? (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE key = $1`, [key])).rows[0]?.id
       : t.kind === 'incident' ? (await db.query<{ id: string }>(`SELECT id FROM im_cases WHERE key = $1`, [incidentSlug(raw.id, file, n)])).rows[0]?.id
-      : t.kind === 'state-duty' ? (await db.query<{ id: string }>(`SELECT 'sd:' || delivery_id || ':v' || id AS id FROM sd_delivery_versions WHERE change_reason LIKE $1 UNION ALL SELECT 'sd:' || id FROM sd_delivery WHERE review_note LIKE $1 LIMIT 1`, [`%[${key}]%`])).rows[0]?.id : null;
+      : t.kind === 'state-duty' ? (await db.query<{ id: string }>(`SELECT 'sd:' || delivery_id || ':v' || id AS id FROM sd_delivery_versions WHERE change_reason LIKE $1 UNION ALL SELECT 'sd:' || id FROM sd_delivery WHERE review_note LIKE $1 LIMIT 1`, [`%[${key}]%`])).rows[0]?.id
+      : t.kind === 'law' ? (await db.query<{ id: string }>(`SELECT coalesce(target_id::text, 'proposal:' || id::text) AS id FROM intel_proposals WHERE extras->'research'->>'key' = $1 LIMIT 1`, [key])).rows[0]?.id : null;
     if (already && o.recheck && t.kind === 'scaffold') {
       const r = await recheckHeld(db, t, x, d, already, file, n, !!o.dryRun);
       if (r) { push({ id: already, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason }); log(`${t.dataset} ${already} ${r.outcome} (recheck)`); continue; }
     }
-    if (already) { push({ id: already, research_id: rid, target: t.dataset, outcome: 'existing', reason: null }); continue; }
+    // a law line with --recheck goes on to writeLaw, which re-publishes only a proposal held by a publishing failure
+    if (already && !(o.recheck && !o.dryRun && t.kind === 'law')) { push({ id: already, research_id: rid, target: t.dataset, outcome: 'existing', reason: null }); continue; }
+    if (already) {
+      const checkedOnL = cleanDate(x.check?.date) ?? new Date().toISOString().slice(0, 10);
+      const r: any = await writeLaw({ db, file, n, key, checkedOn: checkedOnL.length === 10 ? checkedOnL : new Date().toISOString().slice(0, 10), recheck: true }, x, d, outcomeIssues(t, x));
+      push({ id: r.id ?? null, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason ?? null });
+      continue;
+    }
     const dup = findDuplicate(idx, x, t);
     if (dup) { push({ id: dup, research_id: rid, target: t.dataset, outcome: 'duplicate', reason: `the same record is already there: ${dup}` }); continue; }
     remember(idx, x, t, rid ?? key);
@@ -1127,7 +1145,7 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     }
     if (o.dryRun) { const r = [...d.holdReasons, ...extra, ...(t.kind === 'scaffold' ? mapScaffold(t.def!, asMechanism(t, x)).issues.map((i) => `clean step: ${i}`) : [])]; push({ id: null, research_id: rid, target: t.dataset, outcome: r.length ? 'held' : 'published', reason: r.join('; ') || null }); continue; }
     const checkedOn = cleanDate(x.check?.date) ?? cleanDate(x.date_retrieved) ?? x.sources?.find((s) => s.retrieved)?.retrieved ?? new Date().toISOString().slice(0, 10);
-    const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10) };
+    const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10), recheck: !!o.recheck };
     try {
       const r: any = t.kind === 'scaffold' ? await writeScaffold(c, t, asMechanism(t, x), d, extra) : t.kind === 'incident' ? await writeIncident(c, x, d, []) : t.kind === 'register' ? await writeRegister(c, x, d, [])
         : t.kind === 'law' ? await writeLaw(c, x, d, extra) : await writeGovernance(c, x, d, []);

@@ -400,6 +400,9 @@ describe('research importer: international standards (deep research round 2, ISO
     const row = (await db.query<any>(`SELECT country FROM intel_records WHERE title = 'ISO/IEC 99999:2026 Sample AI standard'`)).rows[0];
     expect(row).toBeDefined();
     expect(row.country).toBeNull();
+    // a policy document published as a draft (NIST "initial public draft"): "in preparation", not a law's "drafted"
+    expect(aliased(t, law('nist', { country: 'US', kind: 'policy', subtype: 'guideline', status: 'drafted' })).status).toBe('in_preparation');
+    expect(aliased(t, law('act', { status: 'drafted' })).status).toBe('drafted');
   });
 });
 
