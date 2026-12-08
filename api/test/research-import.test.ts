@@ -287,3 +287,26 @@ describe('research importer: remedy outcome lines (Phase 3, dataset 4)', () => {
     expect(outcomeIssues(targetOf('enforcement', {} as ResearchLine), { record_kind: 'remedy_outcome' } as ResearchLine)).toEqual([]);
   });
 });
+
+describe('research importer: law & standards batch as the checker writes it (Phase 3, dataset 5)', () => {
+  const release = 'https://governor.example.org/2026/09/30/signs-ai-bills';
+  it('one release announcing several bills is not a duplicate; worded dates, "not stated", references and probable updates are mapped', async () => {
+    const { db } = await setup();
+    const r = await importResearchFile(db, 'law-standards', batch([
+      law('b1', { official_url: release, reference_number: 'SB 1', jurisdiction: 'Example (state)', original_title: 'not stated', applicable_on: 'An order sets 1 May 2027 for the agency to publish rules', responsible_body: 'Example Agency' }),
+      law('b2', { official_url: release, reference_number: 'AB 2', ends_on: '2027-01-08 (end of feedback period)' }),
+      law('b3', { official_url: release, reference_number: 'AB 2' }),
+      law('b4', { kind: 'policy', subtype: 'policy_statement', status: 'published', notes: 'Updates the existing record "Sample standards".' }),
+    ], 'passed'));
+    expect(r.counts).toMatchObject({ published: 2, duplicate: 1, held: 1 });
+    expect(r.results.find((x) => x.research_id === 'b4')!.reason).toMatch(/update of an existing record/);
+    const one = (await db.query<any>(`SELECT r.gazette_ref, r.responsibilities, r.original_title, r.applicable_on, r.summary_detail, r.tags FROM intel_records r WHERE r.id = $1`, [r.results.find((x) => x.research_id === 'b1')!.id])).rows[0];
+    expect(one).toMatchObject({ gazette_ref: 'SB 1', responsibilities: 'Example Agency', original_title: null, applicable_on: null });
+    expect(one.summary_detail).toMatch(/Dates: applicable: An order sets 1 May 2027/);
+    expect(one.tags).toContain('subnational');
+    const two = (await db.query<any>(`SELECT ends_on::text AS e FROM intel_records WHERE id = $1`, [r.results.find((x) => x.research_id === 'b2')!.id])).rows[0];
+    expect(two.e).toBe('2027-01-08');
+    const p = (await db.query<any>(`SELECT fields->>'status' AS s FROM intel_proposals WHERE extras->'research'->>'id' = 'b4'`)).rows[0];
+    expect(p.s).toBe('adopted');
+  });
+});

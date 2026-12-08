@@ -5,19 +5,18 @@
  "dry_run": true,
  "lines": 33,
  "counts": {
-  "published": 12,
-  "held": 6,
+  "published": 23,
+  "held": 10,
   "dropped": 0,
-  "duplicate": 15,
+  "duplicate": 0,
   "existing": 0,
   "invalid": 0,
   "unsupported": 0
  },
  "per_target": {
   "law-and-standards": {
-   "held": 6,
-   "duplicate": 15,
-   "published": 12
+   "published": 23,
+   "held": 10
   }
  },
  "results": [
@@ -26,16 +25,16 @@
    "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "held",
-   "reason": "clean step: applicable_on: \"Executive Order N-9-26 sets 1 May 2027 f\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 2,
-   "id": "research:law-standards:batch-1.jsonl:1",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:1"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 3,
@@ -47,27 +46,27 @@
   },
   {
    "line": 4,
-   "id": "research:law-standards:batch-1.jsonl:3",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 5,
-   "id": "research:law-standards:batch-1.jsonl:3",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3"
+   "outcome": "held",
+   "reason": "uncertain: the release does not say in so many words which bill carries the pupil-data-in-AI measure; bill text not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 10 Sep 2026 and the bill's title are confirmed. Not confirmed: that AB 1159 is the bill that 'regulates the use of K-12 pupil data in AI )"
   },
   {
    "line": 6,
-   "id": "research:law-standards:batch-1.jsonl:3",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3"
+   "outcome": "held",
+   "reason": "uncertain: the release does not print the bill number next to the AI-generated-material measure; bill text not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 10 Sep 2026 and the bill's title are confirmed. Not confirmed: that SB 1276 carries the AI-generated-material measure (package-level sent)"
   },
   {
    "line": 7,
@@ -87,91 +86,91 @@
   },
   {
    "line": 9,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 10,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 11,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 12,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 13,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 14,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 15,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 16,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "held",
+   "reason": "uncertain: the link between this bill and the AI layoff-notice measure rests on the title only; bill text not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 30 Sep 2026 and title confirmed. The release's labour quote names SB 951 among four bills on 'AI at work', which supports AI relevance, b)"
   },
   {
    "line": 17,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "held",
+   "reason": "uncertain: AI relevance is stated only at package level; the signing message is a scanned PDF without readable text and the bill text was not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 30 Sep 2026 and title confirmed. AI relevance rests on package-level wording and a labour leader's quote; signing message is a scanned PD)"
   },
   {
    "line": 18,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "held",
+   "reason": "uncertain: AI relevance is stated only at package level; the signing message is a scanned PDF without readable text and the bill text was not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 30 Sep 2026 and title confirmed. The only measure that matches (ban on surveillance tools in workplace bathrooms) does not mention AI; AI)"
   },
   {
    "line": 19,
-   "id": "research:law-standards:batch-1.jsonl:8",
+   "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+   "outcome": "held",
+   "reason": "uncertain: the release does not print the bill number next to the AI measure for lawyers; bill text not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 30 Sep 2026 and title confirmed. The AI measure for lawyers is not tied to SB 574 by number and the bill text could not be opened. Resear)"
   },
   {
    "line": 20,
@@ -202,8 +201,8 @@
    "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "held",
-   "reason": "clean step: applicable_on: \"Proposed legislative language due within\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 24,
@@ -226,32 +225,32 @@
    "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "published",
-   "reason": null
+   "outcome": "held",
+   "reason": "probably an update of an existing record (the research notes say so): held so the owner decides whether it is merged there, not shown twice"
   },
   {
    "line": 27,
    "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "held",
-   "reason": "clean step: ends_on: \"2027-01-08 (end of feedback period)\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 28,
    "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "published",
-   "reason": null
+   "outcome": "held",
+   "reason": "probably an update of an existing record (the research notes say so): held so the owner decides whether it is merged there, not shown twice"
   },
   {
    "line": 29,
    "id": null,
    "research_id": null,
    "target": "law-and-standards",
-   "outcome": "held",
-   "reason": "clean step: applicable_on: \"Second reading (House of Commons) listed\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+   "outcome": "published",
+   "reason": null
   },
   {
    "line": 30,
@@ -288,112 +287,6 @@
  ],
  "complete_back_to": null,
  "report": "batch-1-import-dry-run.json",
- "written": "2026-12-08T00:28:08.929Z",
- "dropped_or_not_imported": [
-  {
-   "line": 2,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:1",
-   "repeats": "research:law-standards:batch-1.jsonl:1"
-  },
-  {
-   "line": 4,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3",
-   "repeats": "research:law-standards:batch-1.jsonl:3"
-  },
-  {
-   "line": 5,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3",
-   "repeats": "research:law-standards:batch-1.jsonl:3"
-  },
-  {
-   "line": 6,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3",
-   "repeats": "research:law-standards:batch-1.jsonl:3"
-  },
-  {
-   "line": 9,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 10,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 11,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 12,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 13,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 14,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 15,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 16,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 17,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 18,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  },
-  {
-   "line": 19,
-   "research_id": null,
-   "outcome": "duplicate",
-   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
-   "repeats": "research:law-standards:batch-1.jsonl:8"
-  }
- ]
+ "written": "2026-12-08T00:33:13.298Z",
+ "dropped_or_not_imported": []
 }

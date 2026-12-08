@@ -76,6 +76,7 @@ import { whereToTurnAdmin } from './where-to-turn.js';
 import { accountabilityIndexAdmin } from './accountability-index.js';
 import { officeLookupAdmin } from './office-lookup.js';   // Phase 9: office lookup and chart embeds   // Phase 6: Research → Index
 import { commitmentsTrackerAdmin } from './commitments-tracker.js';
+import { debatesAdmin } from './debates.js';
 import { publicProcurementAdmin } from './public-procurement.js';
 import { correctionsAdmin } from './corrections.js';
 import { newsDatasetUpdatesAdmin } from './news-dataset-updates.js';
@@ -273,6 +274,9 @@ export function adminApi(deps: Deps) {
   app.route('/where-to-turn', whereToTurnAdmin(deps));
   app.use('/commitments-tracker', requireArea('observatories'));
   app.use('/commitments-tracker/*', requireArea('observatories'));
+  app.use('/debates', requireArea('observatories'));
+  app.use('/debates/*', requireArea('observatories'));
+  app.route('/debates', debatesAdmin(deps));   // Phase 10 B-E: bills, compare proposals, debate pages, key texts — the owner's review (decision P), balance checks, bill re-check
   app.use('/public-procurement', requireArea('observatories'));
   app.use('/public-procurement/*', requireArea('observatories'));
   app.route('/public-procurement', publicProcurementAdmin(deps));   // Public AI Procurement Database (database 10): review of decision P, leads (admin only), search coverage, Excel

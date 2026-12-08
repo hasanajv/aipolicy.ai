@@ -19,6 +19,7 @@ import { seriesRoutes } from './routes/series.js';
 import { accountabilityIndexRoutes } from './routes/accountability-index.js';
 import { officeLookupRoutes } from './routes/office-lookup.js';   // Phase 9 A: Look up a public office
 import { embedRoutes } from './routes/embeds.js';   // Phase 9 B: charts others can embed
+import { debatesRoutes } from './routes/debates.js';   // Phase 10 B-E: bills step by step, compare proposals, key texts, debate pages
 import { reportV2Routes } from './routes/reports-v2.js';
 import { researchRoutes } from './routes/research.js';
 import { registryRoutes, registryDownloadRoutes } from './routes/registry.js';
@@ -200,6 +201,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/news', newsRoutes(deps));
   app.route('/v1/accountability-index', accountabilityIndexRoutes(deps));   // Phase 6: the aipolicy AI Accountability Index (404 until the first edition is published)
   app.route('/v1/office-lookup', officeLookupRoutes(deps));   // Phase 9 A: Look up a public office (404 until its go-live threshold is met)
+  app.route('/v1/debates', debatesRoutes(deps));   // Phase 10 B-E: published items only, labelled until the owner reviews them (docs/DEBATES.md)
   app.route('/v1/embeds', embedRoutes(deps));   // Phase 9 B: charts others can embed (Over time series; no cookie, loads counted per chart and domain)
   app.route('/v1/series', seriesRoutes(deps));   // Phase 4: monthly series ("Over time"), kinds a and b
   app.route('/v1/newsletter', newsletterRoutes(deps));

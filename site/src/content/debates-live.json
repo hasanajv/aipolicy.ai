@@ -1,0 +1,2786 @@
+{
+ "_note": "Written by `npm run debates:live` (api/src/jobs/debates-import.ts) from the published records only (decision P; Monday prompt Phase 10 B-E). Do not edit by hand. An empty list hides its pages (features.json onWhenData).",
+ "generated_at": "2026-12-08T00:37:06.010Z",
+ "source": "checked research files (api/data/research-2026-12/phase10), decision P applied as the import does",
+ "stages": [
+  {
+   "key": "introduced",
+   "label": "Introduced"
+  },
+  {
+   "key": "in_committee",
+   "label": "In committee"
+  },
+  {
+   "key": "passed_first_chamber",
+   "label": "Passed the first chamber"
+  },
+  {
+   "key": "passed_second_chamber",
+   "label": "Passed the second chamber"
+  },
+  {
+   "key": "final_text_agreed",
+   "label": "Final text agreed"
+  },
+  {
+   "key": "signed_or_enacted",
+   "label": "Signed or enacted"
+  },
+  {
+   "key": "in_force",
+   "label": "In force"
+  }
+ ],
+ "side_states": {
+  "attached": "Attached to another bill",
+  "dropped": "Dropped or expired"
+ },
+ "columns": [
+  {
+   "key": "who_it_covers",
+   "label": "Who it covers (the threshold)"
+  },
+  {
+   "key": "risk_assessment_required",
+   "label": "Risk assessment required"
+  },
+  {
+   "key": "outside_testing_or_audit",
+   "label": "Outside testing or audit"
+  },
+  {
+   "key": "evaluators_with_inside_access",
+   "label": "Evaluators with inside access"
+  },
+  {
+   "key": "incident_reporting",
+   "label": "Incident reporting"
+  },
+  {
+   "key": "government_can_stop_release_or_training",
+   "label": "The government can stop a release or a training run"
+  },
+  {
+   "key": "limit_on_pace_or_ai_improving_ai",
+   "label": "A limit on the pace, or on AI improving AI"
+  },
+  {
+   "key": "relation_to_state_or_local_rules",
+   "label": "Relation to state or local rules"
+  },
+  {
+   "key": "liability_kept_or_changed",
+   "label": "Liability kept or changed"
+  },
+  {
+   "key": "who_enforces",
+   "label": "Who enforces"
+  },
+  {
+   "key": "status_and_date",
+   "label": "Status and date"
+  }
+ ],
+ "cell_values": [
+  "Yes",
+  "Partly",
+  "No",
+  "Not addressed"
+ ],
+ "bills": [
+  {
+   "key": "p10-bill-eu-2025-0359-cod",
+   "slug": "eu-2025-0359-cod",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "EU",
+   "bill_number": "2025/0359(COD)",
+   "congress": null,
+   "short_title": "Digital Omnibus on AI (Regulation (EU) 2026/1744)",
+   "stage_reached": "in_force",
+   "stage_reached_date": "2026-07-27",
+   "stage_note": "in force",
+   "procedure_status_quote": "Stage reached in procedure Procedure completed",
+   "official_page": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+   "steps": [
+    {
+     "stage": "in_force",
+     "label": "In force",
+     "main": true,
+     "date": "2026-07-27",
+     "body": "Regulation (EU) 2026/1744, Article 4",
+     "quote": "This Regulation shall enter into force on the third day following that of its publication in the Official Journal of the European Union",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744",
+     "sources": [
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744",
+       "retrieved": "2026-12-07",
+       "quote": "This Regulation shall enter into force on the third day following that of its publication in the Official Journal of the European Union"
+      },
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744",
+       "retrieved": "2026-12-07",
+       "quote": "‘(d) Articles 102 to 110 shall apply from 27 July 2026.’"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "published",
+     "label": "published",
+     "main": false,
+     "date": "2026-07-24",
+     "body": "Official Journal",
+     "quote": "24/07/2026 Final act published in Official Journal",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "24/07/2026 Final act published in Official Journal"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "signed_or_enacted",
+     "label": "Signed or enacted",
+     "main": true,
+     "date": "2026-07-08",
+     "body": "Presidents of Parliament and Council",
+     "quote": "08/07/2026 Final act signed",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "08/07/2026 Final act signed"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "passed_second_chamber",
+     "label": "Passed the second chamber",
+     "main": true,
+     "date": "2026-06-29",
+     "body": "Council of the EU",
+     "quote": "29/06/2026 Act adopted by Council after Parliament's 1st reading",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "29/06/2026 Act adopted by Council after Parliament's 1st reading"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "passed_first_chamber",
+     "label": "Passed the first chamber",
+     "main": true,
+     "date": "2026-06-16",
+     "body": "European Parliament",
+     "quote": "16/06/2026 Decision by Parliament, 1st reading T10-0198/2026",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "16/06/2026 Decision by Parliament, 1st reading T10-0198/2026"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "final_text_agreed",
+     "label": "Final text agreed",
+     "main": true,
+     "date": "2026-06-02",
+     "body": "European Parliament (committee)",
+     "quote": "02/06/2026 Approval in committee of the text agreed at 1st reading interinstitutional negotiations",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "02/06/2026 Approval in committee of the text agreed at 1st reading interinstitutional negotiations"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "first chamber: position for negotiations",
+     "label": "first chamber: position for negotiations",
+     "main": false,
+     "date": "2026-03-26",
+     "body": "European Parliament",
+     "quote": "26/03/2026 Decision by Parliament, 1st reading T10-0098/2026",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "26/03/2026 Decision by Parliament, 1st reading T10-0098/2026"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-03-18",
+     "body": "European Parliament",
+     "quote": "18/03/2026 Vote in committee, 1st reading",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "18/03/2026 Vote in committee, 1st reading"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-01-19",
+     "body": "European Parliament",
+     "quote": "19/01/2026 Committee referral announced in Parliament, 1st reading",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "19/01/2026 Committee referral announced in Parliament, 1st reading"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2025-11-19",
+     "body": "European Commission",
+     "quote": "19/11/2025 Legislative proposal published COM(2025)0836",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "sources": [
+      {
+       "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+       "retrieved": "2026-12-07",
+       "quote": "19/11/2025 Legislative proposal published COM(2025)0836"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+     "retrieved": "2026-12-07",
+     "quote": "Stage reached in procedure Procedure completed"
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744",
+     "retrieved": "2026-12-07",
+     "quote": "REGULATION (EU) 2026/1744 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL of 8 July 2026"
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-s2938",
+   "slug": "us-s2938",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "S. 2938",
+   "congress": 119,
+   "short_title": "Artificial Intelligence Risk Evaluation Act of 2025",
+   "stage_reached": "in_committee",
+   "stage_reached_date": "2026-09-30",
+   "stage_note": "in committee (hearings held 30 September 2026)",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/senate-bill/2938",
+   "steps": [
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-09-30",
+     "body": "Senate",
+     "quote": "Committee on Homeland Security and Governmental Affairs. Hearings held.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Committee on Homeland Security and Governmental Affairs. Hearings held."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2025-09-29",
+     "body": "Senate",
+     "quote": "Read twice and referred to the Committee on Commerce, Science, and Transportation.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Read twice and referred to the Committee on Commerce, Science, and Transportation."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2025-09-29",
+     "body": "Library of Congress",
+     "quote": "Introduced in Senate",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Introduced in Senate"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Committee on Homeland Security and Governmental Affairs. Hearings held."
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-hr8800",
+   "slug": "us-hr8800",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "H.R. 8800",
+   "congress": 119,
+   "short_title": "National Defense Authorization Act for Fiscal Year 2027",
+   "stage_reached": "passed_first_chamber",
+   "stage_reached_date": "2026-07-22",
+   "stage_note": "passed the first chamber (House, 22 July 2026); received in the Senate 14 September 2026",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/house-bill/8800",
+   "steps": [
+    {
+     "stage": "in second chamber",
+     "label": "in second chamber",
+     "main": false,
+     "date": "2026-09-14",
+     "body": "Senate",
+     "quote": "Received in the Senate.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Received in the Senate."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "passed_first_chamber",
+     "label": "Passed the first chamber",
+     "main": true,
+     "date": "2026-07-22",
+     "body": "House floor actions",
+     "quote": "On passage Passed by the Yeas and Nays: 216 - 212 (Roll no. 278).",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+       "retrieved": "2026-12-07",
+       "quote": "On passage Passed by the Yeas and Nays: 216 - 212 (Roll no. 278)."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-06-15",
+     "body": "House floor actions",
+     "quote": "Reported (Amended) by the Committee on Armed Services. H. Rept. 119-698.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Reported (Amended) by the Committee on Armed Services. H. Rept. 119-698."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-06-04",
+     "body": "House committee actions",
+     "quote": "Ordered to be Reported (Amended) by the Yeas and Nays: 44 - 12.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Ordered to be Reported (Amended) by the Yeas and Nays: 44 - 12."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-05-13",
+     "body": "House floor actions",
+     "quote": "Referred to the House Committee on Armed Services.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Referred to the House Committee on Armed Services."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2026-05-13",
+     "body": "Library of Congress",
+     "quote": "Introduced in House",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Introduced in House"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8800.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Received in the Senate."
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-s4784",
+   "slug": "us-s4784",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "S. 4784",
+   "congress": 119,
+   "short_title": "National Defense Authorization Act for Fiscal Year 2027 (Senate bill)",
+   "stage_reached": "introduced",
+   "stage_reached_date": "2026-06-15",
+   "stage_note": "reported to the Senate 15 June 2026; not passed (latest floor step on record: 27 July 2026)",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/senate-bill/4784",
+   "steps": [
+    {
+     "stage": "in first chamber: floor",
+     "label": "in first chamber: floor",
+     "main": false,
+     "date": "2026-07-27",
+     "body": "Senate",
+     "quote": "Motion to proceed to consideration of measure made in Senate. (CR S4276)",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Motion to proceed to consideration of measure made in Senate. (CR S4276)"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in first chamber: floor",
+     "label": "in first chamber: floor",
+     "main": false,
+     "date": "2026-07-14",
+     "body": "Senate",
+     "quote": "Cloture motion on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 50 - 46. Record Vote Number: 195. (CR S3918)",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Cloture motion on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 50 - 46. Record Vote Number: 195. (CR S3918)"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2026-06-15",
+     "body": "Senate",
+     "quote": "Committee on Armed Services. Original measure reported to Senate by Senator Wicker. With written report No. 119-127.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Committee on Armed Services. Original measure reported to Senate by Senator Wicker. With written report No. 119-127."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in first chamber: floor",
+     "label": "in first chamber: floor",
+     "main": false,
+     "date": "2026-06-15",
+     "body": "Senate",
+     "quote": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 436.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Placed on Senate Legislative Calendar under General Orders. Calendar No. 436."
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s4784.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Motion to proceed to consideration of measure made in Senate. (CR S4276)"
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-hr8170",
+   "slug": "us-hr8170",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "H.R. 8170",
+   "congress": 119,
+   "short_title": "MATCH Act",
+   "stage_reached": "in_committee",
+   "stage_reached_date": "2026-04-22",
+   "stage_note": "in committee (ordered to be reported, amended, 22 April 2026, 36-8)",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/house-bill/8170",
+   "steps": [
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-04-22",
+     "body": "House committee actions",
+     "quote": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 36 - 8.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8170.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8170.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 36 - 8."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-04-02",
+     "body": "House floor actions",
+     "quote": "Referred to the House Committee on Foreign Affairs.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8170.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8170.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Referred to the House Committee on Foreign Affairs."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2026-04-02",
+     "body": "Library of Congress",
+     "quote": "Introduced in House",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8170.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8170.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Introduced in House"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr8170.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Ordered to be Reported in the Nature of a Substitute (Amended) by the Yeas and Nays: 36 - 8."
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-hr3447",
+   "slug": "us-hr3447",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "H.R. 3447",
+   "congress": 119,
+   "short_title": "Chip Security Act (House)",
+   "stage_reached": "in_committee",
+   "stage_reached_date": "2026-03-26",
+   "stage_note": "in committee (ordered to be reported in the nature of a substitute, 26 March 2026, 42-0)",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/house-bill/3447",
+   "steps": [
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-03-26",
+     "body": "House committee actions",
+     "quote": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2025-05-15",
+     "body": "House floor actions",
+     "quote": "Referred to the House Committee on Foreign Affairs.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Referred to the House Committee on Foreign Affairs."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2025-05-15",
+     "body": "Library of Congress",
+     "quote": "Introduced in House",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Introduced in House"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3447.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 0."
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-hr6875",
+   "slug": "us-hr6875",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "H.R. 6875",
+   "congress": 119,
+   "short_title": "AI OVERWATCH Act",
+   "stage_reached": "in_committee",
+   "stage_reached_date": "2026-01-21",
+   "stage_note": "in committee (ordered to be reported in the nature of a substitute, 21 January 2026, 42-2)",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/house-bill/6875",
+   "steps": [
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2026-01-21",
+     "body": "House committee actions",
+     "quote": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2025-12-18",
+     "body": "House floor actions",
+     "quote": "Referred to the House Committee on Foreign Affairs.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Referred to the House Committee on Foreign Affairs."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2025-12-18",
+     "body": "Library of Congress",
+     "quote": "Introduced in House",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Introduced in House"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6875.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Ordered to be Reported in the Nature of a Substitute by the Yeas and Nays: 42 - 2."
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-hr5388",
+   "slug": "us-hr5388",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "H.R. 5388",
+   "congress": 119,
+   "short_title": "American Artificial Intelligence Leadership and Uniformity Act",
+   "stage_reached": "in_committee",
+   "stage_reached_date": "2025-12-19",
+   "stage_note": "in committee (latest: referred to a subcommittee, 19 December 2025)",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/house-bill/5388",
+   "steps": [
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2025-12-19",
+     "body": "House committee actions",
+     "quote": "Referred to the Subcommittee on Oversight and Investigations.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Referred to the Subcommittee on Oversight and Investigations."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2025-09-17",
+     "body": "House committee actions",
+     "quote": "Referred to the Subcommittee on Cybersecurity and Infrastructure Protection.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Referred to the Subcommittee on Cybersecurity and Infrastructure Protection."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2025-09-16",
+     "body": "House floor actions",
+     "quote": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committees on Foreign Affairs, Armed Services, Homeland Security, Oversight and Government Reform, the Judiciary, Energy and Commerce, Small Business, Education and Workforce, Financial Services, Veterans' Affairs, and Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Referred to the Committee on Science, Space, and Technology, and in addition to the Committees on Foreign Affairs, Armed Services, Homeland Security, Oversight and Government Reform, the Judiciary, Energy and Commerce, Small Business, Education and Workforce, Financial Services, Veterans' Affairs, and Transportation and Infrastructure, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2025-09-16",
+     "body": "Library of Congress",
+     "quote": "Introduced in House",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Introduced in House"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Referred to the Subcommittee on Oversight and Investigations."
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-s2937",
+   "slug": "us-s2937",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "S. 2937",
+   "congress": 119,
+   "short_title": "AI LEAD Act",
+   "stage_reached": "in_committee",
+   "stage_reached_date": "2025-09-29",
+   "stage_note": "in committee (referred to the Judiciary, 29 September 2025)",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/senate-bill/2937",
+   "steps": [
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2025-09-29",
+     "body": "Senate",
+     "quote": "Read twice and referred to the Committee on the Judiciary. (text: CR S6836-6838)",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Read twice and referred to the Committee on the Judiciary. (text: CR S6836-6838)"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2025-09-29",
+     "body": "Library of Congress",
+     "quote": "Introduced in Senate",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Introduced in Senate"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Read twice and referred to the Committee on the Judiciary. (text: CR S6836-6838)"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "This Act may be cited as the ``Aligning Incentives for Leadership, Excellence, and Advancement in Development Act'' or the ``AI LEAD Act''."
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-hr1-moratorium",
+   "slug": "us-hr1-moratorium",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "H.R. 1",
+   "congress": 119,
+   "short_title": "Budget reconciliation act of 2025 (Public Law 119-21): the state AI law moratorium section",
+   "stage_reached": "signed_or_enacted",
+   "stage_reached_date": "2025-07-04",
+   "stage_note": "the bill was enacted 4 July 2025 without the moratorium section",
+   "procedure_status_quote": null,
+   "official_page": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+   "steps": [
+    {
+     "stage": "signed_or_enacted",
+     "label": "Signed or enacted",
+     "main": true,
+     "date": "2025-07-04",
+     "body": "Library of Congress",
+     "quote": "Became Public Law No: 119-21.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Became Public Law No: 119-21."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "final_text_agreed",
+     "label": "Final text agreed",
+     "main": true,
+     "date": "2025-07-03",
+     "body": "House floor actions",
+     "quote": "On motion that the House agree to the Senate amendment Agreed to by recorded vote: 218 - 214 (Roll no. 190). (text: CR H3059-3143)",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+       "retrieved": "2026-12-07",
+       "quote": "On motion that the House agree to the Senate amendment Agreed to by recorded vote: 218 - 214 (Roll no. 190). (text: CR H3059-3143)"
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "passed_second_chamber",
+     "label": "Passed the second chamber",
+     "main": true,
+     "date": "2025-07-01",
+     "body": "Senate",
+     "quote": "Passed Senate with an amendment by Yea-Nay Vote. 51 - 50. Record Vote Number: 372.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Passed Senate with an amendment by Yea-Nay Vote. 51 - 50. Record Vote Number: 372."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "passed_first_chamber",
+     "label": "Passed the first chamber",
+     "main": true,
+     "date": "2025-05-22",
+     "body": "House floor actions",
+     "quote": "On passage Passed by the Yeas and Nays: 215 - 214, 1 Present (Roll no. 145). (text: CR H2235-2334)",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+       "retrieved": "2026-12-07",
+       "quote": "On passage Passed by the Yeas and Nays: 215 - 214, 1 Present (Roll no. 145). (text: CR H2235-2334)"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [
+    {
+     "state": "dropped",
+     "what": "section \"relating to support for artificial intelligence\" (the state AI law moratorium)",
+     "date": "2025-07-01",
+     "to": null,
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.xml",
+     "sources": [
+      {
+       "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.xml",
+       "retrieved": "2026-12-07",
+       "quote": "<vote_result_text>Amendment Agreed to (99-1)</vote_result_text>"
+      },
+      {
+       "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.xml",
+       "retrieved": "2026-12-07",
+       "quote": "<amendment_purpose>To strike the section relating to support for artificial intelligence.</amendment_purpose>"
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr1.xml",
+     "retrieved": "2026-12-07",
+     "quote": "On passage Passed by the Yeas and Nays: 215 - 214, 1 Present (Roll no. 145). (text: CR H2235-2334)"
+    }
+   ]
+  },
+  {
+   "key": "p10-bill-us-s1705",
+   "slug": "us-s1705",
+   "review": "Not yet reviewed by a person",
+   "jurisdiction": "US (federal)",
+   "bill_number": "S. 1705",
+   "congress": 119,
+   "short_title": "Chip Security Act (Senate)",
+   "stage_reached": "in_committee",
+   "stage_reached_date": "2025-05-08",
+   "stage_note": "in committee (referred to Banking, Housing, and Urban Affairs, 8 May 2025)",
+   "procedure_status_quote": null,
+   "official_page": "https://www.congress.gov/bill/119th-congress/senate-bill/1705",
+   "steps": [
+    {
+     "stage": "in_committee",
+     "label": "In committee",
+     "main": true,
+     "date": "2025-05-08",
+     "body": "Senate",
+     "quote": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1705.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1705.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+      }
+     ],
+     "checked": true
+    },
+    {
+     "stage": "introduced",
+     "label": "Introduced",
+     "main": true,
+     "date": "2025-05-08",
+     "body": "Library of Congress",
+     "quote": "Introduced in Senate",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1705.xml",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1705.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Introduced in Senate"
+      }
+     ],
+     "checked": true
+    }
+   ],
+   "side_states": [],
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s1705.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+    }
+   ]
+  }
+ ],
+ "compare": [
+  {
+   "key": "p10-cmp-cn-genai-measures",
+   "slug": "cn-genai-measures",
+   "review": "Not yet reviewed by a person",
+   "name": "China: Interim Measures for the Management of Generative AI Services (生成式人工智能服务管理暂行办法)",
+   "kind": "law in force",
+   "kind_label": "Law in force",
+   "date": "2023-08-15",
+   "cells": {
+    "who_it_covers": {
+     "value": "Yes",
+     "quote": "利用生成式人工智能技术向中华人民共和国境内公众提供生成文本、图片、音频、视频等内容的",
+     "quotes": [
+      "利用生成式人工智能技术向中华人民共和国境内公众提供生成文本、图片、音频、视频等内容的"
+     ],
+     "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+     "missing": null,
+     "note": "Covers public-facing services, not a compute or capability threshold.",
+     "sources": [
+      {
+       "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+       "retrieved": "2026-12-07",
+       "quote": "利用生成式人工智能技术向中华人民共和国境内公众提供生成文本、图片、音频、视频等内容的"
+      }
+     ]
+    },
+    "risk_assessment_required": {
+     "value": "Partly",
+     "quote": "提供具有舆论属性或者社会动员能力的生成式人工智能服务的，应当按照国家有关规定开展安全评估",
+     "quotes": [
+      "提供具有舆论属性或者社会动员能力的生成式人工智能服务的，应当按照国家有关规定开展安全评估"
+     ],
+     "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+     "missing": "Only for services with public-opinion attributes or social-mobilisation capacity.",
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+       "retrieved": "2026-12-07",
+       "quote": "提供具有舆论属性或者社会动员能力的生成式人工智能服务的，应当按照国家有关规定开展安全评估"
+      }
+     ]
+    },
+    "outside_testing_or_audit": {
+     "value": "not_researched"
+    },
+    "evaluators_with_inside_access": {
+     "value": "not_researched"
+    },
+    "incident_reporting": {
+     "value": "not_researched"
+    },
+    "government_can_stop_release_or_training": {
+     "value": "not_researched"
+    },
+    "limit_on_pace_or_ai_improving_ai": {
+     "value": "not_researched"
+    },
+    "relation_to_state_or_local_rules": {
+     "value": "not_researched"
+    },
+    "liability_kept_or_changed": {
+     "value": "not_researched"
+    },
+    "who_enforces": {
+     "value": "Yes",
+     "quote": "由有关主管部门依据职责予以警告、通报批评，责令限期改正；拒不改正或者情节严重的，责令暂停提供相关服务",
+     "quotes": [
+      "由有关主管部门依据职责予以警告、通报批评，责令限期改正；拒不改正或者情节严重的，责令暂停提供相关服务"
+     ],
+     "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+       "retrieved": "2026-12-07",
+       "quote": "由有关主管部门依据职责予以警告、通报批评，责令限期改正；拒不改正或者情节严重的，责令暂停提供相关服务"
+      }
+     ]
+    },
+    "status_and_date": {
+     "value": "In force since 15 August 2023",
+     "quote": "自2023年8月15日起施行",
+     "quotes": [
+      "自2023年8月15日起施行"
+     ],
+     "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+       "retrieved": "2026-12-07",
+       "quote": "自2023年8月15日起施行"
+      }
+     ]
+    }
+   },
+   "disclosure": null,
+   "sources": [
+    {
+     "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+     "retrieved": "2026-12-07",
+     "quote": "利用生成式人工智能技术向中华人民共和国境内公众提供生成文本、图片、音频、视频等内容的"
+    },
+    {
+     "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+     "retrieved": "2026-12-07",
+     "quote": "提供具有舆论属性或者社会动员能力的生成式人工智能服务的，应当按照国家有关规定开展安全评估"
+    },
+    {
+     "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+     "retrieved": "2026-12-07",
+     "quote": "由有关主管部门依据职责予以警告、通报批评，责令限期改正；拒不改正或者情节严重的，责令暂停提供相关服务"
+    },
+    {
+     "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+     "retrieved": "2026-12-07",
+     "quote": "自2023年8月15日起施行"
+    }
+   ],
+   "bills": []
+  },
+  {
+   "key": "p10-cmp-uk-stated-approach",
+   "slug": "uk-stated-approach",
+   "review": "Not yet reviewed by a person",
+   "name": "United Kingdom: the government's stated approach to the most powerful AI models",
+   "kind": "government recommendation",
+   "kind_label": "Government recommendation",
+   "date": "2025-01-13",
+   "cells": {
+    "who_it_covers": {
+     "value": "not_researched"
+    },
+    "risk_assessment_required": {
+     "value": "not_researched"
+    },
+    "outside_testing_or_audit": {
+     "value": "not_researched"
+    },
+    "evaluators_with_inside_access": {
+     "value": "not_researched"
+    },
+    "incident_reporting": {
+     "value": "not_researched"
+    },
+    "government_can_stop_release_or_training": {
+     "value": "not_researched"
+    },
+    "limit_on_pace_or_ai_improving_ai": {
+     "value": "not_researched"
+    },
+    "relation_to_state_or_local_rules": {
+     "value": "not_researched"
+    },
+    "liability_kept_or_changed": {
+     "value": "not_researched"
+    },
+    "who_enforces": {
+     "value": "not_researched"
+    },
+    "status_and_date": {
+     "value": "Stated intention to consult on legislation; no bill found in this run",
+     "quote": "DSIT will consult on proposed legislation to provide regulatory certainty to help kickstart growth and protect UK citizens and assets from the critical risks associated with the next generation of the most powerful AI models.",
+     "quotes": [
+      "DSIT will consult on proposed legislation to provide regulatory certainty to help kickstart growth and protect UK citizens and assets from the critical risks associated with the next generation of the most powerful AI models."
+     ],
+     "url": "https://www.gov.uk/government/publications/ai-opportunities-action-plan-government-response/ai-opportunities-action-plan-government-response",
+     "missing": null,
+     "note": "From the government response to the AI Opportunities Action Plan. Later UK statements (2025-2026) and bills.parliament.uk were not searched.",
+     "sources": [
+      {
+       "url": "https://www.gov.uk/government/publications/ai-opportunities-action-plan-government-response/ai-opportunities-action-plan-government-response",
+       "retrieved": "2026-12-07",
+       "quote": "DSIT will consult on proposed legislation to provide regulatory certainty to help kickstart growth and protect UK citizens and assets from the critical risks associated with the next generation of the most powerful AI models."
+      },
+      {
+       "url": "https://www.gov.uk/government/publications/ai-opportunities-action-plan-government-response/ai-opportunities-action-plan-government-response",
+       "retrieved": "2026-12-07",
+       "quote": "Published 13 January 2025"
+      }
+     ]
+    }
+   },
+   "disclosure": null,
+   "sources": [
+    {
+     "url": "https://www.gov.uk/government/publications/ai-opportunities-action-plan-government-response/ai-opportunities-action-plan-government-response",
+     "retrieved": "2026-12-07",
+     "quote": "DSIT will consult on proposed legislation to provide regulatory certainty to help kickstart growth and protect UK citizens and assets from the critical risks associated with the next generation of the most powerful AI models."
+    },
+    {
+     "url": "https://www.gov.uk/government/publications/ai-opportunities-action-plan-government-response/ai-opportunities-action-plan-government-response",
+     "retrieved": "2026-12-07",
+     "quote": "Published 13 January 2025"
+    }
+   ],
+   "bills": []
+  },
+  {
+   "key": "p10-cmp-eu-ai-act-gpai",
+   "slug": "eu-ai-act-gpai",
+   "review": "Not yet reviewed by a person",
+   "name": "EU AI Act (Regulation (EU) 2024/1689, consolidated 27 July 2026): general-purpose AI models, Articles 51-55",
+   "kind": "law in force",
+   "kind_label": "Law in force",
+   "date": "2025-08-02",
+   "cells": {
+    "who_it_covers": {
+     "value": "Yes",
+     "quote": "A general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions:",
+     "quotes": [
+      "A general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions:",
+      "when the cumulative amount of computation used for its training measured in floating point operations is greater than 10 25"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "missing": null,
+     "note": "\"10 25\" is 10 to the power 25 (superscript lost in the page text). Article 53 duties cover all general-purpose AI model providers.",
+     "sources": [
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "retrieved": "2026-12-07",
+       "quote": "A general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions:"
+      },
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "retrieved": "2026-12-07",
+       "quote": "when the cumulative amount of computation used for its training measured in floating point operations is greater than 10 25"
+      }
+     ]
+    },
+    "risk_assessment_required": {
+     "value": "Yes",
+     "quote": "assess and mitigate possible systemic risks at Union level, including their sources, that may stem from the development, the placing on the market, or the use of general-purpose AI models with systemic risk",
+     "quotes": [
+      "assess and mitigate possible systemic risks at Union level, including their sources, that may stem from the development, the placing on the market, or the use of general-purpose AI models with systemic risk"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "retrieved": "2026-12-07",
+       "quote": "assess and mitigate possible systemic risks at Union level, including their sources, that may stem from the development, the placing on the market, or the use of general-purpose AI models with systemic risk"
+      }
+     ]
+    },
+    "outside_testing_or_audit": {
+     "value": "Partly",
+     "quote": "perform model evaluation in accordance with standardised protocols and tools reflecting the state of the art, including conducting and documenting adversarial testing of the model with a view to identifying and mitigating systemic risks",
+     "quotes": [
+      "perform model evaluation in accordance with standardised protocols and tools reflecting the state of the art, including conducting and documenting adversarial testing of the model with a view to identifying and mitigating systemic risks",
+      "The AI Office, after consulting the Board, may conduct evaluations of the general-purpose AI model concerned"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "missing": "The evaluation duty is on the provider; outside evaluation is a power of the AI Office, not a standing requirement.",
+     "note": null,
+     "sources": [
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "retrieved": "2026-12-07",
+       "quote": "perform model evaluation in accordance with standardised protocols and tools reflecting the state of the art, including conducting and documenting adversarial testing of the model with a view to identifying and mitigating systemic risks"
+      },
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "retrieved": "2026-12-07",
+       "quote": "The AI Office, after consulting the Board, may conduct evaluations of the general-purpose AI model concerned"
+      }
+     ]
+    },
+    "evaluators_with_inside_access": {
+     "value": "not_researched"
+    },
+    "incident_reporting": {
+     "value": "Yes",
+     "quote": "keep track of, document, and report, without undue delay, to the AI Office and, as appropriate, to national competent authorities",
+     "quotes": [
+      "keep track of, document, and report, without undue delay, to the AI Office and, as appropriate, to national competent authorities"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "retrieved": "2026-12-07",
+       "quote": "keep track of, document, and report, without undue delay, to the AI Office and, as appropriate, to national competent authorities"
+      }
+     ]
+    },
+    "government_can_stop_release_or_training": {
+     "value": "not_researched"
+    },
+    "limit_on_pace_or_ai_improving_ai": {
+     "value": "not_researched"
+    },
+    "relation_to_state_or_local_rules": {
+     "value": "not_researched"
+    },
+    "liability_kept_or_changed": {
+     "value": "not_researched"
+    },
+    "who_enforces": {
+     "value": "Yes",
+     "quote": "The Commission may impose on providers of general-purpose AI models fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000 , whichever is higher.",
+     "quotes": [
+      "The Commission may impose on providers of general-purpose AI models fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000 , whichever is higher."
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "retrieved": "2026-12-07",
+       "quote": "The Commission may impose on providers of general-purpose AI models fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000 , whichever is higher."
+      }
+     ]
+    },
+    "status_and_date": {
+     "value": "Law in force; these duties apply since 2 August 2025",
+     "quote": "shall apply from 2 August 2025",
+     "quotes": [
+      "shall apply from 2 August 2025"
+     ],
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+       "retrieved": "2026-12-07",
+       "quote": "shall apply from 2 August 2025"
+      }
+     ]
+    }
+   },
+   "disclosure": null,
+   "sources": [
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "retrieved": "2026-12-07",
+     "quote": "A general-purpose AI model shall be classified as a general-purpose AI model with systemic risk if it meets any of the following conditions:"
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "retrieved": "2026-12-07",
+     "quote": "when the cumulative amount of computation used for its training measured in floating point operations is greater than 10 25"
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "retrieved": "2026-12-07",
+     "quote": "assess and mitigate possible systemic risks at Union level, including their sources, that may stem from the development, the placing on the market, or the use of general-purpose AI models with systemic risk"
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "retrieved": "2026-12-07",
+     "quote": "perform model evaluation in accordance with standardised protocols and tools reflecting the state of the art, including conducting and documenting adversarial testing of the model with a view to identifying and mitigating systemic risks"
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "retrieved": "2026-12-07",
+     "quote": "The AI Office, after consulting the Board, may conduct evaluations of the general-purpose AI model concerned"
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "retrieved": "2026-12-07",
+     "quote": "keep track of, document, and report, without undue delay, to the AI Office and, as appropriate, to national competent authorities"
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "retrieved": "2026-12-07",
+     "quote": "The Commission may impose on providers of general-purpose AI models fines not exceeding 3 % of their annual total worldwide turnover in the preceding financial year or EUR 15 000 000 , whichever is higher."
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+     "retrieved": "2026-12-07",
+     "quote": "shall apply from 2 August 2025"
+    }
+   ],
+   "bills": []
+  },
+  {
+   "key": "p10-cmp-us-hr5388",
+   "slug": "us-hr5388",
+   "review": "Not yet reviewed by a person",
+   "name": "H.R. 5388, American Artificial Intelligence Leadership and Uniformity Act",
+   "kind": "bill",
+   "kind_label": "Bill",
+   "date": "2025-09-16",
+   "cells": {
+    "who_it_covers": {
+     "value": "not_researched"
+    },
+    "risk_assessment_required": {
+     "value": "not_researched"
+    },
+    "outside_testing_or_audit": {
+     "value": "not_researched"
+    },
+    "evaluators_with_inside_access": {
+     "value": "not_researched"
+    },
+    "incident_reporting": {
+     "value": "not_researched"
+    },
+    "government_can_stop_release_or_training": {
+     "value": "not_researched"
+    },
+    "limit_on_pace_or_ai_improving_ai": {
+     "value": "not_researched"
+    },
+    "relation_to_state_or_local_rules": {
+     "value": "Yes",
+     "quote": "no State or political subdivision thereof may enforce, during the 5-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce",
+     "quotes": [
+      "no State or political subdivision thereof may enforce, during the 5-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce"
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5388ih/html/BILLS-119hr5388ih.htm",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5388ih/html/BILLS-119hr5388ih.htm",
+       "retrieved": "2026-12-07",
+       "quote": "no State or political subdivision thereof may enforce, during the 5-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce"
+      }
+     ]
+    },
+    "liability_kept_or_changed": {
+     "value": "not_researched"
+    },
+    "who_enforces": {
+     "value": "not_researched"
+    },
+    "status_and_date": {
+     "value": "Bill in committee",
+     "quote": "Referred to the Subcommittee on Oversight and Investigations.",
+     "quotes": [
+      "Referred to the Subcommittee on Oversight and Investigations."
+     ],
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Referred to the Subcommittee on Oversight and Investigations."
+      }
+     ]
+    }
+   },
+   "disclosure": null,
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5388ih/html/BILLS-119hr5388ih.htm",
+     "retrieved": "2026-12-07",
+     "quote": "no State or political subdivision thereof may enforce, during the 5-year period beginning on the date of the enactment of this Act, any law or regulation of that State or a political subdivision thereof limiting, restricting, or otherwise regulating artificial intelligence models, artificial intelligence systems, or automated decision systems entered into interstate commerce"
+    },
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Referred to the Subcommittee on Oversight and Investigations."
+    }
+   ],
+   "bills": [
+    "us-hr5388"
+   ]
+  },
+  {
+   "key": "p10-cmp-us-s2937",
+   "slug": "us-s2937",
+   "review": "Not yet reviewed by a person",
+   "name": "S. 2937, AI LEAD Act",
+   "kind": "bill",
+   "kind_label": "Bill",
+   "date": "2025-09-29",
+   "cells": {
+    "who_it_covers": {
+     "value": "Yes",
+     "quote": "The term ``covered product'' means an artificial intelligence system.",
+     "quotes": [
+      "The term ``covered product'' means an artificial intelligence system."
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "missing": null,
+     "note": "Covers AI systems generally, not only frontier models.",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "The term ``covered product'' means an artificial intelligence system."
+      }
+     ]
+    },
+    "risk_assessment_required": {
+     "value": "not_researched"
+    },
+    "outside_testing_or_audit": {
+     "value": "not_researched"
+    },
+    "evaluators_with_inside_access": {
+     "value": "not_researched"
+    },
+    "incident_reporting": {
+     "value": "not_researched"
+    },
+    "government_can_stop_release_or_training": {
+     "value": "not_researched"
+    },
+    "limit_on_pace_or_ai_improving_ai": {
+     "value": "not_researched"
+    },
+    "relation_to_state_or_local_rules": {
+     "value": "Yes",
+     "quote": "This Act supersedes State law only where State law conflicts with the provisions of this Act.",
+     "quotes": [
+      "This Act supersedes State law only where State law conflicts with the provisions of this Act.",
+      "Nothing in this Act shall prevent a State from enacting or enforcing protections that align with the principles of harm prevention, accountability, and transparency for a covered product that are stronger than such protections under this Act."
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "This Act supersedes State law only where State law conflicts with the provisions of this Act."
+      },
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "Nothing in this Act shall prevent a State from enacting or enforcing protections that align with the principles of harm prevention, accountability, and transparency for a covered product that are stronger than such protections under this Act."
+      }
+     ]
+    },
+    "liability_kept_or_changed": {
+     "value": "Yes",
+     "quote": "the developer shall be liable to a claimant if the claimant establishes by a preponderance of the evidence",
+     "quotes": [
+      "the developer shall be liable to a claimant if the claimant establishes by a preponderance of the evidence"
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "the developer shall be liable to a claimant if the claimant establishes by a preponderance of the evidence"
+      }
+     ]
+    },
+    "who_enforces": {
+     "value": "Yes",
+     "quote": "The Attorney General, any attorney general of a State, an individual or the legal representative of such an individual, or a class of individuals may bring a civil action in a district court of the United States against a developer or deployer",
+     "quotes": [
+      "The Attorney General, any attorney general of a State, an individual or the legal representative of such an individual, or a class of individuals may bring a civil action in a district court of the United States against a developer or deployer"
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "The Attorney General, any attorney general of a State, an individual or the legal representative of such an individual, or a class of individuals may bring a civil action in a district court of the United States against a developer or deployer"
+      }
+     ]
+    },
+    "status_and_date": {
+     "value": "Bill in committee",
+     "quote": "Read twice and referred to the Committee on the Judiciary. (text: CR S6836-6838)",
+     "quotes": [
+      "Read twice and referred to the Committee on the Judiciary. (text: CR S6836-6838)"
+     ],
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Read twice and referred to the Committee on the Judiciary. (text: CR S6836-6838)"
+      }
+     ]
+    }
+   },
+   "disclosure": null,
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "The term ``covered product'' means an artificial intelligence system."
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "This Act supersedes State law only where State law conflicts with the provisions of this Act."
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "Nothing in this Act shall prevent a State from enacting or enforcing protections that align with the principles of harm prevention, accountability, and transparency for a covered product that are stronger than such protections under this Act."
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "the developer shall be liable to a claimant if the claimant establishes by a preponderance of the evidence"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "The Attorney General, any attorney general of a State, an individual or the legal representative of such an individual, or a class of individuals may bring a civil action in a district court of the United States against a developer or deployer"
+    },
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Read twice and referred to the Committee on the Judiciary. (text: CR S6836-6838)"
+    }
+   ],
+   "bills": [
+    "us-s2937"
+   ]
+  },
+  {
+   "key": "p10-cmp-us-s2938",
+   "slug": "us-s2938",
+   "review": "Not yet reviewed by a person",
+   "name": "S. 2938, Artificial Intelligence Risk Evaluation Act of 2025",
+   "kind": "bill",
+   "kind_label": "Bill",
+   "date": "2025-09-29",
+   "cells": {
+    "who_it_covers": {
+     "value": "Yes",
+     "quote": "The term ``covered advanced artificial intelligence system developer'' means a person that designs, codes, produces, owns, or substantially modifies an advanced artificial intelligence system for use in interstate or foreign commerce, including by taking steps to initiate a training run of the advanced artificial intelligence system.",
+     "quotes": [
+      "The term ``covered advanced artificial intelligence system developer'' means a person that designs, codes, produces, owns, or substantially modifies an advanced artificial intelligence system for use in interstate or foreign commerce, including by taking steps to initiate a training run of the advanced artificial intelligence system.",
+      "the term ``advanced artificial intelligence system'' means an artificial intelligence system that was trained using a quantity of computing power greater than 10\\26\\ integer or floating-point operations."
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "missing": null,
+     "note": "Threshold: trained with more than 10 to the power 26 operations (Sec. 3(1)(A)); the Secretary may propose a new definition, which needs a joint resolution of Congress (Sec. 3(1)(B)).",
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "The term ``covered advanced artificial intelligence system developer'' means a person that designs, codes, produces, owns, or substantially modifies an advanced artificial intelligence system for use in interstate or foreign commerce, including by taking steps to initiate a training run of the advanced artificial intelligence system."
+      },
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "the term ``advanced artificial intelligence system'' means an artificial intelligence system that was trained using a quantity of computing power greater than 10\\26\\ integer or floating-point operations."
+      }
+     ]
+    },
+    "risk_assessment_required": {
+     "value": "not_researched"
+    },
+    "outside_testing_or_audit": {
+     "value": "Yes",
+     "quote": "Each covered advanced artificial intelligence system developer shall-- (1) participate in the program;",
+     "quotes": [
+      "Each covered advanced artificial intelligence system developer shall-- (1) participate in the program;",
+      "offer standardized and classified testing and evaluation of advanced AI systems to systematically collect data on the likelihood of adverse AI incidents for a given advanced AI system"
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "Each covered advanced artificial intelligence system developer shall-- (1) participate in the program;"
+      },
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "offer standardized and classified testing and evaluation of advanced AI systems to systematically collect data on the likelihood of adverse AI incidents for a given advanced AI system"
+      }
+     ]
+    },
+    "evaluators_with_inside_access": {
+     "value": "not_researched"
+    },
+    "incident_reporting": {
+     "value": "not_researched"
+    },
+    "government_can_stop_release_or_training": {
+     "value": "Partly",
+     "quote": "No person may deploy an advanced artificial intelligence system for use in interstate or foreign commerce unless that person is in compliance with subsection (a).",
+     "quotes": [
+      "No person may deploy an advanced artificial intelligence system for use in interstate or foreign commerce unless that person is in compliance with subsection (a)."
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "missing": "Deployment is barred until the developer takes part in the programme; a power to stop a training run was not found in the passages read.",
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "No person may deploy an advanced artificial intelligence system for use in interstate or foreign commerce unless that person is in compliance with subsection (a)."
+      }
+     ]
+    },
+    "limit_on_pace_or_ai_improving_ai": {
+     "value": "not_researched"
+    },
+    "relation_to_state_or_local_rules": {
+     "value": "not_researched"
+    },
+    "liability_kept_or_changed": {
+     "value": "not_researched"
+    },
+    "who_enforces": {
+     "value": "Partly",
+     "quote": "the Secretary shall establish an Advanced Artificial Intelligence Evaluation Program within the Department of Energy",
+     "quotes": [
+      "the Secretary shall establish an Advanced Artificial Intelligence Evaluation Program within the Department of Energy",
+      "shall be fined not less than $1,000,000 per day of the violation"
+     ],
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "missing": "The Secretary of Energy runs the programme and a daily fine is set; the bill does not say who imposes or collects the fine.",
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "the Secretary shall establish an Advanced Artificial Intelligence Evaluation Program within the Department of Energy"
+      },
+      {
+       "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+       "retrieved": "2026-12-07",
+       "quote": "shall be fined not less than $1,000,000 per day of the violation"
+      }
+     ]
+    },
+    "status_and_date": {
+     "value": "Bill in committee",
+     "quote": "Committee on Homeland Security and Governmental Affairs. Hearings held.",
+     "quotes": [
+      "Committee on Homeland Security and Governmental Affairs. Hearings held."
+     ],
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+       "retrieved": "2026-12-07",
+       "quote": "Committee on Homeland Security and Governmental Affairs. Hearings held."
+      }
+     ]
+    }
+   },
+   "disclosure": null,
+   "sources": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "The term ``covered advanced artificial intelligence system developer'' means a person that designs, codes, produces, owns, or substantially modifies an advanced artificial intelligence system for use in interstate or foreign commerce, including by taking steps to initiate a training run of the advanced artificial intelligence system."
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "Each covered advanced artificial intelligence system developer shall-- (1) participate in the program;"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "offer standardized and classified testing and evaluation of advanced AI systems to systematically collect data on the likelihood of adverse AI incidents for a given advanced AI system"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "No person may deploy an advanced artificial intelligence system for use in interstate or foreign commerce unless that person is in compliance with subsection (a)."
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "the Secretary shall establish an Advanced Artificial Intelligence Evaluation Program within the Department of Energy"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "shall be fined not less than $1,000,000 per day of the violation"
+    },
+    {
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2938.xml",
+     "retrieved": "2026-12-07",
+     "quote": "Committee on Homeland Security and Governmental Affairs. Hearings held."
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2938is/html/BILLS-119s2938is.htm",
+     "retrieved": "2026-12-07",
+     "quote": "the term ``advanced artificial intelligence system'' means an artificial intelligence system that was trained using a quantity of computing power greater than 10\\26\\ integer or floating-point operations."
+    }
+   ],
+   "bills": [
+    "us-s2938"
+   ]
+  },
+  {
+   "key": "p10-cmp-us-wh-framework-2026",
+   "slug": "us-wh-framework-2026",
+   "review": "Not yet reviewed by a person",
+   "name": "The White House, \"A National Policy Framework for Artificial Intelligence: Legislative Recommendations\"",
+   "kind": "government recommendation",
+   "kind_label": "Government recommendation",
+   "date": "2026-03-20",
+   "cells": {
+    "who_it_covers": {
+     "value": "Not addressed",
+     "quote": null,
+     "quotes": [],
+     "url": null,
+     "missing": null,
+     "note": "The whole 4-page document was read; it sets no threshold for frontier or general-purpose models.",
+     "sources": []
+    },
+    "risk_assessment_required": {
+     "value": "Not addressed",
+     "quote": "Congress should ensure that the appropriate agencies within the national security enterprise possess sufficient technical capacity to understand frontier AI model capabilities",
+     "quotes": [
+      "Congress should ensure that the appropriate agencies within the national security enterprise possess sufficient technical capacity to understand frontier AI model capabilities"
+     ],
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "missing": null,
+     "note": "Nearest passage; it asks for agency capacity, not for a duty on developers.",
+     "sources": [
+      {
+       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+       "retrieved": "2026-12-07",
+       "quote": "Congress should ensure that the appropriate agencies within the national security enterprise possess sufficient technical capacity to understand frontier AI model capabilities"
+      }
+     ]
+    },
+    "outside_testing_or_audit": {
+     "value": "Not addressed",
+     "quote": null,
+     "quotes": [],
+     "url": null,
+     "missing": null,
+     "note": null,
+     "sources": []
+    },
+    "evaluators_with_inside_access": {
+     "value": "Not addressed",
+     "quote": null,
+     "quotes": [],
+     "url": null,
+     "missing": null,
+     "note": null,
+     "sources": []
+    },
+    "incident_reporting": {
+     "value": "Not addressed",
+     "quote": null,
+     "quotes": [],
+     "url": null,
+     "missing": null,
+     "note": null,
+     "sources": []
+    },
+    "government_can_stop_release_or_training": {
+     "value": "Not addressed",
+     "quote": null,
+     "quotes": [],
+     "url": null,
+     "missing": null,
+     "note": null,
+     "sources": []
+    },
+    "limit_on_pace_or_ai_improving_ai": {
+     "value": "Not addressed",
+     "quote": null,
+     "quotes": [],
+     "url": null,
+     "missing": null,
+     "note": null,
+     "sources": []
+    },
+    "relation_to_state_or_local_rules": {
+     "value": "Yes",
+     "quote": "Congress should preempt state AI laws that impose undue burdens to ensure a",
+     "quotes": [
+      "Congress should preempt state AI laws that impose undue burdens to ensure a",
+      "minimally burdensome national standard consistent with these recommendations",
+      "States should not be permitted to regulate AI development, because it is"
+     ],
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "missing": null,
+     "note": "The PDF text is quoted in pieces because of its two-column layout; re-check the quote against the PDF before display.",
+     "sources": [
+      {
+       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+       "retrieved": "2026-12-07",
+       "quote": "Congress should preempt state AI laws that impose undue burdens to ensure a"
+      },
+      {
+       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+       "retrieved": "2026-12-07",
+       "quote": "minimally burdensome national standard consistent with these recommendations"
+      },
+      {
+       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+       "retrieved": "2026-12-07",
+       "quote": "States should not be permitted to regulate AI development, because it is"
+      }
+     ]
+    },
+    "liability_kept_or_changed": {
+     "value": "Partly",
+     "quote": "States should not be permitted to penalize AI developers for a third party’s",
+     "quotes": [
+      "States should not be permitted to penalize AI developers for a third party’s",
+      "Congress should avoid setting ambiguous standards about permissible content, or"
+     ],
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "missing": "No liability rule is drafted; the text states limits Congress should respect.",
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+       "retrieved": "2026-12-07",
+       "quote": "States should not be permitted to penalize AI developers for a third party’s"
+      },
+      {
+       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+       "retrieved": "2026-12-07",
+       "quote": "Congress should avoid setting ambiguous standards about permissible content, or"
+      }
+     ]
+    },
+    "who_enforces": {
+     "value": "Partly",
+     "quote": "Congress should not create any new federal rulemaking body to regulate AI, and",
+     "quotes": [
+      "Congress should not create any new federal rulemaking body to regulate AI, and"
+     ],
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "missing": "Points to existing sector regulators; names none.",
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+       "retrieved": "2026-12-07",
+       "quote": "Congress should not create any new federal rulemaking body to regulate AI, and"
+      }
+     ]
+    },
+    "status_and_date": {
+     "value": "Recommendation to Congress; not a bill",
+     "quote": "A National Policy Framework for Artificial Intelligence",
+     "quotes": [
+      "A National Policy Framework for Artificial Intelligence"
+     ],
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+       "retrieved": "2026-12-07",
+       "quote": "A National Policy Framework for Artificial Intelligence"
+      }
+     ]
+    }
+   },
+   "disclosure": null,
+   "sources": [
+    {
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "retrieved": "2026-12-07",
+     "quote": "Congress should ensure that the appropriate agencies within the national security enterprise possess sufficient technical capacity to understand frontier AI model capabilities"
+    },
+    {
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "retrieved": "2026-12-07",
+     "quote": "Congress should preempt state AI laws that impose undue burdens to ensure a"
+    },
+    {
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "retrieved": "2026-12-07",
+     "quote": "minimally burdensome national standard consistent with these recommendations"
+    },
+    {
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "retrieved": "2026-12-07",
+     "quote": "States should not be permitted to regulate AI development, because it is"
+    },
+    {
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "retrieved": "2026-12-07",
+     "quote": "States should not be permitted to penalize AI developers for a third party’s"
+    },
+    {
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "retrieved": "2026-12-07",
+     "quote": "Congress should avoid setting ambiguous standards about permissible content, or"
+    },
+    {
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "retrieved": "2026-12-07",
+     "quote": "Congress should not create any new federal rulemaking body to regulate AI, and"
+    },
+    {
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+     "retrieved": "2026-12-07",
+     "quote": "A National Policy Framework for Artificial Intelligence"
+    }
+   ],
+   "bills": []
+  },
+  {
+   "key": "p10-cmp-amodei-part2",
+   "slug": "amodei-part2",
+   "review": "Not yet reviewed by a person",
+   "name": "Dario Amodei, \"We Must Pace the Frontier, Part 2\": five principles for AI legislation",
+   "kind": "proposal by a company or person",
+   "kind_label": "Proposal by a company or person",
+   "date": "2026-11",
+   "cells": {
+    "who_it_covers": {
+     "value": "Partly",
+     "quote": "I think these rules should only apply to companies which are at, or at least relatively close to, the frontier of AI capabilities",
+     "quotes": [
+      "I think these rules should only apply to companies which are at, or at least relatively close to, the frontier of AI capabilities"
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": "No measurable threshold is given.",
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "I think these rules should only apply to companies which are at, or at least relatively close to, the frontier of AI capabilities"
+      }
+     ]
+    },
+    "risk_assessment_required": {
+     "value": "Yes",
+     "quote": "Companies should be required to complete risk assessments (including for alignment, monitoring, and security risks) each time they commence training or internal deployment of a new frontier model, and publicly disclose serious incidents attributed to that model.",
+     "quotes": [
+      "Companies should be required to complete risk assessments (including for alignment, monitoring, and security risks) each time they commence training or internal deployment of a new frontier model, and publicly disclose serious incidents attributed to that model."
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "Companies should be required to complete risk assessments (including for alignment, monitoring, and security risks) each time they commence training or internal deployment of a new frontier model, and publicly disclose serious incidents attributed to that model."
+      }
+     ]
+    },
+    "outside_testing_or_audit": {
+     "value": "Yes",
+     "quote": "frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license",
+     "quotes": [
+      "frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license"
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license"
+      }
+     ]
+    },
+    "evaluators_with_inside_access": {
+     "value": "Yes",
+     "quote": "All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described.",
+     "quotes": [
+      "All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described."
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described."
+      }
+     ]
+    },
+    "incident_reporting": {
+     "value": "Yes",
+     "quote": "publicly disclose serious incidents attributed to that model",
+     "quotes": [
+      "publicly disclose serious incidents attributed to that model"
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "publicly disclose serious incidents attributed to that model"
+      }
+     ]
+    },
+    "government_can_stop_release_or_training": {
+     "value": "Yes",
+     "quote": "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls.",
+     "quotes": [
+      "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls."
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls."
+      }
+     ]
+    },
+    "limit_on_pace_or_ai_improving_ai": {
+     "value": "Yes",
+     "quote": "A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models",
+     "quotes": [
+      "A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models",
+      "block the training or deployment of models which don’t meet these requirements"
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models"
+      },
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "block the training or deployment of models which don’t meet these requirements"
+      }
+     ]
+    },
+    "relation_to_state_or_local_rules": {
+     "value": "Yes",
+     "quote": "any federal bill should primarily be a floor rather than a ceiling on the strength of safety regulation, and states should be free to go further in most areas",
+     "quotes": [
+      "any federal bill should primarily be a floor rather than a ceiling on the strength of safety regulation, and states should be free to go further in most areas"
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "any federal bill should primarily be a floor rather than a ceiling on the strength of safety regulation, and states should be free to go further in most areas"
+      }
+     ]
+    },
+    "liability_kept_or_changed": {
+     "value": "Yes",
+     "quote": "AI regulation should not be a substitute for, and should not weaken, existing tort liability",
+     "quotes": [
+      "AI regulation should not be a substitute for, and should not weaken, existing tort liability"
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "AI regulation should not be a substitute for, and should not weaken, existing tort liability"
+      }
+     ]
+    },
+    "who_enforces": {
+     "value": "Partly",
+     "quote": "legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements",
+     "quotes": [
+      "legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements"
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": "An agency is suggested as an example; no enforcer is fixed.",
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements"
+      }
+     ]
+    },
+    "status_and_date": {
+     "value": "Proposal, not a bill",
+     "quote": "In this essay, I suggest an early outline of possible frontier AI legislation focused on five principles",
+     "quotes": [
+      "In this essay, I suggest an early outline of possible frontier AI legislation focused on five principles"
+     ],
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "missing": null,
+     "note": null,
+     "sources": [
+      {
+       "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+       "retrieved": "2026-12-07",
+       "quote": "In this essay, I suggest an early outline of possible frontier AI legislation focused on five principles"
+      }
+     ]
+    }
+   },
+   "disclosure": "The author heads Anthropic, which makes Claude, one of aipolicy's research tools. Same rules as every other row.",
+   "sources": [
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "I think these rules should only apply to companies which are at, or at least relatively close to, the frontier of AI capabilities"
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "Companies should be required to complete risk assessments (including for alignment, monitoring, and security risks) each time they commence training or internal deployment of a new frontier model, and publicly disclose serious incidents attributed to that model."
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license"
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described."
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "publicly disclose serious incidents attributed to that model"
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls."
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models"
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "block the training or deployment of models which don’t meet these requirements"
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "any federal bill should primarily be a floor rather than a ceiling on the strength of safety regulation, and states should be free to go further in most areas"
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "AI regulation should not be a substitute for, and should not weaken, existing tort liability"
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "legislation could direct a qualified agency (such as CAISSI) to implement a set of capability thresholds and safety/security requirements"
+    },
+    {
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+     "retrieved": "2026-12-07",
+     "quote": "In this essay, I suggest an early outline of possible frontier AI legislation focused on five principles"
+    }
+   ],
+   "bills": []
+  }
+ ],
+ "keyTexts": [
+  {
+   "key": "p10-kt-eu-pld",
+   "slug": "eu-pld",
+   "review": "Not yet reviewed by a person",
+   "title": "Directive (EU) 2024/2853 on liability for defective products",
+   "author": "European Parliament and Council of the EU",
+   "date": "2024",
+   "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402853",
+   "what_it_proposes": [
+    {
+     "sentence": "Applies to products placed on the market or put into service after 9 December 2026.",
+     "quote": "This Directive shall apply to products placed on the market or put into service after 9 December 2026.",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402853"
+    },
+    {
+     "sentence": "Free and open-source software developed or supplied outside a commercial activity is excluded.",
+     "quote": "This Directive does not apply to free and open-source software that is developed or supplied outside the course of a commercial activity.",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402853"
+    }
+   ],
+   "what_is_new": [
+    {
+     "sentence": "It replaces Directive 85/374/EEC, which keeps applying to earlier products.",
+     "quote": "Directive 85/374/EEC is repealed with effect from 9 December 2026. However, it shall continue to apply with regard to products placed on the market or put into service before that date.",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402853"
+    }
+   ],
+   "what_has_been_done": [],
+   "figures_to_get_right": [
+    "The directive covers products placed on the market after 9 December 2026; it does not reach back to earlier products.",
+    "How software and AI systems are defined as products was not extracted in this run."
+   ],
+   "footer": "Summary by aipolicy. The original text is the authority.",
+   "bills": []
+  },
+  {
+   "key": "p10-kt-us-hr5388",
+   "slug": "us-hr5388",
+   "review": "Not yet reviewed by a person",
+   "title": "H.R. 5388 (American Artificial Intelligence Leadership and Uniformity Act)",
+   "author": "US House bill, sponsor Rep. Baumgartner",
+   "date": "2025-09-16",
+   "original_url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5388ih/html/BILLS-119hr5388ih.htm",
+   "what_it_proposes": [
+    {
+     "sentence": "For five years from enactment, states may not enforce laws regulating AI models, AI systems or automated decision systems in interstate commerce, with exceptions.",
+     "quote": "no State or political subdivision thereof may enforce, during the 5-year period beginning on the date of the enactment of this Act",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr5388ih/html/BILLS-119hr5388ih.htm"
+    }
+   ],
+   "what_is_new": [],
+   "what_has_been_done": [
+    {
+     "sentence": "In committee; latest step on record 19 December 2025.",
+     "quote": "Referred to the Subcommittee on Oversight and Investigations.",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5388.xml"
+    }
+   ],
+   "figures_to_get_right": [
+    "The moratorium in this introduced bill is five years. A three-year figure belongs to a reported draft that was not found as an official text."
+   ],
+   "footer": "Summary by aipolicy. The original text is the authority.",
+   "bills": [
+    "us-hr5388"
+   ]
+  },
+  {
+   "key": "p10-kt-us-s2937",
+   "slug": "us-s2937",
+   "review": "Not yet reviewed by a person",
+   "title": "S. 2937 (AI LEAD Act)",
+   "author": "US Senate bill, sponsor Sen. Durbin",
+   "date": "2025-09-29",
+   "original_url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm",
+   "what_it_proposes": [
+    {
+     "sentence": "A developer is liable where a claimant proves a failure of reasonable care in design that caused harm.",
+     "quote": "the developer failed to exercise reasonable care with respect to the design of the covered product",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm"
+    },
+    {
+     "sentence": "The federal Attorney General, state attorneys general and individuals may sue.",
+     "quote": "may bring a civil action in a district court of the United States against a developer or deployer",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm"
+    },
+    {
+     "sentence": "State law is overridden only where it conflicts; states may set stronger protections.",
+     "quote": "This Act supersedes State law only where State law conflicts with the provisions of this Act.",
+     "url": "https://www.govinfo.gov/content/pkg/BILLS-119s2937is/html/BILLS-119s2937is.htm"
+    }
+   ],
+   "what_is_new": [],
+   "what_has_been_done": [
+    {
+     "sentence": "Introduced and referred to the Senate Judiciary Committee; no later step on record.",
+     "quote": "Read twice and referred to the Committee on the Judiciary. (text: CR S6836-6838)",
+     "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml"
+    }
+   ],
+   "figures_to_get_right": [
+    "It is a bill in committee, not law."
+   ],
+   "footer": "Summary by aipolicy. The original text is the authority.",
+   "bills": [
+    "us-s2937"
+   ]
+  },
+  {
+   "key": "p10-kt-wh-framework",
+   "slug": "wh-framework",
+   "review": "Not yet reviewed by a person",
+   "title": "A National Policy Framework for Artificial Intelligence: Legislative Recommendations",
+   "author": "The White House",
+   "date": "2026-03-20",
+   "original_url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
+   "what_it_proposes": [
+    {
+     "sentence": "Congress should preempt state AI laws that impose undue burdens.",
+     "quote": "Congress should preempt state AI laws that impose undue burdens to ensure a",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf"
+    },
+    {
+     "sentence": "States should not regulate AI development.",
+     "quote": "States should not be permitted to regulate AI development, because it is",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf"
+    },
+    {
+     "sentence": "No new federal rulemaking body for AI.",
+     "quote": "Congress should not create any new federal rulemaking body to regulate AI, and",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf"
+    },
+    {
+     "sentence": "State laws of general application, including child protection, fraud and consumer protection, should not be preempted.",
+     "quote": "general applicability against AI developers and users, including particular",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf"
+    },
+    {
+     "sentence": "Age-assurance requirements for AI services likely to be used by minors.",
+     "quote": "Congress should establish commercially reasonable, privacy protective, age-",
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf"
+    }
+   ],
+   "what_is_new": [],
+   "what_has_been_done": [],
+   "figures_to_get_right": [
+    "Seven sections (I to VII).",
+    "These are recommendations to Congress, not a bill and not law."
+   ],
+   "footer": "Summary by aipolicy. The original text is the authority.",
+   "bills": []
+  },
+  {
+   "key": "p10-kt-eu-omnibus",
+   "slug": "eu-omnibus",
+   "review": "Not yet reviewed by a person",
+   "title": "Regulation (EU) 2026/1744 (Digital Omnibus on AI)",
+   "author": "European Parliament and Council of the EU",
+   "date": "2026-07-08",
+   "original_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744",
+   "what_it_proposes": [
+    {
+     "sentence": "High-risk duties for Annex III systems apply from 2 December 2027 and for Annex I systems from 2 August 2028.",
+     "quote": "‘(c) Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from: (i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and (ii) 2 August 2028 as regards AI systems classified as high-risk pursuant to Article 6(1) and Annex I;’",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744"
+    },
+    {
+     "sentence": "Member States must have a national AI sandbox operational by 2 August 2027.",
+     "quote": "which shall be operational by 2 August 2027",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744"
+    },
+    {
+     "sentence": "Generative systems already on the market before 2 August 2026 have until 2 December 2026 to meet the marking duty of Article 50(2).",
+     "quote": "shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744"
+    },
+    {
+     "sentence": "Two prohibited practices are added, applying from 2 December 2026.",
+     "quote": "points (ba) and (bb), and Article 5(1a) and (1b) which shall apply from 2 December 2026",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744"
+    }
+   ],
+   "what_is_new": [
+    {
+     "sentence": "The earlier date for these high-risk duties was 2 August 2026.",
+     "quote": "their initial date of application, namely 2 August 2026",
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744"
+    }
+   ],
+   "what_has_been_done": [
+    {
+     "sentence": "Signed 8 July 2026 and published in the Official Journal on 24 July 2026.",
+     "quote": "24/07/2026 Final act published in Official Journal",
+     "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)"
+    }
+   ],
+   "figures_to_get_right": [
+    "The regulation also amends Regulations (EU) 2018/1139 and (EU) 2023/1230.",
+    "In force on the third day after publication (27 July 2026, counted by aipolicy)."
+   ],
+   "footer": "Summary by aipolicy. The original text is the authority.",
+   "bills": [
+    "eu-2025-0359-cod"
+   ]
+  },
+  {
+   "key": "p10-kt-amodei-part1",
+   "slug": "amodei-part1",
+   "review": "Not yet reviewed by a person",
+   "title": "We Must Pace the Frontier",
+   "author": "Dario Amodei (chief executive, Anthropic)",
+   "date": "2026-09",
+   "original_url": "https://darioamodei.com/post/we-must-pace-the-frontier",
+   "what_it_proposes": [
+    {
+     "sentence": "Slow the rate at which AI capabilities improve.",
+     "quote": "We must slow the pace at which we improve the capabilities of AI models.",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier"
+    },
+    {
+     "sentence": "Step 1: each frontier company gives embedded third-party evaluators ongoing, employee-like access.",
+     "quote": "Each frontier AI company commits to giving ongoing, employee-like access to a team of embedded third-party evaluators",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier"
+    },
+    {
+     "sentence": "Step 2: frontier companies in democratic countries coordinate on safety standards and limits, with government support.",
+     "quote": "Frontier AI companies within democratic countries coordinate to establish common safety standards as well as limits on the rate of unchecked AI progress.",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier"
+    },
+    {
+     "sentence": "Step 3: the US and other democratic governments try to coordinate with authoritarian governments; four levels of agreement are described.",
+     "quote": "The US and other democratic governments attempt to coordinate with authoritarian governments, to the extent this is possible, while taking seriously the challenges of verifying compliance.",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier"
+    },
+    {
+     "sentence": "Pacing is said not to mean halting training or technical progress.",
+     "quote": "pacing does not mean halting model training or technical progress",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier"
+    }
+   ],
+   "what_is_new": [],
+   "what_has_been_done": [
+    {
+     "sentence": "Anthropic commits on its own to the embedded-evaluator step.",
+     "quote": "Anthropic is unilaterally committing to this step now.",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier"
+    },
+    {
+     "sentence": "Evaluators should be able to publish key findings without Anthropic's editorial control; Anthropic keeps a narrow right to redact.",
+     "quote": "External reviewers should have the right to publish key findings about risk levels, incidents, practices, and the access they received or didn’t receive — without editorial control by Anthropic.",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier"
+    },
+    {
+     "sentence": "Part 2 (November 2026) says work with embedded evaluators has begun.",
+     "quote": "we have since begun working with embedded evaluators",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    }
+   ],
+   "figures_to_get_right": [
+    "The plan has three steps; the \"four levels\" belong to step 3 only.",
+    "Timing given for the evaluator team is \"in the near future\"; no date is stated (check-by: none stated)."
+   ],
+   "footer": "Summary by aipolicy. The original text is the authority.",
+   "bills": []
+  },
+  {
+   "key": "p10-kt-amodei-part2",
+   "slug": "amodei-part2",
+   "review": "Not yet reviewed by a person",
+   "title": "We Must Pace the Frontier, Part 2",
+   "author": "Dario Amodei (chief executive, Anthropic)",
+   "date": "2026-11",
+   "original_url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+   "what_it_proposes": [
+    {
+     "sentence": "Five elements for AI safety law: risk assessments, testing and auditing, embedded evaluators, a speed limit on AI improving AI, and pacing the frontier.",
+     "quote": "I believe that effective AI safety legislation should have at least 5 central elements",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "Government should be able to block releases and internal training or deployment that pose an unacceptable risk, under a defined administrative process.",
+     "quote": "The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "A waiting period of perhaps 60 to 90 days before a much more capable model may be used to improve future models.",
+     "quote": "set at perhaps 60 to 90 days initially",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "A federal law should be a floor; states may go further in most areas.",
+     "quote": "states should be free to go further in most areas",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "Regulation should not replace or weaken existing tort liability.",
+     "quote": "AI regulation should not be a substitute for, and should not weaken, existing tort liability",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    }
+   ],
+   "what_is_new": [
+    {
+     "sentence": "Part 1 proposed a three-step plan; Part 2 adds an outline for legislation and lists steps Anthropic says it has taken.",
+     "quote": "It is now time to take further steps.",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    }
+   ],
+   "what_has_been_done": [
+    {
+     "sentence": "Anthropic says it began risk assessments for internal training and internal deployment and will continue them for frontier runs.",
+     "quote": "we recently began doing risk assessments for internal training and internal deployment, and we will continue to do so for frontier runs going forward",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "Anthropic says it paused general release of new frontier models until its misuse classifiers improve.",
+     "quote": "we recently paused the general release of new frontier models (pushing back some model launches) until we can improve our misuse classifiers",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "Anthropic says it will not use a new frontier model for capabilities research for the first 14 days after training, as an experiment.",
+     "quote": "For the first 14 days after training each model that advances the frontier of capabilities, we will not apply that model to research aimed at improving the capabilities of future AI models",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "Anthropic says it delayed pretraining of its next model by at least six weeks, from November to January, and will extend the delay if not satisfied by January.",
+     "quote": "We therefore delayed the pretraining of our next model by at least six weeks, from November to January",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "Anthropic says it moved dozens of technical employees from its main capability teams to alignment, security, monitoring and safeguards projects, and is now moving over 100 more.",
+     "quote": "In recent months we moved dozens of technical employees, primarily from RL, pretraining, and inference (the key capability teams) to alignment, security, monitoring, and safeguards projects for the indefinite future, and we are now moving over 100 more.",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+     "sentence": "The essay calls most of these steps experiments, not permanent commitments.",
+     "quote": "most of these steps are experiments or individual actions rather than permanent commitments",
+     "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    }
+   ],
+   "figures_to_get_right": [
+    "The waiting period Anthropic adopts is 14 days; the 60 to 90 days is the proposal for law.",
+    "The pretraining delay is \"at least six weeks, from November to January\".",
+    "All \"has been done\" lines are the company's own statements; no outside confirmation was found or searched."
+   ],
+   "footer": "Summary by aipolicy. The original text is the authority.",
+   "bills": []
+  }
+ ],
+ "debates": [],
+ "debatesStatus": {
+  "total": 6,
+  "published": 6,
+  "complete": 0,
+  "balanceChecked": 0,
+  "needed": 4,
+  "shown": 0
+ }
+}

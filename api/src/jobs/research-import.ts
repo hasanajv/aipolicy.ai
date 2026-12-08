@@ -305,6 +305,7 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
     for (const r of rows) {
       const rk = refKey(r.ref); if (rk) idx.refs!.set(r.id, rk);
       const u = urlKey(r.url); if (u && !idx.urls.has(u)) idx.urls.set(u, r.id);
+      if (u && rk && !idx.urls.has(`${u}#${rk}`)) idx.urls.set(`${u}#${rk}`, r.id);
       const k = dupKey(r.title, r.d, r.j); if (k && !idx.keys.has(k)) idx.keys.set(k, r.id);
     }
   };
@@ -333,18 +334,21 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
 /** The record a line repeats, or null. Same source address, or the same title + date + jurisdiction. */
 export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string | null {
   const u = urlKey(primaryUrl(x));
+  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
+  if (u && xr && idx.urls.has(`${u}#${xr}`)) return idx.urls.get(`${u}#${xr}`)!;
   if (u && idx.urls.has(u)) {
     // Law & Standards: one official page (a Governor's release, a package of bills) can announce several laws; the same
     // page with a different bill or act number is a different record (Phase 3, dataset 5)
     const id = idx.urls.get(u)!;
-    if (!(t.kind === 'law' && refsDiffer(refKey(x.gazette_ref ?? x.reference_number), idx.refs?.get(id)))) return id;
+    if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
   }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x));
   return k ? idx.keys.get(k) ?? null : null;
 }
 const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
   const u = urlKey(primaryUrl(x)); if (u && !idx.urls.has(u)) idx.urls.set(u, id);
-  const rk = refKey(x.gazette_ref ?? x.reference_number); if (rk) (idx.refs ??= new Map()).set(id, rk);
+  const rk = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
+  if (rk) { (idx.refs ??= new Map()).set(id, rk); if (u) idx.urls.set(`${u}#${rk}`, id); }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x)); if (k) idx.keys.set(k, id);
 };
 

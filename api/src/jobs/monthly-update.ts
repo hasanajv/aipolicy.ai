@@ -75,6 +75,7 @@ import { registerPhase2Sources, PHASE2_DATASETS } from '../modules/sources/phase
 import { countSeries } from '../modules/series/index.js';
 import { monthlyIndex } from '../modules/accountability-index/edition.js';
 import { monthlyOfficeLookup } from '../modules/office-lookup/monthly.js';
+import { recheckBills } from '../modules/debates/index.js';
 import { RUN_TARGET_IDS, OBSERVATORY_COLLECT_STEP, jobTypesOfStep, targetsOfStep, targetById } from '../modules/targets/registry.js';
 
 export const MU_JOB = 'monthly-update';
@@ -576,6 +577,18 @@ export const STEPS: StepDef[] = [
       const fetcher = async (u: string) => { const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(20_000), headers: { 'User-Agent': 'aipolicy link check' } }); return { ok: r.ok, status: r.status, text: () => r.text() }; };
       const r = await monthlyOfficeLookup(c.db, { runId: c.runId, fetcher });
       return done({ summary: r.summary, counts: r.counts, raw: r.raw });
+    } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
+  } },
+  // Phase 10 B (Monday prompt, 7 Dec 2026): re-check the stage of every bill not yet finished from its official status file;
+  // each stage change is a new version with a dated status-history entry (docs/DEBATES.md §5); then "bills by stage" (b)
+  // and "stage dates" (a) are counted. The research run adds new bills, positions and events (docs/prompts/MONTHLY-RESEARCH.md).
+  { key: 'bill-stages', phase: 11, dataset: 'law-and-standards', label: 'Bills step by step: re-check the stage of every unfinished bill from its official status file, record stage changes, count bills by stage', kind: 'snapshot', run: async (c) => {
+    try {
+      const fetcher = async (u: string) => { const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(20_000), headers: { 'User-Agent': 'aipolicy bill status check' } }); return { ok: r.ok, status: r.status, text: () => r.text() }; };
+      const r = await recheckBills(c.db, fetcher, { runId: c.runId });
+      const pts = await countSeries(c.db, { runId: c.runId, keys: ['law-and-standards'] });
+      const summary = `Bills: ${r.checked} re-checked, ${r.moved.length} moved on (${r.moved.map((m) => `${m.key}: ${m.from} → ${m.to}, ${m.date}`).join('; ') || 'none'}), ${r.finished} finished, ${r.manual.length} without a machine-readable status file (checked by the research run), ${r.failed.length} could not be read.`;
+      return done({ summary, counts: { checked: r.checked, moved: r.moved.length, failed: r.failed.length, points: pts.reduce((n, x) => n + x.a + x.b, 0) }, raw: r });
     } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
   } },
   { key: 'report', phase: 12, dataset: null, label: 'Run report: per dataset, what was read, what is new and what waits for review; e-mail notice', kind: 'report', run: async (c) => {

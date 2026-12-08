@@ -1,5 +1,8 @@
 // Public: the dated status history of one promise of the Commitments Tracker (docs/COMMITMENTS-TRACKER.md §4; migration 378).
 //   GET /v1/commitments-tracker/records/:id/status-history
+//   GET /v1/commitments-tracker/due-soon   (Phase 10 A) "Due soon": published promises whose check-by date falls in the next 60
+//       days, plus those past it and not yet assessed; "Recently checked": published promises assessed in the last 90 days.
+//       From records only; the PUBLIC status (a "not kept" not yet accepted shows as "not yet assessed").
 // Published promises only; 404 while the dataset is not in development (the scaffold's rollback switch). Each entry is the
 // status AS IT WAS SHOWN at that moment: an entry whose assessed status was a "not kept" not yet accepted by the owner shows
 // "not yet assessed", without evidence or date (rule 6). The rest of the record's API is the scaffold's (routes/observatory.ts).
@@ -7,9 +10,30 @@ import { Hono } from 'hono';
 import type { Deps, Env } from '../app.js';
 import { STATUS } from '../modules/datasets/commitments-tracker/definition.js';
 
+const COLS = `o.id, x.organisation_name, x.instrument_name, x.promise_summary, x.status, x.check_by_date, x.date_assessed, x.extended_to`;
+const item = (r: any, today: string) => ({ id: r.id, organisation_name: r.organisation_name, instrument_name: r.instrument_name, promise_summary: r.promise_summary,
+  status: r.status, status_label: STATUS[r.status]?.label ?? r.status, check_by_date: r.check_by_date, date_assessed: r.date_assessed, extended_to: r.status === 'extended' ? r.extended_to : null,
+  overdue: !!r.check_by_date && String(r.check_by_date) < today });
+/** Phase 10 A, public: "Due soon" and "Recently checked", published promises only, public status only. */
+export async function publicDueSoon(db: Deps['db'], today = new Date().toISOString().slice(0, 10), days = 60, recentDays = 90) {
+  const until = new Date(Date.parse(`${today}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
+  const since = new Date(Date.parse(`${today}T00:00:00Z`) - recentDays * 86400000).toISOString().slice(0, 10);
+  const base = `FROM obs_records o JOIN ctr_promises x ON x.id = o.id WHERE o.dataset = 'commitments-tracker' AND o.state = 'published'`;
+  const due = (await db.query<any>(`SELECT ${COLS} ${base} AND x.check_by_date IS NOT NULL AND ((x.check_by_date >= $1 AND x.check_by_date <= $2)
+      OR (x.check_by_date < $1 AND x.status IN ('not_yet_assessed','not_yet_due'))) ORDER BY x.check_by_date, o.id LIMIT 50`, [today, until])).rows;
+  const recent = (await db.query<any>(`SELECT ${COLS} ${base} AND x.date_assessed IS NOT NULL AND x.date_assessed >= $1 AND x.date_assessed <= $2 AND x.status <> 'not_yet_assessed'
+      ORDER BY x.date_assessed DESC, o.id LIMIT 20`, [since, today])).rows;
+  return { today, days, recent_days: recentDays, due: due.map((r) => item(r, today)), recent: recent.map((r) => item(r, today)) };
+}
+
 export function commitmentsTrackerRoutes(deps: Deps) {
   const { db } = deps;
   const app = new Hono<Env>();
+  app.get('/due-soon', async (c) => {
+    const ds = (await db.query<{ status: string }>(`SELECT status FROM ds_datasets WHERE id = 'commitments-tracker'`)).rows[0];
+    if (!ds || ds.status !== 'in_development') return c.json({ error: 'not_found' }, 404);
+    return c.json(await publicDueSoon(db));
+  });
   app.get('/records/:id/status-history', async (c) => {
     const ds = (await db.query<{ status: string }>(`SELECT status FROM ds_datasets WHERE id = 'commitments-tracker'`)).rows[0];
     if (!ds || ds.status !== 'in_development') return c.json({ error: 'not_found' }, 404);

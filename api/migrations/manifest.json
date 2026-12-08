@@ -860,6 +860,10 @@
   {
    "file": "382_office_lookup_and_embeds.sql",
    "sha256": "f48b40d3514bdc45e66dd4ce5acf1fa4efbd422b98507b871c45f8541fd44395"
+  },
+  {
+   "file": "383_debates_bills_compare.sql",
+   "sha256": "d1d0aeff4f93423c5ffdd9ee9c661cbd12453bf299efc1bbeb4834db241706ab"
   }
  ]
 }

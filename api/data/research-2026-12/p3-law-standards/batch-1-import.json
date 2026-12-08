@@ -1,0 +1,319 @@
+{
+ "dataset": "law-standards",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 33,
+ "counts": {
+  "published": 23,
+  "held": 10,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "published": 23,
+   "held": 10
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "c7160cfd-ae2a-476e-9ec3-a32f4321c9b9",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "b6f1017a-a4b7-455a-8794-a05573325acd",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "proposal:5b580c70-06fb-42c7-9806-2150139ae01d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "names a private individual: the title and the supporting quote name the person after whom the law is called (a child who died), who has no public role; held for the owner under decision P (added by the independent check)"
+  },
+  {
+   "line": 4,
+   "id": "2bb8a032-5a0e-4d4e-9ce0-b5f230bc6260",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "proposal:fb09ed82-f6db-489f-b5d5-711046fb53b7",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: the release does not say in so many words which bill carries the pupil-data-in-AI measure; bill text not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 10 Sep 2026 and the bill's title are confirmed. Not confirmed: that AB 1159 is the bill that 'regulates the use of K-12 pupil data in AI )"
+  },
+  {
+   "line": 6,
+   "id": "proposal:948708da-e1a6-4f1f-a639-ab51eec6d583",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: the release does not print the bill number next to the AI-generated-material measure; bill text not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 10 Sep 2026 and the bill's title are confirmed. Not confirmed: that SB 1276 carries the AI-generated-material measure (package-level sent)"
+  },
+  {
+   "line": 7,
+   "id": "1d68bf0d-3a4d-4dcf-9055-b4957bb8a4b0",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "3ed3d7c3-a562-4ef0-a454-d9a2d073a6f0",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "00b36141-7468-4118-bc38-f7fce7de23ca",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "daaed115-7cd5-4503-8d4a-0f039bfe3d2d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "73795c42-8a56-4fcb-a016-0f0018e68c76",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "2c5ad224-f0c3-463d-ac17-b53ac523f54c",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "01a2726a-48fe-4c5c-b97e-1293160ce39f",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "cc52c1bd-f189-41c7-95ff-2bb55e348061",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "d2aea175-e947-436c-b6e2-87b574dea21a",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "proposal:41411661-e699-42e1-8eef-b81b63ed95df",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: the link between this bill and the AI layoff-notice measure rests on the title only; bill text not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 30 Sep 2026 and title confirmed. The release's labour quote names SB 951 among four bills on 'AI at work', which supports AI relevance, b)"
+  },
+  {
+   "line": 17,
+   "id": "proposal:a758bb43-ccd2-49ea-8cce-815707499167",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: AI relevance is stated only at package level; the signing message is a scanned PDF without readable text and the bill text was not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 30 Sep 2026 and title confirmed. AI relevance rests on package-level wording and a labour leader's quote; signing message is a scanned PD)"
+  },
+  {
+   "line": 18,
+   "id": "proposal:33addcfd-0e77-435d-9d60-f44dc1693d99",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: AI relevance is stated only at package level; the signing message is a scanned PDF without readable text and the bill text was not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 30 Sep 2026 and title confirmed. The only measure that matches (ban on surveillance tools in workplace bathrooms) does not mention AI; AI)"
+  },
+  {
+   "line": 19,
+   "id": "proposal:210727c6-1da1-4251-b3da-ed376f4c41c6",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: the release does not print the bill number next to the AI measure for lawyers; bill text not opened (host blocked); the independent check: uncertain (Re-opened the Governor of California's release (official, primary for the signing; the bill text on leginfo.legislature.ca.gov still returns HTTP 403). Signing on 30 Sep 2026 and title confirmed. The AI measure for lawyers is not tied to SB 574 by number and the bill text could not be opened. Resear)"
+  },
+  {
+   "line": 20,
+   "id": "2079f6c6-6f6b-436f-a768-576477dcc1cf",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "559f9909-8b70-4e83-bc2b-bdd5e1ae9685",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "6a324649-f8eb-4a0d-8ac1-b68f26a052cb",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "0a0c9bc1-94eb-444d-b046-be01405843b4",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "77d152e9-f68e-4b3d-b2be-9ea2456b2603",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "ae37b065-b00a-4489-ae03-0afd1c0d83a7",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "proposal:1e375e23-e060-4564-960a-8d2e6de8c5b8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "probably an update of an existing record (the research notes say so): held so the owner decides whether it is merged there, not shown twice"
+  },
+  {
+   "line": 27,
+   "id": "5f88d4e7-3d6d-4c5f-b80e-5a4b6caadd1d",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "proposal:64e31c1f-c89d-4786-9463-c8e5f3981ccc",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "probably an update of an existing record (the research notes say so): held so the owner decides whether it is merged there, not shown twice"
+  },
+  {
+   "line": 29,
+   "id": "867c9037-5ebd-4c10-a365-3865c67a40bf",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "0ed5bfe7-f19e-4f96-bedf-99a30e5c83a2",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "c422f41e-6662-4ac1-a981-41c617739e33",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": "24abfc73-ba8f-461a-b3e9-a3227d45349c",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": "proposal:9fb2ae85-3043-4335-98f4-8821b619ceff",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: the framework document itself and its issuing body's own notice were not opened; the only official page read is a television news item (dated 17 September 2026, credited to CCTV News) republished on cac.gov.cn; the independent check: uncertain (Re-opened the item on cac.gov.cn: it is a republished television news piece (source line: CCTV News client, 17 Sep 2026), not the issuing body's notice. The two quoted sentences are there. The framework text and the issuer's own notice were not found (tc260.org.cn opened, no notice located), so issu)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "law-and-standards",
+    "proposed": 1,
+    "open": 1
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "law-and-standards",
+    "version": "2026-12-08",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T00:34:21.785Z",
+ "dropped_or_not_imported": []
+}

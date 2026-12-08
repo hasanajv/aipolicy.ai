@@ -288,6 +288,35 @@ CODE_SOURCES.push(
     terms_note: 'US government works are in the public domain (17 U.S.C. § 105); the API is free with a key.', enabled: false, ref: 'jobs/change-detect.ts (law_listing)', country: 'US', languages: ['en'] },
 );
 
+// Phase 3 research, AI Law & Standards Database batch 1 (7 Dec 2026): official sources the research read that were not yet
+// registered. Read by a person in the monthly research run (api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md,
+// LAW-1..LAW-7); switched off for automatic collection until a person has tested each address in the registry.
+CODE_SOURCES.push(
+  { ...LAW, id: 'us-ca-governor-news', name: 'Governor of California: news releases (bill signings, executive orders)', category: 'government', basis: 'code:government',
+    website: 'https://www.gov.ca.gov/newsroom/', api_url: 'https://www.gov.ca.gov/wp-json/wp/v2/posts?search=artificial+intelligence', connector: 'api_json', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule LAW-2): the site\'s public posts endpoint answered on 7 Dec 2026. A release supports signing dates and subjects; the bill text is the source for duties and dates.', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'US', languages: ['en'] },
+  { ...LAW, id: 'us-ca-leginfo', name: 'California Legislative Information (leginfo): bill texts and status', category: 'parliament', basis: 'code:parliament',
+    website: 'https://leginfo.legislature.ca.gov/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Refused automated requests on 7 Dec 2026 (HTTP 403; research-2026-12/BLOCKED.md); not worked around. A person reads the chaptered texts (search rule LAW-2).', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'US', languages: ['en'] },
+  { ...LAW, id: 'us-ny-governor-news', name: 'Governor of New York: news', category: 'government', basis: 'code:government',
+    website: 'https://www.governor.ny.gov/news', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule LAW-3); the release of 28 Oct 2026 answered on 7 Dec 2026.', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'US', languages: ['en'] },
+  { ...LAW, id: 'us-ny-senate-legislation', name: 'New York State Senate: legislation (bill texts and status)', category: 'parliament', basis: 'code:parliament',
+    website: 'https://www.nysenate.gov/legislation', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Refused automated requests on 7 Dec 2026 (HTTP 403; research-2026-12/BLOCKED.md); not worked around. A person reads the bill pages (search rule LAW-3).', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'US', languages: ['en'] },
+  { ...LAW, id: 'us-govinfo-federal-register', name: 'govinfo (US GPO): Federal Register texts (HTML) of presidential documents and rules', category: 'gazette', basis: 'code:gazette',
+    website: 'https://www.govinfo.gov/app/collection/fr', connector: 'html_page', collection: 'manual', access: 'public', licence: 'US government work, public domain (17 U.S.C. 105)',
+    terms_note: 'US government works are in the public domain (17 U.S.C. § 105).',
+    access_note: 'Read by a person (search rule LAW-1): the texts of documents found through the Federal Register API (us-federal-register); www.federalregister.gov full-text pages showed a challenge page on 7 Dec 2026.', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'US', languages: ['en'] },
+  { ...LAW, id: 'gb-parliament-bills-api', name: 'UK Parliament Bills API (bills, stages, sittings)', category: 'parliament', basis: 'code:parliament',
+    website: 'https://bills.parliament.uk/', api_url: 'https://bills-api.parliament.uk/api/v1/Bills?SearchTerm=artificial%20intelligence', connector: 'api_json', collection: 'manual', access: 'public', licence: 'Open Parliament Licence v3.0',
+    terms_note: 'UK Parliament data is published under the Open Parliament Licence v3.0.',
+    access_note: 'Read by a person (search rule LAW-4); the API answered on 7 Dec 2026, while the public bill pages refused scripts (HTTP 403).', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'GB', languages: ['en'] },
+  { ...LAW, id: 'ch-kmu-admin-news', name: 'Swiss federal SME portal (KMU portal): notices on AI regulation', category: 'government', basis: 'code:government',
+    website: 'https://www.kmu.admin.ch/en', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule LAW-6): the notice of 23 Sep 2026 was read on screen; www.admin.ch refused automated requests (HTTP 403) on 7 Dec 2026.', enabled: false, ref: 'api/data/research-2026-12/p3-law-standards/SEARCH-RULES.md', country: 'CH', languages: ['en', 'de', 'fr', 'it'] },
+);
+
 // ------------------------------------------------------------------ AI Accountability & Remedy Observatory (M3.22)
 // Free public sources only (owner's rule, 18 Nov 2026): official legal texts and the official complaint and help pages of
 // institutions. The data protection authorities already registered (uk-ico, fr-cnil, it-garante, de-bfdi, ke-odpc, ca-opc,
