@@ -1,0 +1,316 @@
+{
+ "dataset": "remedy",
+ "file": "deep-thin-remedy-europe.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 30,
+ "counts": {
+  "published": 26,
+  "held": 1,
+  "dropped": 1,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 2,
+  "unsupported": 0
+ },
+ "per_target": {
+  "accountability": {
+   "invalid": 2,
+   "published": 26,
+   "dropped": 1,
+   "held": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "rem-2026-12-b3-te-001",
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "rem-2026-12-b3-te-002",
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 3,
+   "id": "AM-768FE39B",
+   "research_id": "rem-2026-12-b3-te-003",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "AM-CB5611B3",
+   "research_id": "rem-2026-12-b3-te-004",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "rem-2026-12-b3-te-005",
+   "target": "accountability",
+   "outcome": "dropped",
+   "reason": "the independent check failed it: Source(s) re-opened on 8 Dec 2026 by the checker's own fetch; every quote found word for word (793 passages in the batch, 0 missing) and read in context under the provision or passage named. In scope (a route to an explanation, review, challenge, complaint or compensation, or a documented outcome of"
+  },
+  {
+   "line": 6,
+   "id": "AM-F82FFE6B",
+   "research_id": "rem-2026-12-b3-te-006",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "AM-FBA3478B",
+   "research_id": "rem-2026-12-b3-te-007",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "AM-8C76EC5D",
+   "research_id": "rem-2026-12-b3-te-008",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "AM-871BA3E1",
+   "research_id": "rem-2026-12-b3-te-009",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "AM-D5306812",
+   "research_id": "rem-2026-12-b3-te-010",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "AM-5CC8FE45",
+   "research_id": "rem-2026-12-b3-te-011",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "AM-F0A9D65F",
+   "research_id": "rem-2026-12-b3-te-012",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "AM-0051E1A8",
+   "research_id": "rem-2026-12-b3-te-013",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "AM-E901B2CB",
+   "research_id": "rem-2026-12-b3-te-014",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "AM-CDA296BD",
+   "research_id": "rem-2026-12-b3-te-015",
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "remedy outcome left out of publication: the outcome's only source (gov.uk statement of the Chair of Ofqual, 17 August 2020) is typed 'press' in the research line, and an outcome is published only from a source typed as official (decision, institution page, official text); whether the regulator's own statement counts as its official source is a person's call (not re-typed by the importer step)"
+  },
+  {
+   "line": 16,
+   "id": "AM-0B3D3CFC",
+   "research_id": "rem-2026-12-b3-te-016",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "AM-79FDEE31",
+   "research_id": "rem-2026-12-b3-te-017",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "AM-374CD5D2",
+   "research_id": "rem-2026-12-b3-te-018",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "AM-6380A7FF",
+   "research_id": "rem-2026-12-b3-te-019",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "AM-775AB35A",
+   "research_id": "rem-2026-12-b3-te-020",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "AM-E477C461",
+   "research_id": "rem-2026-12-b3-te-021",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "AM-A358DD7F",
+   "research_id": "rem-2026-12-b3-te-022",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "AM-2AA05B53",
+   "research_id": "rem-2026-12-b3-te-023",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "AM-D9499253",
+   "research_id": "rem-2026-12-b3-te-024",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "AM-4A9FE980",
+   "research_id": "rem-2026-12-b3-te-025",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "AM-6BEED482",
+   "research_id": "rem-2026-12-b3-te-026",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "AM-08D4523B",
+   "research_id": "rem-2026-12-b3-te-027",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "AM-40B013AF",
+   "research_id": "rem-2026-12-b3-te-028",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "AM-14677A86",
+   "research_id": "rem-2026-12-b3-te-029",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "AM-8FC69DC9",
+   "research_id": "rem-2026-12-b3-te-030",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-remedy-europe-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "accountability",
+    "proposed": 9,
+    "open": 7
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "accountability",
+    "version": "2026-12-08.5",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T16:08:29.592Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 1,
+   "research_id": "rem-2026-12-b3-te-001",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 2,
+   "research_id": "rem-2026-12-b3-te-002",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 5,
+   "research_id": "rem-2026-12-b3-te-005",
+   "outcome": "dropped",
+   "reason": "the independent check failed it: Source(s) re-opened on 8 Dec 2026 by the checker's own fetch; every quote found word for word (793 passages in the batch, 0 missing) and read in context under the provision or passage named. In scope (a route to an explanation, review, challenge, complaint or compensation, or a documented outcome of"
+  }
+ ]
+}
