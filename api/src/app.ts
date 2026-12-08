@@ -231,7 +231,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/coverage', coverageRoutes(deps));     // public coverage view: published counts and primary-source coverage only
   // Observatories on the shared scaffold (M3.0): published records only; 404 while a dataset is planned.
   app.route('/v1/commitments-tracker', commitmentsTrackerRoutes(deps));   // the dated public status history of a promise (before the scaffold's routes; docs/COMMITMENTS-TRACKER.md)
-  for (const d of OBSERVATORY_DEFS) app.route(d.apiPath, observatoryRoutes(deps, d));
+  for (const d of OBSERVATORY_DEFS) if (d.dataset !== 'public-procurement') app.route(d.apiPath, observatoryRoutes(deps, d));   // procurement: 410 above (owner decision 15)
   // M3.25–M3.27 AI Governance Implementation Observatory: an indicator framework (not on the record scaffold); 404 unless in development.
   app.route('/v1/governance-implementation', governanceRoutes(deps));
   app.route('/v1/intelligence', intelligenceRoutes(deps));   // Phase 5 intelligence layer: profiles, comparisons, time series, confirmed links (draft wording)

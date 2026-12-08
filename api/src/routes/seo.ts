@@ -55,7 +55,7 @@ export function seoRoutes(deps: Deps) {
   pub.route('/v1/intel', intelRoutes(deps));
   pub.route('/v1/algorithms', algorithmRoutes(deps));
   pub.route('/v1/incidents', incidentRoutes(deps));
-  for (const d of OBSERVATORY_DEFS) pub.route(d.apiPath, observatoryRoutes(deps, d));
+  for (const d of OBSERVATORY_DEFS) if (d.dataset !== 'public-procurement') pub.route(d.apiPath, observatoryRoutes(deps, d));   // removed 8 Dec 2026 (owner decision 15)
   pub.route('/v1/governance-implementation', governanceRoutes(deps));
 
   const limited = async (c: any) => !(await hit(db, deps.cfg.hashSecret, 'seo-feed', c.get('clientKey'), 600, 10));

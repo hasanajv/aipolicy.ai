@@ -63,7 +63,8 @@ export const DOWNLOADS: Record<string, Download> = {
   '/v1/incidents/export.r.zip': { database: 'incidents', format: 'r' },
   '/v1/incidents/dataset': { database: 'incidents', format: 'xlsx' },
   // Observatories on the shared scaffold (M3.0): reader_downloads.database is the dataset id (migration 066).
-  ...Object.fromEntries(OBSERVATORY_DEFS.flatMap((d) => (['csv', 'xlsx', 'json', 'r.zip'] as const).map((f) =>
+  // (Public AI Procurement is left out: removed on 8 Dec 2026, owner decision 15; its /v1 addresses answer 410 Gone.)
+  ...Object.fromEntries(OBSERVATORY_DEFS.filter((d) => d.dataset !== 'public-procurement').flatMap((d) => (['csv', 'xlsx', 'json', 'r.zip'] as const).map((f) =>
     [`${d.apiPath}/export.${f}`, { database: d.dataset as 'enforcement', format: f === 'r.zip' ? 'r' as const : f }]))),
   // The AI Governance Implementation Observatory (not on the scaffold; migration 146): its codebook and its confirmed
   // observations, each as CSV, Excel, JSON and R.

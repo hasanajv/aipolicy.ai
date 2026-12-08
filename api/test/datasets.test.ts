@@ -98,6 +98,13 @@ describe('GET /v1/datasets', () => {
     expect(d.limitations[0]).toContain('fewer than 1 people');
   });
 
+  // A dataset that is a part of one of the eight databases is named on its page by the database ("Global Algorithm
+  // Register: Impact assessments", "Rules in Practice Tracker"; final review of 8 Dec 2026); /v1/datasets keeps the
+  // dataset's own name. Any other page name must still be the dataset's name verbatim.
+  const siteName = (id: string, shown: string) => {
+    const db = DATABASES.find((d) => d.members.some((m) => m.id === id));
+    return db && db.members.length > 1 && (shown === db.name || shown.startsWith(`${db.name}: `)) ? db.members.find((m) => m.id === id)!.label : shown;
+  };
   it('uses existing public wording verbatim (no new texts)', async () => {
     const ctx = await setup();
     const all = (await (await ctx.call('GET', '/v1/datasets')).json() as any).items as any[];
@@ -128,13 +135,13 @@ describe('GET /v1/datasets', () => {
     // migrations 110, 125, 130, 136 and 141 (renamed "… Database" by migration 293 where they were called "Observatory"): the five databases on the scaffold carry their approved page texts verbatim
     for (const id of ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability']) {
       const t = siteJson(`${id}.json`);
-      expect(by[id].name).toBe(t.common.name);
+      expect(siteName(id, t.common.name)).toBe(by[id].name);
       expect(by[id].description).toBe(t.explorer.description);
       expect(by[id].coverage).toBe(t.common.devNote);
     }
     // migration 146: the Governance Implementation Observatory (an indicator framework: its home page's description)
     const gov = siteJson('governance-implementation.json');
-    expect(by['governance-implementation'].name).toBe(gov.common.name);
+    expect(siteName('governance-implementation', gov.common.name)).toBe(by['governance-implementation'].name);
     expect(by['governance-implementation'].description).toBe(gov.home.description);
     expect(by['governance-implementation'].coverage).toBe(gov.common.devNote);
     expect(siteJson('registry-pulse.json').method).toBe('Counted only from people who agreed to an anonymised summary. Figures based on fewer than {k} people are never shown.');

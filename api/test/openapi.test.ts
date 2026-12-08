@@ -96,7 +96,7 @@ describe('OpenAPI description (M8.4)', () => {
     // /v1/ready (the operations engineer's readiness check) is described, not changed.
     expect(spec.paths['/v1/ready'].get).toBeTruthy();
     // Observatory filters come from the definitions: every enum filter field is a parameter of /records.
-    for (const d of OBSERVATORY_DEFS) {
+    for (const d of OBSERVATORY_DEFS.filter((x) => x.dataset !== 'public-procurement')) {   // procurement removed 8 Dec 2026 (owner decision 15)
       const params = spec.paths[`${d.apiPath}/records`].get.parameters.map((p: any) => p.name);
       for (const f of d.fields.filter((x) => x.filter && x.kind === 'enum' && x.public !== false)) expect(params, `${d.dataset} ${f.name}`).toContain(f.name);
     }

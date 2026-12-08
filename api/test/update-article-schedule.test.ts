@@ -27,13 +27,13 @@ describe('Phase 5: scheduled "aipolicy update" articles', () => {
     expect(new Date(s1.scheduled_for).toISOString()).toBe(at.toISOString());
     expect(JSON.stringify(await (await ctx.callAnon('GET', '/v1/news?category=aipolicy-update')).json())).not.toContain('Bills step by step');
     const l = await listUpdateArticles(db);
-    expect(l.items.find((x: any) => x.id === r.article.id)?.state).toBe('scheduled');
+    expect(l.items.find((x: any) => x.id === Number(r.article.id))?.state).toBe('scheduled');
     expect(l.counts.scheduled).toBe(1);
     // due: the publisher releases it
     await db.query(`UPDATE news_stories SET scheduled_for = now() - interval '1 minute' WHERE id = $1`, [r.article.story_id]);
     expect((await publishDue(db)).published).toBeGreaterThanOrEqual(1);
     expect((await db.query<any>(`SELECT status FROM news_stories WHERE id = $1`, [r.article.story_id])).rows[0].status).toBe('published');
-    expect((await listUpdateArticles(db)).items.find((x: any) => x.id === r.article.id)?.state).toBe('published');
+    expect((await listUpdateArticles(db)).items.find((x: any) => x.id === Number(r.article.id))?.state).toBe('published');
     // a date in the past publishes at once
     const p = await writeUpdateArticle(db, 'launch', 'launch:test-past', launch('Compare proposals'), { by: 'test', scheduledFor: new Date(Date.now() - DAY) });
     expect((await db.query<any>(`SELECT status FROM news_stories WHERE id = $1`, [p.article.story_id])).rows[0].status).toBe('published');

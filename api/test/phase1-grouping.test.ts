@@ -71,7 +71,8 @@ describe('Phase 1 grouping: 8 databases in 4 groups, 4 observatories', () => {
     // owner decision 7 Dec 2026: the international agreements are shown in the AI Policy Pipeline Observatory; no draw stays hidden
     expect(OBSERVATORIES.find((o) => o.key === 'policy-pipeline')!.parts.flatMap((p) => p.draws ?? [])).toContainEqual({ slug: 'ai-geopolitics', draw: 'agreements' });
     expect(HIDDEN_GEOPOLITICS_DRAWS).toEqual([]);
-    expect(OBSERVATORIES.find((o) => o.key === 'frontier-ai-commitments')!.parts.flatMap((p) => p.draws ?? [])).toContainEqual({ slug: 'ai-geopolitics', draw: 'instruments' });
+    // its export-control instruments (Chips and export controls) were removed on 8 Dec 2026: below the bar (owner decision 15)
+    expect(OBSERVATORIES.find((o) => o.key === 'frontier-ai-commitments')!.parts.flatMap((p) => p.draws ?? [])).not.toContainEqual({ slug: 'ai-geopolitics', draw: 'instruments' });
     // the renamed definitions carry the approved names
     expect(INTEL_OBSERVATORIES.find((o) => o.slug === 'frontier-ai')!.name).toBe('Frontier AI & Commitments Observatory');
     expect(INTEL_OBSERVATORIES.find((o) => o.slug === 'ai-socioeconomic')!.name).toBe('AI & Society Observatory');
