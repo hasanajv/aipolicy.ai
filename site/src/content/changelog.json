@@ -3,6 +3,18 @@
   "entries": [
     {
       "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
+      "version": "v1.22.8",
+      "date": "2026-12-08",
+      "tag": "data · corrections",
+      "title": "EU AI Act dates: sources shown; one more Justice Department wording fixed",
+      "desc": "An independent check of the corrections of v1.22.2 added the source for the new dates and fixed one sentence that had been missed.",
+      "bullets": [
+        "Article 50 guidelines and Digital Omnibus records: the dates corrected in v1.22.2 (2 December 2026 for the new prohibitions and for the Article 50(2) marking duty of systems already on the market, 2 August 2027 for national sandboxes, 2 December 2027 for Annex III and 2 August 2028 for Annex I high-risk duties) now show their supporting passage from the European Commission's AI Act Service Desk timeline, with the note: \"Official source could not be opened automatically; checked via the AI Act Service Desk timeline (European Commission). Readers can verify it at https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng.\"",
+        "United States country summary: \"DOJ joined xAI suit against Colorado\" now reads \"DOJ moved to intervene in xAI suit against Colorado\" (April 2026), as the Justice Department's own release says. Whether the court granted the motion is not confirmed."
+      ]
+    },
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md).",
       "version": "v1.22.7",
       "date": "2026-12-08",
       "tag": "data · debates · commitments",
