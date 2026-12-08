@@ -1,10 +1,19 @@
-# Backfill r1, observatories: progress
+# B1 observatories backfill — progress (2026-12-08)
 
-- 11:24 Started. No earlier output file existed; an earlier run had exported records and cached 238 sources in scratchpad/b1obs/cache (reused, plus 28 more fetched).
-- Fresh export of 931 published records: /dev/shm/b1obs2/export.jsonl (DB copy in /dev/shm/b1obs2/pg). Tools: /dev/shm/b1obs2/tools (emit.py verifies every quote against the cached source text and refuses already-filled fields).
+Status: run complete for this pass. Output 1137 lines, 836 records.
 
-## Done
-- ai-models: all 44 records (summary, capabilities, benchmarks or not-stated reason, some modalities/risks/compute). Flags: 4.
+Done: models, frameworks, commitments, incidents, assessments, register, developments (31 summaries + 4 countries), public opinion (75), indicators (106), commitments tracker (458 of 484).
 
-## Next
-safety-frameworks (25), safety-commitments (38), ai-security-incidents (12), ai-risk-assessments (9), ai-risk-register (34), observatory-developments (31 summaries + 4 countries), public-opinion-ai (75), socioeconomic-indicators (106), commitments-tracker (484).
+Summaries for public opinion, indicators and commitments tracker are templates from the record's own fields. The quote is checked word for word in the cached source. For indicators, the latest value is also checked in the Eurostat JSON.
+
+Left open:
+- 26 commitments-tracker summaries. In 20, the promise summary uses evaluation words ("major", "strong") that are not in the promise quote. In 6, the promise quote is not in the cached instrument text.
+- Commitment country.
+- Frameworks: risk_domains and thresholds.
+- Assessments: date_basis and risks_defined.
+- Models: disclosure, evals and framework.
+- Jurisdiction everywhere.
+
+Blocked: github.com through the proxy; the x.ai pages redirect to spacexsi.com; one Amazon PDF is blocked by robots.txt.
+
+Disk: / has about 0.6 GB free. One line was truncated when the disk filled at about 11:42. It was dropped and written again.

@@ -172,7 +172,7 @@ export default class ArmPage extends Component {
   <div style="font-size:0.8125rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#B23B2E; margin-bottom:14px;">Capabilities</div>{" "}
   <h2 style="font-family:'Sora', sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(20px,2.4vw,25px); line-height:1.15; margin:0 0 10px;">What{" "}<span style="color:#B23B2E;">ai</span>policy{v.armNameRest}{" "}delivers.</h2>{" "}
   <p style="font-size:0.96875rem; color:#4A4F5C; margin:0 0 32px;">A focused portfolio, defensible to regulators, courts and peer review.</p>{" "}
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap:16px;">{" "}
+  <div class="bal-grid" style="gap:16px;">{" "}
     {(v.capabilities ?? []).map((cap, $index) => (<Fragment key={$index}>{" "}
       <button type="button" onClick={cap?.openDetail} style={`display:block; text-align:left; background:#EFEAE0; border:1px solid #DCD6C8; border-top:3px solid ${v.accentColor ?? ""}; padding:26px 24px 22px; cursor:pointer; font-family:'Sora'; position:relative; overflow:hidden; transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;`} class="hv-armpag-1">{" "}
         <span aria-hidden="true" class="hv-wm" data-n={cap?.n}></span>{" "}

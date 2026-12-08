@@ -57,7 +57,8 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
         </div>
         <figcaption class="hf__chin">
           <span class="hf__led" aria-hidden="true"></span>
-          <span class="hf__meta ds-mono">{F.meta}</span>
+          {/* owner, 8 Dec 2026: the number of jurisdictions covered, read live (no figure typed in) */}
+          <span class="hf__meta ds-mono" data-hf-cov={F.coverage} hidden></span>
           {short && (
             <span class="hf__cuts hm-filmd__cuts" role="group" aria-label={F.title}>
               <button class="hf__cut" type="button" data-hf-cut="full" aria-pressed="true">{F.full}</button>
@@ -109,6 +110,21 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
 )}
 
 <script>
+  import { API_BASE, apiEnabled } from '../../lib/api.js';
+  // jurisdictions covered = jurisdictions in scope with at least one published record in any dataset (/v1/coverage)
+  const cov = document.querySelector('[data-hf-cov]') as HTMLElement | null;
+  if (cov && apiEnabled) {
+    fetch(`${API_BASE}/v1/coverage`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const rows = Array.isArray(d?.rows) ? d.rows : [];
+        const n = rows.filter((r: any) => Object.values(r?.cells || {}).some((c: any) => (c?.published ?? 0) > 0)).length;
+        if (!n) return;
+        cov.textContent = (cov.dataset.hfCov || '').replace('{n}', n.toLocaleString('en-GB'));
+        cov.hidden = false;
+      })
+      .catch(() => {});
+  }
   const v = document.querySelector('video[data-hf-video]') as HTMLVideoElement | null;
   const btn = document.querySelector('[data-hf-play]') as HTMLButtonElement | null;
   if (v && btn) {

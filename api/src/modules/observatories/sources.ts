@@ -53,6 +53,13 @@ export const OBSERVATORY_SOURCES: Record<ObservatoryKey, LensSource[]> = {
     S('us-federal-register-bis', 'official', 'not collected: robots.txt refused'), S('us-bis', 'official', 'export controls (read by a person)'), S('eu-chips-act', 'official', 'EU semiconductor policy (read by a person)'),
     S('eu-ai-office', 'official', 'European AI Office'), S('un-ai-governance', 'secondary', 'not collected: refused automated access'), S('cset', 'secondary', 'research institute feed (security and emerging technology)'),
     S('int-openalex-api', 'discovery', 'Research Publications collector (monthly)'),
+    // deep research round 2, AI Policy Pipeline (8 Dec 2026): parliaments, governments and international bodies read by a person (OBS-15..OBS-17)
+    ...['gb-parliament-bills-api', 'ie-oireachtas', 'ca-parliament', 'br-camara-proposicoes', 'lu-chd-dossiers', 'no-stortinget-open-data']
+      .map((id) => S(id, 'official', 'parliament\'s own bill records: stages and scheduled dates of AI bills (search rule OBS-15, read by a person)')),
+    ...['ca-ised', 'ca-consulting-with-canadians', 'au-ag-consultations', 'ke-mict', 'ch-federal-council', 'jp-cao-ai', 'vn-most-english', 'eg-mcit']
+      .map((id) => S(id, 'official', 'government\'s own consultations, strategies and agreements on AI (search rule OBS-16, read by a person)')),
+    ...['int-un-global-dialogue-ai', 'int-itu-media-centre', 'int-apec-ministerial-statements', 'int-g20-presidency-site']
+      .map((id) => S(id, 'official', 'international body\'s own meeting, consultation and statement pages (search rule OBS-17, read by a person)')),
   ],
   'ai-socioeconomic': [
     S('int-pew-ai-topic', 'secondary', 'Pew Research Center surveys on AI (OBS-7, read by a person)'), S('gb-ons-bics-ai', 'official', 'ONS: AI use by UK businesses (OBS-7)'),

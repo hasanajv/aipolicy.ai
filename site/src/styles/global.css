@@ -279,3 +279,23 @@ main:has(> .hb) { padding-bottom: 64px; min-height: 50vh; }
   .im-year__short, .arch-st { font-size: 0.6875rem; }
   main small { font-size: max(0.75rem, 1em); }
 }
+
+/* ---------- Balanced card grids (owner, 8 Dec 2026: "I hate when you leave blank space like this … organize them better") ----------
+   A card grid never ends with a half-empty row: the number of columns is chosen from the number of cards, so 4 cards sit
+   4 across (2 + 2 on tablets), 6 cards 3 + 3, 8 cards 4 + 4, 9 cards 3 + 3 + 3. Applies to .arm-cards and .bal-grid. */
+:is(.arm-cards, .bal-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+@media (min-width: 560px) {
+  :is(.arm-cards, .bal-grid):has(> :nth-child(2):last-child),
+  :is(.arm-cards, .bal-grid):has(> :nth-child(4):last-child),
+  :is(.arm-cards, .bal-grid):has(> :nth-child(6):last-child),
+  :is(.arm-cards, .bal-grid):has(> :nth-child(8):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  :is(.arm-cards, .bal-grid):has(> :nth-child(3):last-child),
+  :is(.arm-cards, .bal-grid):has(> :nth-child(6):last-child),
+  :is(.arm-cards, .bal-grid):has(> :nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  :is(.arm-cards, .bal-grid):has(> :nth-child(4):last-child),
+  :is(.arm-cards, .bal-grid):has(> :nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
