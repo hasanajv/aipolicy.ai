@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "system: private-names correction 2026-12-08 (owner rule: private individuals are never named)",
+ "reason": "private individual's name removed, owner rule",
+ "results": [
+  {
+   "id": "AR-21C8BF4F55",
+   "field": "description_original",
+   "done": true,
+   "note": "masked: Over the course of 2020, the UK witnessed the first high profile application of the Law Enforcement Directive 15 concerning the use of face recognition technologies in public spaces by the police. See"
+  }
+ ],
+ "search": {
+  "ok": true
+ }
+}
