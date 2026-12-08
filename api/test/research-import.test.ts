@@ -195,6 +195,15 @@ describe('research importer: import under decision P', () => {
     expect((await importResearchFile(db, 'algorithm-register', batch([register('r1')], 'passed'))).counts.duplicate).toBe(1);
   });
 
+  it('algorithm register: "not stated" stays empty in free-text and date fields, and an aipolicy translation is kept out of name_en', async () => {
+    const { db } = await setup();
+    await importResearchFile(db, 'algorithm-register', batch([register('t1', { start_date: 'not stated', subnational_unit: 'not stated', developer_type: 'not stated', name_en: 'Reminder letters',
+      translation: { marked: 'translation: aipolicy', from: 'nl', name_en: 'Reminder letters', description_en: 'Sends reminder letters (sample).' } })], 'passed'));
+    const row = (await db.query<any>(`SELECT start_date, subnational_unit, developer_type, name_en, notes FROM algo_systems WHERE notes LIKE '%Phase 3 research%'`)).rows[0];
+    expect(row).toMatchObject({ start_date: null, subnational_unit: null, developer_type: 'not_stated', name_en: null });
+    expect(row.notes).toMatch(/English name \(translation: aipolicy\): Reminder letters/);
+  });
+
   it('law & standards: a proposal applied by the bulk publication actor, or left pending with its review reasons', async () => {
     const { db } = await setup();
     const r = await importResearchFile(db, 'law-standards', batch([law('l1'), law('l2', { check: { status: 'uncertain' } }), law('l3', { subtype: 'novel' })], 'passed'));

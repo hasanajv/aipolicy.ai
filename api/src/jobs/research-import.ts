@@ -482,6 +482,14 @@ async function writeIncident(c: Ctx, x: ResearchLine, d: Decision, extraIssues: 
   });
 }
 
+/** One register field: "not stated" / "not recorded" is the code not_stated in a coded field and empty (null) in a free-text or
+ *  date field, as in the register's own entries (a literal "not stated" would break date filters and charts). */
+export function mapRegisterField(f: string, v: unknown, NS: Set<string>, NC: Set<string>): unknown {
+  const missing = v == null || (typeof v === 'string' && (!v.trim() || NOT_STATED.includes(v.trim().toLowerCase()) || v.trim().toLowerCase() === 'not_stated'));
+  if (missing) return NS.has(f) ? 'not_stated' : NC.has(f) ? 'not_coded' : null;
+  return v;
+}
+
 async function writeRegister(c: Ctx, x: ResearchLine, d: Decision, extraIssues: string[]) {
   const { stableId, norm } = await import('../algorithms/merge.js');
   const { SPEC_FIELDS, kindOf } = await import('../algorithms/constants.js');
@@ -507,10 +515,18 @@ async function writeRegister(c: Ctx, x: ResearchLine, d: Decision, extraIssues: 
   const NS = new Set(['status', 'developer_type', 'impact_assessment', 'personal_data', 'technology', 'automation_level']);
   const NC = new Set(['policy_area', 'policy_area_basis', 'function', 'function_basis', 'technology_basis', 'automation_basis']);
   const row: Record<string, unknown> = { id, kind: kindOf(sourceId) };
-  for (const f of SPEC_FIELDS) row[f] = x[f] ?? (NS.has(f) ? 'not_stated' : NC.has(f) ? 'not_coded' : null);
+  for (const f of SPEC_FIELDS) row[f] = mapRegisterField(f, x[f], NS, NC);
+  // An English name the source does not give is aipolicy's translation: never stored as the source's English name (name_en =
+  // "English name (if the source gives one)"); it goes to the notes, marked "translation: aipolicy" (Extra research rules).
+  const tr = (x.translation && typeof x.translation === 'object' ? x.translation : null) as Record<string, unknown> | null;
+  const trNote: string[] = [];
+  if (tr && /aipolicy/i.test(String(tr.marked ?? tr.note ?? ''))) {
+    if (str(tr.name_en) && (!str(x.name_en) || str(x.name_en) === str(tr.name_en))) { row.name_en = null; trNote.push(`English name (translation: aipolicy): ${str(tr.name_en)}`); }
+    if (str(tr.description_en)) trNote.push(`Description opening in English (translation: aipolicy): ${str(tr.description_en)}`);
+  }
   Object.assign(row, { source_id: sourceId, source_record_id: recordId, entry_url: entry, level: str(x.level) ?? 'other_public',
     retrieved_at: `${cleanDate(x.retrieved_at ?? x.date_retrieved ?? x.sources?.[0]?.retrieved) ?? new Date().toISOString().slice(0, 10)}T00:00:00Z`,
-    notes: [str(x.notes), `Phase 3 research ${path.basename(c.file)} line ${c.n}`].filter(Boolean).join(' · ') });
+    notes: [str(x.notes), ...trNote, `Phase 3 research ${path.basename(c.file)} line ${c.n}`].filter(Boolean).join(' · ') });
   const inserted = await insertSystems(c.db, [row as any], snap);
   if (!inserted.length) return { outcome: 'existing' as const, id, reason: null };
   const reasons = [...d.holdReasons, ...extraIssues];

@@ -1,0 +1,324 @@
+{
+ "dataset": "algorithm-register",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 37,
+ "counts": {
+  "published": 35,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "algorithm-register": {
+   "published": 35,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "held",
+   "reason": "uncertain: source phase \"production\" conflicts with the record's own statement that the service is not yet live; the independent check: uncertain (All fields re-read against the GOV.UK content API record (fetched 2026-12-07): content id, title, organisation, phase, function, third-party involvement, contact, description, impact assessments, human review, quoted Models and data passages and dates all match. First published after the baseline. O)"
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "held",
+   "reason": "uncertain: source status \"In gebruik\" (in use) conflicts with the source's own begin date 2027-01, which lies in the future; the independent check: uncertain (All fields re-read against the register's own bulk file (algoritmes.overheid.nl/api/downloads/site-data/json, fetched 2026-12-07): name, body, status, begin/end date, supplier, contact, category, publication category, description, human oversight, legal basis, impact-assessment fields, version date )"
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": null,
+   "research_id": null,
+   "target": "algorithm-register",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import-dry-run.json",
+ "written": "2026-12-07T23:58:49.993Z",
+ "dropped_or_not_imported": []
+}
