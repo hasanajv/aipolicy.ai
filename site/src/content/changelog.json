@@ -2,6 +2,23 @@
   "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026. Entry v1.22.0 (8 Dec 2026) is published under the owner's decision 3 of 8 Dec 2026.",
   "entries": [
     {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md, decisions 7, 8, 14 and 17).",
+      "version": "v1.23.0",
+      "date": "2026-12-08",
+      "tag": "features · data",
+      "title": "Six parts switched on: Where to turn, Look up a public office, Commitments Tracker, risk profiles, debate pages",
+      "desc": "Parts that were built but hidden are now shown because they operate on published records. Parts that need AI, payments or e-mail sending stay hidden.",
+      "bullets": [
+        "Where to turn: 51 checked routes to an authority, from 49 official sources, in 33 countries. Since 8 December a database is shown once it has at least 50 checked published records from at least 10 independent sources in at least 5 jurisdictions. The earlier target of 20 jurisdictions with two routes each is not yet met (3 have two or more) and is shown as a coverage target, not as achieved.",
+        "Look up a public office (\"Was an algorithm used on me?\"): 2,516 public offices in the 28 countries that have both offices in the Algorithm Register and a checked Where to turn route. All 16 automatic name merges were checked; none was wrong. It is linked from the header, the phone menu, the home page and the Algorithm Register.",
+        "Commitments Tracker (Frontier AI & Commitments Observatory): every promise of the 2023 White House commitments (15 signatories, 8 items) and the 2024 Seoul commitments (20 signatories, 8 items) is recorded and checked: 280 of 280, from 552 published records.",
+        "Risk profiles (AI Safety & Risk Observatory): 4 of 9 profiles are shown (autonomous systems, misinformation and manipulation, algorithmic discrimination, AI incidents and failures). 356 links were checked against each risk's definition: 8 were wrong and are left out, 18 were unclear and are left out. Cybersecurity (4 of 18 wrong) and concentration of AI power (1 of 4 wrong) stay hidden because more than 10% of their checked links were wrong; systemic risk, critical infrastructure and biological and chemical misuse have too few records.",
+        "Where the debates stand (AI Policy Pipeline Observatory): 4 of 6 debates are shown: US preemption of state AI laws, liability for AI harms, the EU AI Act delay, and international coordination. For each, the missing side was found in its own words at an official address (the New York Attorney General for a coalition of state attorneys general; Senator Durbin for the AI LEAD Act; the EDPB and EDPS joint opinion; China's Global AI Governance Action Plan). Each page passed a balance check. The debates on slowing frontier AI and on chip export controls stay hidden: the opposing side has no statement on record yet. aipolicy takes no side.",
+        "Positions given as an organisation's official voice (for example Anthropic's chief executive in his own essays) are now shown on debate pages, as the research rules intended; they had been left out by a wording mismatch.",
+        "Still hidden because they cannot operate yet: Ask aipolicy and AI-written news (AI is off), paid plans and the Pricing page (payments), reader accounts, e-mail alerts and the newsletter sign-up (e-mail sending), the Bias Registry intake (no registry operator), Advisory reviews, Research Lab studies, monthly research reports and press coverage (nothing to show yet), and the Public AI Procurement Database (879 records but only 3 jurisdictions; the bar is 5). These records and the checks are not yet reviewed by a person."
+      ]
+    },
+    {
       "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md, decision 6).",
       "version": "v1.22.9",
       "date": "2026-12-08",

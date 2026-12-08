@@ -42,7 +42,7 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   // whether its routes answer
   stateDuties: [],
   // data-driven on the site (site/src/content/where-to-turn-live.json, written by jobs/where-to-turn-live.ts once the go-live
-  // threshold is met: 20 jurisdictions with at least 2 checked routes each); ds_datasets.public decides whether its routes are listed
+  // threshold is met: since 8 Dec 2026 the owner's bar of decision 14, 50 routes, 10 sources, 5 jurisdictions); ds_datasets.public decides whether its routes are listed
   whereToTurn: [],
   // data-driven on the site (site/src/content/commitments-tracker-live.json, written by jobs/commitments-tracker-live.ts once
   // every promise of the 2023 and 2024 commitments is recorded and checked); ds_datasets.public decides the listing

@@ -123,11 +123,15 @@ export function mapCompare(r: any) {
     disclosure: r.disclosure ?? null, sources: (r.sources ?? []).map(src) };
 }
 
+/** Roles whose positions are shown: offices, office-holders and organisations speaking officially ("organisation's official
+ *  voice", as the research files write it, counts; fixed 8 Dec 2026: it had been left out by an exact-match list). */
+export const PUBLIC_ROLE = /^(office|office[-_ ]holder|organi[sz]ation)(\b|'s official voice$)/i;
+
 export function mapDebate(r: any) {
   const ev = (x: any) => ({ date: x.date ?? null, what: x.what ?? null, quote: (x.quotes ?? [])[0] ?? null, url: firstUrl(x), status: x.status ?? null, sources: (x.sources ?? []).map(src) });
   const happened = (r.happened ?? []).filter(passed).map(ev).sort((a: any, b: any) => String(a.date).localeCompare(String(b.date)));
   // positions: named organisations and office-holders only; a position the checker held (disputed context, not an official voice) is left out
-  const positions = (r.positions ?? []).filter((p: any) => passed(p) && !p.held_reason && ['office', 'organisation', 'organization', 'office-holder', 'office_holder'].includes(String(p.role ?? '').toLowerCase()))
+  const positions = (r.positions ?? []).filter((p: any) => passed(p) && !p.held_reason && PUBLIC_ROLE.test(String(p.role ?? '').trim()))
     .map((p: any) => ({ who: p.who, role: p.role, side: p.side ?? null, date: p.date ?? null, quote: (p.quotes ?? []).join(' … ') || null, url: firstUrl(p), note: p.note ?? null, sources: (p.sources ?? []).map(src) }))
     .sort((a: any, b: any) => String(a.date).localeCompare(String(b.date)));
   const heldPositions = (r.positions ?? []).filter((p: any) => !(passed(p) && !p.held_reason)).length;

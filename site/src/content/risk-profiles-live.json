@@ -1,5 +1,22 @@
 {
  "_note": "Written by `npm run risk-profiles -- live` (api/src/jobs/risk-profiles.ts): the risk profiles of the AI Safety & Risk Observatory that passed their gate (two chain steps with records, at least 20% of links checked, under 10% wrong). Empty before. features.json \"riskProfiles\" is on exactly while `risks` has an entry (onWhenData). Do not edit by hand.",
- "data_date": null,
- "risks": []
+ "data_date": "2026-12-08",
+ "risks": [
+  {
+   "risk": "autonomous_systems_risk",
+   "label": "Autonomous system risks"
+  },
+  {
+   "risk": "misinformation_manipulation",
+   "label": "Misinformation and manipulation"
+  },
+  {
+   "risk": "algorithmic_discrimination",
+   "label": "Algorithmic discrimination"
+  },
+  {
+   "risk": "incidents_failures",
+   "label": "AI incidents and failures"
+  }
+ ]
 }

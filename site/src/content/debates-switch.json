@@ -23,5 +23,10 @@
   "us-wh-framework-2026",
   "amodei-part2"
  ],
- "debates": []
+ "debates": [
+  "eu-simplification",
+  "international",
+  "liability",
+  "us-preemption"
+ ]
 }

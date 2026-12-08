@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
-import { COLUMNS, NOT_RESEARCHED, buildLive, compareCsv, importItems, itemHistory, liveFromDb, loadFiles, mentions, readGates, recheckBills, recordBalance, stageFromBillStatus, RESEARCH_DIR } from '../src/modules/debates/index.js';
+import { COLUMNS, mapDebate, NOT_RESEARCHED, buildLive, compareCsv, importItems, itemHistory, liveFromDb, loadFiles, mentions, readGates, recheckBills, recordBalance, stageFromBillStatus, RESEARCH_DIR } from '../src/modules/debates/index.js';
 import { publicDueSoon } from '../src/routes/commitments-tracker.js';
 import { importFile } from '../src/jobs/commitments-tracker-import.js';
 
@@ -57,8 +57,8 @@ describe('Phase 10: the checked research files (decision P)', () => {
     const csv = compareCsv(live);
     expect(csv).toMatch(/not yet researched/);
     expect(csv.split('\n')[0]).toContain('Who it covers (the threshold)');
-    expect(live.debates).toEqual([]);                               // 0 of 6 complete: the switch stays off
-    expect(live.debatesStatus).toMatchObject({ total: 6, complete: 0, needed: 4, shown: 0 });
+    expect(live.debates).toEqual([]);                               // 4 of 6 complete (8 Dec 2026), but the files carry no balance check: off
+    expect(live.debatesStatus).toMatchObject({ total: 6, complete: 4, balanceChecked: 0, needed: 4, shown: 0 });
     expect(mentions('see S. 2937 and H.R. 5388', [{ slug: 'a', bill_number: 'S. 2937', short_title: null }, { slug: 'b', bill_number: 'H.R. 5388', short_title: null }, { slug: 'c', bill_number: 'S. 29', short_title: null }])).toEqual(['a', 'b']);
   });
 
@@ -168,5 +168,15 @@ describe('Phase 10 A: the public "Due soon" and "Recently checked" of the Commit
     const r = await publicDueSoon(ctx.db, '2026-12-08');
     expect(r.due.map((d: any) => [d.check_by_date, d.status, d.overdue])).toEqual([['2026-10-01', 'not_yet_assessed', true], ['2027-01-15', 'not_yet_due', false]]);   // held "5" and the far "3" are not listed
     expect(r.recent.map((d: any) => d.status)).toEqual(['kept']);
+  });
+});
+
+describe('debate pages: whose positions are shown (8 Dec 2026)', () => {
+  it('shows offices, office-holders and organisations speaking officially; never a private person or an unchecked position', () => {
+    const p = (who: string, role: string, check = 'passed') => ({ who, role, date: '2026-01-01', quotes: ['q'], sources: [{ url: 'https://x.example/' }], check: { status: check } });
+    const d = mapDebate({ question: 'q', happened: [], whats_next: [], positions: [
+      p('A', 'office'), p('B', 'office-holder'), p('C', "organisation's official voice"), p('D', 'person'), p('E', 'private individual'), p('F', 'office', 'uncertain')] });
+    expect(d.positions.map((x: any) => x.who)).toEqual(['A', 'B', 'C']);
+    expect(d.held_positions).toBe(1);
   });
 });

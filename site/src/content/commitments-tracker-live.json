@@ -1,4 +1,13 @@
 {
-  "_note": "Written by the API job commitments-tracker:live (api/src/jobs/commitments-tracker-live.ts). The site feature commitmentsTracker is on exactly while `instruments` has an entry, which the job writes only once the go-live threshold is met (every promise of the 2023 White House and the 2024 Seoul commitments recorded and checked: each signatory, each item). Empty: the threshold is not met yet.",
-  "instruments": []
+ "_note": "Written by api/src/jobs/commitments-tracker-live.ts from the database: the instruments of the Commitments Tracker, listed only once every promise of the 2023 and 2024 commitments is recorded and checked (the go-live threshold); empty before. features.json \"commitmentsTracker\" is on exactly while this list has an entry (onWhenData). Do not edit by hand.",
+ "instruments": [
+  {
+   "key": "us_voluntary_2023",
+   "promises": 120
+  },
+  {
+   "key": "seoul_frontier_2024",
+   "promises": 160
+  }
+ ]
 }

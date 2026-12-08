@@ -211,7 +211,7 @@
         "file": "where-to-turn-live.json",
         "list": "jurisdictions"
       },
-      "label": "Where to turn (database 9, The consequences): the database page, the route pages and the method page (shown by itself once the go-live threshold is met: 20 jurisdictions with at least 2 checked routes each; content/where-to-turn-live.json, written by the API job where-to-turn:live)",
+      "label": "Where to turn (database 9, The consequences): the database page, the route pages and the method page (shown by itself once the go-live threshold is met: since 8 Dec 2026 the owner's bar of decision 14, at least 50 checked published routes from at least 10 independent sources in at least 5 jurisdictions; content/where-to-turn-live.json, written by the API job where-to-turn:live)",
       "needs": [
         "firstRelease"
       ],

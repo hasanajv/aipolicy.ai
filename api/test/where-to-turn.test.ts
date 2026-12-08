@@ -178,35 +178,41 @@ describe('Where to turn: public API and the owner\'s review', () => {
   });
 });
 
-async function seedPublished(db: Db, jurisdictions: number, each: number) {
+async function seedPublished(db: Db, jurisdictions: number, each: number, hosts = 1) {
   for (let j = 0; j < jurisdictions; j++) for (let k = 0; k < each; k++) {
-    const id = `WT-${(j * 10 + k).toString(16).toUpperCase().padStart(8, '0')}`;
+    const id = `WT-${(j * 100 + k).toString(16).toUpperCase().padStart(8, '0')}`;
     await db.query(`INSERT INTO obs_records (id, dataset, record_type, key, title, origin, created_by, created_by_kind) VALUES ($1,'where-to-turn','wtt_routes',$1,$1,'test','test','system')`, [id]);
-    await db.query(`INSERT INTO wtt_routes (id, authority_name, authority_type, complaint_page_url, legal_basis_law, legal_basis_quote, check_status, subnational_unit) VALUES ($1,'Sample','data_protection','https://x.example/c','Law','words','passed',$2)`, [id, `X-${j}`]);
+    await db.query(`INSERT INTO wtt_routes (id, authority_name, authority_type, complaint_page_url, legal_basis_law, legal_basis_quote, check_status, subnational_unit) VALUES ($1,'Sample','data_protection',$3,'Law','words','passed',$2)`, [id, `X-${j}`, `https://x${(j * each + k) % hosts}.example/c`]);
     await db.query(`UPDATE obs_records SET country = 'US', state = 'published', approval_basis = 'owner_decision', approval_decision = 'test', approved_by = 'test', published_by = 'test', approved_at = now(), published_at = now() WHERE id = $1`, [id]);
   }
 }
 
 describe('Where to turn: the go-live threshold', () => {
-  it('stays off below 20 jurisdictions with 2 checked routes each, and switches on (listing + site file) when reached', async () => {
+  it('stays off below the owner\'s bar (50 routes, 10 sources, 5 jurisdictions) and switches on (listing + site file) when reached', async () => {
     const { db } = await setup();
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wtt-live-')), 'where-to-turn-live.json');
-    await seedPublished(db, 19, 2);
-    await seedPublished(db, 0, 0);
+    await seedPublished(db, 4, 13, 12);   // 52 routes, 12 sources, but only 4 jurisdictions
     let s = await applyLive(db, { file });
-    expect(s).toMatchObject({ met: false, jurisdictions_with_routes: 19 });
+    expect(s).toMatchObject({ met: false, jurisdictions_with_routes: 4, published: 52, sources: 12 });
     expect(JSON.parse(fs.readFileSync(file, 'utf8')).jurisdictions).toEqual([]);
     expect((await db.query<any>(`SELECT public FROM ds_datasets WHERE id = 'where-to-turn'`)).rows[0].public).toBe(false);
-    // one more jurisdiction with a single route does not count; with two it does
+    // a fifth jurisdiction (two routes, same sources) meets the bar; the old 20 x 2 target is only reported
     await db.query(`INSERT INTO obs_records (id, dataset, record_type, key, title, origin, created_by, created_by_kind) VALUES ('WT-FFFFFFF0','where-to-turn','wtt_routes','k-f0','t','test','test','system'), ('WT-FFFFFFF1','where-to-turn','wtt_routes','k-f1','t','test','test','system')`);
-    await db.query(`INSERT INTO wtt_routes (id, authority_name, authority_type, complaint_page_url, legal_basis_law, legal_basis_quote, check_status) VALUES ('WT-FFFFFFF0','S','equality','https://x.example/c','Law','w','passed'), ('WT-FFFFFFF1','S','consumer','https://x.example/c','Law','w','passed')`);
+    await db.query(`INSERT INTO wtt_routes (id, authority_name, authority_type, complaint_page_url, legal_basis_law, legal_basis_quote, check_status) VALUES ('WT-FFFFFFF0','S','equality','https://x0.example/c','Law','w','passed'), ('WT-FFFFFFF1','S','consumer','https://x1.example/c','Law','w','passed')`);
     await db.query(`UPDATE obs_records SET country = 'NO', state = 'published', approval_basis = 'owner_decision', approval_decision = 't', approved_by = 't', published_by = 't', approved_at = now(), published_at = now() WHERE id = 'WT-FFFFFFF0'`);
-    expect((await liveStatus(db)).met).toBe(false);
-    await db.query(`UPDATE obs_records SET country = 'NO', state = 'published', approval_basis = 'owner_decision', approval_decision = 't', approved_by = 't', published_by = 't', approved_at = now(), published_at = now() WHERE id = 'WT-FFFFFFF1'`);
+    expect((await liveStatus(db)).met).toBe(true);   // 53 routes, 12 sources, 5 jurisdictions
     s = await applyLive(db, { file });
     expect(s.met).toBe(true);
-    expect(JSON.parse(fs.readFileSync(file, 'utf8')).jurisdictions).toHaveLength(20);
+    expect(s.coverage_target).toMatchObject({ met: false, jurisdictions_with_enough_routes: 4 });
+    expect(JSON.parse(fs.readFileSync(file, 'utf8')).jurisdictions).toHaveLength(5);
     expect((await db.query<any>(`SELECT public FROM ds_datasets WHERE id = 'where-to-turn'`)).rows[0].public).toBe(true);
+  });
+
+  it('too few independent sources keep it off', async () => {
+    const { db } = await setup();
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wtt-live-')), 'where-to-turn-live.json');
+    await seedPublished(db, 10, 6, 9);   // 60 routes in 10 jurisdictions, 9 sources
+    expect(await applyLive(db, { file })).toMatchObject({ met: false, published: 60, sources: 9 });
   });
 
   it('the rollback switch: a retired dataset answers 404', async () => {

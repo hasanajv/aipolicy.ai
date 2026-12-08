@@ -1,4 +1,189 @@
 {
-  "_note": "Written by the API job where-to-turn:live (api/src/jobs/where-to-turn-live.ts). The site feature whereToTurn is on exactly while `jurisdictions` has an entry, which the job writes only once the go-live threshold is met (20 jurisdictions with at least 2 published, checked routes each). Empty: the threshold is not met yet.",
-  "jurisdictions": []
+ "_note": "Written by api/src/jobs/where-to-turn-live.ts from the database: the jurisdictions of Where to turn with published routes, listed only once the database meets the owner's bar (decision 14 of 8 Dec 2026: at least 50 checked published routes from at least 10 independent sources in at least 5 jurisdictions); empty before. features.json \"whereToTurn\" is on exactly while this list has an entry (onWhenData). Do not edit by hand.",
+ "jurisdictions": [
+  {
+   "jurisdiction": "AT",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "BR",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Baden-Württemberg",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Bavaria (private sector)",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Berlin",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "CA",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "CH",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "CZ",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "California",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "DE",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "DK",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "EE",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "ES",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "EU",
+   "routes": 3
+  },
+  {
+   "jurisdiction": "FR",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "GB",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "GG",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "GR",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "HR",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Hamburg",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Hesse",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "IE",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "IT",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "JE",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "KR",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "LI",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "LU",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "LV",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Lower Saxony",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "MT",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "NL",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "NO",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "New York (New York City only)",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "North Rhine-Westphalia",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "PT",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Quebec",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "RO",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Rhineland-Palatinate",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "SE",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "SI",
+   "routes": 2
+  },
+  {
+   "jurisdiction": "SK",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Schleswig-Holstein",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "Texas",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "US",
+   "routes": 3
+  },
+  {
+   "jurisdiction": "UY",
+   "routes": 1
+  },
+  {
+   "jurisdiction": "ZA",
+   "routes": 1
+  }
+ ]
 }

@@ -1,12 +1,12 @@
-# deep-thin-society-econ: progress (B2 deep research, thin sections, 8 Dec 2026)
-Output: deep-thin-society-econ.jsonl (ids obs-2026-12-b3-tse-NNN), leads in deep-thin-society-econ-leads.jsonl.
-Slice: AI & Society observatory: official AI-adoption statistics, labour-market studies (ILO, IMF, OECD, central banks), peer-reviewed RCTs (productivity, education), ministries' AI-in-schools guidance.
-Shapes: (1) publication/value records in the shared observatory shape (-> observatory developments, as r2 society);
-(2) API series -> record_dataset socioeconomic-indicators with the definition's own fields (no tracker/record_type, so the importer takes the fields as they are);
-(3) RCTs -> record_dataset socioeconomic-evidence with definition fields (publication_id not_recorded: a Research Publications record must be made first; DOI given).
-Tools: scratchpad/tse/tools (fetch.sh, add.py verifies quotes word for word, dedups, archive lookup, appends one line).
-## Done
-- tse-001..026: StatCan Daily (3), US Census WP + BTOS AI supplement release, Fed FEDS note, Minneapolis Fed, CBS NL (5), Istat, INSEE (2), Statistics Denmark API (3), SSB Norway API (2), Statistics Finland API (3), SCB Sweden API (3).
-- StatCan 11-621-M analysis pages 403 (The Daily used).
-## Next
-Non-European NSOs (KR, JP, SG, NZ, BR, TR, IL, CN, HK), CSO IE, Statistik Austria, INE ES; OECD/ILO/IMF/central banks; RCTs; education ministries.
+# Progress: deep-thin-society-econ (track B2, AI & Society: economy, labour, education)
+
+Last updated 2026-12-08, after record obs-2026-12-b3-tse-061. Status: finished for this run.
+
+- Records: 61 (all check_result "pending"); leads: 15.
+- By sub-area: official AI adoption statistics 31; labour-market and productivity studies (central banks, IMF, OECD) 14; education ministries' guidance 11; peer-reviewed RCTs 5 (3 productivity/public services, 2 education).
+- Shapes: observatory developments (default), socioeconomic-indicators (DST, SSB, Statistics Finland, SCB, FRED/St. Louis Fed), socioeconomic-evidence (Census CES-WP-26-25 and 5 RCTs; publication_id not_recorded until Research Publications records exist).
+- Distinct source domains (first source): 33. Jurisdictions: 24 ISO codes plus INT and EU.
+- Records checked through a proxy (proxy_check "verified_via_proxy expected"): IBGE (Forbes Brasil), TUIK (Anadolu via foreks.com), MSIT/KISDI (KDI EIEC), St. Louis Fed blog (frbsf.org repost), Bank of Canada SAP 2026-22 and IMF WPs 2026/220, 204, 166 (RePEc), OECD employment brief (OpenAlex), China MOE guide (eol.cn reprint and China News Service; official page not found).
+- Blocked: statcan 11-621-M (403), IBGE (403), data.tuik.gov.tr, msit.go.kr, imf.org (403) and elibrary.imf.org (bot challenge), oecd.org (403), stlouisfed.org, bankofcanada.ca (403), banque-france.fr (403), ed.gov (403), education.gouv.fr (403), education.gov.au (no connection), www.ine.es (TLS chain not verifiable).
+- Remaining ideas are in deep-thin-society-econ-leads.jsonl.
+- The read-only database copy used for deduplication was deleted at the end of the run.

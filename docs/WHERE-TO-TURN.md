@@ -91,8 +91,11 @@ dictionary (`UNLISTED_BY_DESIGN`), and its snapshots answer 404.
 
 ## 8. Go-live
 
-Threshold: **20 jurisdictions with at least 2 published, checked routes each** (a jurisdiction is the sub-national unit,
-else the country). `npm run where-to-turn:live [-- --dry-run]` (`api/src/jobs/where-to-turn-live.ts`) checks it, sets
+Threshold (since 8 Dec 2026, owner decisions 8 and 14): **at least 50 published, checked routes from at least 10
+independent sources (distinct official hosts) in at least 5 jurisdictions**, the owner's bar for every database. The
+earlier target, 20 jurisdictions with at least 2 published, checked routes each (a jurisdiction is the sub-national unit,
+else the country), is kept as the coverage target and reported by the job as `coverage_target`; it no longer hides the
+pages. Met on 8 Dec 2026 on the preview database: 51 routes, 49 sources, 33 countries. `npm run where-to-turn:live [-- --dry-run]` (`api/src/jobs/where-to-turn-live.ts`) checks it, sets
 `ds_datasets.public` and writes `site/src/content/where-to-turn-live.json`; the site feature `whereToTurn`
 (`onWhenData`) switches on by itself when that list has entries. Rebuild website and app afterwards, and tell the owner.
 
