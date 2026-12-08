@@ -3,8 +3,8 @@
 // entity name carried it too, and the knowledge graph shows it. This renames such an entity to the corrected field text
 // (entities/store.ts editEntity: the entity's own change history and the managed_by_person flag are kept), removes the
 // earlier name from its other names (removeAlias), writes an activity-log line (admin_audit, "private_names.removed") and
-// refreshes the knowledge graph (syncGraph). The mention's raw value (internal, never shown) follows the corrected record
-// field at the next scheduled entity sync.
+// sets the record field's mention (ent_mentions raw value and name, which feed the graph edge's provenance) to the
+// corrected field text, as the scheduled entity sync would, then refreshes the knowledge graph (syncGraph).
 //
 //   npx tsx scripts/private-names-entities-2026-12-08.mts --db <DATABASE_URL> --plan <local plan.json> [--dry]
 //
@@ -46,13 +46,21 @@ try {
     }
     done.push(e.id);
   }
-  if (!dry && done.length) {
+  // The mention row of the record field (its raw value feeds the graph edge's provenance): set to the corrected field text,
+  // the same update the scheduled entity sync makes (entities/sync.ts), without running the full sync here.
+  const ms = (await db.query<any>(`SELECT id::int AS id, entity_id, subject_id, raw_value, name FROM ent_mentions WHERE gone_at IS NULL AND (raw_value = ANY($1::text[]) OR name = ANY($1::text[]))`, [[...renames.keys()]])).rows;
+  if (!dry) for (const m of ms) {
+    await db.query(`UPDATE ent_mentions SET raw_value = $2, name = $3, updated_at = now() WHERE id = $1`, [m.id, renames.get(m.raw_value) ?? m.raw_value, renames.get(m.name) ?? m.name]);
+    await audit({ db }, STAFF, 'private_names.removed', `ent_mentions:${m.id}`, { reason: REASON, entity: m.entity_id, record: m.subject_id, fields: ['raw_value', 'name'], date: '2026-12-08' });
+  }
+  if (!dry && (done.length || ms.length)) {
     const { syncGraph } = await import('../src/modules/knowledge/graph.js'); await syncGraph(db, { by: 'private-names-entities' });
   }
   const left = [
     ...(await db.query<any>(`SELECT 'entity' AS t, id AS id, name AS v FROM ent_entities WHERE status <> 'merged'`)).rows,
     ...(await db.query<any>(`SELECT 'alias' AS t, entity_id AS id, alias AS v FROM ent_aliases`)).rows,
+    ...(await db.query<any>(`SELECT 'mention' AS t, entity_id AS id, coalesce(name,'') || ' ' || coalesce(raw_value,'') AS v FROM ent_mentions WHERE gone_at IS NULL`)).rows,
   ].filter((r) => [...renames.keys()].some((k) => r.v.includes(k)));
-  console.log(JSON.stringify({ dry, renamed: done, still_carrying_an_old_value: left.map((r) => `${r.t}:${r.id}`) }));
+  console.log(JSON.stringify({ dry, renamed: done, mentions_updated: ms.map((m) => m.id), still_carrying_an_old_value: left.map((r) => `${r.t}:${r.id}`) }));
   if (left.length && !dry) process.exitCode = 2;
 } finally { await db.close?.(); }

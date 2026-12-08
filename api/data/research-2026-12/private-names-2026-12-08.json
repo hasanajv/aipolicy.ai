@@ -978,8 +978,7 @@
   "Other adjudication files in the repository still carry the same two surnames: incidents-judge-A.jsonl (2), incidents-judge-B.jsonl (2), incidents-items.jsonl (1); not changed (only the final file was in scope).",
   "urls_kept: 7 records keep a source address that contains a surname (no official alternative found); the link text names no one.",
   "Accountability Index: published editions are immutable. The evidence lists of edition v2 still carry the earlier titles and source addresses of 9 Enforcement records (EN-2CCD9AFF, EN-4986C513, EN-590C2E7B, EN-601259E2, EN-730D02DF, EN-79B20D75, EN-A279A683, EN-B9C506D7, EN-CDB22D29). A recomputed edition would carry the corrected titles, but it would also publish 82 indicator value changes from other records added since v2 (no unit score changes), so it was not published in this step. It clears at the next monthly automatic edition, or when the owner publishes one. Cached analysis results (an_computations) may also hold earlier enforcement titles; they are not rewritten here.",
-  "Algorithm Register: one official register description quotes a private claimant by name (system AR-21C8BF4F55); not changed here (register text is imported verbatim).",
-  "Entity register: E-ORG-EE3DBA74B2 renamed (see entities_followup); its internal mention raw value updates at the next scheduled entity sync."
+  "Algorithm Register: one official register description quotes a private claimant by name (system AR-21C8BF4F55); not changed here (register text is imported verbatim)."
  ],
  "entities_followup": {
   "script": "scripts/private-names-entities-2026-12-08.mts",
@@ -997,8 +996,15 @@
     "field": "alias (earlier preferred name)",
     "before": "FAST Enterprises LLC (with CSG Government Solutions and SAS, named as defendants in [name])",
     "after": "(removed)"
+   },
+   {
+    "record_id": "ent_mentions#16063 (E-ORG-EE3DBA74B2, IM-49A0D8 developer)",
+    "dataset": "entity register (knowledge graph)",
+    "field": "raw_value, name (feeds the graph edge provenance)",
+    "before": "FAST Enterprises LLC (with CSG Government Solutions and SAS, named as defendants in [name])",
+    "after": "FAST Enterprises LLC (with CSG Government Solutions and SAS, named as defendants in the federal class action)"
    }
   ],
-  "note": "The entity name was taken from the earlier text of IM-49A0D8 developer. Renamed with editEntity (entity history kept), earlier name removed from its other names, activity-log line written, graph re-synced. The internal mention raw value follows at the next scheduled entity sync."
+  "note": "The entity name and its mention were taken from the earlier text of IM-49A0D8 developer. Entity renamed with editEntity (entity history kept), earlier name removed from its aliases, mention set to the corrected field text (as the scheduled entity sync would), activity-log lines written, graph re-synced."
  }
 }
