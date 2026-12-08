@@ -1,0 +1,255 @@
+{
+ "dataset": "enforcement",
+ "file": "deep-r2-enforcement-world.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 25,
+ "counts": {
+  "published": 17,
+  "held": 8,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 17,
+   "held": 8
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EN-32FD4F21",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "EN-02BA80D4",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "EN-4245FBAF",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "EN-55EDE090",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "EN-5851B62D",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "EN-AD7A7DE9",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "EN-A650D8D1",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "EN-09C9496F",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Uncertain (checker, 8 Dec 2026): not in scope, or not clearly so (AI appears only as one of several false marketing claims in a business-opportunity fraud); and entry of the proposed orders by the court is not confirmed. The source names four private individuals as defendants (left out of this record).; the independent check: uncertain (Re-opened both FTC releases and the FTC case page. www.ftc.gov answered HTTP 404/403 to direct requests on 8 Dec, so the page was re-opened through a second fetch route and read there. Confirmed: 25 Aug 2025, three proposed stipulated orders, judgments of USD 13.6 million and USD 7.3 million (each a)"
+  },
+  {
+   "line": 9,
+   "id": "EN-AD1226C9",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Uncertain (checker, 8 Dec 2026): entry of the proposed stipulated order by the court is not confirmed (FTC case page still says \"Pending\"). The source names two private individuals as defendants (left out of this record).; the independent check: uncertain (Re-opened the FTC release of 23 Jun 2025 in full and the FTC case page. www.ftc.gov answered HTTP 404/403 to direct requests on 8 Dec, so the page was re-opened through a second fetch route and read there. Confirmed: proposed order, ban, assets turned over, AI-powered-tools allegation, vote 3-0. Com)"
+  },
+  {
+   "line": 10,
+   "id": "EN-C542FEB7",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Uncertain (checker, 8 Dec 2026): entry of the proposed stipulated order by the court is not confirmed (FTC case page still says \"Pending\"). The source names the owner and a relief defendant, both private individuals (left out of this record).; the independent check: uncertain (Re-opened the FTC release of 30 Jul 2025 in full and the FTC case page. www.ftc.gov answered HTTP 404/403 to direct requests on 8 Dec, so the page was re-opened through a second fetch route and read there. Confirmed: proposed settlement, permanent ban, accounts and property proceeds turned over for )"
+  },
+  {
+   "line": 11,
+   "id": "EN-97A3B045",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "EN-293E3B3D",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "EN-D6973DD9",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "EN-694B1092",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "EN-A5D4FFE5",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "EN-038228EC",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "EN-22682FE5",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "EN-9EEF1284",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 19,
+   "id": "EN-3D9730F9",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No source is marked as establishing the procedural status"
+  },
+  {
+   "line": 20,
+   "id": "EN-E6553C48",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "EN-CE913CA4",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Uncertain (checker, 8 Dec 2026): the eSafety Commissioner's site could not be re-opened, so no field was confirmed by the independent check.; the independent check: uncertain (www.esafety.gov.au could not be re-opened on 8 Dec 2026: HTTP/2 stream error on direct requests and HTTP 503 on a second route, several tries. No field could be confirmed against the source, so the record is held. Nothing in it contradicts what is known; the source is the regulator's own release (of)"
+  },
+  {
+   "line": 22,
+   "id": "EN-C64AE752",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Uncertain (checker, 8 Dec 2026): the eSafety Commissioner's site could not be re-opened, so no field was confirmed by the independent check.; the independent check: uncertain (www.esafety.gov.au could not be re-opened on 8 Dec 2026: HTTP/2 stream error on direct requests and HTTP 503 on a second route, several tries. No field could be confirmed against the source, so the record is held. Nothing in it contradicts what is known; the source is the regulator's own release (of)"
+  },
+  {
+   "line": 23,
+   "id": "EN-14D1AB4B",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Uncertain (checker, 8 Dec 2026): the eSafety Commissioner's site could not be re-opened, so no field was confirmed by the independent check.; the independent check: uncertain (www.esafety.gov.au could not be re-opened on 8 Dec 2026: HTTP/2 stream error on direct requests and HTTP 503 on a second route, several tries. No field could be confirmed against the source, so the record is held. Nothing in it contradicts what is known; the source is the regulator's own release (of)"
+  },
+  {
+   "line": 24,
+   "id": "EN-97EB3829",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "EN-C90CFD6D",
+   "research_id": null,
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-enforcement-world-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "enforcement",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "enforcement",
+    "version": "2026-12-08.3",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T09:34:10.783Z",
+ "dropped_or_not_imported": []
+}

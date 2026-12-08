@@ -8,9 +8,9 @@
 //   GET /coverage              per approved indicator, in codebook order: how many public observations and jurisdictions it
 //                              has, by value state and (categorical) by value — each indicator on its own, never a total
 //                              across indicators and never an order of jurisdictions (Dec 2026, the database page's chart)
-//   GET /codebook.csv|.xlsx|.json       the codebook (every indicator with its status; drafts marked) — open, no
-//                                        account needed (account/downloads.ts: openDownload; rate-limited)
-//   GET /observations.csv|.xlsx|.json   the public (confirmed) observations only, one row each — open, no account
+//   GET /codebook.csv|.xlsx|.json       the codebook (every indicator with its status; drafts marked) — free with a
+//                                        reader account (account/downloads.ts: readerDownload; rate-limited)
+//   GET /observations.csv|.xlsx|.json   the public (confirmed) observations only, one row each — free with a reader account
 //   GET /codebook.r.zip, /observations.r.zip   each table for R (data CSV, labelled base-R load.R, codebook, README,
 //                                        checksums; modules/publishing/r-package.ts) — needs a reader account
 //   (migration 146; owner's instruction of 18 Nov 2026, evening: listed like the other databases, with downloads)

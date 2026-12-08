@@ -1,9 +1,11 @@
-// Bulk data downloads: open, without an account (owner decision 1 Dec 2026, "Open downloads without login").
+// Bulk data downloads: free for anyone signed in with a free reader account (owner decision 4 of 8 Dec 2026, "free
+// download for those signed up"; docs/prompts/OWNER-DECISIONS-2026-12-08.md). From 1 to 8 Dec 2026 they were open without
+// an account; DOWNLOADS_OPEN=1 (cfg.downloadsOpen) restores that for a deployment whose sign-in cannot operate yet.
 //
-// The CC BY data files of the databases and observatories (CSV, JSON, Excel, R) are served to anyone; ONE middleware
-// (openDownload) in front of every path in DOWNLOADS keeps the rate limits. Until 1 Dec 2026 these files needed a
-// free reader account; a reader who is signed in is still recognised, so their downloads keep counting against their
-// own limit and stay in their download history. Two ways to recognise a reader:
+// The CC BY 4.0 data files of the databases and observatories (CSV, JSON, Excel, R) are served to a signed-in reader;
+// ONE middleware (readerDownload) in front of every path in DOWNLOADS checks the reader and keeps the rate limits. A
+// visitor who is not signed in gets 401 { error: 'sign_in_required' } and the site sends them to the free sign-in.
+// Two ways to recognise a reader:
 //   1. `Authorization: Bearer <session token>`, exactly as the account routes (findReader below is their lookup).
 //   2. `?ticket=…`: a short-lived, single-purpose ticket, so that a large file can be fetched by a plain link
 //      (a browser navigation cannot send the Authorization header). A signed-in reader asks for one with
@@ -107,12 +109,12 @@ function ticketReader(secret: Buffer, ticket: string, path: string, q: URLSearch
 }
 
 /**
- * In front of every bulk download. Open downloads without login (owner decision 1 Dec 2026): the CC BY data files are
- * served to anyone. Rate limits stay: a signed-in reader (session or ticket) draws on the per-reader limit as before and
- * the download is recorded in reader_downloads; an anonymous request draws on a per-address limit (the address is only
+ * In front of every bulk download. A signed-in reader (session or ticket) is served, limited per reader, and the
+ * download is recorded in reader_downloads. Anyone else gets 401 sign_in_required (free account; owner decision 4 of
+ * 8 Dec 2026), unless cfg.downloadsOpen: then an anonymous request draws on a per-address limit (the address is only
  * ever used inside an HMAC, as for every other limit) and is not recorded anywhere.
  */
-export function openDownload(deps: Deps): MiddlewareHandler<Env> {
+export function readerDownload(deps: Deps): MiddlewareHandler<Env> {
   const { db, cfg } = deps;
   return async (c, next) => {
     if (c.req.method === 'OPTIONS') return next();
@@ -123,8 +125,12 @@ export function openDownload(deps: Deps): MiddlewareHandler<Env> {
     if (!readerId) {
       const ticket = url.searchParams.get('ticket');
       const id = ticket ? ticketReader(cfg.hashSecret, ticket, url.pathname, url.searchParams) : null;
-      // The ticket outlives neither the account nor its closure (it then counts as an anonymous request).
+      // The ticket outlives neither the account nor its closure (it then counts as a request without an account).
       if (id && (await db.query('SELECT 1 FROM reader_users WHERE id = $1 AND deleted_at IS NULL', [id])).rows.length) readerId = id;
+    }
+    if (!readerId && !cfg.downloadsOpen) {
+      c.header('Cache-Control', 'no-store');
+      return c.json({ error: 'sign_in_required', message: 'Downloads are free with a reader account. Sign in at https://aipolicy.ai/account/ and download again.' }, 401);
     }
     const allowed = readerId
       ? await hit(db, cfg.hashSecret, 'reader-download', readerId, 60, 60)   // per reader, wherever they connect from
@@ -147,5 +153,5 @@ export function openDownload(deps: Deps): MiddlewareHandler<Env> {
   };
 }
 
-/** Anonymous bulk downloads per address and minute (the routes keep their own per-address limits as well). */
+/** Anonymous bulk downloads per address and minute, while cfg.downloadsOpen (the routes keep their own per-address limits as well). */
 export const ANON_DOWNLOADS_PER_MINUTE = 30;

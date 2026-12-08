@@ -184,8 +184,8 @@ describe('Download for R on every public dataset', () => {
     const ctx = await setup();
     for (const p of R_PATHS) {
       const anon = await ctx.callAnon('GET', p);
-      expect([200, 404], p).toContain(anon.status);   // open without an account (owner, 1 Dec 2026)
-      expect(await anon.text(), p).not.toContain('sign_in_required');
+      expect(anon.status, p).toBe(401);   // free with a reader account (owner decision 4 of 8 Dec 2026)
+      expect(await anon.text(), p).toContain('sign_in_required');
     }
     const auth = await reader(ctx);
     const seen: string[] = [];
@@ -294,7 +294,7 @@ describe('Download for R on every public dataset', () => {
     const j = await ctx.call('GET', '/v1/intel/institutions/export.json?country=DE');
     expect(j.status).toBe(200);
     expect(await j.json()).toMatchObject({ dataset: 'law-and-standards', table: 'institutions', filters: { country: 'DE' }, total: 0, institutions: [] });
-    expect((await ctx.callAnon('GET', '/v1/intel/institutions/export.json')).status).toBe(200);   // open without an account
+    expect((await ctx.callAnon('GET', '/v1/intel/institutions/export.json')).status).toBe(401);   // free with a reader account (owner decision 4 of 8 Dec 2026)
   });
 
   it('Bias Registry: only the published aggregate tables, only above the threshold, in all four formats', async () => {

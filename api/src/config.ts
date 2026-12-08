@@ -38,6 +38,9 @@ export interface Config {
   registryPublicMin: number;      // public Registry statistics appear only once this many reports may be published
   registryCellMin: number;        // any public count below this is shown as "fewer than N"
   researchExportToken?: string;   // enables GET /v1/research/export.csv (32+ chars); unset = disabled
+  // Bulk downloads need a free reader account (owner decision 4 of 8 Dec 2026). DOWNLOADS_OPEN=1 serves them to anyone
+  // instead (only for a deployment whose reader sign-in cannot operate yet; account/downloads.ts).
+  downloadsOpen: boolean;
   adminUiDir?: string;            // folder with the built admin panel (admin/dist); served at /admin when set
   appReleaseMaxBytes: number;     // the largest aipolicy app file the admin accepts (APP_RELEASE_MAX_MB, default 200 MB)
   /** Global request budget across all clients (core/global-limit.ts; RATE_LIMIT_GLOBAL_* / RATE_LIMIT_ADMIN_*). */
@@ -158,6 +161,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       openai: { apiKey: env.OPENAI_API_KEY || undefined, model: env.OPENAI_MODEL || (env.OPENAI_API_KEY ? DEFAULT_OPENAI_MODEL : undefined), baseUrl: env.OPENAI_BASE_URL || undefined, imageModel: env.OPENAI_IMAGE_MODEL || 'gpt-image-2', embedModel: env.OPENAI_EMBED_MODEL === 'off' ? undefined : env.OPENAI_EMBED_MODEL || 'text-embedding-3-small' },
       anthropic: { apiKey: env.ANTHROPIC_API_KEY || undefined, model: env.ANTHROPIC_MODEL || 'claude-haiku-5-5', baseUrl: env.ANTHROPIC_BASE_URL || undefined },
     },
+    downloadsOpen: env.DOWNLOADS_OPEN === '1',
     researchExportToken: env.RESEARCH_EXPORT_TOKEN && env.RESEARCH_EXPORT_TOKEN.length >= 32 ? env.RESEARCH_EXPORT_TOKEN : undefined,
   };
 }

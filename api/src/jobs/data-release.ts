@@ -326,7 +326,8 @@ export async function publicExportScan(db: Db, cfg?: import('../config.js').Conf
   const { createApp } = await import('../app.js');
   const { loadConfig } = await import('../config.js');
   // Anonymous requests from a fresh documentation address each (TEST-NET-3), so the download rate limits do not hide a file.
-  const app = createApp({ cfg: { ...(cfg ?? loadConfig()), trustProxy: true }, db, mail: async () => {}, captcha: async () => true, ai: null });
+  // downloadsOpen: the scan reads the files a signed-in reader gets (downloads need a free account since 8 Dec 2026).
+  const app = createApp({ cfg: { ...(cfg ?? loadConfig()), trustProxy: true, downloadsOpen: true }, db, mail: async () => {}, captcha: async () => true, ai: null });
   let n = 0;
   const get = async (p: string) => { const r = await app.request(p, { headers: { 'x-forwarded-for': `203.0.113.${(n++ % 250) + 1}` } }); return { status: r.status, body: await r.text() }; };
   const staff = (await db.query<{ name: string }>(`SELECT DISTINCT name FROM staff_users WHERE coalesce(account_kind,'person') <> 'ai_check' AND name ~ '\\s'`)).rows.map((r) => r.name).filter((n) => n.length >= 6);
@@ -336,7 +337,7 @@ export async function publicExportScan(db: Db, cfg?: import('../config.js').Conf
     '/v1/state-duties/duties.csv', '/v1/state-duties/delivery.csv', '/v1/state-duties/delivery-history.csv', '/v1/state-duties/searches.csv', '/v1/state-duties/deadlines', '/v1/state-duties/deadlines.ics'];
   const obs = JSON.parse((await get('/v1/observatories')).body || '{}');
   for (const o of obs.items ?? obs.observatories ?? obs ?? []) for (const t of o.trackers ?? []) if (t.view === 'table') for (const f of ['json', 'csv', 'datapackage']) paths.push(`/v1/observatories/${o.key}/trackers/${t.key}/data?format=${f}`);
-  // every database download (CC BY; open without an account by the owner's decision of 1 Dec 2026)
+  // every database download (CC BY 4.0; free with a reader account, owner decision 4 of 8 Dec 2026)
   const { OBSERVATORY_DEFS } = await import('../modules/datasets/index.js');
   for (const base of ['/v1/intel', '/v1/algorithms', '/v1/incidents', ...OBSERVATORY_DEFS.map((d) => d.apiPath)]) paths.push(`${base}/export.csv`, `${base}/export.json`);
   paths.push('/v1/intel/institutions/export.json');

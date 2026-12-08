@@ -310,6 +310,9 @@ describe('research importer: enforcement batch as the checker writes it (Phase 3
     const one = [{ url: 'https://en.agcm.it/en/media/press-releases/2025/12/A576', source_type: 'other', role: 'supporting' }] as any[];
     inferEnforcementSources({ action_type: 'regulatory' } as ResearchLine, one);
     expect(one[0].source_type).toBe('authority_announcement');
+    const fl = [{ url: 'https://www.myfloridalegal.com/newsrelease/x', source_type: 'other', role: 'supporting' }] as any[];
+    inferEnforcementSources({ action_type: 'litigation' } as ResearchLine, fl);   // round 2 (rest of world): Florida AG's own site
+    expect(`${fl[0].source_type}/${fl[0].role}`).toBe('authority_announcement/establishes_status');
     const t = targetOf('enforcement', {} as ResearchLine);
     const x = enf('rp1', { procedural_status: 'investigation', finding: 'none', respondent_position: 'not stated' });
     const cl = cleanLine(aliased(t, x), requiredOf(t));

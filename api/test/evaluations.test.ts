@@ -327,7 +327,8 @@ describe('the publication rule and the public API (listed by migration 130)', ()
     expect(JSON.stringify(m)).toMatch(/applies only to the version, configuration and date tested/);
     expect(JSON.stringify(m)).toMatch(/self-reported by the developer/);
     expect(((await (await ctx.call('GET', '/v1/datasets')).json()) as any).items.map((d: any) => d.id)).toContain('evaluations');
-    expect((await ctx.callAnon('GET', '/v1/evaluations/export.csv')).status).toBe(200);   // open without an account (owner, 1 Dec 2026)
+    expect((await ctx.callAnon('GET', '/v1/evaluations/export.csv')).status).toBe(401);   // free with a reader account (owner decision 4 of 8 Dec 2026)
+    expect((await ctx.call('GET', '/v1/evaluations/export.csv')).status).toBe(200);
     expect(await (await ctx.call('GET', '/v1/evaluations/export.csv')).text()).toContain(r.id);
     const json = await (await ctx.call('GET', '/v1/evaluations/export.json')).json() as any;   // licence and citation on top, two licences per record
     expect(json.licence).toBeTruthy();

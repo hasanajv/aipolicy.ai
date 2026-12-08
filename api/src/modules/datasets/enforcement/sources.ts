@@ -37,6 +37,10 @@ export const TRACKER_SOURCES: TrackerSource[] = [
   { id: 'de-hmbbfdi-news', role: 'official', collect: false }, { id: 'it-agcm-press', role: 'official', collect: false }, { id: 'eu-commission-presscorner', role: 'official', collect: false },
   { id: 'uk-find-case-law', role: 'court_portal', collect: false }, { id: 'de-nrwe-rechtsprechung', role: 'court_portal', collect: false },
   { id: 'de-olg-koeln-presse', role: 'court_portal', collect: false }, { id: 'de-lg-muenchen1-presse', role: 'court_portal', collect: false }, { id: 'de-gesetze-bayern', role: 'court_portal', collect: false },
+  // Deep research round 2, Americas / Asia-Pacific / rest (8 Dec 2026): new sources (SEARCH-RULES.md ENF-3, ENF-4, ENF-5)
+  { id: 'us-ny-ag-news', role: 'official', collect: false }, { id: 'us-va-oag-news', role: 'official', collect: false }, { id: 'us-az-ag-news', role: 'official', collect: false },
+  { id: 'kr-korea-kr-press', role: 'official', collect: false },
+  { id: 'au-esafety', role: 'official', collect: false, note: 'eSafety Commissioner (newsroom source); read by a person for formal warnings, directions and notices. Unreachable on 8 Dec 2026 (HTTP/2 stream error, HTTP 503).' },
   { id: 'int-commercial-legal-databases', role: 'secondary', collect: false, note: 'not collected: paid access' },
 ];
 

@@ -1099,12 +1099,12 @@ describe('algorithm register: no e-mail address in the Excel and R downloads (bi
     const ctx = await ready();
     // as the Estonian register's footer does ("© 2024 Kratid | andmed@justdigi.ee")
     await ctx.db.query(`UPDATE algo_sources SET licence = 'No licence stated (footer "© 2024 X | data.office@register.example")' WHERE id IN ('xx-register', 'eu-jrc-pstw')`);
-    const zip = unzipStore(new Uint8Array(await (await ctx.callAnon('GET', '/v1/algorithms/export.r.zip')).arrayBuffer()));
+    const zip = unzipStore(new Uint8Array(await (await ctx.call('GET', '/v1/algorithms/export.r.zip')).arrayBuffer()));
     const rtext = [...zip.values()].map((v) => new TextDecoder().decode(v)).join('\n');
     expect(rtext).toContain('No licence stated');
     expect(hasEmail(rtext)).toEqual([]);
     const wb = new ExcelJS.Workbook();
-    await wb.xlsx.load(Buffer.from(await (await ctx.callAnon('GET', '/v1/algorithms/dataset')).arrayBuffer()) as any);
+    await wb.xlsx.load(Buffer.from(await (await ctx.call('GET', '/v1/algorithms/dataset')).arrayBuffer()) as any);
     const all: string[] = [];
     for (const ws of wb.worksheets) ws.eachRow((r) => r.eachCell((c) => { all.push(String(c.value ?? '')); }));
     const text = all.join('\n');

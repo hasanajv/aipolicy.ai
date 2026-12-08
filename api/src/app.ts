@@ -33,7 +33,7 @@ import { hubDatasetRoutes } from './routes/hub-dataset.js';
 import { algorithmRoutes } from './routes/algorithms.js';
 import { incidentRoutes } from './routes/incidents.js';
 import { accountRoutes } from './routes/account.js';
-import { DOWNLOADS, openDownload } from './account/downloads.js';
+import { DOWNLOADS, readerDownload } from './account/downloads.js';
 import { featureRoutes } from './routes/features.js';
 import { healthHandler, readyHandler } from './health.js';
 import { searchRoutes } from './routes/search.js';
@@ -211,7 +211,7 @@ export function createApp(deps: Deps) {
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));
   // Bulk data files (CSV, JSON, Excel, R): open without an account (owner, 1 Dec 2026), rate-limited per reader or per address.
-  for (const path of Object.keys(DOWNLOADS)) app.use(path, openDownload(deps));
+  for (const path of Object.keys(DOWNLOADS)) app.use(path, readerDownload(deps));
   app.route('/v1/intel/dataset', hubDatasetRoutes(deps));
   app.route('/v1/registry', registryDownloadRoutes(deps));   // the Bias Registry's published aggregate tables as files
   app.route('/v1/intel', intelRoutes(deps));

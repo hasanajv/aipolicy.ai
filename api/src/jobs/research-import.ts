@@ -569,7 +569,9 @@ const hostOf = (u: unknown) => { try { return new URL(String(u)).hostname.replac
 /** Named official hosts whose domain does not say so (European regulators and court publication services; each the authority's
  *  own site, checked by hand, deep research round 2 Europe, 8 Dec 2026). A subdomain of a listed host counts too. */
 export const NAMED_OFFICIAL_HOSTS = ['garanteprivacy.it', 'agcm.it', 'aepd.es', 'dataprotection.ie', 'datenschutz-hamburg.de', 'autoriteitpersoonsgegevens.nl',
-  'justiz.bayern.de', 'gesetze-bayern.de', 'justiz.nrw.de', 'olg-koeln.nrw.de'];
+  'justiz.bayern.de', 'gesetze-bayern.de', 'justiz.nrw.de', 'olg-koeln.nrw.de',
+  // Deep research round 2 (Americas, Asia-Pacific, rest), 8 Dec 2026: the Florida Attorney General's own site.
+  'myfloridalegal.com'];
 export const isOfficialHost = (h: string | null) => !!h && (OFFICIAL_HOST.test(`.${h}`) || NAMED_OFFICIAL_HOSTS.some((n) => h === n || h.endsWith(`.${n}`)));
 /**
  * Enforcement sources the research left untyped: the page at the official decision address is the decision (a court
