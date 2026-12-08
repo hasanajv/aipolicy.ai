@@ -20,6 +20,16 @@ const OUT = path.resolve(arg('--out', path.join(REPO, 'docs/analysis/enforcement
 const YEAR = '2026';
 
 const raw = fs.readFileSync(IN);
+// Review state of each record, from the public record metadata (/v1/records/enforcement/<id>/meta) of the same capture.
+// --meta <extra.json of the preview snapshot> extracts it into META_FILE; without --meta the saved META_FILE is read.
+const META_FILE = path.join(REPO, 'api/data/analysis/enforcement-published-2026-12-08-meta.json');
+const metaSrc = arg('--meta');
+if (metaSrc) {
+  const ex = JSON.parse(fs.readFileSync(metaSrc, 'utf8')).exact; const out = {};
+  for (const r of JSON.parse(raw).records) { const m = ex[`/v1/records/enforcement/${r.id}/meta`]?.record; if (m) out[r.id] = { human_review: m.verification?.human_review ?? null, approval_basis: m.provenance?.approval_basis ?? null, evidence_class: m.evidence_class ?? null, origin: m.provenance?.origin ?? null }; }
+  fs.writeFileSync(META_FILE, JSON.stringify(out, null, 1) + '\n');
+}
+const META = fs.existsSync(META_FILE) ? JSON.parse(fs.readFileSync(META_FILE, 'utf8')) : {};
 const exp = JSON.parse(raw);
 const all = exp.records;
 const link = (id) => `https://aipolicy.ai/enforcement/record/?id=${id}`;
@@ -91,6 +101,7 @@ const records = yr.map((r) => ({
   id: r.id, url: link(r.id), date: r.date, country: r.country, action_type: r.action_type, procedural_status: r.procedural_status,
   stage: stage(r), unproven: unproven(r) ? 'yes' : 'no', finding: r.finding ?? '', sanction_type: r.sanction_type ?? '', body_type: bodyType(r),
   authority_name: r.authority_name, respondent_name: r.respondent_name ?? '', ai_system_name: r.ai_system_name ?? '',
+  outcome: r.outcome ?? '', human_review: META[r.id]?.human_review ?? '', approval_basis: META[r.id]?.approval_basis ?? '',
   respondent_position_state: positionState(r), respondent_position: r.respondent_position ?? '', decided_on: r.decided_on ?? '', status_as_of: r.status_as_of ?? '', title: r.title,
 }));
 
@@ -129,6 +140,9 @@ const numbers = {
   respondents_named: Object.fromEntries(byRespondent.map((x) => [x.respondent_named, x.records])),
   ai_systems_named: Object.fromEntries(bySystem.map((x) => [x.ai_system_named, x.records])),
   open_matters: openRows.length, open_respondent_position: Object.fromEntries(openPos.map((x) => [x.respondent_position, x.records])),
+  year_published_on: Object.fromEntries(count(yr, 'published_at')),
+  year_review_state: Object.fromEntries(count(yr, (r) => `${META[r.id]?.human_review ?? 'unknown'} / ${META[r.id]?.approval_basis ?? 'unknown'} / ${META[r.id]?.evidence_class ?? 'unknown'}`)),
+  all_review_state: Object.fromEntries(count(all, (r) => META[r.id]?.human_review ?? 'unknown')),
   all_respondent_position: Object.fromEntries(count(yr, positionState)),
 };
 fs.writeFileSync(path.join(OUT, 'numbers.json'), JSON.stringify(numbers, null, 1) + '\n');

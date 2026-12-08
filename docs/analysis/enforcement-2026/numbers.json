@@ -160,6 +160,17 @@
   "none found in the sources consulted": 15,
   "position recorded": 1
  },
+ "year_published_on": {
+  "2026-12-08": 20,
+  "2026-11-24": 4,
+  "2026-12-07": 4
+ },
+ "year_review_state": {
+  "bulk_published_no_individual_review / owner_decision / official_unverified": 28
+ },
+ "all_review_state": {
+  "bulk_published_no_individual_review": 117
+ },
  "all_respondent_position": {
   "none found in the sources consulted": 16,
   "position recorded": 9,
