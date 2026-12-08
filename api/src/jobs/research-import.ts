@@ -73,6 +73,15 @@ export const DECISION: Omit<OwnerDecision, 'checkedOn' | 'note'> = {
   publisher: 'Phase 3 research publication',
   reference: 'docs/architecture/DECISIONS.md, 2 Dec 2026, "Publish first, review later (decision P, owner)"; independent check of the research batch (Phase 3)',
 };
+/** Owner decision Q (8 Dec 2026, docs/prompts/MONDAY-PROGRESS.md): the same mechanism and label as decision P ("not yet reviewed by a
+ *  person"), with Q's own reference. Chosen with --decision Q (observatory record datasets; the default stays P). */
+export const DECISION_Q: Omit<OwnerDecision, 'checkedOn' | 'note'> = {
+  approver: 'Owner decision Q of 8 December 2026 (publish what fits its dataset; no approval needed this time)',
+  publisher: 'Phase 3 research publication',
+  reference: 'Owner decision Q of 8 December 2026 (docs/prompts/MONDAY-PROGRESS.md); independent check of the research batch (deep research)',
+};
+export type DecisionCode = 'P' | 'Q';
+export const decisionOf = (code: DecisionCode | null | undefined) => (code === 'Q' ? DECISION_Q : DECISION);
 const SYSTEM: Actor = { name: 'research importer (Phase 3)', kind: 'system' };
 
 /** The observatory record datasets an "observatories" line may name (commitments-tracker has its own importer). */
@@ -477,6 +486,10 @@ const isRemedy = (t: Target) => t.kind === 'scaffold' && t.dataset === 'accounta
  *  address alone does not make two releases the same; the model name does (deep research round 2, Frontier AI: six xAI
  *  models on one release-notes page were "duplicates"). */
 const isModels = (t: Target) => t.kind === 'scaffold' && t.dataset === 'ai-models';
+/** Field Developments: one official page (the AI Act implementation timeline, a bill's stage page) holds several dated steps;
+ *  the same page with a different step date is a different development (deep research, thin sections, 8 Dec 2026). */
+const isDevelopments = (t: Target) => t.kind === 'scaffold' && t.dataset === 'observatory-developments';
+export const stepKey = (d: unknown) => { const s = String(d ?? '').trim().slice(0, 10); return /^\d{4}(-\d{2}){0,2}$/.test(s) ? `step|${s}` : null; };
 export const modelKey = (name: unknown) => { const n = normTitle(name); return n ? `model|${n}` : null; };
 /** Two references that both exist and differ: one official page (a Governor's release) can announce many laws. */
 const refsDiffer = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && !a.startsWith(b) && !b.startsWith(a);
@@ -520,6 +533,8 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
         idx.refs!.set(r.id, rk);
         const u = urlKey(r.url); if (u && !idx.urls.has(`${u}#${rk}`)) idx.urls.set(`${u}#${rk}`, r.id);
       }
+    if (isDevelopments(t) && dcol)
+      for (const r of (await db.query<any>(`SELECT t.id, t.${dcol}::text AS d FROM ${tb} t`)).rows) { const sk = stepKey(r.d); if (sk) idx.refs!.set(r.id, sk); }
     if (isModels(t) && cols.has('model_name'))
       for (const r of (await db.query<any>(`SELECT t.id, t.model_name FROM ${tb} t`)).rows) {
         const mk = modelKey(r.model_name); if (mk) idx.refs!.set(r.id, mk);
@@ -567,6 +582,7 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
     const id = idx.urls.get(u)!;
     if (isRemedy(t)) { if (!refsDiffer(xr, idx.refs?.get(id))) return id; }
     else if (isModels(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
+    else if (isDevelopments(t)) { const a = stepKey(cleanDate(lineDate(x)) ?? lineDate(x)), b = idx.refs?.get(id); if (!(a && b?.startsWith('step|') && a !== b)) return id; }
     else if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
   }
   // AI Models: a release already recorded under the same model name (from another page) is the same release
@@ -579,6 +595,7 @@ const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
   const u = urlKey(primaryUrl(x)); if (u && !idx.urls.has(u)) idx.urls.set(u, id);
   if (isRemedy(t)) { const rr = routeKey(x.mechanism_type, x.legal_basis_provision); if (rr) { (idx.refs ??= new Map()).set(id, rr); if (u) idx.urls.set(`${u}#${rr}`, id); } }
   if (isModels(t)) { const mk = modelKey(x.model_name); if (mk) { (idx.refs ??= new Map()).set(id, mk); if (u) idx.urls.set(`${u}#${mk}`, id); } }
+  if (isDevelopments(t)) { const sk = stepKey(cleanDate(lineDate(x)) ?? lineDate(x)); if (sk) (idx.refs ??= new Map()).set(id, sk); }
   const rk = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
   if (rk) { (idx.refs ??= new Map()).set(id, rk); if (u) idx.urls.set(`${u}#${rk}`, id); }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x)); if (k) idx.keys.set(k, id);
@@ -872,7 +889,7 @@ export function blockStart(block: unknown): string | null {
 }
 
 // ------------------------------------------------------------------ writers per target
-type Ctx = { db: Db; file: string; n: number; key: string; checkedOn: string; recheck?: boolean };
+type Ctx = { db: Db; file: string; n: number; key: string; checkedOn: string; recheck?: boolean; decision?: DecisionCode };
 
 async function writeScaffold(c: Ctx, t: Target, x: ResearchLine, d: Decision, extraIssues: string[]): Promise<LineResult['outcome'] | { outcome: LineResult['outcome']; id: string; reason: string | null }> {
   const def = t.def!;
@@ -887,7 +904,7 @@ async function writeScaffold(c: Ctx, t: Target, x: ResearchLine, d: Decision, ex
   };
   if (reasons.length) return hold(reasons.join('; '));
   try {
-    await publishByOwnerDecision(c.db, def, id, { ...DECISION, checkedOn: c.checkedOn, note: `Published under decision P after the independent check (${path.basename(c.file)}, line ${c.n}).` });
+    await publishByOwnerDecision(c.db, def, id, { ...decisionOf(c.decision), checkedOn: c.checkedOn, note: `Published under decision ${c.decision ?? 'P'} after the independent check (${path.basename(c.file)}, line ${c.n}).` });
     return { outcome: 'published', id, reason: null };
   } catch (e) {
     const why = e instanceof ObservatoryError ? `${e.code}: ${((e.extra as any)?.open ?? []).join(' | ') || e.message}` : (e as Error).message;
@@ -1162,7 +1179,7 @@ async function recheckHeld(db: Db, t: Target, x: ResearchLine, d: Decision, id: 
 }
 
 // ------------------------------------------------------------------ one file
-export async function importResearchFile(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; recheck?: boolean; completeBackTo?: string | null; log?: (s: string) => void } = {}): Promise<FileOutcome> {
+export async function importResearchFile(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; recheck?: boolean; completeBackTo?: string | null; decision?: DecisionCode; log?: (s: string) => void } = {}): Promise<FileOutcome> {
   if (!RESEARCH_DATASETS.includes(dataset)) throw new Error(`unknown research dataset "${dataset}" (${RESEARCH_DATASETS.join(', ')})`);
   const log = o.log ?? (() => {});
   const gate = readGate(file), verdicts = readVerdicts(file);
@@ -1233,7 +1250,7 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     }
     if (o.dryRun) { const r = [...d.holdReasons, ...extra, ...(t.kind === 'scaffold' ? mapScaffold(t.def!, asMechanism(t, x)).issues.map((i) => `clean step: ${i}`) : [])]; push({ id: null, research_id: rid, target: t.dataset, outcome: r.length ? 'held' : 'published', reason: r.join('; ') || null }); continue; }
     const checkedOn = cleanDate(x.check?.date) ?? cleanDate(x.date_retrieved) ?? x.sources?.find((s) => s.retrieved)?.retrieved ?? new Date().toISOString().slice(0, 10);
-    const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10), recheck: !!o.recheck };
+    const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10), recheck: !!o.recheck, decision: o.decision };
     try {
       const r: any = t.kind === 'scaffold' ? await writeScaffold(c, t, asMechanism(t, x), d, extra) : t.kind === 'incident' ? await writeIncident(c, x, d, []) : t.kind === 'register' ? await writeRegister(c, x, d, [])
         : t.kind === 'law' ? await writeLaw(c, x, d, extra) : await writeGovernance(c, x, d, []);
@@ -1287,7 +1304,7 @@ export function writeReport(out: FileOutcome, file: string) {
   return f;
 }
 
-export async function runResearchImport(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; recheck?: boolean; completeBackTo?: string | null; after?: boolean; report?: boolean; log?: (s: string) => void } = {}) {
+export async function runResearchImport(db: Db, dataset: ResearchDataset, file: string, o: { dryRun?: boolean; recheck?: boolean; completeBackTo?: string | null; decision?: DecisionCode; after?: boolean; report?: boolean; log?: (s: string) => void } = {}) {
   const out = await importResearchFile(db, dataset, file, o);
   if (!o.dryRun && o.after !== false) out.after = await afterImport(db, out);
   if (o.report !== false) out.report = writeReport(out, file);
@@ -1301,10 +1318,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const file = val('--file');
   const completeBackTo = val('--complete-back-to');
   if (!dataset || !RESEARCH_DATASETS.includes(dataset) || !file) {
-    console.error(`usage: npm run research:import -- --dataset <${RESEARCH_DATASETS.join('|')}> --file <batch.jsonl> [--dry-run] [--complete-back-to YYYY-MM-DD|none] [--recheck] [--no-after]`);
+    console.error(`usage: npm run research:import -- --dataset <${RESEARCH_DATASETS.join('|')}> --file <batch.jsonl> [--dry-run] [--complete-back-to YYYY-MM-DD|none] [--recheck] [--no-after] [--decision P|Q]`);
     process.exit(2);
   }
   if (completeBackTo && completeBackTo !== 'none' && !/^\d{4}-\d{2}-\d{2}$/.test(completeBackTo)) { console.error('--complete-back-to wants YYYY-MM-DD or none'); process.exit(2); }
+  const decision = (val('--decision') ?? 'P').toUpperCase();
+  if (decision !== 'P' && decision !== 'Q') { console.error('--decision wants P or Q'); process.exit(2); }
   const url = process.env.DATABASE_URL;
   if (!url) { console.error('DATABASE_URL is required'); process.exit(2); }
   process.env.AI_ENABLED = '0';   // the platform's AI stays off
@@ -1312,7 +1331,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const { migrate } = await import('../migrate.js');
   const db = await openDb(url);
   await migrate(db);   // pending migrations first, always
-  const r = await runResearchImport(db, dataset, path.resolve(file), { dryRun: args.includes('--dry-run'), recheck: args.includes('--recheck'), completeBackTo, after: !args.includes('--no-after') });
+  const r = await runResearchImport(db, dataset, path.resolve(file), { dryRun: args.includes('--dry-run'), recheck: args.includes('--recheck'), completeBackTo, after: !args.includes('--no-after'), decision: decision as DecisionCode });
   const { results, ...summary } = r;
   console.log(JSON.stringify(summary, null, 1));
   await db.close();

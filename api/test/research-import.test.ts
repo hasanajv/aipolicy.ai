@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -606,5 +606,47 @@ describe('research import: incident update lines (deep research round 2)', () =>
     expect(c.line.update_to).toBe('Grok on X: existing case (key date 2026-01-26)');
     expect(c.issues.join()).not.toMatch(/update_to/);
     expect(cleanLine(aliased(t, { title: 'S', country: 'CA', summary: 'x', date_key: '7 December 2026' } as any), requiredOf(t)).line.date_key).toBe('2026-12-07');
+  });
+});
+
+describe('research import: owner decision Q (8 Dec 2026, deep research thin sections)', () => {
+  it('publishes with decision Q\'s reference when asked, and keeps decision P as the default', async () => {
+    const { db } = await setup();
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3-q-'));
+    const line = (id: string, url: string) => ({ id, observatory: 'AI Policy Pipeline', record_type: 'observatory-developments', kind: 'framework or policy', tracker: 'consultations',
+      title: `UK: Sample AI consultation ${id}`, event_date: '2026-12-08', country: 'GB', jurisdiction: 'United Kingdom (national)', source_publisher: 'GOV.UK', evidence_status: 'official record',
+      status: 'open', summary: 'We are consulting on sample proposals for AI chatbots.', source_url: url, source_quote: 'We are consulting on sample proposals for AI chatbots.', actors: ['Sample Department'],
+      sources: [{ url, retrieved: '2026-12-08', quote: 'We are consulting on sample proposals for AI chatbots.' }], check: { status: 'passed', date: '2026-12-08' } });
+    const write = (name: string, x: unknown) => {
+      const f = path.join(dir, name);
+      fs.writeFileSync(f, JSON.stringify(x) + '\n');
+      fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\n**Gate: PASSED.** 0 of 1 failed.\n');
+      return f;
+    };
+    const q = await importResearchFile(db, 'observatories', write('q.jsonl', line('q-1', 'https://www.gov.uk/government/consultations/sample-q')), { decision: 'Q' });
+    const p = await importResearchFile(db, 'observatories', write('p.jsonl', line('p-1', 'https://www.gov.uk/government/consultations/sample-p')));
+    expect(q.counts.published).toBe(1);
+    expect(p.counts.published).toBe(1);
+    const row = async (id: string) => (await db.query<{ approval_basis: string; approval_decision: string; approved_by: string }>(
+      `SELECT approval_basis, approval_decision, approved_by FROM obs_records WHERE id = $1`, [id])).rows[0]!;
+    const rq = await row(q.results[0]!.id!), rp = await row(p.results[0]!.id!);
+    expect(rq.approval_basis).toBe('owner_decision');   // the public label "not yet reviewed by a person"
+    expect(rq.approval_decision).toMatch(/Owner decision Q of 8 December 2026/);
+    expect(rq.approved_by).toMatch(/decision Q/);
+    expect(rp.approval_decision).toMatch(/decision P/);
+  });
+});
+
+describe('research import: dated steps on one official page (Field Developments, deep research thin sections)', () => {
+  it('the same page with a different step date is a different development; the same date is a duplicate', () => {
+    const t = targetOf('observatories', { observatory: 'AI Policy Pipeline', record_type: 'observatory-developments' } as ResearchLine);
+    expect(t.dataset).toBe('observatory-developments');
+    const PAGE = 'https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act';
+    const idx = { urls: new Map([[urlKey(PAGE)!, 'OD-1']]), keys: new Map<string, string>(), refs: new Map([['OD-1', stepKey('2027-08-02')!]]) };
+    const line = (title: string, d: string) => ({ title, event_date: d, jurisdiction: 'EU', source_url: PAGE, sources: [{ url: PAGE }] }) as ResearchLine;
+    expect(findDuplicate(idx, line('EU AI Act deadline: Annex III rules apply', '2027-12-02'), t)).toBeNull();
+    expect(findDuplicate(idx, line('EU AI Act deadline: sandboxes operational (again)', '2027-08-02'), t)).toBe('OD-1');
+    // no step date known for the existing record: the shared page stays a duplicate (never guessed)
+    expect(findDuplicate({ ...idx, refs: new Map() }, line('Other', '2027-12-02'), t)).toBe('OD-1');
   });
 });
