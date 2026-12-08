@@ -1,0 +1,11 @@
+procedural_status,finding,records,record_ids
+Investigation,No finding,8,EN-694B1092 EN-D6973DD9 EN-E602BCA1 EN-3D9730F9 EN-293E3B3D EN-23CBDAC0 EN-FD19F4F7 EN-32FD4F21
+Complaint or lawsuit filed,No finding,7,EN-9EEF1284 EN-22682FE5 EN-97A3B045 EN-871B802F EN-71AEB231 EN-038228EC EN-D6757696
+Decision or judgment,Violation found,5,EN-E6553C48 EN-ED16476D EN-AE0CF364 EN-536E42B8 EN-5F0B25B8
+Settled,No finding,2,EN-A5D4FFE5 EN-D7BF4FC7
+Decision or judgment,(empty),1,EN-147DFD07
+Decision or judgment,Decided; finding not stated in the sources,1,EN-D9BC48C8
+Decision or judgment,No violation found or claim rejected,1,EN-79B20D75
+Decision under appeal,(empty),1,EN-DD66E265
+Decision under appeal,Violation found,1,EN-0520FECB
+Preliminary finding,No finding,1,EN-02BA80D4
