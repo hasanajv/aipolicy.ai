@@ -494,6 +494,16 @@ describe('research import: AI Models releases on one page (deep research round 2
     expect(developmentKind('product deployment')).toBe('other');
     expect(developmentKind('something new')).toBe('something new');   // unknown: left as written, held
   });
+  it('codes the AI Safety & Risk kinds of round 2 (policy of a public body, research, or other)', () => {
+    for (const k of ['government measure (announcement)', 'international agreement (memorandum of understanding)', 'call for information',
+      'official recommendations', 'international best-practice document', 'international joint statement']) expect(developmentKind(k)).toBe('framework_or_policy');
+    expect(developmentKind('government-commissioned evidence review')).toBe('research_milestone');
+    expect(developmentKind('international research agenda')).toBe('research_milestone');
+    expect(developmentKind('official experiment report')).toBe('evaluation');
+    for (const k of ['official explainer / position', 'partnership', 'international cooperation (network meeting)', 'international cooperation (network statement)', 'official status report'])
+      expect(developmentKind(k)).toBe('other');
+    expect(developmentKind('official risk assessment / statement')).toBe('evaluation');   // earlier rules still win
+  });
 });
 
 describe('research import: incident update lines (deep research round 2)', () => {

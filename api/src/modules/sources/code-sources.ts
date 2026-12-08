@@ -643,6 +643,16 @@ CODE_SOURCES.push(
     website: 'https://about.fb.com/news/', datasets: [LENS.frontier, 'ai-models', 'observatory-developments'], connector: 'manual', collection: 'manual', access: 'public', licence: null,
     terms_note: "Developer's own newsroom; facts and short quotes only. Answered 200 on 8 Dec 2026.",
     access_note: 'Read by a person (search rule OBS-9): model and product announcements with their own dates; the AI feed address answered 404 (7 Dec 2026) and ai.meta.com/blog lists nothing after 27 Jul 2026. Product deployments are not model releases (held).', enabled: false, country: 'US', languages: ['en'] },
+  // Deep research round 2, AI Safety & Risk (8 Dec 2026; search rules OBS-12..OBS-14): official pages read by a person,
+  // switched off until tested
+  { ...OBSV, ref: 'api/data/research-2026-12/p3-observatories/SEARCH-RULES.md', id: 'gb-ncsc-ai', name: 'UK National Cyber Security Centre (NCSC): news, blogs and reports on AI', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://www.ncsc.gov.uk/', datasets: [LENS.risk, LENS.safety, 'observatory-developments'], connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: "The public body's own pages; facts and short quotes only (licence statement not read yet). Six pages answered 200 on 8 Dec 2026.",
+    access_note: 'Read by a person (search rule OBS-12): the main feed reaches back only to 28 Sep 2026; topic listings load their text by script, so older posts are found through the site\'s own links.', enabled: false, country: 'GB', languages: ['en'] },
+  { ...OBSV, ref: 'api/data/research-2026-12/p3-observatories/SEARCH-RULES.md', id: 'us-nist-caissi-research-blog', name: 'NIST CAISSI (formerly CAISI): research blog and news', category: 'government', official: true, tier: 1, basis: 'code:government',
+    website: 'https://www.nist.gov/blogs/caissi-research-blog', datasets: [LENS.safety, LENS.risk, 'observatory-developments'], connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: "The agency's own pages; facts and short quotes only. Pages answered 200 on 8 Dec 2026.",
+    access_note: 'Read by a person (search rule OBS-13): research posts and evaluation guidance with their own dates; pages say "CAISSI" and "super intelligence (SI)" since late 2026, earlier posts "CAISI". Evaluations of named models stay with us-nist-caissi-evaluations.', enabled: false, country: 'US', languages: ['en'] },
   // socioeconomic impact
   // step 2 (1 Dec 2026, docs/OBSERVATORIES.md §30): collected monthly for the socioeconomic indicators tracker (its datasets isoc_eb_ai and isoc_ai_iaiu)
   { ...OBSV, id: 'eu-eurostat-isoc-eb-ai', name: 'Eurostat dissemination API: use of artificial intelligence by enterprises (isoc_eb_ai) and individuals (isoc_ai_iaiu), JSON-stat', category: 'government', official: true, tier: 1, basis: 'code:government',

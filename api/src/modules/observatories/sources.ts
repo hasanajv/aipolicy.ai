@@ -28,6 +28,9 @@ export const OBSERVATORY_SOURCES: Record<ObservatoryKey, LensSource[]> = {
     S('eu-ai-office', 'official', 'European AI Office (codes of practice, guidance)'), S('jp-aisi', 'official', 'Japan AI Safety Institute'), S('ca-caisi', 'official', 'Canadian AI Safety Institute (read by a person)'),
     S('us-nist-ai-rmf', 'official', 'NIST AI Risk Management Framework (Standards Implementation)'), S('int-ai-safety-report', 'secondary', 'International AI Safety Report (read by a person)'),
     S('gb-aisi-research', 'official', 'UK AISI research and blog lists (search rule OBS-6, read by a person)'), S('eu-dsm-ai-news', 'official', 'AI Office calls and workshops (OBS-4)'),
+    // deep research round 2 (8 Dec 2026): official safety pages read by a person (search rules OBS-12..OBS-14)
+    S('us-nist-caissi-research-blog', 'official', 'NIST CAISSI research blog and news (OBS-13, read by a person)'), S('gb-ncsc-ai', 'official', 'UK NCSC on frontier AI and cyber defence (OBS-12, read by a person)'),
+    S('gb-govuk-ai-publications', 'official', 'UK government safety and security measures, agreements and joint statements (OBS-14)'), S('sg-aisi-resources', 'official', 'Singapore AISI and International Network documents (OBS-14, read by a person)'),
     ...['openai', 'anthropic', 'google-deepmind'].map((id) => S(id, 'official', 'developer newsroom: safety frameworks and safety posts (search rule OBS-6, read by a person)')),
     S('govai', 'secondary', 'research institute feed'), S('fli', 'secondary', 'civil-society feed'), S('partnership-ai', 'secondary', 'civil-society feed'), S('stanford-hai', 'secondary', 'research institute feed'),
     S('int-openalex-api', 'discovery', 'Research Publications collector (monthly)'), S('int-arxiv-rss', 'discovery', 'Research Publications collector (monthly)'),
@@ -37,6 +40,8 @@ export const OBSERVATORY_SOURCES: Record<ObservatoryKey, LensSource[]> = {
     S('int-mitre-atlas', 'secondary', 'attacks on AI systems (read by a person)'), S('us-cisa-ai', 'official', 'not collected: robots.txt refused'), S('eu-enisa', 'official', 'ENISA publications (read by a person)'),
     S('int-ai-safety-report', 'secondary', 'International AI Safety Report (read by a person)'),
     S('gb-aisi-research', 'official', 'UK AISI assessments and incident reports (search rule OBS-6, read by a person)'),
+    S('gb-ncsc-ai', 'official', 'UK NCSC assessments of AI-enabled cyber threats (OBS-12, read by a person)'), S('us-nist-caissi-research-blog', 'official', 'NIST CAISSI research on agent security and evaluation (OBS-13, read by a person)'),
+    S('gb-govuk-ai-publications', 'official', 'UK government-commissioned risk and evidence reviews (OBS-14)'),
     S('int-openalex-api', 'discovery', 'Research Publications collector (monthly)'), S('int-arxiv-rss', 'discovery', 'Research Publications collector (monthly)'),
   ],
   'ai-geopolitics': [

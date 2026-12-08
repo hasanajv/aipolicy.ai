@@ -312,6 +312,14 @@ const DEVELOPMENT_KIND: [RegExp, string][] = [
   // "other" (the research's own kind stays in selection_basis). Without a kind the database refuses even a held record
   // (obd_quoted), so these lines would never reach the review list (deep research round 2, Frontier AI)
   [/^(product deployment|platform release|weights access)/, 'other'],
+  // deep research round 2, AI Safety & Risk: a government's announced measures, an agreement, memorandum or joint statement
+  // between public bodies, a call for information, official recommendations and a best-practice document are a policy,
+  // guideline or commitment of a public body; an evidence review is a research publication; explainers (technical
+  // primers), partnerships, network meetings and statements, and status reports have no kind of their own: "other" (the
+  // research's own kind stays in selection_basis)
+  [/^government measure|agreement|memorandum|joint statement|^call for (information|evidence|input)|recommendation|best[- ]practice/, 'framework_or_policy'],
+  [/evidence review|research agenda/, 'research_milestone'], [/experiment report/, 'evaluation'],
+  [/^(official explainer|technical primer|partnership|international cooperation|official status report)/, 'other'],
 ];
 export function developmentKind(v: unknown): string | null {
   const s = String(v ?? '').trim().toLowerCase();
