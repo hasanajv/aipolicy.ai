@@ -66,6 +66,23 @@ next-round scope.
 - Files: `api/data/research-2026-12/phase10/` (or the month's folder) in the same field names; then
   `cd api && npm run debates:import` and `npm run debates:live`, and rebuild the site.
 
+### Risk profiles, chart embeds and key-text cards (Phase 8 A2, Phase 9 B, Phase 10 E; added in Phase 5)
+- **Risk-profile link checks** (`docs/IN-NUMBERS.md` §4): every month new records are linked to the nine risks by the
+  written rules, and new links are unchecked. From `api/`: `npm run risk-profiles -- status` (links, checked, error rate,
+  live or why not); `npm run risk-profiles -- sample <file.jsonl>` writes the checker's sample (at least 20% of each risk's
+  unchecked links, spread over the chain steps, plus every link behind a gap figure); one independent Fable checker
+  reads each record against the risk's definition (ok / wrong / unclear; unclear is left out, never guessed); then
+  `npm run risk-profiles -- import <file.jsonl> "<checker>"` and `npm run risk-profiles -- live`. A risk page stays or
+  goes off by itself when its error rate is 10% or more; rebuild the site after `live`.
+- **Chart embeds** (`docs/CHART-EMBEDS.md`): "always latest" embeds read the series as it is now, so they refresh by
+  themselves once the monthly update is approved; nothing to run. Check admin → Global Algorithm Register → "Public
+  offices and chart embeds" → chart embed loads: a chart whose series is no longer published (database hidden, fewer than 3
+  points) shows "This chart is no longer published" on the sites that embed it; note any such chart in the progress file.
+  "Fixed at this edition" embeds never change (kind b months are frozen).
+- **Key-text cards** (E): a card for each key text a new or changed bill, comparison row or debate links to; when a key
+  text itself changes (a new version, a corrected date), write the next version of its card, never edit the old one. The
+  checker checks 100% of the card's sentences against the text; import with `npm run debates:import`.
+
 ## 3. End of the run
 1. **AI Accountability Index** (`docs/ACCOUNTABILITY-INDEX.md`): recompute the edition and save it as a dated edition
    (`cd api && npm run accountability-index:compute`; the approved monthly update does this by itself and, after the

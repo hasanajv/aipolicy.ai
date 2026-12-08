@@ -868,6 +868,10 @@
   {
    "file": "384_risk_profile_link_checks.sql",
    "sha256": "7f3e666514eb013e4b15d45d17966dfcb38f04d82b6518e630bfa89bc7387763"
+  },
+  {
+   "file": "385_office_letter_templates_columns.sql",
+   "sha256": "62acb17a91deb23db3831e46c33170a6fb48a1440ac20654054b3b93cde14dce"
   }
  ]
 }

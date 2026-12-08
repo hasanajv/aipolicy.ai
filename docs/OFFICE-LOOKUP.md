@@ -11,7 +11,7 @@ office's official contact page, a letter to ask the office about its systems (fi
 sent) and "How we know this". It answers only from published records and says plainly when something is missing.
 
 ## Where it lives
-- API: `api/src/modules/office-lookup/` (build, read, live, templates, monthly), `api/src/routes/office-lookup.ts`
+- API: `api/src/algorithms/office-lookup/` (build, read, live, templates, monthly), `api/src/routes/office-lookup.ts`
   (404 until live), `api/src/admin/office-lookup.ts`, job `api/src/jobs/office-lookup.ts`, migration 382.
 - Letter templates: `api/data/office-lookup/letter-templates.json` (EU 27 and EU institutions, UK, Norway, Swiss federal
   and cantons; all offline until Fable's checks pass: `docs/LETTER-TEMPLATES-REVIEW.md`).

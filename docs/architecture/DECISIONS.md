@@ -443,6 +443,20 @@ The owner asked for a built-in, credible composite index, placed prominently in 
 
 **Plan:** `docs/prompts/MONDAY-2026-12-07.md`, Phase 6.
 
+## 7 Dec 2026 — Regroup into 8 databases in 4 groups and 4 observatories (Monday prompt, Phase 1)
+
+Approved by the owner in the job prompt: the 8 database names, the 4 group headings (The rules, The systems, The harms, The consequences) and the 4 observatory names. Record written in Phase 5 (completeness audit, 8 Dec 2026), from the Phase 1 plan and commits.
+
+- **Presentation layer only.** Labels, menus, pages, filters and forwards change; tables, record ids, `ds_datasets.id` values, API slugs and record addresses stay. No table is merged and nothing is deleted (migration 375 changes labels only; 376 one text). Plan: `docs/PHASE1-PLAN.md`.
+- **One source of truth for the grouping:** `api/src/modules/datasets/grouping.ts` (databases with their parts, groups, observatories, research tools); search labels, the coverage report and the monthly update read their names and order from it; the admin menu has its mirror in `admin/src/grouping.js` (DB_GROUPS, DATABASES_8, OBSERVATORIES_4) with reviewed / awaiting review / held counts (`GET /grouping/counts`).
+- **Merged databases are one page with parts** (sections or filters per part); the old part pages stay at their addresses.
+- **Observatories are views over records, not databases** (`docs/OBSERVATORIES.md` section 0). AI Research Intelligence becomes a tool inside Research & Analysis; Research Publications its library.
+- **Old addresses forward** (list: `docs/REDIRECTS-2026-12.md`; checked by `site/scripts/check-redirects-2026-12.mjs` in every build).
+- **Record counts unchanged:** 13014 before and after (`docs/PHASE1-COUNTS-BEFORE.txt`, `docs/PHASE1-COUNTS-AFTER.txt`).
+- Geopolitics records that fit neither observatory stay stored, not shown (`docs/PHASE1-HIDDEN-GEOPOLITICS.md`; next entry for the owner's decision on agreements and investments).
+- Open for the owner: part pages that keep their part's old name as their heading (renaming them is copy).
+- Wording: `docs/WORDING-PACK-MONDAY.md` ("Phase 1").
+
 ## 7 Dec 2026 — International agreements shown in the AI Policy Pipeline Observatory (owner)
 
 The owner decided (7 Dec 2026, 13:50: "as you think best fits") where the international agreements of the former AI Geopolitics & Strategy view go after the Phase 1 split.

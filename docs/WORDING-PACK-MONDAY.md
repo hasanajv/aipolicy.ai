@@ -786,3 +786,15 @@ No approved copy changed. New or shortened texts:
 - Accountability Index CSV column "rank" → "central_rank_see_range".
 - Commitments "Due soon": "Show {n} more" / "Show fewer" reuse the existing explorer labels.
 - Compare proposals page: structured data type Dataset → WebPage (no licence claimed until the owner sets one).
+
+## Phase 5 — completeness audit, missing items (new wording, published under decision P; 8 Dec 2026)
+
+No approved copy changed. New or applied texts:
+- `site/src/content/arms/observatories.json` (Frontier AI & Commitments Observatory, "monitors"): "Evaluations of named models: in the AI System Evaluation & Audit Database" → "… in the AI Evaluation & Audit Database". Not new wording: the database's approved Phase 1 name, applied where the old name was left.
+- "In numbers" of the AI Law & Standards Database (API, `api/src/modules/numbers/index.ts`; shown once a bill is published, which it is now): figure "Bills followed step by step"; table "Bills followed step by step, by stage reached and jurisdiction" with the seven approved stage names as columns ("Stage not recorded" when a bill has none); note "Each bill counts once, under the furthest of the seven stages its official record shows. Only the bills we follow step by step, not every bill."; unit "bills" (`site/src/content/in-numbers.json`).
+- Intro film, three new beats, each shown only in a variant where its feature is live (`design/film/source/film-beats.json`); every line is existing approved site text, only the kicker "Observatories" and the marked words are film styling:
+  - Risk profiles: "Risk profiles: each risk through the accountability chain" / card "Risk profiles show what is recorded. They do not rank risks or say how dangerous a risk is." (from `in-numbers.json`);
+  - Where the debates stand: the page's lede and its "Positions on record" note (from `debates.json`);
+  - Due soon: the "Due soon" note (from `debates.json`) and the Commitments Tracker's approved description.
+- Monthly guides (internal, not public): new paragraphs on risk-profile link checks, chart embeds and key-text cards in `docs/prompts/MONTHLY-RESEARCH.md` and `docs/HOW-MONTHLY-UPDATES-WORK.md`.
+- Phase 5 design checks (8 Dec): style and markup fixes only, no wording: header "Look up an office" shown from 1340 px; chart labels and dots get roles and readable label colours; observatory menu numbers darker (`docs/DESIGN-REVIEW-MONDAY.md`).

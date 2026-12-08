@@ -20,11 +20,11 @@ import { setup, staffCaller } from './helpers.js';
 import type { Db } from '../src/db.js';
 import { fold, prepare, search, browse, editDistance } from '../../site/src/lib/office-search.js';
 import { assembleLetter, fillSentence } from '../../site/src/lib/office-letter.js';
-import { buildIndex, abbreviationsOf, writeSeries } from '../src/modules/office-lookup/build.js';
-import { applyLive, liveStatus } from '../src/modules/office-lookup/live.js';
-import { officeDetail } from '../src/modules/office-lookup/read.js';
-import { loadTemplates, recordCheck, monthlyRecheck, judgingWords, TEMPLATES_FILE } from '../src/modules/office-lookup/templates.js';
-import { monthlyOfficeLookup } from '../src/modules/office-lookup/monthly.js';
+import { buildIndex, abbreviationsOf, writeSeries } from '../src/algorithms/office-lookup/build.js';
+import { applyLive, liveStatus } from '../src/algorithms/office-lookup/live.js';
+import { officeDetail } from '../src/algorithms/office-lookup/read.js';
+import { loadTemplates, recordCheck, monthlyRecheck, judgingWords, TEMPLATES_FILE } from '../src/algorithms/office-lookup/templates.js';
+import { monthlyOfficeLookup } from '../src/algorithms/office-lookup/monthly.js';
 import { embedChart, parseChartId, hostOf, countLoad, loadsReport, embedSvg, creditLine } from '../src/modules/embeds/index.js';
 
 // ------------------------------------------------------------------ fixtures (invented bodies, example.org addresses)

@@ -12,9 +12,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Db } from '../db.js';
-import { buildIndex } from '../modules/office-lookup/build.js';
-import { loadTemplates, recordCheck } from '../modules/office-lookup/templates.js';
-import { applyLive } from '../modules/office-lookup/live.js';
+import { buildIndex } from '../algorithms/office-lookup/build.js';
+import { loadTemplates, recordCheck } from '../algorithms/office-lookup/templates.js';
+import { applyLive } from '../algorithms/office-lookup/live.js';
 
 export async function exportMerges(db: Db, file: string) {
   const rows = (await db.query(`SELECT id, jurisdiction, variant_a, variant_b, kind FROM ofl_merges WHERE status = 'unchecked' ORDER BY kind, jurisdiction, id`)).rows;

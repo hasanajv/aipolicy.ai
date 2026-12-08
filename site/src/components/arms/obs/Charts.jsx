@@ -186,7 +186,7 @@ function Dots({ chart, lead }) {
           const si = chart.series.findIndex((s) => s.key === p.series);
           const cy = yMid(gi) + lane[k] * laneH;
           const show = () => setTip({ x: Math.min(cx / W * 100, 72), y: (cy / H) * 100, title: p.title, lines: [dateText(p.date), `${p.group} · ${chart.series[si]?.label ?? 'Not stated'}`] });
-          return <g class="obs-dot" tabindex="0" aria-label={`${p.title}, ${dateText(p.date)}, ${p.group}, ${chart.series[si]?.label ?? 'not stated'}`} onMouseEnter={show} onFocus={show} onBlur={() => setTip(null)}>
+          return <g class="obs-dot" tabindex="0" role="img" aria-label={`${p.title}, ${dateText(p.date)}, ${p.group}, ${chart.series[si]?.label ?? 'not stated'}`} onMouseEnter={show} onFocus={show} onBlur={() => setTip(null)}>
             <circle cx={cx} cy={cy} r={r + 5} fill="transparent" />
             <circle cx={cx} cy={cy} r={r} fill={colorOf(p.series ?? 'not_stated', si)} stroke="#FFFFFF" stroke-width="2" /></g>;
         })}

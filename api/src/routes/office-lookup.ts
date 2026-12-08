@@ -10,8 +10,8 @@
 // until the go-live threshold is met (`npm run office-lookup:live`, live.ts). No AI; published records only.
 import { Hono } from 'hono';
 import type { Deps } from '../app.js';
-import { isLive } from '../modules/office-lookup/live.js';
-import { browseCountries, officeDetail, officeIndex } from '../modules/office-lookup/read.js';
+import { isLive } from '../algorithms/office-lookup/live.js';
+import { browseCountries, officeDetail, officeIndex } from '../algorithms/office-lookup/read.js';
 
 export function officeLookupRoutes(deps: Deps) {
   const { db } = deps;

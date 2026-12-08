@@ -9,8 +9,8 @@
 //   * letter templates: only those live (both checks passed).
 // No rating, score, ranking or judging word: every office page has the same template, lists are alphabetical.
 import type { Db } from '../../db.js';
-import { PUBLIC_COLS, PUBLIC_JOIN, withPublicCoding } from '../../algorithms/public-coding.js';
-import { LEVELS, POLICY_AREAS, AUTOMATION_LEVELS, STATUSES, WITHHELD_RULE, labelOf } from '../../algorithms/constants.js';
+import { PUBLIC_COLS, PUBLIC_JOIN, withPublicCoding } from '../public-coding.js';
+import { LEVELS, POLICY_AREAS, AUTOMATION_LEVELS, STATUSES, WITHHELD_RULE, labelOf } from '../constants.js';
 import { countryLabel } from './build.js';
 
 /** Countries where national rules do not reach regional and local offices by default (each level has its own law). */

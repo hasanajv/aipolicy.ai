@@ -171,7 +171,7 @@ function PointsChart({ chart, table }) {
                 {vs.length > 1 && <span class="vc-pts__span" style={`left:${lo}%;width:${hi - lo}%`} aria-hidden="true" />}
                 {r.points.filter((p) => p.value != null).map((p) => {
                   const text = `${r.label} — ${chart.series.find((s) => s.key === p.series)?.label ?? p.series}: ${p.text}`;
-                  return <span class="vc-pts__dot" tabindex="0" style={`left:${p.value}%;background:${color(p.series)}`} aria-label={text} onMouseEnter={() => setTip(text)} onFocus={() => setTip(text)} onBlur={() => setTip(null)} />;
+                  return <span class="vc-pts__dot" tabindex="0" role="img" style={`left:${p.value}%;background:${color(p.series)}`} aria-label={text} onMouseEnter={() => setTip(text)} onFocus={() => setTip(text)} onBlur={() => setTip(null)} />;
                 })}
               </span>
             </div>

@@ -16,8 +16,8 @@ import { z } from 'zod';
 import type { Deps } from '../app.js';
 import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
-import { buildIndex, countryLabel } from '../modules/office-lookup/build.js';
-import { liveStatus } from '../modules/office-lookup/live.js';
+import { buildIndex, countryLabel } from '../algorithms/office-lookup/build.js';
+import { liveStatus } from '../algorithms/office-lookup/live.js';
 import { loadsReport } from '../modules/embeds/index.js';
 import { norm } from '../algorithms/merge.js';
 

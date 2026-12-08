@@ -137,7 +137,7 @@ function CoverageGrid({ chart, table }) {
             return (
               <tr><th scope="row">{r.label}</th>
                 {chart.columns.map((c) => { const yes = on(r, c); const text = `${r.label} — ${c.label}: ${yes ? 'named in the quoted words' : 'not found in the quoted words'}`;
-                  return <td class="s2-grid__cell"><span class={`s2-dot${yes ? '' : ' s2-dot--off'}`} tabindex="0" aria-label={text} onMouseEnter={() => setTip(text)} onFocus={() => setTip(text)} onBlur={() => setTip(null)} /></td>; })}</tr>
+                  return <td class="s2-grid__cell"><span class={`s2-dot${yes ? '' : ' s2-dot--off'}`} tabindex="0" role="img" aria-label={text} onMouseEnter={() => setTip(text)} onFocus={() => setTip(text)} onBlur={() => setTip(null)} /></td>; })}</tr>
             );
           })}</tbody>
         </table>

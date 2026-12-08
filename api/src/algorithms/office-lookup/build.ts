@@ -12,8 +12,8 @@
 // (ofl_bodies.edited) win over the rebuild.
 import crypto from 'node:crypto';
 import type { Db } from '../../db.js';
-import { norm } from '../../algorithms/merge.js';
-import { countryName } from '../../algorithms/constants.js';
+import { norm } from '../merge.js';
+import { countryName } from '../constants.js';
 
 export const LEVEL_KEYS = ['supranational', 'national', 'regional', 'local', 'other_public'] as const;
 export const EDITABLE = ['name', 'abbreviations', 'parent', 'website', 'contact_page', 'level', 'region'] as const;

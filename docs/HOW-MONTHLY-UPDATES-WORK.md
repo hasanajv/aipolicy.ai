@@ -23,6 +23,16 @@ One page, plain words (7 Dec 2026).
   read by a program (EU, UK) are re-checked by the research run. The Commitments Tracker's "Due soon" promises are
   researched first in each research run (docs/DEBATES.md).
 
+- **Risk profiles** (behind their switch): new records are linked to the nine risks by written rules each month. The
+  research run has an independent checker check at least 20% of each risk's new links (and every link behind a gap
+  figure); a risk page is shown only while fewer than 10% of its checked links are wrong, and goes off by itself otherwise
+  (`npm run risk-profiles -- status` shows why).
+- **Embedded charts**: "always latest" embeds update by themselves after you approve the monthly update; "fixed at this
+  edition" embeds never change. A chart that is no longer published says so on the sites that embed it, with no old
+  numbers. Loads per chart and site are in admin → Global Algorithm Register → "Public offices and chart embeds".
+- **Key-text cards** (the "Key text explained" cards on bill, comparison and debate pages): written by the research run
+  for each new key text, every sentence checked; a changed text gets a new version of its card, the old one is kept.
+
 ## What you do each month
 1. Approve or decline each dataset's changes (Monthly update page, "Your approval, database by database").
 2. Work through **"Published, awaiting your review"** on the same page: Accept (it may then show as Verified), Reject (it is

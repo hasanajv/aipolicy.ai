@@ -82,7 +82,7 @@ tr.is-candidate > td:first-child, tr.is-in_review > td:first-child, .obs-feed__i
 .obs-nav { position:sticky; top:calc(var(--obs-top, 64px) + 18px); align-self:start; }
 .obs-nav ol { list-style:none; margin:0; padding:0; border-left:1px solid #DCD6C8; }
 .obs-nav a { display:flex; gap:10px; align-items:baseline; padding:8px 0 8px 14px; margin-left:-1px; border-left:2px solid transparent; font-size:14px; font-weight:600; color:#4A4F5C; text-decoration:none; }
-.obs-nav a span { font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:#8C8577; }
+.obs-nav a span { font-family:'SF Mono','Roboto Mono',monospace; font-size:11px; color:#6B6558; } /* Phase 5 accessibility check: was #8C8577 (3.3:1) */
 .obs-nav a:hover { color:#161A22; }
 .obs-nav a[aria-current="true"] { color:#161A22; border-left-color:#B23B2E; }
 .obs-main, .obs-nav { min-width:0; }

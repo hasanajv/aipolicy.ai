@@ -87,3 +87,17 @@ No current app version was known to the render, so the chapter is left out of ev
 
 ## Lines removed in v4 (not published)
 The Provision Matrix beats ("Many trackers tell you a law exists.", "20 AI laws, read against 31 questions.", the EU AI Act Article 50 panel), the observatory chart beat ("Key questions, answered with charts."), the four use cards ("Compare … Cite … Download"), "Who it is for" and v3's "Every later change is approved by a person." None is untrue; they were removed to follow the owner's chapter list (close-ups only where listed) and decision P.
+
+## Phase 5 re-render (8 Dec 2026)
+
+The film was rendered again after the Phase 8 design pass with `bash design/film/render-all.sh` (one command; work files in a scratch folder). Check mode: 0 problems in every variant (pre-launch main 100.6 s, launch main 126.8 s, both 60-second cuts 50.6 s, vertical cuts the same). New files installed in `site/public/video/` and `design/film/prelaunch/`; contact sheets and `checks/*.json` replaced; the earlier files are in `design/film/archive/2026-12-08/`.
+
+Three gated beats were added to `source/film-beats.json` (chapter Observatories, main cut only). Each is shown only when its switch in `site/src/content/features.json` is on, so none of them is in today's film:
+
+| Beat | Switch | Texts | Result |
+|---|---|---|---|
+| rp, "Risk profiles" | `riskProfiles` | Existing site wording for the risk profiles (feature card and its line). | Not shown (switch off) |
+| dw, "Where the debates stand" | `debatePages` | Existing wording of the debates page (title and lede). | Not shown (switch off) |
+| ds, "Due soon" | `commitmentsTracker` | Existing wording of the Commitments Tracker "Due soon" list and card. | Not shown (switch off) |
+
+A trial render with the three switches forced on in a scratch copy gave 23 beats and 0 problems; `features.json` was not changed. No new wording; nothing else on screen changed.

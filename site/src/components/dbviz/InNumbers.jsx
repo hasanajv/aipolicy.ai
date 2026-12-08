@@ -29,7 +29,10 @@ const figAttrs = (f) => {
 const MUTED = new Set(['not_recorded', 'not_coded', 'not_stated', 'unknown', 'other']);
 /** Codes for which the alert red is right in a part-of-a-whole bar (ended or negative states). */
 const RED_OK = new Set(['ended', 'repealed', 'overturned']);
-const CAT_NO_RED = CAT.filter((c) => c !== CAT[3]);
+// Segment order without red (red is kept for the codes in RED_OK). Phase 5 colour-blind check (docs/DESIGN-REVIEW-MONDAY.md):
+// green before purple, so no two neighbouring segments are hard to tell apart with protanopia, deuteranopia or
+// tritanopia (smallest neighbour distance CIEDE2000 13.0, was 3.4 for blue next to purple).
+const CAT_NO_RED = [CAT[0], CAT[1], CAT[2], CAT[5], CAT[4]];
 
 function ChartBody({ ch }) {
   const marked = ch.rows.map((r) => ({ ...r, label: r.label ?? r.code, muted: MUTED.has(r.code) }));

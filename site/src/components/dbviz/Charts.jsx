@@ -153,6 +153,10 @@ export function StackRows({ rows, segs, onPick, unit = C.records }) {
 }
 
 // ------------------------------------------------------------------ tall segmented bar (one whole, ≤ 6 parts)
+// Phase 5 accessibility check: the % label inside a part is white where white reaches 4.5:1 on that colour, else ink (black on the mid teal, where neither does).
+const lum = (hex) => { const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '')); if (!m) return null; const v = parseInt(m[1], 16);
+  return [v >> 16, (v >> 8) & 255, v & 255].map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }).reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0); };
+const segInk = (color) => { const L = lum(color); if (L == null || 1.05 / (L + 0.05) >= 4.5) return '#fff'; return (L + 0.05) / (lum('#161A22') + 0.05) >= 4.5 ? '#161A22' : '#000'; };
 export function SegBar({ parts, onPick, unit = C.records }) {
   const total = parts.reduce((n, p) => n + p.n, 0);
   const tip = useTip();
@@ -161,13 +165,14 @@ export function SegBar({ parts, onPick, unit = C.records }) {
   if (!total) return <p class="dv-sub">{C.none}</p>;
   return (
     <div class="dv-rel" ref={tip.box} onMouseLeave={tip.hide}>
-      <div class="dv-seg" ref={ref} role="img" aria-label={parts.filter((p) => p.n).map((p) => `${p.label}: ${num(p.n)} (${pctText(p.n, total)}%)`).join('; ')}>
+      {/* Phase 5 accessibility check: a group (not an image) because its parts can take focus; each part names itself */}
+      <div class="dv-seg" ref={ref} role="group" aria-label={parts.filter((p) => p.n).map((p) => `${p.label}: ${num(p.n)} (${pctText(p.n, total)}%)`).join('; ')}>
         {parts.filter((p) => p.n).map((p) => {
           const share = pct(p.n, total), px = (p.n / total) * w;
           const label = `${share}%`;
           const fits = px > label.length * 8 + 14;
           const t = <TipBody title={p.label} rows={[{ color: p.color, value: `${num(p.n)} ${unit}`, label: `${share}% ${C.share}` }]} note={p.note} />;
-          return <span class={`dv-seg__p${onPick ? ' is-btn' : ''}`} style={`flex:${p.n} 1 0;background:${p.color};color:${p.ink ?? '#fff'}`} tabindex="0" role={onPick ? 'button' : undefined}
+          return <span class={`dv-seg__p${onPick ? ' is-btn' : ''}`} style={`flex:${p.n} 1 0;background:${p.color};color:${p.ink ?? segInk(p.color)}`} tabindex="0" role={onPick ? 'button' : 'img'}
             aria-label={`${p.label}: ${num(p.n)} (${share}%)`} onClick={onPick ? () => onPick(p.code) : undefined} onKeyDown={onPick ? (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(p.code)) : undefined}
             onPointerMove={(e) => e.pointerType === 'mouse' && tip.at(e, t)} onFocus={(e) => tip.at(e, t)} onBlur={tip.hide}>{fits ? label : ''}</span>;
         })}

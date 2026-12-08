@@ -100,7 +100,8 @@ const verify = !isApp && Astro.url.pathname === '/' ? { google: import.meta.env.
     <link rel="canonical" href={canonical} />
     {/* No hreflang: every page exists in English only (SEO brief §7: hreflang only for real translations). */}
     {ld && <script type="application/ld+json" set:html={ldJson(ld)} />}
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    {/* The app build has no sitemap (app-postbuild); only the website links to it. */}
+    {!isApp && <link rel="sitemap" href="/sitemap-index.xml" />}
     {isApp && <link rel="manifest" href="/manifest.webmanifest" />}
     {isApp && <meta name="apple-mobile-web-app-capable" content="yes" />}
     {isApp && <meta name="mobile-web-app-capable" content="yes" />}

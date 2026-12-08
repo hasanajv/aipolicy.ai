@@ -15,7 +15,7 @@
  "category": "Category",
  "year": "Year",
  "method": "Counted from the published records of this database when the page opens. {extra}",
- "units": { "records": "records", "jurisdictions": "jurisdictions", "bodies": "public bodies", "laws": "laws", "topics": "topics", "organisations": "organisations", "buyers": "buyers", "decisions": "decisions", "contracts": "contracts" },
+ "units": { "records": "records", "jurisdictions": "jurisdictions", "bodies": "public bodies", "laws": "laws", "topics": "topics", "organisations": "organisations", "buyers": "buyers", "decisions": "decisions", "contracts": "contracts", "bills": "bills" },
  "risk": {
   "kicker": "AI Safety & Risk Observatory",
   "indexTitle": "Risk profiles",

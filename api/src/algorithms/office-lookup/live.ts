@@ -15,7 +15,7 @@ import { countryLabel } from './build.js';
 
 export const THRESHOLD = { countries: 10, mergeErrorRate: 0.02 } as const;
 export const SITE_FILE = fileURLToPath(new URL('../../../../site/src/content/office-lookup-live.json', import.meta.url));
-export const SITE_NOTE = 'Written by `npm run office-lookup:live` (api/src/modules/office-lookup/live.ts): the office index of "Look up a public office", listed only once 10 countries have both indexed offices and checked Where to turn routes and every automatic name merge has been checked (under 2% wrong); empty before. features.json "officeLookup" is on exactly while `countries` has an entry (onWhenData). Do not edit by hand.';
+export const SITE_NOTE = 'Written by `npm run office-lookup:live` (api/src/algorithms/office-lookup/live.ts): the office index of "Look up a public office", listed only once 10 countries have both indexed offices and checked Where to turn routes and every automatic name merge has been checked (under 2% wrong); empty before. features.json "officeLookup" is on exactly while `countries` has an entry (onWhenData). Do not edit by hand.';
 
 export interface OfficeLiveStatus { met: boolean; countries: { code: string; name: string; offices: number; routes: number }[]; offices_countries: number; route_countries: number;
   merges: { automatic: number; unchecked: number; checked: number; wrong: number; error_rate: number | null; ok: boolean }; threshold: typeof THRESHOLD }

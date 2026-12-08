@@ -74,7 +74,7 @@ import { manualTargets } from '../modules/automation/schedules.js';
 import { registerPhase2Sources, PHASE2_DATASETS } from '../modules/sources/phase2.js';
 import { countSeries } from '../modules/series/index.js';
 import { monthlyIndex } from '../modules/accountability-index/edition.js';
-import { monthlyOfficeLookup } from '../modules/office-lookup/monthly.js';
+import { monthlyOfficeLookup } from '../algorithms/office-lookup/monthly.js';
 import { recheckBills } from '../modules/debates/index.js';
 import { RUN_TARGET_IDS, OBSERVATORY_COLLECT_STEP, jobTypesOfStep, targetsOfStep, targetById } from '../modules/targets/registry.js';
 

@@ -11,9 +11,26 @@ import satori from 'satori';
 
 const out = path.resolve(new URL('..', import.meta.url).pathname, process.argv[2] || 'app-dist');
 
-// The intro film is a website feature (Home, About, Press); the app shows no film button, so its files (about 32 MB)
-// are not shipped in the app build.
-fs.rmSync(path.join(out, 'video'), { recursive: true, force: true });
+// The intro film: the app home plays it (components/home/HeroFilm.astro), so the app build keeps exactly the film
+// files its pages refer to and drops the rest (e.g. the download-only cuts), keeping the build small without
+// breaking a link. A file is kept when any built .html or .js file names it as /video/<file>.
+{
+  const videoDir = path.join(out, 'video');
+  if (fs.existsSync(videoDir)) {
+    const used = new Set();
+    const scan = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) { if (p !== videoDir) scan(p); continue; }
+        if (!/\.(html|js|mjs)$/.test(e.name)) continue;
+        for (const m of fs.readFileSync(p, 'utf8').matchAll(/\/video\/([A-Za-z0-9._-]+)/g)) used.add(m[1]);
+      }
+    };
+    scan(out);
+    for (const f of fs.readdirSync(videoDir)) if (!used.has(f)) fs.rmSync(path.join(videoDir, f), { force: true });
+    if (!fs.readdirSync(videoDir).length) fs.rmSync(videoDir, { recursive: true, force: true });
+  }
+}
 
 // Icons: the favicon mark (Sora "a" + red diamond) on ink, drawn with satori so the letter is real Sora.
 // pad > 0 shrinks the mark into the maskable safe zone.
