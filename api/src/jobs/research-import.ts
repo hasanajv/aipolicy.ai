@@ -100,7 +100,9 @@ export interface ResearchLine {
 
 export function checkStatus(v: unknown): CheckStatus | null {
   const s = String(v ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
-  if (['passed', 'pass', 'confirmed', 'ok', 'supported', 'verified'].includes(s)) return 'passed';
+  // verified_via_proxy (DEEP-RESEARCH-PLAN.md proxy-source rule): checked in full through a proxy of an official site that
+  // refuses automated access; it passes like "passed", and the reader note is stored with the record (proxyProvenance)
+  if (['passed', 'pass', 'confirmed', 'ok', 'supported', 'verified', 'verified_via_proxy'].includes(s)) return 'passed';
   if (['not_sampled', 'unsampled', 'not_checked_sampled_out', 'not_in_sample'].includes(s)) return 'not_sampled';
   if (['uncertain', 'unclear', 'partly_supported', 'partial'].includes(s)) return 'uncertain';
   if (['failed', 'fail', 'rejected', 'contradicted', 'not_supported', 'dropped'].includes(s)) return 'failed';
@@ -419,6 +421,9 @@ export function observatoryShape(dataset: string, x: ResearchLine): ResearchLine
   const ownKind = out.kind === 'other' && str(x.kind) ? `kind: ${str(x.kind)}` : null;   // the research's own words for a kind coded "other"
   out.selection_basis = `Phase 3 research 2026-12 (${[x.observatory, x.tracker, x.record_type, ownKind].filter(Boolean).join(' · ')})`.slice(0, 300);
   out.sources = (x.sources ?? []).map((s, i) => ({ ...s, source_type: s.source_type ?? s.type ?? sourceType(s), role: s.role ?? (i === 0 ? 'establishes_status' : 'supporting') }));
+  // carried for the importer only (no record field takes them; set after the summary so the facts above still list them):
+  // the bill or file number (dated steps on one gazette page, devStepKey) and the proxy-source reader note (proxyProvenance)
+  for (const k of ['bill_number', 'proxy_note', 'check_result', 'source_access']) if (x[k] != null && out[k] == null) out[k] = x[k];
   for (const k of Object.keys(out)) if (out[k] == null) delete out[k];
   return out;
 }
@@ -486,10 +491,25 @@ const isRemedy = (t: Target) => t.kind === 'scaffold' && t.dataset === 'accounta
  *  address alone does not make two releases the same; the model name does (deep research round 2, Frontier AI: six xAI
  *  models on one release-notes page were "duplicates"). */
 const isModels = (t: Target) => t.kind === 'scaffold' && t.dataset === 'ai-models';
+/** Evaluation & Audit: one report (a Court of Audit report, an institute post) can evaluate several systems, each its own
+ *  record; the same report address with a different system name is a different evaluation (deep research, thin sections,
+ *  8 Dec 2026: three false duplicates in deep-thin-evals-gov). The same report and system stays a duplicate. */
+const isEvaluations = (t: Target) => t.kind === 'scaffold' && t.dataset === 'evaluations';
+export const systemKey = (name: unknown) => { const n = normTitle(name); return n && !['not stated', 'not recorded', 'unknown', 'n a'].includes(n) ? `system|${n}` : null; };
 /** Field Developments: one official page (the AI Act implementation timeline, a bill's stage page) holds several dated steps;
  *  the same page with a different step date is a different development (deep research, thin sections, 8 Dec 2026). */
 const isDevelopments = (t: Target) => t.kind === 'scaffold' && t.dataset === 'observatory-developments';
 export const stepKey = (d: unknown) => { const s = String(d ?? '').trim().slice(0, 10); return /^\d{4}(-\d{2}){0,2}$/.test(s) ? `step|${s}` : null; };
+/** A dated step of one instrument: the step date plus the bill or file number where the line gives one. One official page (a
+ *  parliamentary gazette) can carry the same day's step for several bills (world slice: two Mexican AI initiatives, files 7550
+ *  and 8135, in one committee agreement of 9 July 2026). Two steps differ when their dates differ, or when BOTH name a bill
+ *  and the bills differ; a step without a bill number on the same date stays a duplicate (never guessed). */
+export const devStepKey = (d: unknown, bill?: unknown) => { const k = stepKey(d); const b = refKey(bill); return k && b ? `${k}|bill|${b}` : k; };
+export const stepsDiffer = (a: string | null | undefined, b: string | null | undefined) => {
+  if (!a || !b?.startsWith('step|')) return false;
+  const [da, ba] = a.split('|bill|'), [db, bb] = b.split('|bill|');
+  return da !== db || (!!ba && !!bb && ba !== bb);
+};
 export const modelKey = (name: unknown) => { const n = normTitle(name); return n ? `model|${n}` : null; };
 /** Two references that both exist and differ: one official page (a Governor's release) can announce many laws. */
 const refsDiffer = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && !a.startsWith(b) && !b.startsWith(a);
@@ -535,6 +555,8 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
       }
     if (isDevelopments(t) && dcol)
       for (const r of (await db.query<any>(`SELECT t.id, t.${dcol}::text AS d FROM ${tb} t`)).rows) { const sk = stepKey(r.d); if (sk) idx.refs!.set(r.id, sk); }
+    if (isEvaluations(t) && cols.has('system_name'))
+      for (const r of (await db.query<any>(`SELECT t.id, t.system_name FROM ${tb} t`)).rows) { const sk = systemKey(r.system_name); if (sk) idx.refs!.set(r.id, sk); }
     if (isModels(t) && cols.has('model_name'))
       for (const r of (await db.query<any>(`SELECT t.id, t.model_name FROM ${tb} t`)).rows) {
         const mk = modelKey(r.model_name); if (mk) idx.refs!.set(r.id, mk);
@@ -574,15 +596,15 @@ export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string
     return id && idx.refs?.get(id) !== `${str(x.source_id)}|${str(x.source_record_id)}` ? id : null;
   }
   const u = urlKey(primaryUrl(x));
-  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : null;
+  const xr = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : isRemedy(t) ? routeKey(x.mechanism_type, x.legal_basis_provision) : isModels(t) ? modelKey(x.model_name) : isEvaluations(t) ? systemKey(x.system_name) : null;
   if (u && xr && idx.urls.has(`${u}#${xr}`)) return idx.urls.get(`${u}#${xr}`)!;
   if (u && idx.urls.has(u)) {
     // Law & Standards: one official page (a Governor's release, a package of bills) can announce several laws; the same
     // page with a different bill or act number is a different record (Phase 3, dataset 5)
     const id = idx.urls.get(u)!;
     if (isRemedy(t)) { if (!refsDiffer(xr, idx.refs?.get(id))) return id; }
-    else if (isModels(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
-    else if (isDevelopments(t)) { const a = stepKey(cleanDate(lineDate(x)) ?? lineDate(x)), b = idx.refs?.get(id); if (!(a && b?.startsWith('step|') && a !== b)) return id; }
+    else if (isModels(t) || isEvaluations(t)) { if (!(xr && idx.refs?.get(id) && xr !== idx.refs.get(id))) return id; }
+    else if (isDevelopments(t)) { const a = devStepKey(cleanDate(lineDate(x)) ?? lineDate(x), x.bill_number), b = idx.refs?.get(id); if (!stepsDiffer(a, b)) return id; }
     else if (!(t.kind === 'law' && refsDiffer(xr, idx.refs?.get(id)))) return id;
   }
   // AI Models: a release already recorded under the same model name (from another page) is the same release
@@ -595,7 +617,8 @@ const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
   const u = urlKey(primaryUrl(x)); if (u && !idx.urls.has(u)) idx.urls.set(u, id);
   if (isRemedy(t)) { const rr = routeKey(x.mechanism_type, x.legal_basis_provision); if (rr) { (idx.refs ??= new Map()).set(id, rr); if (u) idx.urls.set(`${u}#${rr}`, id); } }
   if (isModels(t)) { const mk = modelKey(x.model_name); if (mk) { (idx.refs ??= new Map()).set(id, mk); if (u) idx.urls.set(`${u}#${mk}`, id); } }
-  if (isDevelopments(t)) { const sk = stepKey(cleanDate(lineDate(x)) ?? lineDate(x)); if (sk) (idx.refs ??= new Map()).set(id, sk); }
+  if (isEvaluations(t)) { const sk = systemKey(x.system_name); if (sk) { (idx.refs ??= new Map()).set(id, sk); if (u) idx.urls.set(`${u}#${sk}`, id); } }
+  if (isDevelopments(t)) { const sk = devStepKey(cleanDate(lineDate(x)) ?? lineDate(x), x.bill_number); if (sk) (idx.refs ??= new Map()).set(id, sk); }
   const rk = t.kind === 'law' ? refKey(x.gazette_ref ?? x.reference_number) : null;
   if (rk) { (idx.refs ??= new Map()).set(id, rk); if (u) idx.urls.set(`${u}#${rk}`, id); }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x)); if (k) idx.keys.set(k, id);
@@ -888,6 +911,36 @@ export function blockStart(block: unknown): string | null {
   return d.length === 4 ? `${d}-01-01` : d.length === 7 ? `${d}-01` : d;
 }
 
+// ------------------------------------------------------------------ verified_via_proxy: the reader note
+/** A line checked through a proxy source (check status or check_result "verified_via_proxy") whose reader note names the
+ *  official address ("... checked via <proxy>. Readers can verify it at <official URL>."): the evidence of its source quote
+ *  as a field provenance row (migration 388), so the public record shows the proxy note beside the quote, labelled
+ *  "not yet reviewed by a person". Null when the line is not a proxy line or names no official address. */
+export function proxyProvenance(x: ResearchLine): { field: string; value: string; quote: string; translation: string | null; source_url: string; archive_url: string | null; official_url: string; proxy_name: string; check_note: string | null; checked_on: string | null; retrieved: string | null; checked_by: string | null } | null {
+  const proxied = [x.check?.status, x.check_result, x.source_access].some((v) => String(v ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_') === 'verified_via_proxy');
+  if (!proxied) return null;
+  const note = str(x.proxy_note);
+  const official = cleanUrl(note ? /Readers can verify it at (\S+?)\.?(?:\s|$)/.exec(note)?.[1] : null) ?? cleanUrl(x.official_url);
+  const sourceUrl = cleanUrl(x.source_url) ?? cleanUrl(x.sources?.[0]?.url);
+  const quote = str(x.source_quote) ?? str(x.sources?.[0]?.quote);
+  if (!official || !sourceUrl || !quote) return null;
+  const src = (x.sources ?? []).find((s) => s.url === x.source_url) ?? x.sources?.[0];
+  const tr = (x.translation ?? (src as any)?.translation) as unknown;
+  const proxyName = (note ? /checked via (.+?)\. Readers can verify/.exec(note)?.[1]?.trim() : null) ?? (() => { try { return new URL(sourceUrl).hostname.replace(/^www\./, ''); } catch { return sourceUrl; } })();
+  const day = (v: unknown) => { const d = cleanDate(v); return d && d.length === 10 ? d : null; };
+  return { field: 'source_quote', value: quote, quote, translation: typeof tr === 'string' ? tr : (tr as any)?.text ?? null, source_url: sourceUrl, archive_url: cleanUrl((src as any)?.archive_url),
+    official_url: official, proxy_name: proxyName, check_note: str(x.check?.notes)?.slice(0, 2000) ?? null, checked_on: day(x.check?.date), retrieved: day(src?.retrieved), checked_by: str((x.check as any)?.checked_by) };
+}
+async function writeProxyProvenance(c: Ctx, def: ObservatoryDef, id: string, x: ResearchLine) {
+  const p = proxyProvenance(x);
+  if (!p) return;
+  await c.db.query(`INSERT INTO rec_field_provenance (subject_type, subject_id, field, value, quote, translation, source_url, archive_url, check_result,
+      official_url, proxy_name, check_note, checked_on, retrieved, checked_by, research_file, research_line, version, imported_by)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'verified_via_proxy',$9,$10,$11,$12::date,$13::date,$14,$15,$16,NULL,$17) ON CONFLICT DO NOTHING`,
+    [def.recordType, id, p.field, p.value, p.quote, p.translation, p.source_url, p.archive_url, p.official_url, p.proxy_name, p.check_note, p.checked_on, p.retrieved, p.checked_by,
+      path.relative(path.resolve(RESEARCH_ROOT, '../..'), c.file), String(x.id ?? c.n), IMPORT_ACTOR]);
+}
+
 // ------------------------------------------------------------------ writers per target
 type Ctx = { db: Db; file: string; n: number; key: string; checkedOn: string; recheck?: boolean; decision?: DecisionCode };
 
@@ -897,6 +950,7 @@ async function writeScaffold(c: Ctx, t: Target, x: ResearchLine, d: Decision, ex
   const reasons = [...d.holdReasons, ...m.issues.map((i) => `clean step: ${i}`), ...extraIssues];
   const { id, created } = await createRecord(c.db, def, { key: c.key, fields: m.fields, sources: m.sources, claims: m.claims, origin: 'research:2026-12', origin_ref: String(x.id ?? '') }, SYSTEM);
   if (!created) return { outcome: 'existing', id, reason: null };
+  await writeProxyProvenance(c, def, id, x);
   const hold = async (reason: string) => {
     await addHold(c.db, { subject_type: 'obs_records', subject_id: id, dataset: t.dataset, title: String(m.fields.title ?? x.title ?? id), check_name: CHECK_NAME, checked_on: c.checkedOn,
       verdict: d.status ?? 'not_recorded', reason: reason.slice(0, 2000), checked_urls: m.sources.map((s) => s.url), evidence: str(x.check?.notes), report: path.basename(c.file) });

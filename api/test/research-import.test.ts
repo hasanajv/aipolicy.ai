@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, stepKey, checkStatus, proxyProvenance, devStepKey, systemKey, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -540,6 +540,21 @@ describe('research importer: observatory lines in the shared research shape (Pha
   });
 });
 
+describe('research import: several evaluations in one report (deep research, thin sections, 8 Dec 2026)', () => {
+  it('the same report address with another system is not a duplicate; the same report and system is', () => {
+    const t = targetOf('evaluation-audit', { system_name: 'X' } as ResearchLine);
+    expect(t.dataset).toBe('evaluations');
+    const REPORT = 'https://www.example-audit.nl/report-2026';
+    const idx = { urls: new Map([[urlKey(REPORT)!, 'EV-1']]), keys: new Map<string, string>(), refs: new Map([['EV-1', systemKey('iTrechter (Dutch police)')!]]) };
+    const line = (name: string | null, url = REPORT) => ({ system_name: name, report_url: url, sources: [{ url }] }) as ResearchLine;
+    expect(findDuplicate(idx, line("Detecteren risico's (Dutch Customs)"), t)).toBeNull();
+    expect(findDuplicate(idx, line('iTrechter  (Dutch police)'), t)).toBe('EV-1');
+    expect(findDuplicate(idx, line(null), t)).toBe('EV-1');                              // no system named: never guessed apart
+    expect(findDuplicate(idx, line('iTrechter (Dutch police)', 'https://other.example/x'), t)).toBeNull();   // another report
+    expect(systemKey('not stated')).toBeNull();
+  });
+});
+
 describe('research import: AI Models releases on one page (deep research round 2, Frontier AI)', () => {
   it('models on one release-notes page are not duplicates; the same model name is; a model update is a model release', () => {
     const t = targetOf('observatories', { record_type: 'ai-models', model_name: 'X' } as ResearchLine);
@@ -648,5 +663,50 @@ describe('research import: dated steps on one official page (Field Developments,
     expect(findDuplicate(idx, line('EU AI Act deadline: sandboxes operational (again)', '2027-08-02'), t)).toBe('OD-1');
     // no step date known for the existing record: the shared page stays a duplicate (never guessed)
     expect(findDuplicate({ ...idx, refs: new Map() }, line('Other', '2027-12-02'), t)).toBe('OD-1');
+  });
+});
+
+describe('research import: verified_via_proxy lines (deep research thin sections, world slice)', () => {
+  it('a line checked through a proxy publishes like a passed one and stores the reader note with its source quote', async () => {
+    expect(checkStatus('verified_via_proxy')).toBe('passed');
+    const { db } = await setup();
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p3-proxy-'));
+    const OFFICIAL = 'https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmBOLETIN=99999-07';
+    const PROXY = 'https://opendata.camara.cl/camaradiputados/WServices/WSLegislativo.asmx/retornarProyectoLey?prmNumeroBoletin=99999-07';
+    const x = { id: 'px-1', observatory: 'AI Policy Pipeline', record_type: 'observatory-developments', kind: 'framework or policy', tracker: 'bills',
+      title: 'Chile: sample bill on artificial intelligence (Boletín 99999-07) introduced', event_date: '2026-11-02', country: 'CL', jurisdiction: 'Chile (national)',
+      source_publisher: 'Cámara de Diputadas y Diputados', evidence_status: 'official record', summary: 'A sample bill on artificial intelligence was introduced.',
+      source_url: PROXY, source_quote: 'Regula la inteligencia artificial', official_url: OFFICIAL, actors: ['Chamber of Deputies'],
+      sources: [{ url: PROXY, retrieved: '2026-12-08', quote: 'Regula la inteligencia artificial', translation: { by: 'aipolicy', text: 'Regulates artificial intelligence' } }],
+      proxy_note: `Official source could not be opened automatically; checked via the Chamber of Deputies' own open-data service (opendata.camara.cl). Readers can verify it at ${OFFICIAL}.`,
+      check_result: 'verified_via_proxy', check: { status: 'verified_via_proxy', date: '2026-12-08', checked_by: 'independent check' } };
+    const p = proxyProvenance(x as ResearchLine)!;
+    expect(p.official_url).toBe(OFFICIAL);
+    expect(p.proxy_name).toBe("the Chamber of Deputies' own open-data service (opendata.camara.cl)");
+    expect(proxyProvenance({ ...x, check: { status: 'passed' }, check_result: 'pass' } as ResearchLine)).toBeNull();
+    const f = path.join(dir, 'proxy.jsonl');
+    fs.writeFileSync(f, JSON.stringify(x) + '\n');
+    fs.writeFileSync(f.replace(/\.jsonl$/, '-check.md'), '# Check\n\n**Gate: PASSED.** 0 of 1 failed.\n');
+    const r = await importResearchFile(db, 'observatories', f, { decision: 'Q' });
+    expect(r.counts.published).toBe(1);
+    const id = r.results[0]!.id!;
+    const row = (await db.query<{ check_result: string; official_url: string; proxy_name: string; field: string; translation: string }>(
+      `SELECT check_result, official_url, proxy_name, field, translation FROM rec_field_provenance WHERE subject_id = $1`, [id])).rows;
+    expect(row).toHaveLength(1);
+    expect(row[0]).toMatchObject({ check_result: 'verified_via_proxy', official_url: OFFICIAL, field: 'source_quote', translation: 'Regulates artificial intelligence', proxy_name: "the Chamber of Deputies' own open-data service (opendata.camara.cl)" });
+  });
+});
+
+describe('research import: one gazette page, the same day, two bills (Field Developments, world slice)', () => {
+  it('two bills named on one page and date are different steps; without a bill number on either side they stay a duplicate', () => {
+    const t = targetOf('observatories', { observatory: 'AI Policy Pipeline', record_type: 'observatory-developments' } as ResearchLine);
+    const PAGE = 'https://gaceta.diputados.gob.mx/Gaceta/66/2026/jul/20260709.html';
+    const idx = { urls: new Map([[urlKey(PAGE)!, 'OD-1']]), keys: new Map<string, string>(), refs: new Map([['OD-1', devStepKey('2026-07-09', 'Expediente 7550')!]]) };
+    const line = (title: string, bill?: string) => ({ title, event_date: '2026-07-09', jurisdiction: 'Mexico (national)', source_url: PAGE, sources: [{ url: PAGE }], ...(bill ? { bill_number: bill } : {}) }) as ResearchLine;
+    expect(findDuplicate(idx, line('Mexico: initiative 8135, deadline extended', 'Expediente 8135 (recitals) / 8136 (resolution)'), t)).toBeNull();
+    expect(findDuplicate(idx, line('Mexico: initiative 7550 again', 'Expediente 7550'), t)).toBe('OD-1');
+    expect(findDuplicate(idx, line('Mexico: an initiative, no number'), t)).toBe('OD-1');
+    // an existing record without a bill number (the database stores none): the same date stays a duplicate
+    expect(findDuplicate({ ...idx, refs: new Map([['OD-1', stepKey('2026-07-09')!]]) }, line('Other', 'Expediente 8135'), t)).toBe('OD-1');
   });
 });
