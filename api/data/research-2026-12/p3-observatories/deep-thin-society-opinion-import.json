@@ -1,0 +1,6925 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-society-opinion.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 805,
+ "counts": {
+  "published": 731,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 72,
+  "unsupported": 0
+ },
+ "per_target": {
+  "public-opinion-ai": {
+   "published": 731,
+   "invalid": 72,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "PO-1BF9CECA",
+   "research_id": "obs-2026-12-b3-tso-001",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "PO-C3EDC0EA",
+   "research_id": "obs-2026-12-b3-tso-002",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "PO-B0ABC99B",
+   "research_id": "obs-2026-12-b3-tso-003",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "PO-575BA71D",
+   "research_id": "obs-2026-12-b3-tso-004",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "PO-7F02014F",
+   "research_id": "obs-2026-12-b3-tso-005",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "PO-C2F3DE18",
+   "research_id": "obs-2026-12-b3-tso-006",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "PO-34FEB259",
+   "research_id": "obs-2026-12-b3-tso-007",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "PO-584F75C9",
+   "research_id": "obs-2026-12-b3-tso-008",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "PO-0DC869E1",
+   "research_id": "obs-2026-12-b3-tso-009",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "PO-8933948C",
+   "research_id": "obs-2026-12-b3-tso-010",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "PO-B0554C0B",
+   "research_id": "obs-2026-12-b3-tso-011",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "PO-47233C0C",
+   "research_id": "obs-2026-12-b3-tso-012",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "PO-B74FAA91",
+   "research_id": "obs-2026-12-b3-tso-013",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "PO-DD3DF6F9",
+   "research_id": "obs-2026-12-b3-tso-014",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "PO-C369D7BE",
+   "research_id": "obs-2026-12-b3-tso-015",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "PO-4495E7C3",
+   "research_id": "obs-2026-12-b3-tso-016",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "PO-C675B3B6",
+   "research_id": "obs-2026-12-b3-tso-017",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "PO-D246ED1D",
+   "research_id": "obs-2026-12-b3-tso-018",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "PO-B4225933",
+   "research_id": "obs-2026-12-b3-tso-019",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "PO-DC5C0332",
+   "research_id": "obs-2026-12-b3-tso-020",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "PO-985CD707",
+   "research_id": "obs-2026-12-b3-tso-021",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "PO-96D07F3C",
+   "research_id": "obs-2026-12-b3-tso-022",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "PO-63D1A9B2",
+   "research_id": "obs-2026-12-b3-tso-023",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "PO-0D37DD0E",
+   "research_id": "obs-2026-12-b3-tso-024",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "PO-4F7B1346",
+   "research_id": "obs-2026-12-b3-tso-025",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "PO-989CBD6A",
+   "research_id": "obs-2026-12-b3-tso-026",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "PO-83EAB478",
+   "research_id": "obs-2026-12-b3-tso-027",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "PO-F2E2881F",
+   "research_id": "obs-2026-12-b3-tso-028",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "PO-25C601BC",
+   "research_id": "obs-2026-12-b3-tso-029",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "PO-4743F46C",
+   "research_id": "obs-2026-12-b3-tso-030",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "PO-DD5DCF5F",
+   "research_id": "obs-2026-12-b3-tso-031",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": "PO-4D410D46",
+   "research_id": "obs-2026-12-b3-tso-032",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": "PO-19B13C96",
+   "research_id": "obs-2026-12-b3-tso-033",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "PO-C83C0B9C",
+   "research_id": "obs-2026-12-b3-tso-034",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "PO-BE9D7E01",
+   "research_id": "obs-2026-12-b3-tso-035",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "PO-299D8E9F",
+   "research_id": "obs-2026-12-b3-tso-036",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": "PO-6207821C",
+   "research_id": "obs-2026-12-b3-tso-037",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "PO-7F505A87",
+   "research_id": "obs-2026-12-b3-tso-038",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "PO-563304B0",
+   "research_id": "obs-2026-12-b3-tso-039",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "PO-266BBA4E",
+   "research_id": "obs-2026-12-b3-tso-040",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "PO-51C6987B",
+   "research_id": "obs-2026-12-b3-tso-041",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": "PO-C6A1D02F",
+   "research_id": "obs-2026-12-b3-tso-042",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "PO-19173D31",
+   "research_id": "obs-2026-12-b3-tso-043",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "PO-97E96C21",
+   "research_id": "obs-2026-12-b3-tso-044",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": "PO-CAE25623",
+   "research_id": "obs-2026-12-b3-tso-045",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 46,
+   "id": "PO-DAC5456D",
+   "research_id": "obs-2026-12-b3-tso-046",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": "PO-A521AD31",
+   "research_id": "obs-2026-12-b3-tso-047",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "PO-8E3BA477",
+   "research_id": "obs-2026-12-b3-tso-048",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": "PO-C53F63C0",
+   "research_id": "obs-2026-12-b3-tso-049",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": "PO-D907410A",
+   "research_id": "obs-2026-12-b3-tso-050",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": "PO-144B44FA",
+   "research_id": "obs-2026-12-b3-tso-051",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 52,
+   "id": "PO-9AFD77F0",
+   "research_id": "obs-2026-12-b3-tso-052",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 53,
+   "id": "PO-27EBD217",
+   "research_id": "obs-2026-12-b3-tso-053",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 54,
+   "id": "PO-2A4F9E06",
+   "research_id": "obs-2026-12-b3-tso-054",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 55,
+   "id": "PO-53D30987",
+   "research_id": "obs-2026-12-b3-tso-055",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 56,
+   "id": "PO-017CCFD7",
+   "research_id": "obs-2026-12-b3-tso-056",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 57,
+   "id": "PO-D81F67B2",
+   "research_id": "obs-2026-12-b3-tso-057",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 58,
+   "id": "PO-2D8DD67B",
+   "research_id": "obs-2026-12-b3-tso-058",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 59,
+   "id": "PO-E2B84CD4",
+   "research_id": "obs-2026-12-b3-tso-059",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 60,
+   "id": "PO-308246D9",
+   "research_id": "obs-2026-12-b3-tso-060",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 61,
+   "id": "PO-4A6426D3",
+   "research_id": "obs-2026-12-b3-tso-061",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 62,
+   "id": "PO-E2C57F63",
+   "research_id": "obs-2026-12-b3-tso-062",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 63,
+   "id": "PO-8BAB7737",
+   "research_id": "obs-2026-12-b3-tso-063",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 64,
+   "id": "PO-2B909799",
+   "research_id": "obs-2026-12-b3-tso-064",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 65,
+   "id": "PO-3BFF2B93",
+   "research_id": "obs-2026-12-b3-tso-065",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 66,
+   "id": "PO-A4142507",
+   "research_id": "obs-2026-12-b3-tso-066",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 67,
+   "id": "PO-D7E2FF75",
+   "research_id": "obs-2026-12-b3-tso-067",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 68,
+   "id": "PO-C68FB4F1",
+   "research_id": "obs-2026-12-b3-tso-068",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 69,
+   "id": "PO-B8508DA9",
+   "research_id": "obs-2026-12-b3-tso-069",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 70,
+   "id": "PO-336407AA",
+   "research_id": "obs-2026-12-b3-tso-070",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 71,
+   "id": "PO-1F329420",
+   "research_id": "obs-2026-12-b3-tso-071",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 72,
+   "id": "PO-1D17554A",
+   "research_id": "obs-2026-12-b3-tso-072",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 73,
+   "id": "PO-92B49D20",
+   "research_id": "obs-2026-12-b3-tso-073",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 74,
+   "id": "PO-2A5D0A3C",
+   "research_id": "obs-2026-12-b3-tso-074",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 75,
+   "id": "PO-1C1452F1",
+   "research_id": "obs-2026-12-b3-tso-075",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 76,
+   "id": "PO-9DA3C683",
+   "research_id": "obs-2026-12-b3-tso-076",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 77,
+   "id": "PO-C2C63D6F",
+   "research_id": "obs-2026-12-b3-tso-077",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 78,
+   "id": "PO-C701EB5B",
+   "research_id": "obs-2026-12-b3-tso-078",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 79,
+   "id": "PO-7AD5AFA9",
+   "research_id": "obs-2026-12-b3-tso-079",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 80,
+   "id": "PO-0C42D2D1",
+   "research_id": "obs-2026-12-b3-tso-080",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 81,
+   "id": "PO-5C39EE0C",
+   "research_id": "obs-2026-12-b3-tso-081",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 82,
+   "id": "PO-9511A672",
+   "research_id": "obs-2026-12-b3-tso-082",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 83,
+   "id": "PO-0DD89059",
+   "research_id": "obs-2026-12-b3-tso-083",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 84,
+   "id": "PO-BA8CAD8C",
+   "research_id": "obs-2026-12-b3-tso-084",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 85,
+   "id": "PO-883949B1",
+   "research_id": "obs-2026-12-b3-tso-085",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 86,
+   "id": "PO-F2CEEE5F",
+   "research_id": "obs-2026-12-b3-tso-086",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 87,
+   "id": "PO-C3043D2A",
+   "research_id": "obs-2026-12-b3-tso-087",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 88,
+   "id": "PO-454A462D",
+   "research_id": "obs-2026-12-b3-tso-088",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 89,
+   "id": "PO-88B9BBCF",
+   "research_id": "obs-2026-12-b3-tso-089",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 90,
+   "id": "PO-CFCD3D3B",
+   "research_id": "obs-2026-12-b3-tso-090",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 91,
+   "id": "PO-8BA7889A",
+   "research_id": "obs-2026-12-b3-tso-091",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 92,
+   "id": "PO-CEEC4A78",
+   "research_id": "obs-2026-12-b3-tso-092",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 93,
+   "id": "PO-F9B0EF38",
+   "research_id": "obs-2026-12-b3-tso-093",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 94,
+   "id": "PO-52CA3118",
+   "research_id": "obs-2026-12-b3-tso-094",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 95,
+   "id": "PO-A9C78FC0",
+   "research_id": "obs-2026-12-b3-tso-095",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 96,
+   "id": "PO-1E52DF6B",
+   "research_id": "obs-2026-12-b3-tso-096",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 97,
+   "id": "PO-60C1FB83",
+   "research_id": "obs-2026-12-b3-tso-097",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 98,
+   "id": "PO-6D8162DC",
+   "research_id": "obs-2026-12-b3-tso-098",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 99,
+   "id": "PO-E34CE9F3",
+   "research_id": "obs-2026-12-b3-tso-099",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 100,
+   "id": "PO-E0565F81",
+   "research_id": "obs-2026-12-b3-tso-100",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 101,
+   "id": "PO-9EB7777F",
+   "research_id": "obs-2026-12-b3-tso-101",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 102,
+   "id": "PO-AE3855A5",
+   "research_id": "obs-2026-12-b3-tso-102",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 103,
+   "id": "PO-67D91F3C",
+   "research_id": "obs-2026-12-b3-tso-103",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 104,
+   "id": "PO-FA59ECBC",
+   "research_id": "obs-2026-12-b3-tso-104",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 105,
+   "id": "PO-045A90C9",
+   "research_id": "obs-2026-12-b3-tso-105",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 106,
+   "id": "PO-FA886441",
+   "research_id": "obs-2026-12-b3-tso-106",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 107,
+   "id": "PO-F1CFF20D",
+   "research_id": "obs-2026-12-b3-tso-107",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 108,
+   "id": "PO-080CD3FB",
+   "research_id": "obs-2026-12-b3-tso-108",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 109,
+   "id": "PO-A71A5D40",
+   "research_id": "obs-2026-12-b3-tso-109",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 110,
+   "id": "PO-8054825E",
+   "research_id": "obs-2026-12-b3-tso-110",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 111,
+   "id": "PO-11F95DC6",
+   "research_id": "obs-2026-12-b3-tso-111",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 112,
+   "id": "PO-9ECF136B",
+   "research_id": "obs-2026-12-b3-tso-112",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 113,
+   "id": "PO-91EBBC63",
+   "research_id": "obs-2026-12-b3-tso-113",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 114,
+   "id": "PO-A410F7D4",
+   "research_id": "obs-2026-12-b3-tso-114",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 115,
+   "id": "PO-F9DF8919",
+   "research_id": "obs-2026-12-b3-tso-115",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 116,
+   "id": "PO-9E76BCE1",
+   "research_id": "obs-2026-12-b3-tso-116",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 117,
+   "id": "PO-58BEAD7E",
+   "research_id": "obs-2026-12-b3-tso-117",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 118,
+   "id": "PO-40997F5D",
+   "research_id": "obs-2026-12-b3-tso-118",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 119,
+   "id": "PO-281683A1",
+   "research_id": "obs-2026-12-b3-tso-119",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 120,
+   "id": "PO-5CAD30BB",
+   "research_id": "obs-2026-12-b3-tso-120",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 121,
+   "id": "PO-E5CAA711",
+   "research_id": "obs-2026-12-b3-tso-121",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 122,
+   "id": "PO-986F0060",
+   "research_id": "obs-2026-12-b3-tso-122",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 123,
+   "id": "PO-991AB33E",
+   "research_id": "obs-2026-12-b3-tso-123",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 124,
+   "id": "PO-8335E42C",
+   "research_id": "obs-2026-12-b3-tso-124",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 125,
+   "id": "PO-DE3C2249",
+   "research_id": "obs-2026-12-b3-tso-125",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 126,
+   "id": "PO-B4FE3FA3",
+   "research_id": "obs-2026-12-b3-tso-126",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 127,
+   "id": "PO-4B342496",
+   "research_id": "obs-2026-12-b3-tso-127",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 128,
+   "id": "PO-34BAB992",
+   "research_id": "obs-2026-12-b3-tso-128",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 129,
+   "id": "PO-41E92FBA",
+   "research_id": "obs-2026-12-b3-tso-129",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 130,
+   "id": "PO-918EF580",
+   "research_id": "obs-2026-12-b3-tso-130",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 131,
+   "id": "PO-594342C6",
+   "research_id": "obs-2026-12-b3-tso-131",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 132,
+   "id": "PO-F81DA39C",
+   "research_id": "obs-2026-12-b3-tso-132",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 133,
+   "id": "PO-D6D7597C",
+   "research_id": "obs-2026-12-b3-tso-133",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 134,
+   "id": "PO-E5C6F7D4",
+   "research_id": "obs-2026-12-b3-tso-134",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 135,
+   "id": "PO-5C81243A",
+   "research_id": "obs-2026-12-b3-tso-135",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 136,
+   "id": "PO-5ED1AFD2",
+   "research_id": "obs-2026-12-b3-tso-136",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 137,
+   "id": "PO-9EFB8F83",
+   "research_id": "obs-2026-12-b3-tso-137",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 138,
+   "id": "PO-55FD4AC7",
+   "research_id": "obs-2026-12-b3-tso-138",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 139,
+   "id": "PO-E249602B",
+   "research_id": "obs-2026-12-b3-tso-139",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 140,
+   "id": "PO-DE19B0D7",
+   "research_id": "obs-2026-12-b3-tso-140",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 141,
+   "id": "PO-5DD2A559",
+   "research_id": "obs-2026-12-b3-tso-141",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 142,
+   "id": "PO-534CA720",
+   "research_id": "obs-2026-12-b3-tso-142",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 143,
+   "id": "PO-4BA24511",
+   "research_id": "obs-2026-12-b3-tso-143",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 144,
+   "id": "PO-4DA0153F",
+   "research_id": "obs-2026-12-b3-tso-144",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 145,
+   "id": "PO-41326E0B",
+   "research_id": "obs-2026-12-b3-tso-145",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 146,
+   "id": "PO-CC0A875D",
+   "research_id": "obs-2026-12-b3-tso-146",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 147,
+   "id": "PO-AA388595",
+   "research_id": "obs-2026-12-b3-tso-147",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 148,
+   "id": "PO-1249B5AE",
+   "research_id": "obs-2026-12-b3-tso-148",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 149,
+   "id": "PO-CC547E55",
+   "research_id": "obs-2026-12-b3-tso-149",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 150,
+   "id": "PO-36DC2C51",
+   "research_id": "obs-2026-12-b3-tso-150",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 151,
+   "id": "PO-7D925B69",
+   "research_id": "obs-2026-12-b3-tso-151",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 152,
+   "id": "PO-89D1F3B1",
+   "research_id": "obs-2026-12-b3-tso-152",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 153,
+   "id": "PO-21617749",
+   "research_id": "obs-2026-12-b3-tso-153",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 154,
+   "id": "PO-DBE76480",
+   "research_id": "obs-2026-12-b3-tso-154",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 155,
+   "id": "PO-0A27A519",
+   "research_id": "obs-2026-12-b3-tso-155",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 156,
+   "id": "PO-0A2D61E1",
+   "research_id": "obs-2026-12-b3-tso-156",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 157,
+   "id": "PO-3DBE5738",
+   "research_id": "obs-2026-12-b3-tso-157",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 158,
+   "id": "PO-549A71F7",
+   "research_id": "obs-2026-12-b3-tso-158",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 159,
+   "id": "PO-0F6B9BA8",
+   "research_id": "obs-2026-12-b3-tso-159",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 160,
+   "id": "PO-719666C5",
+   "research_id": "obs-2026-12-b3-tso-160",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 161,
+   "id": "PO-B1357B8D",
+   "research_id": "obs-2026-12-b3-tso-161",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 162,
+   "id": "PO-3EC14C09",
+   "research_id": "obs-2026-12-b3-tso-162",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 163,
+   "id": "PO-409B8F85",
+   "research_id": "obs-2026-12-b3-tso-163",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 164,
+   "id": "PO-DFF8F8B5",
+   "research_id": "obs-2026-12-b3-tso-164",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 165,
+   "id": "PO-86C02C3F",
+   "research_id": "obs-2026-12-b3-tso-165",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 166,
+   "id": "PO-A33D2513",
+   "research_id": "obs-2026-12-b3-tso-166",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 167,
+   "id": "PO-6C229E05",
+   "research_id": "obs-2026-12-b3-tso-167",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 168,
+   "id": "PO-7B470946",
+   "research_id": "obs-2026-12-b3-tso-168",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 169,
+   "id": "PO-3BE22427",
+   "research_id": "obs-2026-12-b3-tso-169",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 170,
+   "id": "PO-8E31CC4D",
+   "research_id": "obs-2026-12-b3-tso-170",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 171,
+   "id": "PO-4C3D0C27",
+   "research_id": "obs-2026-12-b3-tso-171",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 172,
+   "id": "PO-67C2081D",
+   "research_id": "obs-2026-12-b3-tso-172",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 173,
+   "id": "PO-461F7220",
+   "research_id": "obs-2026-12-b3-tso-173",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 174,
+   "id": "PO-8EF4CCAA",
+   "research_id": "obs-2026-12-b3-tso-174",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 175,
+   "id": "PO-D419F29F",
+   "research_id": "obs-2026-12-b3-tso-175",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 176,
+   "id": "PO-368D79CE",
+   "research_id": "obs-2026-12-b3-tso-176",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 177,
+   "id": "PO-8BB1D90F",
+   "research_id": "obs-2026-12-b3-tso-177",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 178,
+   "id": "PO-809F5B54",
+   "research_id": "obs-2026-12-b3-tso-178",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 179,
+   "id": "PO-488EEF3B",
+   "research_id": "obs-2026-12-b3-tso-179",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 180,
+   "id": "PO-AB0787E5",
+   "research_id": "obs-2026-12-b3-tso-180",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 181,
+   "id": "PO-FAA25DCC",
+   "research_id": "obs-2026-12-b3-tso-181",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 182,
+   "id": "PO-34DDB02C",
+   "research_id": "obs-2026-12-b3-tso-182",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 183,
+   "id": "PO-C1B8EA86",
+   "research_id": "obs-2026-12-b3-tso-183",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 184,
+   "id": "PO-B4D9591D",
+   "research_id": "obs-2026-12-b3-tso-184",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 185,
+   "id": "PO-FDA958F3",
+   "research_id": "obs-2026-12-b3-tso-185",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 186,
+   "id": "PO-6E88818A",
+   "research_id": "obs-2026-12-b3-tso-186",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 187,
+   "id": "PO-D3CDA6A6",
+   "research_id": "obs-2026-12-b3-tso-187",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 188,
+   "id": "PO-5B00104B",
+   "research_id": "obs-2026-12-b3-tso-188",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 189,
+   "id": "PO-8AACFB2E",
+   "research_id": "obs-2026-12-b3-tso-189",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 190,
+   "id": "PO-6F6C9388",
+   "research_id": "obs-2026-12-b3-tso-190",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 191,
+   "id": "PO-A47ACE6D",
+   "research_id": "obs-2026-12-b3-tso-191",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 192,
+   "id": "PO-1B307D5D",
+   "research_id": "obs-2026-12-b3-tso-192",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 193,
+   "id": "PO-ED48CB77",
+   "research_id": "obs-2026-12-b3-tso-193",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 194,
+   "id": "PO-5C99DB2F",
+   "research_id": "obs-2026-12-b3-tso-194",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 195,
+   "id": "PO-526CD306",
+   "research_id": "obs-2026-12-b3-tso-195",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 196,
+   "id": "PO-70B716C2",
+   "research_id": "obs-2026-12-b3-tso-196",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 197,
+   "id": "PO-99326109",
+   "research_id": "obs-2026-12-b3-tso-197",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 198,
+   "id": "PO-D74CCEE4",
+   "research_id": "obs-2026-12-b3-tso-198",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 199,
+   "id": "PO-C9AFD625",
+   "research_id": "obs-2026-12-b3-tso-199",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 200,
+   "id": "PO-665D72AF",
+   "research_id": "obs-2026-12-b3-tso-200",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 201,
+   "id": "PO-8C33EF62",
+   "research_id": "obs-2026-12-b3-tso-201",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 202,
+   "id": "PO-90AF7730",
+   "research_id": "obs-2026-12-b3-tso-202",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 203,
+   "id": "PO-34189D1E",
+   "research_id": "obs-2026-12-b3-tso-203",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 204,
+   "id": "PO-8930E7F6",
+   "research_id": "obs-2026-12-b3-tso-204",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 205,
+   "id": "PO-23660D4A",
+   "research_id": "obs-2026-12-b3-tso-205",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 206,
+   "id": "PO-2EE196C9",
+   "research_id": "obs-2026-12-b3-tso-206",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 207,
+   "id": "PO-B567BEDC",
+   "research_id": "obs-2026-12-b3-tso-207",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 208,
+   "id": "PO-45F6AE03",
+   "research_id": "obs-2026-12-b3-tso-208",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 209,
+   "id": "PO-CF43DDA9",
+   "research_id": "obs-2026-12-b3-tso-209",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 210,
+   "id": "PO-1E07B224",
+   "research_id": "obs-2026-12-b3-tso-210",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 211,
+   "id": "PO-5A8BD1C9",
+   "research_id": "obs-2026-12-b3-tso-211",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 212,
+   "id": "PO-A5E6AA84",
+   "research_id": "obs-2026-12-b3-tso-212",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 213,
+   "id": "PO-82FA7EA2",
+   "research_id": "obs-2026-12-b3-tso-213",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 214,
+   "id": "PO-8BB3CEF7",
+   "research_id": "obs-2026-12-b3-tso-214",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 215,
+   "id": "PO-C981F1B8",
+   "research_id": "obs-2026-12-b3-tso-215",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 216,
+   "id": "PO-ABF0373A",
+   "research_id": "obs-2026-12-b3-tso-216",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 217,
+   "id": "PO-7BFD652E",
+   "research_id": "obs-2026-12-b3-tso-217",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 218,
+   "id": "PO-EF07A872",
+   "research_id": "obs-2026-12-b3-tso-218",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 219,
+   "id": "PO-06B62990",
+   "research_id": "obs-2026-12-b3-tso-219",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 220,
+   "id": "PO-C6D90544",
+   "research_id": "obs-2026-12-b3-tso-220",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 221,
+   "id": "PO-4DC84ECD",
+   "research_id": "obs-2026-12-b3-tso-221",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 222,
+   "id": "PO-A956B40A",
+   "research_id": "obs-2026-12-b3-tso-222",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 223,
+   "id": "PO-E26AFEBE",
+   "research_id": "obs-2026-12-b3-tso-223",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 224,
+   "id": "PO-348EC5A6",
+   "research_id": "obs-2026-12-b3-tso-224",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 225,
+   "id": "PO-5822613C",
+   "research_id": "obs-2026-12-b3-tso-225",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 226,
+   "id": "PO-1CE2897A",
+   "research_id": "obs-2026-12-b3-tso-226",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 227,
+   "id": "PO-CAD11770",
+   "research_id": "obs-2026-12-b3-tso-227",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 228,
+   "id": "PO-407B3D5A",
+   "research_id": "obs-2026-12-b3-tso-228",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 229,
+   "id": "PO-873212F7",
+   "research_id": "obs-2026-12-b3-tso-229",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 230,
+   "id": "PO-D33E9B26",
+   "research_id": "obs-2026-12-b3-tso-230",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 231,
+   "id": "PO-BF49FA39",
+   "research_id": "obs-2026-12-b3-tso-231",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 232,
+   "id": "PO-A29F7156",
+   "research_id": "obs-2026-12-b3-tso-232",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 233,
+   "id": "PO-E7D361BF",
+   "research_id": "obs-2026-12-b3-tso-233",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 234,
+   "id": "PO-615A763D",
+   "research_id": "obs-2026-12-b3-tso-234",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 235,
+   "id": "PO-FEAE78FE",
+   "research_id": "obs-2026-12-b3-tso-235",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 236,
+   "id": "PO-67162CE0",
+   "research_id": "obs-2026-12-b3-tso-236",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 237,
+   "id": "PO-E93F6010",
+   "research_id": "obs-2026-12-b3-tso-237",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 238,
+   "id": "PO-873708E9",
+   "research_id": "obs-2026-12-b3-tso-238",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 239,
+   "id": "PO-E264C6A5",
+   "research_id": "obs-2026-12-b3-tso-239",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 240,
+   "id": "PO-A642AB0C",
+   "research_id": "obs-2026-12-b3-tso-240",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 241,
+   "id": "PO-90D61543",
+   "research_id": "obs-2026-12-b3-tso-241",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 242,
+   "id": "PO-917CD51D",
+   "research_id": "obs-2026-12-b3-tso-242",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 243,
+   "id": "PO-803577C3",
+   "research_id": "obs-2026-12-b3-tso-243",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 244,
+   "id": "PO-884CD558",
+   "research_id": "obs-2026-12-b3-tso-244",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 245,
+   "id": "PO-51B5FE6C",
+   "research_id": "obs-2026-12-b3-tso-245",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 246,
+   "id": "PO-A634A189",
+   "research_id": "obs-2026-12-b3-tso-246",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 247,
+   "id": "PO-496A5514",
+   "research_id": "obs-2026-12-b3-tso-247",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 248,
+   "id": "PO-88D7C2A8",
+   "research_id": "obs-2026-12-b3-tso-248",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 249,
+   "id": "PO-DF49D66A",
+   "research_id": "obs-2026-12-b3-tso-249",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 250,
+   "id": "PO-FA4BC033",
+   "research_id": "obs-2026-12-b3-tso-250",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 251,
+   "id": "PO-9A062A3B",
+   "research_id": "obs-2026-12-b3-tso-251",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 252,
+   "id": "PO-626F500D",
+   "research_id": "obs-2026-12-b3-tso-252",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 253,
+   "id": "PO-C30B5157",
+   "research_id": "obs-2026-12-b3-tso-253",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 254,
+   "id": "PO-56513D65",
+   "research_id": "obs-2026-12-b3-tso-254",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 255,
+   "id": "PO-49332E8F",
+   "research_id": "obs-2026-12-b3-tso-255",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 256,
+   "id": "PO-97B47BA8",
+   "research_id": "obs-2026-12-b3-tso-256",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 257,
+   "id": "PO-20338DAF",
+   "research_id": "obs-2026-12-b3-tso-257",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 258,
+   "id": "PO-12B417A8",
+   "research_id": "obs-2026-12-b3-tso-258",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 259,
+   "id": "PO-2A948261",
+   "research_id": "obs-2026-12-b3-tso-259",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 260,
+   "id": "PO-E718D88B",
+   "research_id": "obs-2026-12-b3-tso-260",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 261,
+   "id": "PO-EBC999E5",
+   "research_id": "obs-2026-12-b3-tso-261",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 262,
+   "id": "PO-D011B9F0",
+   "research_id": "obs-2026-12-b3-tso-262",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 263,
+   "id": "PO-703CB7F1",
+   "research_id": "obs-2026-12-b3-tso-263",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 264,
+   "id": "PO-3B0A954B",
+   "research_id": "obs-2026-12-b3-tso-264",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 265,
+   "id": "PO-96A95EEE",
+   "research_id": "obs-2026-12-b3-tso-265",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 266,
+   "id": "PO-367F3138",
+   "research_id": "obs-2026-12-b3-tso-266",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 267,
+   "id": "PO-8ABF40EB",
+   "research_id": "obs-2026-12-b3-tso-267",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 268,
+   "id": "PO-F67F3C5E",
+   "research_id": "obs-2026-12-b3-tso-268",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 269,
+   "id": "PO-746A2BC5",
+   "research_id": "obs-2026-12-b3-tso-269",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 270,
+   "id": "PO-442C95EC",
+   "research_id": "obs-2026-12-b3-tso-270",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 271,
+   "id": "PO-5F9E1721",
+   "research_id": "obs-2026-12-b3-tso-271",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 272,
+   "id": "PO-54C540DF",
+   "research_id": "obs-2026-12-b3-tso-272",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 273,
+   "id": "PO-215785FA",
+   "research_id": "obs-2026-12-b3-tso-273",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 274,
+   "id": "PO-34363E47",
+   "research_id": "obs-2026-12-b3-tso-274",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 275,
+   "id": "PO-65B565A6",
+   "research_id": "obs-2026-12-b3-tso-275",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 276,
+   "id": "PO-50AF942D",
+   "research_id": "obs-2026-12-b3-tso-276",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 277,
+   "id": "PO-FAC45C6F",
+   "research_id": "obs-2026-12-b3-tso-277",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 278,
+   "id": "PO-6DE26CAE",
+   "research_id": "obs-2026-12-b3-tso-278",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 279,
+   "id": "PO-EE2C5B00",
+   "research_id": "obs-2026-12-b3-tso-279",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 280,
+   "id": "PO-8CE9FF0A",
+   "research_id": "obs-2026-12-b3-tso-280",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 281,
+   "id": "PO-34D38231",
+   "research_id": "obs-2026-12-b3-tso-281",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 282,
+   "id": "PO-7BE1BE29",
+   "research_id": "obs-2026-12-b3-tso-282",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 283,
+   "id": "PO-8290E431",
+   "research_id": "obs-2026-12-b3-tso-283",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 284,
+   "id": "PO-B2C49A69",
+   "research_id": "obs-2026-12-b3-tso-284",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 285,
+   "id": "PO-08D01B64",
+   "research_id": "obs-2026-12-b3-tso-285",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 286,
+   "id": "PO-01047FE2",
+   "research_id": "obs-2026-12-b3-tso-286",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 287,
+   "id": "PO-FC110466",
+   "research_id": "obs-2026-12-b3-tso-287",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 288,
+   "id": "PO-31551C50",
+   "research_id": "obs-2026-12-b3-tso-288",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 289,
+   "id": "PO-B0AF2B41",
+   "research_id": "obs-2026-12-b3-tso-289",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 290,
+   "id": "PO-65BF5B89",
+   "research_id": "obs-2026-12-b3-tso-290",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 291,
+   "id": "PO-CB47CD1D",
+   "research_id": "obs-2026-12-b3-tso-291",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 292,
+   "id": "PO-316146D7",
+   "research_id": "obs-2026-12-b3-tso-292",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 293,
+   "id": "PO-03C7DF98",
+   "research_id": "obs-2026-12-b3-tso-293",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 294,
+   "id": "PO-CE315876",
+   "research_id": "obs-2026-12-b3-tso-294",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 295,
+   "id": "PO-5A14EC51",
+   "research_id": "obs-2026-12-b3-tso-295",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 296,
+   "id": "PO-E2FDC0F8",
+   "research_id": "obs-2026-12-b3-tso-296",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 297,
+   "id": "PO-9DB1A27E",
+   "research_id": "obs-2026-12-b3-tso-297",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 298,
+   "id": "PO-D1CF2391",
+   "research_id": "obs-2026-12-b3-tso-298",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 299,
+   "id": "PO-BA06D93D",
+   "research_id": "obs-2026-12-b3-tso-299",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 300,
+   "id": "PO-6B8530ED",
+   "research_id": "obs-2026-12-b3-tso-300",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 301,
+   "id": "PO-C11E6DFF",
+   "research_id": "obs-2026-12-b3-tso-301",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 302,
+   "id": "PO-C1CBE8BC",
+   "research_id": "obs-2026-12-b3-tso-302",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 303,
+   "id": "PO-97676BF1",
+   "research_id": "obs-2026-12-b3-tso-303",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 304,
+   "id": "PO-82D835FF",
+   "research_id": "obs-2026-12-b3-tso-304",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 305,
+   "id": "PO-5E16D41E",
+   "research_id": "obs-2026-12-b3-tso-305",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 306,
+   "id": "PO-988CE97E",
+   "research_id": "obs-2026-12-b3-tso-306",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 307,
+   "id": "PO-B8BF9C4F",
+   "research_id": "obs-2026-12-b3-tso-307",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 308,
+   "id": "PO-FB1E0A11",
+   "research_id": "obs-2026-12-b3-tso-308",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 309,
+   "id": "PO-E1DCEA42",
+   "research_id": "obs-2026-12-b3-tso-309",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 310,
+   "id": "PO-4C24D696",
+   "research_id": "obs-2026-12-b3-tso-310",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 311,
+   "id": "PO-D05BCAAF",
+   "research_id": "obs-2026-12-b3-tso-311",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 312,
+   "id": "PO-ED691907",
+   "research_id": "obs-2026-12-b3-tso-312",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 313,
+   "id": "PO-EFDBB4C8",
+   "research_id": "obs-2026-12-b3-tso-313",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 314,
+   "id": "PO-F07961DA",
+   "research_id": "obs-2026-12-b3-tso-314",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 315,
+   "id": "PO-459062D6",
+   "research_id": "obs-2026-12-b3-tso-315",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 316,
+   "id": "PO-C4EAB804",
+   "research_id": "obs-2026-12-b3-tso-316",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 317,
+   "id": "PO-00060063",
+   "research_id": "obs-2026-12-b3-tso-317",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 318,
+   "id": "PO-7037CBBF",
+   "research_id": "obs-2026-12-b3-tso-318",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 319,
+   "id": "PO-C3CB2290",
+   "research_id": "obs-2026-12-b3-tso-319",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 320,
+   "id": "PO-5CACAC5C",
+   "research_id": "obs-2026-12-b3-tso-320",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 321,
+   "id": "PO-BCDAF01B",
+   "research_id": "obs-2026-12-b3-tso-321",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 322,
+   "id": "PO-770C9859",
+   "research_id": "obs-2026-12-b3-tso-322",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 323,
+   "id": "PO-C28DDAC2",
+   "research_id": "obs-2026-12-b3-tso-323",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 324,
+   "id": "PO-CC8B8AA7",
+   "research_id": "obs-2026-12-b3-tso-324",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 325,
+   "id": "PO-918C5E0F",
+   "research_id": "obs-2026-12-b3-tso-325",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 326,
+   "id": "PO-F187B3A5",
+   "research_id": "obs-2026-12-b3-tso-326",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 327,
+   "id": "PO-3D3D5477",
+   "research_id": "obs-2026-12-b3-tso-327",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 328,
+   "id": "PO-5D7A4C86",
+   "research_id": "obs-2026-12-b3-tso-328",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 329,
+   "id": "PO-5562EFD8",
+   "research_id": "obs-2026-12-b3-tso-329",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 330,
+   "id": "PO-208AF2A3",
+   "research_id": "obs-2026-12-b3-tso-330",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 331,
+   "id": "PO-4746150B",
+   "research_id": "obs-2026-12-b3-tso-331",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 332,
+   "id": "PO-DB66EE2B",
+   "research_id": "obs-2026-12-b3-tso-332",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 333,
+   "id": "PO-4F2392B1",
+   "research_id": "obs-2026-12-b3-tso-333",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 334,
+   "id": "PO-34BB557C",
+   "research_id": "obs-2026-12-b3-tso-334",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 335,
+   "id": "PO-EFBDA047",
+   "research_id": "obs-2026-12-b3-tso-335",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 336,
+   "id": "PO-058ECB62",
+   "research_id": "obs-2026-12-b3-tso-336",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 337,
+   "id": "PO-D1B04486",
+   "research_id": "obs-2026-12-b3-tso-337",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 338,
+   "id": "PO-C8586397",
+   "research_id": "obs-2026-12-b3-tso-338",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 339,
+   "id": "PO-10E5470E",
+   "research_id": "obs-2026-12-b3-tso-339",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 340,
+   "id": "PO-F512BC48",
+   "research_id": "obs-2026-12-b3-tso-340",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 341,
+   "id": "PO-A60CDD37",
+   "research_id": "obs-2026-12-b3-tso-341",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 342,
+   "id": "PO-FED7A8C8",
+   "research_id": "obs-2026-12-b3-tso-342",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 343,
+   "id": "PO-A7ED04B8",
+   "research_id": "obs-2026-12-b3-tso-343",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 344,
+   "id": "PO-AB7E9E31",
+   "research_id": "obs-2026-12-b3-tso-344",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 345,
+   "id": "PO-36DE8CC7",
+   "research_id": "obs-2026-12-b3-tso-345",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 346,
+   "id": "PO-609DD9DC",
+   "research_id": "obs-2026-12-b3-tso-346",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 347,
+   "id": "PO-B408D790",
+   "research_id": "obs-2026-12-b3-tso-347",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 348,
+   "id": "PO-6BF82CFF",
+   "research_id": "obs-2026-12-b3-tso-348",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 349,
+   "id": "PO-C9343385",
+   "research_id": "obs-2026-12-b3-tso-349",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 350,
+   "id": "PO-A243E6D6",
+   "research_id": "obs-2026-12-b3-tso-350",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 351,
+   "id": "PO-AAA633F7",
+   "research_id": "obs-2026-12-b3-tso-351",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 352,
+   "id": "PO-150426AD",
+   "research_id": "obs-2026-12-b3-tso-352",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 353,
+   "id": "PO-645DD4F0",
+   "research_id": "obs-2026-12-b3-tso-353",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 354,
+   "id": "PO-323543D2",
+   "research_id": "obs-2026-12-b3-tso-354",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 355,
+   "id": "PO-22823CE9",
+   "research_id": "obs-2026-12-b3-tso-355",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 356,
+   "id": "PO-3351B8D5",
+   "research_id": "obs-2026-12-b3-tso-356",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 357,
+   "id": "PO-43D50384",
+   "research_id": "obs-2026-12-b3-tso-357",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 358,
+   "id": "PO-E64A04AF",
+   "research_id": "obs-2026-12-b3-tso-358",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 359,
+   "id": "PO-A574EB12",
+   "research_id": "obs-2026-12-b3-tso-359",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 360,
+   "id": "PO-A6576D13",
+   "research_id": "obs-2026-12-b3-tso-360",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 361,
+   "id": "PO-F46C96CF",
+   "research_id": "obs-2026-12-b3-tso-361",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 362,
+   "id": "PO-C35237C9",
+   "research_id": "obs-2026-12-b3-tso-362",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 363,
+   "id": "PO-AC200956",
+   "research_id": "obs-2026-12-b3-tso-363",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 364,
+   "id": "PO-1A1A1031",
+   "research_id": "obs-2026-12-b3-tso-364",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 365,
+   "id": "PO-545E22A0",
+   "research_id": "obs-2026-12-b3-tso-365",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 366,
+   "id": "PO-DBEE831A",
+   "research_id": "obs-2026-12-b3-tso-366",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 367,
+   "id": "PO-758F7CBF",
+   "research_id": "obs-2026-12-b3-tso-367",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 368,
+   "id": "PO-8FDBB455",
+   "research_id": "obs-2026-12-b3-tso-368",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 369,
+   "id": "PO-5E6B94B8",
+   "research_id": "obs-2026-12-b3-tso-369",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 370,
+   "id": "PO-B153D5B0",
+   "research_id": "obs-2026-12-b3-tso-370",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 371,
+   "id": "PO-645F17D6",
+   "research_id": "obs-2026-12-b3-tso-371",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 372,
+   "id": "PO-B40EF4C7",
+   "research_id": "obs-2026-12-b3-tso-372",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 373,
+   "id": "PO-C8DFFAD6",
+   "research_id": "obs-2026-12-b3-tso-373",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 374,
+   "id": "PO-44FE0F8F",
+   "research_id": "obs-2026-12-b3-tso-374",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 375,
+   "id": "PO-A7306E71",
+   "research_id": "obs-2026-12-b3-tso-375",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 376,
+   "id": "PO-255CBB5D",
+   "research_id": "obs-2026-12-b3-tso-376",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 377,
+   "id": "PO-530F25AA",
+   "research_id": "obs-2026-12-b3-tso-377",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 378,
+   "id": "PO-C8529127",
+   "research_id": "obs-2026-12-b3-tso-378",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 379,
+   "id": "PO-CDDC35B5",
+   "research_id": "obs-2026-12-b3-tso-379",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 380,
+   "id": "PO-129DE3E8",
+   "research_id": "obs-2026-12-b3-tso-380",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 381,
+   "id": "PO-96141973",
+   "research_id": "obs-2026-12-b3-tso-381",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 382,
+   "id": "PO-54BFC573",
+   "research_id": "obs-2026-12-b3-tso-382",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 383,
+   "id": "PO-0E799489",
+   "research_id": "obs-2026-12-b3-tso-383",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 384,
+   "id": "PO-1F1335F3",
+   "research_id": "obs-2026-12-b3-tso-384",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 385,
+   "id": "PO-94C30DD4",
+   "research_id": "obs-2026-12-b3-tso-385",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 386,
+   "id": "PO-738AE3AD",
+   "research_id": "obs-2026-12-b3-tso-386",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 387,
+   "id": "PO-AF5B280D",
+   "research_id": "obs-2026-12-b3-tso-387",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 388,
+   "id": "PO-4EAC79CA",
+   "research_id": "obs-2026-12-b3-tso-388",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 389,
+   "id": "PO-DAEFE2D2",
+   "research_id": "obs-2026-12-b3-tso-389",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 390,
+   "id": "PO-2DAD1F84",
+   "research_id": "obs-2026-12-b3-tso-390",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 391,
+   "id": "PO-C7B3B7EC",
+   "research_id": "obs-2026-12-b3-tso-391",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 392,
+   "id": "PO-8B6E67BF",
+   "research_id": "obs-2026-12-b3-tso-392",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 393,
+   "id": "PO-339E61FA",
+   "research_id": "obs-2026-12-b3-tso-393",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 394,
+   "id": "PO-7DD3AE9E",
+   "research_id": "obs-2026-12-b3-tso-394",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 395,
+   "id": "PO-C57BDAE2",
+   "research_id": "obs-2026-12-b3-tso-395",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 396,
+   "id": "PO-4EB12244",
+   "research_id": "obs-2026-12-b3-tso-396",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 397,
+   "id": "PO-EAF25373",
+   "research_id": "obs-2026-12-b3-tso-397",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 398,
+   "id": "PO-B421BA97",
+   "research_id": "obs-2026-12-b3-tso-398",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 399,
+   "id": "PO-9696786E",
+   "research_id": "obs-2026-12-b3-tso-399",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 400,
+   "id": "PO-90DEE831",
+   "research_id": "obs-2026-12-b3-tso-400",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 401,
+   "id": "PO-DB130DDD",
+   "research_id": "obs-2026-12-b3-tso-401",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 402,
+   "id": "PO-D20329F2",
+   "research_id": "obs-2026-12-b3-tso-402",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 403,
+   "id": "PO-9810941D",
+   "research_id": "obs-2026-12-b3-tso-403",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 404,
+   "id": "PO-1A2071E3",
+   "research_id": "obs-2026-12-b3-tso-404",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 405,
+   "id": "PO-0E1C7395",
+   "research_id": "obs-2026-12-b3-tso-405",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 406,
+   "id": "PO-D431E137",
+   "research_id": "obs-2026-12-b3-tso-406",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 407,
+   "id": "PO-0CB890C1",
+   "research_id": "obs-2026-12-b3-tso-407",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 408,
+   "id": "PO-584A2B21",
+   "research_id": "obs-2026-12-b3-tso-408",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 409,
+   "id": "PO-F4596F1E",
+   "research_id": "obs-2026-12-b3-tso-409",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 410,
+   "id": "PO-9A452560",
+   "research_id": "obs-2026-12-b3-tso-410",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 411,
+   "id": "PO-67FCDC38",
+   "research_id": "obs-2026-12-b3-tso-411",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 412,
+   "id": "PO-65D850AE",
+   "research_id": "obs-2026-12-b3-tso-412",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 413,
+   "id": "PO-0B9B1FC5",
+   "research_id": "obs-2026-12-b3-tso-413",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 414,
+   "id": "PO-F0C4ECD4",
+   "research_id": "obs-2026-12-b3-tso-414",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 415,
+   "id": "PO-B0335C6E",
+   "research_id": "obs-2026-12-b3-tso-415",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 416,
+   "id": "PO-3BD54E49",
+   "research_id": "obs-2026-12-b3-tso-416",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 417,
+   "id": "PO-98801505",
+   "research_id": "obs-2026-12-b3-tso-417",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 418,
+   "id": "PO-43EAA27B",
+   "research_id": "obs-2026-12-b3-tso-418",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 419,
+   "id": "PO-EBCEE00F",
+   "research_id": "obs-2026-12-b3-tso-419",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 420,
+   "id": "PO-CF3FBBDE",
+   "research_id": "obs-2026-12-b3-tso-420",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 421,
+   "id": "PO-282E106C",
+   "research_id": "obs-2026-12-b3-tso-421",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 422,
+   "id": "PO-C6B3CD36",
+   "research_id": "obs-2026-12-b3-tso-422",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 423,
+   "id": "PO-EB6CFFD7",
+   "research_id": "obs-2026-12-b3-tso-423",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 424,
+   "id": "PO-476D26F8",
+   "research_id": "obs-2026-12-b3-tso-424",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 425,
+   "id": "PO-C39D3BE2",
+   "research_id": "obs-2026-12-b3-tso-425",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 426,
+   "id": "PO-5CE36230",
+   "research_id": "obs-2026-12-b3-tso-426",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 427,
+   "id": "PO-2B9A3337",
+   "research_id": "obs-2026-12-b3-tso-427",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 428,
+   "id": "PO-F40ACDA2",
+   "research_id": "obs-2026-12-b3-tso-428",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 429,
+   "id": "PO-D6D72449",
+   "research_id": "obs-2026-12-b3-tso-429",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 430,
+   "id": "PO-FD92C59C",
+   "research_id": "obs-2026-12-b3-tso-430",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 431,
+   "id": "PO-7D166D2A",
+   "research_id": "obs-2026-12-b3-tso-431",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 432,
+   "id": "PO-521FF465",
+   "research_id": "obs-2026-12-b3-tso-432",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 433,
+   "id": "PO-441C7CCD",
+   "research_id": "obs-2026-12-b3-tso-433",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 434,
+   "id": "PO-92DD2674",
+   "research_id": "obs-2026-12-b3-tso-434",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 435,
+   "id": "PO-B108DD4E",
+   "research_id": "obs-2026-12-b3-tso-435",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 436,
+   "id": "PO-D0D9D7C4",
+   "research_id": "obs-2026-12-b3-tso-436",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 437,
+   "id": "PO-1ED23C3E",
+   "research_id": "obs-2026-12-b3-tso-437",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 438,
+   "id": "PO-B8192F5C",
+   "research_id": "obs-2026-12-b3-tso-438",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 439,
+   "id": "PO-E9EEA107",
+   "research_id": "obs-2026-12-b3-tso-439",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 440,
+   "id": "PO-44C56A6C",
+   "research_id": "obs-2026-12-b3-tso-440",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 441,
+   "id": "PO-69C271E9",
+   "research_id": "obs-2026-12-b3-tso-441",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 442,
+   "id": "PO-736F4CBF",
+   "research_id": "obs-2026-12-b3-tso-442",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 443,
+   "id": "PO-F8C8DC23",
+   "research_id": "obs-2026-12-b3-tso-443",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 444,
+   "id": "PO-348DFB84",
+   "research_id": "obs-2026-12-b3-tso-444",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 445,
+   "id": "PO-6473E548",
+   "research_id": "obs-2026-12-b3-tso-445",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 446,
+   "id": "PO-7FF9C38D",
+   "research_id": "obs-2026-12-b3-tso-446",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 447,
+   "id": "PO-A8E329F9",
+   "research_id": "obs-2026-12-b3-tso-447",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 448,
+   "id": "PO-E724A922",
+   "research_id": "obs-2026-12-b3-tso-448",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 449,
+   "id": "PO-E96138E2",
+   "research_id": "obs-2026-12-b3-tso-449",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 450,
+   "id": "PO-C2A411EC",
+   "research_id": "obs-2026-12-b3-tso-450",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 451,
+   "id": "PO-DC949036",
+   "research_id": "obs-2026-12-b3-tso-451",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 452,
+   "id": "PO-D446210C",
+   "research_id": "obs-2026-12-b3-tso-452",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 453,
+   "id": "PO-76809CFB",
+   "research_id": "obs-2026-12-b3-tso-453",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 454,
+   "id": "PO-C8F0486C",
+   "research_id": "obs-2026-12-b3-tso-454",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 455,
+   "id": "PO-F19233F2",
+   "research_id": "obs-2026-12-b3-tso-455",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 456,
+   "id": "PO-F0DC2E2F",
+   "research_id": "obs-2026-12-b3-tso-456",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 457,
+   "id": "PO-A83D7E81",
+   "research_id": "obs-2026-12-b3-tso-457",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 458,
+   "id": "PO-A050AA92",
+   "research_id": "obs-2026-12-b3-tso-458",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 459,
+   "id": "PO-6D8A619A",
+   "research_id": "obs-2026-12-b3-tso-459",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 460,
+   "id": "PO-88647D54",
+   "research_id": "obs-2026-12-b3-tso-460",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 461,
+   "id": "PO-DF1AC5E6",
+   "research_id": "obs-2026-12-b3-tso-461",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 462,
+   "id": "PO-AC57E5F4",
+   "research_id": "obs-2026-12-b3-tso-462",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 463,
+   "id": "PO-B1FFECB4",
+   "research_id": "obs-2026-12-b3-tso-463",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 464,
+   "id": "PO-32BCE6C1",
+   "research_id": "obs-2026-12-b3-tso-464",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 465,
+   "id": "PO-CCD82858",
+   "research_id": "obs-2026-12-b3-tso-465",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 466,
+   "id": "PO-BEB3A795",
+   "research_id": "obs-2026-12-b3-tso-466",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 467,
+   "id": "PO-BC3A0A67",
+   "research_id": "obs-2026-12-b3-tso-467",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 468,
+   "id": "PO-223152AB",
+   "research_id": "obs-2026-12-b3-tso-468",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 469,
+   "id": "PO-5F1B5ED0",
+   "research_id": "obs-2026-12-b3-tso-469",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 470,
+   "id": "PO-BF2CA9AD",
+   "research_id": "obs-2026-12-b3-tso-470",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 471,
+   "id": "PO-514326DB",
+   "research_id": "obs-2026-12-b3-tso-471",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 472,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-472",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 473,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-473",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 474,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-474",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 475,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-475",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 476,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-476",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 477,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-477",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 478,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-478",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 479,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-479",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 480,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-480",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 481,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-481",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 482,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-482",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 483,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-483",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 484,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-484",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 485,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-485",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 486,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-486",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 487,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-487",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 488,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-488",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 489,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-489",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 490,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-490",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 491,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-491",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 492,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-492",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 493,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-493",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 494,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-494",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 495,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-495",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 496,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-496",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 497,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-497",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 498,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-498",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 499,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-499",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 500,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-500",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 501,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-501",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 502,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-502",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 503,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-503",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 504,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-504",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 505,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-505",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 506,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-506",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 507,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-507",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 508,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-508",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 509,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-509",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 510,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-510",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 511,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-511",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 512,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-512",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 513,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-513",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 514,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-514",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 515,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-515",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 516,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-516",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 517,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-517",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 518,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-518",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 519,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-519",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 520,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-520",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 521,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-521",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 522,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-522",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 523,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-523",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 524,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-524",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 525,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-525",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 526,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-526",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 527,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-527",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 528,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-528",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 529,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-529",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 530,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-530",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 531,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-531",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 532,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-532",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 533,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-533",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 534,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-534",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 535,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-535",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 536,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-536",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 537,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-537",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 538,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-538",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 539,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-539",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 540,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-540",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 541,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-541",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 542,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-542",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 543,
+   "id": "PO-BE963146",
+   "research_id": "obs-2026-12-b3-tso-543",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 544,
+   "id": "PO-328FDBF2",
+   "research_id": "obs-2026-12-b3-tso-544",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 545,
+   "id": "PO-44583274",
+   "research_id": "obs-2026-12-b3-tso-545",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 546,
+   "id": "PO-5E82AE40",
+   "research_id": "obs-2026-12-b3-tso-546",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 547,
+   "id": "PO-503AB134",
+   "research_id": "obs-2026-12-b3-tso-547",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 548,
+   "id": "PO-35760FED",
+   "research_id": "obs-2026-12-b3-tso-548",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 549,
+   "id": "PO-1E5CE368",
+   "research_id": "obs-2026-12-b3-tso-549",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 550,
+   "id": "PO-07588043",
+   "research_id": "obs-2026-12-b3-tso-550",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 551,
+   "id": "PO-6466C4AF",
+   "research_id": "obs-2026-12-b3-tso-551",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 552,
+   "id": "PO-70FF2FA2",
+   "research_id": "obs-2026-12-b3-tso-552",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 553,
+   "id": "PO-310C9554",
+   "research_id": "obs-2026-12-b3-tso-553",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 554,
+   "id": "PO-09DDD996",
+   "research_id": "obs-2026-12-b3-tso-554",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 555,
+   "id": "PO-A2A27930",
+   "research_id": "obs-2026-12-b3-tso-555",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 556,
+   "id": "PO-47927252",
+   "research_id": "obs-2026-12-b3-tso-556",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 557,
+   "id": "PO-A2348D41",
+   "research_id": "obs-2026-12-b3-tso-557",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 558,
+   "id": "PO-DCFEFEE6",
+   "research_id": "obs-2026-12-b3-tso-558",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 559,
+   "id": "PO-5F7AF226",
+   "research_id": "obs-2026-12-b3-tso-559",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 560,
+   "id": "PO-FDA9863F",
+   "research_id": "obs-2026-12-b3-tso-560",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 561,
+   "id": "PO-FDE4AC2D",
+   "research_id": "obs-2026-12-b3-tso-561",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 562,
+   "id": "PO-B80FED95",
+   "research_id": "obs-2026-12-b3-tso-562",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 563,
+   "id": "PO-1418010A",
+   "research_id": "obs-2026-12-b3-tso-563",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 564,
+   "id": "PO-78DB7A05",
+   "research_id": "obs-2026-12-b3-tso-564",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 565,
+   "id": "PO-14543C48",
+   "research_id": "obs-2026-12-b3-tso-565",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 566,
+   "id": "PO-1E3D54B4",
+   "research_id": "obs-2026-12-b3-tso-566",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 567,
+   "id": "PO-51A0F9B1",
+   "research_id": "obs-2026-12-b3-tso-567",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 568,
+   "id": "PO-3CBA10D3",
+   "research_id": "obs-2026-12-b3-tso-568",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 569,
+   "id": "PO-50606919",
+   "research_id": "obs-2026-12-b3-tso-569",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 570,
+   "id": "PO-EE5F7AE5",
+   "research_id": "obs-2026-12-b3-tso-570",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 571,
+   "id": "PO-7A0809D1",
+   "research_id": "obs-2026-12-b3-tso-571",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 572,
+   "id": "PO-94B3D60D",
+   "research_id": "obs-2026-12-b3-tso-572",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 573,
+   "id": "PO-D84BAB20",
+   "research_id": "obs-2026-12-b3-tso-573",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 574,
+   "id": "PO-172729CE",
+   "research_id": "obs-2026-12-b3-tso-574",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 575,
+   "id": "PO-BC981EBA",
+   "research_id": "obs-2026-12-b3-tso-575",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 576,
+   "id": "PO-7FD333D4",
+   "research_id": "obs-2026-12-b3-tso-576",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 577,
+   "id": "PO-BD687798",
+   "research_id": "obs-2026-12-b3-tso-577",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 578,
+   "id": "PO-E1CDEE4C",
+   "research_id": "obs-2026-12-b3-tso-578",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 579,
+   "id": "PO-AEFC48B6",
+   "research_id": "obs-2026-12-b3-tso-579",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 580,
+   "id": "PO-020A9FF1",
+   "research_id": "obs-2026-12-b3-tso-580",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 581,
+   "id": "PO-3CA10F58",
+   "research_id": "obs-2026-12-b3-tso-581",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 582,
+   "id": "PO-B22CA89B",
+   "research_id": "obs-2026-12-b3-tso-582",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 583,
+   "id": "PO-E7975CDB",
+   "research_id": "obs-2026-12-b3-tso-583",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 584,
+   "id": "PO-4121FF25",
+   "research_id": "obs-2026-12-b3-tso-584",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 585,
+   "id": "PO-41661804",
+   "research_id": "obs-2026-12-b3-tso-585",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 586,
+   "id": "PO-EBAE5CB5",
+   "research_id": "obs-2026-12-b3-tso-586",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 587,
+   "id": "PO-79244973",
+   "research_id": "obs-2026-12-b3-tso-587",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 588,
+   "id": "PO-D01C75B8",
+   "research_id": "obs-2026-12-b3-tso-588",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 589,
+   "id": "PO-3D49A3A3",
+   "research_id": "obs-2026-12-b3-tso-589",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 590,
+   "id": "PO-A0BEEF6A",
+   "research_id": "obs-2026-12-b3-tso-590",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 591,
+   "id": "PO-61FA69BF",
+   "research_id": "obs-2026-12-b3-tso-591",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 592,
+   "id": "PO-5615C27D",
+   "research_id": "obs-2026-12-b3-tso-592",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 593,
+   "id": "PO-F82EF565",
+   "research_id": "obs-2026-12-b3-tso-593",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 594,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tso-594",
+   "target": "public-opinion-ai",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 595,
+   "id": "PO-6CBBC35E",
+   "research_id": "obs-2026-12-b3-tso-595",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 596,
+   "id": "PO-1AED3364",
+   "research_id": "obs-2026-12-b3-tso-596",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 597,
+   "id": "PO-298FB762",
+   "research_id": "obs-2026-12-b3-tso-597",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 598,
+   "id": "PO-D5108559",
+   "research_id": "obs-2026-12-b3-tso-598",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 599,
+   "id": "PO-5821127D",
+   "research_id": "obs-2026-12-b3-tso-599",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 600,
+   "id": "PO-CD92DF90",
+   "research_id": "obs-2026-12-b3-tso-600",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 601,
+   "id": "PO-EEE0724F",
+   "research_id": "obs-2026-12-b3-tso-601",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 602,
+   "id": "PO-12D76E10",
+   "research_id": "obs-2026-12-b3-tso-602",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 603,
+   "id": "PO-3E5C9FA0",
+   "research_id": "obs-2026-12-b3-tso-603",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 604,
+   "id": "PO-5C72668D",
+   "research_id": "obs-2026-12-b3-tso-604",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 605,
+   "id": "PO-AF3C554C",
+   "research_id": "obs-2026-12-b3-tso-605",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 606,
+   "id": "PO-D3BBADF4",
+   "research_id": "obs-2026-12-b3-tso-606",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 607,
+   "id": "PO-0B61FFCF",
+   "research_id": "obs-2026-12-b3-tso-607",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 608,
+   "id": "PO-10E90A4A",
+   "research_id": "obs-2026-12-b3-tso-608",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 609,
+   "id": "PO-AA1A44B5",
+   "research_id": "obs-2026-12-b3-tso-609",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 610,
+   "id": "PO-6CC0BAA0",
+   "research_id": "obs-2026-12-b3-tso-610",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 611,
+   "id": "PO-475DF578",
+   "research_id": "obs-2026-12-b3-tso-611",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 612,
+   "id": "PO-C73F4750",
+   "research_id": "obs-2026-12-b3-tso-612",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 613,
+   "id": "PO-929A000E",
+   "research_id": "obs-2026-12-b3-tso-613",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 614,
+   "id": "PO-21BF082B",
+   "research_id": "obs-2026-12-b3-tso-614",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 615,
+   "id": "PO-7E7CB25C",
+   "research_id": "obs-2026-12-b3-tso-615",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 616,
+   "id": "PO-74DB3EA9",
+   "research_id": "obs-2026-12-b3-tso-616",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 617,
+   "id": "PO-A0051A4E",
+   "research_id": "obs-2026-12-b3-tso-617",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 618,
+   "id": "PO-B658A930",
+   "research_id": "obs-2026-12-b3-tso-618",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 619,
+   "id": "PO-35DBAC4C",
+   "research_id": "obs-2026-12-b3-tso-619",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 620,
+   "id": "PO-169A487A",
+   "research_id": "obs-2026-12-b3-tso-620",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 621,
+   "id": "PO-58F1A80C",
+   "research_id": "obs-2026-12-b3-tso-621",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 622,
+   "id": "PO-DBA4923A",
+   "research_id": "obs-2026-12-b3-tso-622",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 623,
+   "id": "PO-DC47A95A",
+   "research_id": "obs-2026-12-b3-tso-623",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 624,
+   "id": "PO-5BB00AEC",
+   "research_id": "obs-2026-12-b3-tso-624",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 625,
+   "id": "PO-D32B851D",
+   "research_id": "obs-2026-12-b3-tso-625",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 626,
+   "id": "PO-E1B03648",
+   "research_id": "obs-2026-12-b3-tso-626",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 627,
+   "id": "PO-3584C526",
+   "research_id": "obs-2026-12-b3-tso-627",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 628,
+   "id": "PO-4D1F3BC9",
+   "research_id": "obs-2026-12-b3-tso-628",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 629,
+   "id": "PO-E8AEF804",
+   "research_id": "obs-2026-12-b3-tso-629",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 630,
+   "id": "PO-753F2F4C",
+   "research_id": "obs-2026-12-b3-tso-630",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 631,
+   "id": "PO-23F8E090",
+   "research_id": "obs-2026-12-b3-tso-631",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 632,
+   "id": "PO-F040D5E5",
+   "research_id": "obs-2026-12-b3-tso-632",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 633,
+   "id": "PO-8A1D8590",
+   "research_id": "obs-2026-12-b3-tso-633",
+   "target": "public-opinion-ai",
+   "outcome": "held",
+   "reason": "duplicate: the same US value (Pew, 22-28 June 2026, n=3,488) is already held as obs-2026-12-r2s-007 (DB obd_developments OD-1C31E649, Pew short read 18 Aug 2026: \"52% ... more concerned than excited\"; \"71% of adults think AI will lead to fewer jobs\"). Quote and value are correct.; the independent check: uncertain; possible duplicate of an existing record (research note: obs-2026-12-r2s-007): held so a person decides whether it is new or belongs to that record, never shown twice"
+  },
+  {
+   "line": 634,
+   "id": "PO-58D7B827",
+   "research_id": "obs-2026-12-b3-tso-634",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 635,
+   "id": "PO-73D0E805",
+   "research_id": "obs-2026-12-b3-tso-635",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 636,
+   "id": "PO-5161A162",
+   "research_id": "obs-2026-12-b3-tso-636",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 637,
+   "id": "PO-9C35C2B4",
+   "research_id": "obs-2026-12-b3-tso-637",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 638,
+   "id": "PO-0FC134E0",
+   "research_id": "obs-2026-12-b3-tso-638",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 639,
+   "id": "PO-D24ED8CD",
+   "research_id": "obs-2026-12-b3-tso-639",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 640,
+   "id": "PO-0E407A14",
+   "research_id": "obs-2026-12-b3-tso-640",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 641,
+   "id": "PO-FE3FC36D",
+   "research_id": "obs-2026-12-b3-tso-641",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 642,
+   "id": "PO-D30C0566",
+   "research_id": "obs-2026-12-b3-tso-642",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 643,
+   "id": "PO-DAF36BAB",
+   "research_id": "obs-2026-12-b3-tso-643",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 644,
+   "id": "PO-4EB824E4",
+   "research_id": "obs-2026-12-b3-tso-644",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 645,
+   "id": "PO-BE58FD0A",
+   "research_id": "obs-2026-12-b3-tso-645",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 646,
+   "id": "PO-26D95775",
+   "research_id": "obs-2026-12-b3-tso-646",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 647,
+   "id": "PO-AC54FDBC",
+   "research_id": "obs-2026-12-b3-tso-647",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 648,
+   "id": "PO-142AB5A0",
+   "research_id": "obs-2026-12-b3-tso-648",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 649,
+   "id": "PO-3BB90DDC",
+   "research_id": "obs-2026-12-b3-tso-649",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 650,
+   "id": "PO-823C3911",
+   "research_id": "obs-2026-12-b3-tso-650",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 651,
+   "id": "PO-CD8902C7",
+   "research_id": "obs-2026-12-b3-tso-651",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 652,
+   "id": "PO-6D57465D",
+   "research_id": "obs-2026-12-b3-tso-652",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 653,
+   "id": "PO-CA7E1540",
+   "research_id": "obs-2026-12-b3-tso-653",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 654,
+   "id": "PO-22077749",
+   "research_id": "obs-2026-12-b3-tso-654",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 655,
+   "id": "PO-E8412992",
+   "research_id": "obs-2026-12-b3-tso-655",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 656,
+   "id": "PO-BB911BEC",
+   "research_id": "obs-2026-12-b3-tso-656",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 657,
+   "id": "PO-D4D98F27",
+   "research_id": "obs-2026-12-b3-tso-657",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 658,
+   "id": "PO-DCB5452E",
+   "research_id": "obs-2026-12-b3-tso-658",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 659,
+   "id": "PO-404A875A",
+   "research_id": "obs-2026-12-b3-tso-659",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 660,
+   "id": "PO-9A0482DF",
+   "research_id": "obs-2026-12-b3-tso-660",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 661,
+   "id": "PO-934DE8A5",
+   "research_id": "obs-2026-12-b3-tso-661",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 662,
+   "id": "PO-9B202E05",
+   "research_id": "obs-2026-12-b3-tso-662",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 663,
+   "id": "PO-CB9BF816",
+   "research_id": "obs-2026-12-b3-tso-663",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 664,
+   "id": "PO-19F5A148",
+   "research_id": "obs-2026-12-b3-tso-664",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 665,
+   "id": "PO-0FF3A713",
+   "research_id": "obs-2026-12-b3-tso-665",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 666,
+   "id": "PO-E070CA13",
+   "research_id": "obs-2026-12-b3-tso-666",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 667,
+   "id": "PO-5A7E3D60",
+   "research_id": "obs-2026-12-b3-tso-667",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 668,
+   "id": "PO-92C65B6B",
+   "research_id": "obs-2026-12-b3-tso-668",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 669,
+   "id": "PO-A1DDCE31",
+   "research_id": "obs-2026-12-b3-tso-669",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 670,
+   "id": "PO-D0F6AEB6",
+   "research_id": "obs-2026-12-b3-tso-670",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 671,
+   "id": "PO-D08314CF",
+   "research_id": "obs-2026-12-b3-tso-671",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 672,
+   "id": "PO-466E7C6B",
+   "research_id": "obs-2026-12-b3-tso-672",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 673,
+   "id": "PO-15B470E5",
+   "research_id": "obs-2026-12-b3-tso-673",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 674,
+   "id": "PO-F3E3A755",
+   "research_id": "obs-2026-12-b3-tso-674",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 675,
+   "id": "PO-94FC26F9",
+   "research_id": "obs-2026-12-b3-tso-675",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 676,
+   "id": "PO-59647DB1",
+   "research_id": "obs-2026-12-b3-tso-676",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 677,
+   "id": "PO-210DCB99",
+   "research_id": "obs-2026-12-b3-tso-677",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 678,
+   "id": "PO-3CEA3C7B",
+   "research_id": "obs-2026-12-b3-tso-678",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 679,
+   "id": "PO-E78CB5D7",
+   "research_id": "obs-2026-12-b3-tso-679",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 680,
+   "id": "PO-31E59904",
+   "research_id": "obs-2026-12-b3-tso-680",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 681,
+   "id": "PO-34C4E54D",
+   "research_id": "obs-2026-12-b3-tso-681",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 682,
+   "id": "PO-FEC7D86F",
+   "research_id": "obs-2026-12-b3-tso-682",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 683,
+   "id": "PO-D0E9A9E0",
+   "research_id": "obs-2026-12-b3-tso-683",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 684,
+   "id": "PO-E0380993",
+   "research_id": "obs-2026-12-b3-tso-684",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 685,
+   "id": "PO-552389EA",
+   "research_id": "obs-2026-12-b3-tso-685",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 686,
+   "id": "PO-C362BB2B",
+   "research_id": "obs-2026-12-b3-tso-686",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 687,
+   "id": "PO-F58A2E0D",
+   "research_id": "obs-2026-12-b3-tso-687",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 688,
+   "id": "PO-71AABC74",
+   "research_id": "obs-2026-12-b3-tso-688",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 689,
+   "id": "PO-C090A49E",
+   "research_id": "obs-2026-12-b3-tso-689",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 690,
+   "id": "PO-C7AB60B7",
+   "research_id": "obs-2026-12-b3-tso-690",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 691,
+   "id": "PO-FC41DF95",
+   "research_id": "obs-2026-12-b3-tso-691",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 692,
+   "id": "PO-E270DB9F",
+   "research_id": "obs-2026-12-b3-tso-692",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 693,
+   "id": "PO-4BBB3D19",
+   "research_id": "obs-2026-12-b3-tso-693",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 694,
+   "id": "PO-F55D5966",
+   "research_id": "obs-2026-12-b3-tso-694",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 695,
+   "id": "PO-A4E08376",
+   "research_id": "obs-2026-12-b3-tso-695",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 696,
+   "id": "PO-BA3149CB",
+   "research_id": "obs-2026-12-b3-tso-696",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 697,
+   "id": "PO-7782CA15",
+   "research_id": "obs-2026-12-b3-tso-697",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 698,
+   "id": "PO-57DFE42F",
+   "research_id": "obs-2026-12-b3-tso-698",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 699,
+   "id": "PO-E2B259EA",
+   "research_id": "obs-2026-12-b3-tso-699",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 700,
+   "id": "PO-6965E841",
+   "research_id": "obs-2026-12-b3-tso-700",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 701,
+   "id": "PO-9AFBBACB",
+   "research_id": "obs-2026-12-b3-tso-701",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 702,
+   "id": "PO-FD5E519C",
+   "research_id": "obs-2026-12-b3-tso-702",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 703,
+   "id": "PO-D5991C48",
+   "research_id": "obs-2026-12-b3-tso-703",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 704,
+   "id": "PO-8A23CCBC",
+   "research_id": "obs-2026-12-b3-tso-704",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 705,
+   "id": "PO-BB2C7D9A",
+   "research_id": "obs-2026-12-b3-tso-705",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 706,
+   "id": "PO-268FEABA",
+   "research_id": "obs-2026-12-b3-tso-706",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 707,
+   "id": "PO-99806F5B",
+   "research_id": "obs-2026-12-b3-tso-707",
+   "target": "public-opinion-ai",
+   "outcome": "held",
+   "reason": "duplicate: the same US value (Pew, 22-28 June 2026, n=3,488) is already held as obs-2026-12-r2s-007 (DB obd_developments OD-1C31E649, Pew short read 18 Aug 2026: \"52% ... more concerned than excited\"; \"71% of adults think AI will lead to fewer jobs\"). Quote and value are correct.; the independent check: uncertain; possible duplicate of an existing record (research note: obs-2026-12-r2s-007): held so a person decides whether it is new or belongs to that record, never shown twice"
+  },
+  {
+   "line": 708,
+   "id": "PO-8E9CF1D1",
+   "research_id": "obs-2026-12-b3-tso-708",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 709,
+   "id": "PO-17A79D3C",
+   "research_id": "obs-2026-12-b3-tso-709",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 710,
+   "id": "PO-05C11D32",
+   "research_id": "obs-2026-12-b3-tso-710",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 711,
+   "id": "PO-DB7F8BA6",
+   "research_id": "obs-2026-12-b3-tso-711",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 712,
+   "id": "PO-D3B0DB0D",
+   "research_id": "obs-2026-12-b3-tso-712",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 713,
+   "id": "PO-89644926",
+   "research_id": "obs-2026-12-b3-tso-713",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 714,
+   "id": "PO-0C5C49AC",
+   "research_id": "obs-2026-12-b3-tso-714",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 715,
+   "id": "PO-959565EB",
+   "research_id": "obs-2026-12-b3-tso-715",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 716,
+   "id": "PO-760889F2",
+   "research_id": "obs-2026-12-b3-tso-716",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 717,
+   "id": "PO-EB8E0D7E",
+   "research_id": "obs-2026-12-b3-tso-717",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 718,
+   "id": "PO-CD9DA6F2",
+   "research_id": "obs-2026-12-b3-tso-718",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 719,
+   "id": "PO-08F008A2",
+   "research_id": "obs-2026-12-b3-tso-719",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 720,
+   "id": "PO-0E8752E7",
+   "research_id": "obs-2026-12-b3-tso-720",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 721,
+   "id": "PO-A3D703F2",
+   "research_id": "obs-2026-12-b3-tso-721",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 722,
+   "id": "PO-A7402852",
+   "research_id": "obs-2026-12-b3-tso-722",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 723,
+   "id": "PO-7580CB59",
+   "research_id": "obs-2026-12-b3-tso-723",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 724,
+   "id": "PO-BC939527",
+   "research_id": "obs-2026-12-b3-tso-724",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 725,
+   "id": "PO-5BB07097",
+   "research_id": "obs-2026-12-b3-tso-725",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 726,
+   "id": "PO-1F9ADD6D",
+   "research_id": "obs-2026-12-b3-tso-726",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 727,
+   "id": "PO-3119AB26",
+   "research_id": "obs-2026-12-b3-tso-727",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 728,
+   "id": "PO-CCCD0F55",
+   "research_id": "obs-2026-12-b3-tso-728",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 729,
+   "id": "PO-55E78E70",
+   "research_id": "obs-2026-12-b3-tso-729",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 730,
+   "id": "PO-89784995",
+   "research_id": "obs-2026-12-b3-tso-730",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 731,
+   "id": "PO-5034E8D8",
+   "research_id": "obs-2026-12-b3-tso-731",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 732,
+   "id": "PO-28CB040D",
+   "research_id": "obs-2026-12-b3-tso-732",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 733,
+   "id": "PO-814C20DE",
+   "research_id": "obs-2026-12-b3-tso-733",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 734,
+   "id": "PO-7D30D54B",
+   "research_id": "obs-2026-12-b3-tso-734",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 735,
+   "id": "PO-D64FF81D",
+   "research_id": "obs-2026-12-b3-tso-735",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 736,
+   "id": "PO-CE9B5E5F",
+   "research_id": "obs-2026-12-b3-tso-736",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 737,
+   "id": "PO-6973BDA7",
+   "research_id": "obs-2026-12-b3-tso-737",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 738,
+   "id": "PO-F281368A",
+   "research_id": "obs-2026-12-b3-tso-738",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 739,
+   "id": "PO-1E7837FB",
+   "research_id": "obs-2026-12-b3-tso-739",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 740,
+   "id": "PO-155D964D",
+   "research_id": "obs-2026-12-b3-tso-740",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 741,
+   "id": "PO-9462EE69",
+   "research_id": "obs-2026-12-b3-tso-741",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 742,
+   "id": "PO-128D3AFB",
+   "research_id": "obs-2026-12-b3-tso-742",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 743,
+   "id": "PO-AAA1347A",
+   "research_id": "obs-2026-12-b3-tso-743",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 744,
+   "id": "PO-1A734323",
+   "research_id": "obs-2026-12-b3-tso-744",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 745,
+   "id": "PO-53474A1C",
+   "research_id": "obs-2026-12-b3-tso-745",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 746,
+   "id": "PO-235016CF",
+   "research_id": "obs-2026-12-b3-tso-746",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 747,
+   "id": "PO-9E62CFD3",
+   "research_id": "obs-2026-12-b3-tso-747",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 748,
+   "id": "PO-63F6EB2C",
+   "research_id": "obs-2026-12-b3-tso-748",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 749,
+   "id": "PO-C7F47DF5",
+   "research_id": "obs-2026-12-b3-tso-749",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 750,
+   "id": "PO-7EAD873A",
+   "research_id": "obs-2026-12-b3-tso-750",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 751,
+   "id": "PO-F09A0DD1",
+   "research_id": "obs-2026-12-b3-tso-751",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 752,
+   "id": "PO-B84C1383",
+   "research_id": "obs-2026-12-b3-tso-752",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 753,
+   "id": "PO-2B7C24F3",
+   "research_id": "obs-2026-12-b3-tso-753",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 754,
+   "id": "PO-9AD352A8",
+   "research_id": "obs-2026-12-b3-tso-754",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 755,
+   "id": "PO-0C080D81",
+   "research_id": "obs-2026-12-b3-tso-755",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 756,
+   "id": "PO-690D003F",
+   "research_id": "obs-2026-12-b3-tso-756",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 757,
+   "id": "PO-C6BFB5F7",
+   "research_id": "obs-2026-12-b3-tso-757",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 758,
+   "id": "PO-8FB35376",
+   "research_id": "obs-2026-12-b3-tso-758",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 759,
+   "id": "PO-920B5CDA",
+   "research_id": "obs-2026-12-b3-tso-759",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 760,
+   "id": "PO-E7F59FD7",
+   "research_id": "obs-2026-12-b3-tso-760",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 761,
+   "id": "PO-F62D0DE5",
+   "research_id": "obs-2026-12-b3-tso-761",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 762,
+   "id": "PO-B3768FD9",
+   "research_id": "obs-2026-12-b3-tso-762",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 763,
+   "id": "PO-9C574A74",
+   "research_id": "obs-2026-12-b3-tso-763",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 764,
+   "id": "PO-3264341E",
+   "research_id": "obs-2026-12-b3-tso-764",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 765,
+   "id": "PO-08BB7582",
+   "research_id": "obs-2026-12-b3-tso-765",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 766,
+   "id": "PO-C733DF10",
+   "research_id": "obs-2026-12-b3-tso-766",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 767,
+   "id": "PO-879171F3",
+   "research_id": "obs-2026-12-b3-tso-767",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 768,
+   "id": "PO-4E434431",
+   "research_id": "obs-2026-12-b3-tso-768",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 769,
+   "id": "PO-67268947",
+   "research_id": "obs-2026-12-b3-tso-769",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 770,
+   "id": "PO-E3B3F7BF",
+   "research_id": "obs-2026-12-b3-tso-770",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 771,
+   "id": "PO-67FA0A2A",
+   "research_id": "obs-2026-12-b3-tso-771",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 772,
+   "id": "PO-4EC52B84",
+   "research_id": "obs-2026-12-b3-tso-772",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 773,
+   "id": "PO-B327EF0F",
+   "research_id": "obs-2026-12-b3-tso-773",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 774,
+   "id": "PO-0D097076",
+   "research_id": "obs-2026-12-b3-tso-774",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 775,
+   "id": "PO-94D57670",
+   "research_id": "obs-2026-12-b3-tso-775",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 776,
+   "id": "PO-87F0945C",
+   "research_id": "obs-2026-12-b3-tso-776",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 777,
+   "id": "PO-CFC37D3E",
+   "research_id": "obs-2026-12-b3-tso-777",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 778,
+   "id": "PO-FD2648D8",
+   "research_id": "obs-2026-12-b3-tso-778",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 779,
+   "id": "PO-77BB8DE5",
+   "research_id": "obs-2026-12-b3-tso-779",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 780,
+   "id": "PO-15231C89",
+   "research_id": "obs-2026-12-b3-tso-780",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 781,
+   "id": "PO-1C48BCDA",
+   "research_id": "obs-2026-12-b3-tso-781",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 782,
+   "id": "PO-F4679FF7",
+   "research_id": "obs-2026-12-b3-tso-782",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 783,
+   "id": "PO-80A108B5",
+   "research_id": "obs-2026-12-b3-tso-783",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 784,
+   "id": "PO-2FD742A4",
+   "research_id": "obs-2026-12-b3-tso-784",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 785,
+   "id": "PO-26DFE6D7",
+   "research_id": "obs-2026-12-b3-tso-785",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 786,
+   "id": "PO-931BB2EF",
+   "research_id": "obs-2026-12-b3-tso-786",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 787,
+   "id": "PO-9F3782BB",
+   "research_id": "obs-2026-12-b3-tso-787",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 788,
+   "id": "PO-50713D2A",
+   "research_id": "obs-2026-12-b3-tso-788",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 789,
+   "id": "PO-627D9DAD",
+   "research_id": "obs-2026-12-b3-tso-789",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 790,
+   "id": "PO-34161CA6",
+   "research_id": "obs-2026-12-b3-tso-790",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 791,
+   "id": "PO-AFBDBD29",
+   "research_id": "obs-2026-12-b3-tso-791",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 792,
+   "id": "PO-48AECECA",
+   "research_id": "obs-2026-12-b3-tso-792",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 793,
+   "id": "PO-3D372198",
+   "research_id": "obs-2026-12-b3-tso-793",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 794,
+   "id": "PO-213F1A8D",
+   "research_id": "obs-2026-12-b3-tso-794",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 795,
+   "id": "PO-E26AD8C1",
+   "research_id": "obs-2026-12-b3-tso-795",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 796,
+   "id": "PO-3012152A",
+   "research_id": "obs-2026-12-b3-tso-796",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 797,
+   "id": "PO-30F2B96C",
+   "research_id": "obs-2026-12-b3-tso-797",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 798,
+   "id": "PO-5F120777",
+   "research_id": "obs-2026-12-b3-tso-798",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 799,
+   "id": "PO-684668DA",
+   "research_id": "obs-2026-12-b3-tso-799",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 800,
+   "id": "PO-75F6FC68",
+   "research_id": "obs-2026-12-b3-tso-800",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 801,
+   "id": "PO-4DAD8710",
+   "research_id": "obs-2026-12-b3-tso-801",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 802,
+   "id": "PO-4193FBD3",
+   "research_id": "obs-2026-12-b3-tso-802",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 803,
+   "id": "PO-7648AC75",
+   "research_id": "obs-2026-12-b3-tso-803",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 804,
+   "id": "PO-AB965FA2",
+   "research_id": "obs-2026-12-b3-tso-804",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 805,
+   "id": "PO-DF3A46E0",
+   "research_id": "obs-2026-12-b3-tso-805",
+   "target": "public-opinion-ai",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-society-opinion-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "public-opinion-ai",
+    "proposed": 30,
+    "open": 30
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  }
+ },
+ "written": "2026-12-08T17:14:51.190Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 472,
+   "research_id": "obs-2026-12-b3-tso-472",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 473,
+   "research_id": "obs-2026-12-b3-tso-473",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 474,
+   "research_id": "obs-2026-12-b3-tso-474",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 475,
+   "research_id": "obs-2026-12-b3-tso-475",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 476,
+   "research_id": "obs-2026-12-b3-tso-476",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 477,
+   "research_id": "obs-2026-12-b3-tso-477",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 478,
+   "research_id": "obs-2026-12-b3-tso-478",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 479,
+   "research_id": "obs-2026-12-b3-tso-479",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 480,
+   "research_id": "obs-2026-12-b3-tso-480",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 481,
+   "research_id": "obs-2026-12-b3-tso-481",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 482,
+   "research_id": "obs-2026-12-b3-tso-482",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 483,
+   "research_id": "obs-2026-12-b3-tso-483",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 484,
+   "research_id": "obs-2026-12-b3-tso-484",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 485,
+   "research_id": "obs-2026-12-b3-tso-485",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 486,
+   "research_id": "obs-2026-12-b3-tso-486",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 487,
+   "research_id": "obs-2026-12-b3-tso-487",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 488,
+   "research_id": "obs-2026-12-b3-tso-488",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 489,
+   "research_id": "obs-2026-12-b3-tso-489",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 490,
+   "research_id": "obs-2026-12-b3-tso-490",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 491,
+   "research_id": "obs-2026-12-b3-tso-491",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 492,
+   "research_id": "obs-2026-12-b3-tso-492",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 493,
+   "research_id": "obs-2026-12-b3-tso-493",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 494,
+   "research_id": "obs-2026-12-b3-tso-494",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 495,
+   "research_id": "obs-2026-12-b3-tso-495",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 496,
+   "research_id": "obs-2026-12-b3-tso-496",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 497,
+   "research_id": "obs-2026-12-b3-tso-497",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 498,
+   "research_id": "obs-2026-12-b3-tso-498",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 499,
+   "research_id": "obs-2026-12-b3-tso-499",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 500,
+   "research_id": "obs-2026-12-b3-tso-500",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 501,
+   "research_id": "obs-2026-12-b3-tso-501",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 502,
+   "research_id": "obs-2026-12-b3-tso-502",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 503,
+   "research_id": "obs-2026-12-b3-tso-503",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 504,
+   "research_id": "obs-2026-12-b3-tso-504",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 505,
+   "research_id": "obs-2026-12-b3-tso-505",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 506,
+   "research_id": "obs-2026-12-b3-tso-506",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 507,
+   "research_id": "obs-2026-12-b3-tso-507",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 508,
+   "research_id": "obs-2026-12-b3-tso-508",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 509,
+   "research_id": "obs-2026-12-b3-tso-509",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 510,
+   "research_id": "obs-2026-12-b3-tso-510",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 511,
+   "research_id": "obs-2026-12-b3-tso-511",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 512,
+   "research_id": "obs-2026-12-b3-tso-512",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 513,
+   "research_id": "obs-2026-12-b3-tso-513",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 514,
+   "research_id": "obs-2026-12-b3-tso-514",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 515,
+   "research_id": "obs-2026-12-b3-tso-515",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 516,
+   "research_id": "obs-2026-12-b3-tso-516",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 517,
+   "research_id": "obs-2026-12-b3-tso-517",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 518,
+   "research_id": "obs-2026-12-b3-tso-518",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 519,
+   "research_id": "obs-2026-12-b3-tso-519",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 520,
+   "research_id": "obs-2026-12-b3-tso-520",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 521,
+   "research_id": "obs-2026-12-b3-tso-521",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 522,
+   "research_id": "obs-2026-12-b3-tso-522",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 523,
+   "research_id": "obs-2026-12-b3-tso-523",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 524,
+   "research_id": "obs-2026-12-b3-tso-524",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 525,
+   "research_id": "obs-2026-12-b3-tso-525",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 526,
+   "research_id": "obs-2026-12-b3-tso-526",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 527,
+   "research_id": "obs-2026-12-b3-tso-527",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 528,
+   "research_id": "obs-2026-12-b3-tso-528",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 529,
+   "research_id": "obs-2026-12-b3-tso-529",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 530,
+   "research_id": "obs-2026-12-b3-tso-530",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 531,
+   "research_id": "obs-2026-12-b3-tso-531",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 532,
+   "research_id": "obs-2026-12-b3-tso-532",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 533,
+   "research_id": "obs-2026-12-b3-tso-533",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 534,
+   "research_id": "obs-2026-12-b3-tso-534",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 535,
+   "research_id": "obs-2026-12-b3-tso-535",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 536,
+   "research_id": "obs-2026-12-b3-tso-536",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 537,
+   "research_id": "obs-2026-12-b3-tso-537",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 538,
+   "research_id": "obs-2026-12-b3-tso-538",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 539,
+   "research_id": "obs-2026-12-b3-tso-539",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 540,
+   "research_id": "obs-2026-12-b3-tso-540",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 541,
+   "research_id": "obs-2026-12-b3-tso-541",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 542,
+   "research_id": "obs-2026-12-b3-tso-542",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  },
+  {
+   "line": 594,
+   "research_id": "obs-2026-12-b3-tso-594",
+   "outcome": "invalid",
+   "reason": "A survey result needs the survey, the question wording, the answer option, the result as published and the source address. (spo_as_published)"
+  }
+ ]
+}
