@@ -1,0 +1,140 @@
+{
+ "dataset": "remedy",
+ "file": "deep-thin-remedy-world.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 14,
+ "counts": {
+  "published": 13,
+  "held": 1,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "accountability": {
+   "published": 13,
+   "held": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-001",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-002",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-003",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-004",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-005",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-006",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-007",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-008",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-009",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-010",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-011",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-012",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-013",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-014",
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "clean step: type_basis: invalid"
+  }
+ ],
+ "complete_back_to": "2024-07-01",
+ "report": "deep-thin-remedy-world-import-dry-run.json",
+ "written": "2026-12-08T16:14:55.897Z",
+ "dropped_or_not_imported": []
+}

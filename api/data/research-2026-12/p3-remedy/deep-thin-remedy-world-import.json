@@ -1,0 +1,174 @@
+{
+ "dataset": "remedy",
+ "file": "deep-thin-remedy-world.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 14,
+ "counts": {
+  "published": 13,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 1,
+  "unsupported": 0
+ },
+ "per_target": {
+  "accountability": {
+   "published": 13,
+   "invalid": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "AM-392CBE78",
+   "research_id": "rem-2026-12-b3-tw-001",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "AM-693CD49F",
+   "research_id": "rem-2026-12-b3-tw-002",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "AM-5C3B803F",
+   "research_id": "rem-2026-12-b3-tw-003",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "AM-0D3CC991",
+   "research_id": "rem-2026-12-b3-tw-004",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "AM-AA478917",
+   "research_id": "rem-2026-12-b3-tw-005",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "AM-C91E8A3D",
+   "research_id": "rem-2026-12-b3-tw-006",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "AM-FA3FC9CD",
+   "research_id": "rem-2026-12-b3-tw-007",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "AM-C8252064",
+   "research_id": "rem-2026-12-b3-tw-008",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "AM-1B5B93E7",
+   "research_id": "rem-2026-12-b3-tw-009",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "rem-2026-12-b3-tw-010",
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 11,
+   "id": "AM-0D7C7386",
+   "research_id": "rem-2026-12-b3-tw-011",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "AM-6B95F9B7",
+   "research_id": "rem-2026-12-b3-tw-012",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "AM-7A4457AD",
+   "research_id": "rem-2026-12-b3-tw-013",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "AM-9537D785",
+   "research_id": "rem-2026-12-b3-tw-014",
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-remedy-world-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "accountability",
+    "proposed": 9,
+    "open": 7
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "accountability",
+    "version": "2026-12-08.6",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T16:20:14.518Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 10,
+   "research_id": "rem-2026-12-b3-tw-010",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  }
+ ]
+}
