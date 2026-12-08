@@ -406,3 +406,13 @@ describe('research importer: observatory lines in the shared research shape (Pha
     expect(outcomeIssues(t2, c2.line)).toEqual([]);
   });
 });
+
+describe('research import: incident update lines (deep research round 2)', () => {
+  it('keeps update_to as text (it names an existing case, not a date)', () => {
+    const t = targetOf('incidents', {});
+    const c = cleanLine(aliased(t, { title: 'Sample', country: 'CA', summary: 'x', date_key: '2026-06-11', update_to: 'Grok on X: existing case (key date 2026-01-26)' } as any), requiredOf(t));
+    expect(c.line.update_to).toBe('Grok on X: existing case (key date 2026-01-26)');
+    expect(c.issues.join()).not.toMatch(/update_to/);
+    expect(cleanLine(aliased(t, { title: 'S', country: 'CA', summary: 'x', date_key: '7 December 2026' } as any), requiredOf(t)).line.date_key).toBe('2026-12-07');
+  });
+});

@@ -140,7 +140,8 @@ export function cleanDate(v: unknown): string | null {
   return null;
 }
 const isUrlField = (k: string) => k === 'url' || /(_url|_source|_link)$/.test(k);
-const isDateField = (k: string) => k === 'date' || k === 'period' || k === 'status_as_of' || /(_on|_date|^date_|_from|_to|_as_of)$/.test(k) || k === 'date_key' || k === 'date_start' || k === 'retrieved';
+// update_to names the existing record a line updates (deep research round 2), never a date
+const isDateField = (k: string) => k !== 'update_to' && (k === 'date' || k === 'period' || k === 'status_as_of' || /(_on|_date|^date_|_from|_to|_as_of)$/.test(k) || k === 'date_key' || k === 'date_start' || k === 'retrieved');
 const NOT_STATED = ['not stated', 'not recorded', 'unknown', 'n/a'];
 const SKIP_CLEAN = new Set(['quotes', 'sources', 'check', 'held_reason', 'block', 'notes', 'id', 'timeline', 'related', 'translation']);
 
@@ -758,7 +759,9 @@ async function writeIncident(c: Ctx, x: ResearchLine, d: Decision, extraIssues: 
   if (noStart) extraIssues = [...extraIssues, 'start date (date_start) not stated in the sources: left empty for a person to set'];
   const existing = (await c.db.query<{ id: string }>(`SELECT id FROM im_cases WHERE key = $1`, [row.key])).rows[0];
   if (existing) return { outcome: 'existing' as const, id: existing.id, reason: null };
-  const reasons = [...d.holdReasons, ...extraIssues];
+  // A line that updates an existing case is held, and the case it updates is named for the person who merges it
+  const updateTo = str(x.update_to);
+  const reasons = [...d.holdReasons, ...(updateTo ? [`update to the existing case "${updateTo.slice(0, 200)}": merge into it, do not publish as a new case`] : []), ...extraIssues];
   await ensureFeeds(c.db);
   return c.db.transaction(async (tx) => {
     let id = publicId(row.key);

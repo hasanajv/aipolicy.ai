@@ -1,0 +1,151 @@
+{
+ "dataset": "incidents",
+ "file": "deep-r2-incidents.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 12,
+ "counts": {
+  "published": 1,
+  "held": 11,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "incident-map": {
+   "held": 11,
+   "published": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "IM-FF24E7",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "checklist: The title has 156 characters (90 at most)"
+  },
+  {
+   "line": 2,
+   "id": "IM-724C3B",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "checklist: The title has 134 characters (90 at most)"
+  },
+  {
+   "line": 3,
+   "id": "IM-A9EF22",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Not in scope (independent check, 8 Dec 2026): the only source read speaks of 'potential accuracy and bias risks' and a pause; it documents no harm, no affected person and no finding, and the dataset excludes hypothetical risks. Also thin (collector): rests on one sentence of the regulator; the force's own account and the evaluation reports could not be opened (essex.police.uk HTTP 403). Hold until those are read.; the independent check: uncertain (Re-opened the ICO blog post: the one quote is found word for word and the post is dated 17 March 2026 (date_key and status_as_of corrected from '2026-03'). Held, not in scope as it stands: the source states only that the force paused deployments 'after identifying potential accuracy and bias risks';); start date (date_start) not stated in the sources: left empty for a person to set; checklist: Required fields are empty: Start (harm or deployment began); checklist: The title has 94 characters (90 at most)"
+  },
+  {
+   "line": 4,
+   "id": "IM-C1E34A",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "start date (date_start) not stated in the sources: left empty for a person to set; checklist: Required fields are empty: Start (harm or deployment began); checklist: The title has 114 characters (90 at most)"
+  },
+  {
+   "line": 5,
+   "id": "IM-685F77",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "checklist: The title has 105 characters (90 at most)"
+  },
+  {
+   "line": 6,
+   "id": "IM-DB69BB",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "checklist: The title has 129 characters (90 at most)"
+  },
+  {
+   "line": 7,
+   "id": "IM-531398",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "checklist: The title has 132 characters (90 at most)"
+  },
+  {
+   "line": 8,
+   "id": "IM-B8CCF1",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Update to an existing case (field update_to); to be merged, not published as a new case.; clean step: update_to: \"Grok on X: generation of sexualised imag\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD); checklist: The title has 147 characters (90 at most)"
+  },
+  {
+   "line": 9,
+   "id": "IM-0A115D",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "checklist: The title has 114 characters (90 at most)"
+  },
+  {
+   "line": 10,
+   "id": "IM-BCF0C2",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "checklist: The title has 113 characters (90 at most)"
+  },
+  {
+   "line": 11,
+   "id": "IM-4D976C",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "checklist: The title has 129 characters (90 at most)"
+  },
+  {
+   "line": 12,
+   "id": "IM-88ADDC",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-incidents-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "incident-map",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "incident-map",
+    "version": "2026-12-08",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T09:20:51.638Z",
+ "dropped_or_not_imported": []
+}

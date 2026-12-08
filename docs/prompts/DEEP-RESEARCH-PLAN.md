@@ -21,3 +21,6 @@ The databases and observatories are used by scholars, researchers and policymake
 
 ## Collection rules from round 3 (data-science review, 8 Dec 2026)
 Research prompts from round 3 on include the rules block C1–C8 in docs/DATA-SCIENCE-REVIEW.md part (c) (stable IDs, ISO jurisdiction codes, ISO dates, missing-value reason codes, external IDs, archive copy per source, translation provenance, per-field check result), and each batch is run through `api/scripts/research-lint.mts` before import.
+
+## Blocked official sites (owner, 8 Dec 2026)
+When an official site refuses automated access, use a proxy source. Order: official mirror, then Official Journal or gazette, then official press release, then court-docket mirror, then a reliable secondary source quoting the document. Keep the official URL in the record and show the note "Official source could not be opened automatically; checked via <proxy>. Readers can verify it at <official URL>." The record's check result field says `verified_via_proxy`.

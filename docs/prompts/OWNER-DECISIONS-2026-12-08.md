@@ -19,3 +19,10 @@ Owner's words are quoted; the "Applied as" line is how Claude carries them out.
 8. **Main branch.** "Everywork that you approve until the end of December should be listed to the main branch. Do not leave anything to be confirmed or hidden in the platform."
    - Applied as a standing rule until 31 Dec 2026: once Claude has approved a piece of work and the full tests pass, it is merged to `main` without asking.
    - Nothing is left "waiting for owner" or hidden, except what cannot operate (see 7).
+
+## Later the same morning (8 Dec 2026)
+9. **Monthly research schedule:** approved. A scheduled task runs every Monday at 05:17 Zurich time and does the work only on the first Monday of the month.
+10. **Archive copies (web.archive.org):** "do as you think best". Applied as: allow the host when round 3 starts, and save an archive copy of every source.
+11. **Sites that block automated access:** use proxy sources. That means, in order: an official mirror; the Official Journal or gazette; an official press release; a court docket mirror (e.g. CourtListener); a reliable secondary source that quotes the document. The record then carries a visible note: "Official source could not be opened automatically; checked via <proxy>. Readers can verify it at <official URL>." The official URL is always kept.
+12. **AI:** stays off for now, but must be made fully ready. All AI features are complete and tested in dry-run mode with the switch off, so that switching on is one step.
+13. **Payments, e-mail sending and going live:** at a later stage.

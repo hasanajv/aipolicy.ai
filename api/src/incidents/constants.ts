@@ -236,6 +236,16 @@ export const FEED_SEEDS: FeedSeed[] = [
   { id: 'us-ne-ag-news', name: 'Nebraska Attorney General: news', publisher: 'Nebraska Attorney General', url: 'https://ago.nebraska.gov/news', kind: 'html', country: 'US', language: 'en', enabled: true },
   { id: 'us-wv-ag-news', name: 'West Virginia Attorney General: news', publisher: 'West Virginia Attorney General', url: 'https://ago.wv.gov/news', kind: 'html', country: 'US', language: 'en', enabled: true },
   { id: 'us-ia-ag-news', name: 'Iowa Attorney General: newsroom', publisher: 'Iowa Attorney General', url: 'https://www.iowaattorneygeneral.gov/newsroom', kind: 'html', country: 'US', language: 'en', enabled: true },
+  // Deep research round 2 (8 Dec 2026): official listings the research read that were not yet feeds (search rules INC-3, INC-4, INC-7).
+  // Answered HTTP 200 on 8 Dec 2026; switched off until tested as feeds (read by a person meanwhile).
+  { id: 'ca-opc-findings-businesses', name: 'OPC findings: investigations into businesses', publisher: 'Office of the Privacy Commissioner of Canada', url: 'https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/', kind: 'html', country: 'CA', language: 'en', enabled: false,
+    disabled_reason: 'Added by deep research round 2 (8 Dec 2026): read by a person under search rule INC-3/INC-4 (api/data/research-2026-12/p3-incidents/SEARCH-RULES.md); not yet tested as an automatic feed.' },
+  { id: 'nl-crm-oordelen', name: 'College voor de Rechten van de Mens: oordelen', publisher: 'College voor de Rechten van de Mens (Netherlands)', url: 'https://oordelen.mensenrechten.nl/oordelen', kind: 'html', country: 'NL', language: 'nl', enabled: false,
+    disabled_reason: 'Added by deep research round 2 (8 Dec 2026): read by a person under search rule INC-3/INC-4 (api/data/research-2026-12/p3-incidents/SEARCH-RULES.md); not yet tested as an automatic feed.' },
+  { id: 'au-ovic-regulatory-action', name: 'OVIC regulatory action', publisher: 'Office of the Victorian Information Commissioner (Australia)', url: 'https://ovic.vic.gov.au/regulatory-action/', kind: 'html', country: 'AU', language: 'en', enabled: false,
+    disabled_reason: 'Added by deep research round 2 (8 Dec 2026): read by a person under search rule INC-3/INC-4 (api/data/research-2026-12/p3-incidents/SEARCH-RULES.md); not yet tested as an automatic feed.' },
+  { id: 'br-anpd-noticias', name: 'ANPD notícias', publisher: 'Autoridade Nacional de Proteção de Dados (Brazil)', url: 'https://www.gov.br/anpd/pt-br/assuntos/noticias', kind: 'html', country: 'BR', language: 'pt', enabled: false,
+    disabled_reason: 'Added by deep research round 2 (8 Dec 2026): read by a person under search rule INC-3/INC-4 (api/data/research-2026-12/p3-incidents/SEARCH-RULES.md); not yet tested as an automatic feed.' },
 ];
 /** Keyword rules of the intake: an item is kept when its title or summary contains one of these (case-insensitive, whole words where the word is short). */
 export const DEFAULT_KEYWORDS = [

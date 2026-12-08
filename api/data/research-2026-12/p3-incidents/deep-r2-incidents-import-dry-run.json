@@ -1,0 +1,124 @@
+{
+ "dataset": "incidents",
+ "file": "deep-r2-incidents.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 12,
+ "counts": {
+  "published": 10,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "incident-map": {
+   "published": 10,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Not in scope (independent check, 8 Dec 2026): the only source read speaks of 'potential accuracy and bias risks' and a pause; it documents no harm, no affected person and no finding, and the dataset excludes hypothetical risks. Also thin (collector): rests on one sentence of the regulator; the force's own account and the evaluation reports could not be opened (essex.police.uk HTTP 403). Hold until those are read.; the independent check: uncertain (Re-opened the ICO blog post: the one quote is found word for word and the post is dated 17 March 2026 (date_key and status_as_of corrected from '2026-03'). Held, not in scope as it stands: the source states only that the force paused deployments 'after identifying potential accuracy and bias risks';)"
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Update to an existing case (field update_to); to be merged, not published as a new case.; clean step: update_to: \"Grok on X: generation of sexualised imag\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": "2024-01-01",
+ "report": "deep-r2-incidents-import-dry-run.json",
+ "written": "2026-12-08T09:19:31.921Z",
+ "dropped_or_not_imported": []
+}
