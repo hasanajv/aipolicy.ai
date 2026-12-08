@@ -9,3 +9,4 @@ Resume rule: read the three .jsonl files; a country with all seven coverage line
 ## Log (append-only)
 - 8 Dec 2026: round started; dedup index built from research-2026-12 and the preview data (core.json, explorer.json, extra.json).
 - ZA done: law ZA-001 (POPIA), ZA-002 (FSCA/PA/SARB AI discussion paper), ZA-003 (SAHPRA AI/ML devices); enforcement ZA-001 (MDPMI remedial actions incl. OpenAI); coverage C1-C7. Blocked: www.saflii.org (403), www.dcdt.gov.za (TLS, already listed).
+- NG done: law NG-001 (NDPA 2023), NG-002 (GAID 2025 Art. 43), NG-003 (NCC Internet Code 2026 s.5.4 AI), NG-004 (FCCPC draft AI content guidance); enforcement NG-001 (NDPC ADM/credit scoring investigations, unnamed); coverage C1-C7. Leads not recorded: FCCPC draft Sales Promotion Regs 2026 (text only on a law-firm site), CBN AML AI circular (news only).
