@@ -774,12 +774,39 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
 }
 
 /**
- * Remedy OUTCOME lines (record_kind "remedy_outcome": compensation paid, decisions reversed, systems withdrawn) are written in
- * the field names of the mechanism table, which has no columns for the outcome itself (amount, currency, people covered,
- * outcome kind/date/status, related cases). Published as they are they would read as routes to a remedy and lose the amounts,
- * so they are imported UNPUBLISHED into the review list, with the outcome values kept in the hold reason, until the owner
- * decides the record shape (outcome columns on the mechanism record, or a separate outcome record). Then --recheck releases them.
+ * Remedy OUTCOME lines (record_kind "remedy_outcome": compensation paid, decisions reversed, systems withdrawn). Until
+ * 8 Dec 2026 the record had no outcome fields, so these lines were held. Owner decision 6 of 8 Dec 2026 added them
+ * (migration 391: outcome type, amount, currency, what the amount is, people covered, outcome date and status, the
+ * official source and a quotation). The research writes the outcome in free text (amount "2,000 or 500 per person; …"),
+ * so the structured values come from a reviewed sidecar file next to the research file, `<name>.outcomes.jsonl` (one line
+ * per research key, each value traceable to a quotation of the line), or from the same keys on the line itself. A line
+ * is published only when its outcome has a type, an official source cited on the line and a quotation from it; a sidecar
+ * line marked `left_out` keeps the record unpublished with that reason. Nothing is guessed from the free text.
  */
+export const OUTCOME_KEYS = ['outcome_type', 'outcome_other_types', 'outcome_amount', 'outcome_currency', 'outcome_amount_note', 'outcome_people_covered', 'outcome_people_note',
+  'outcome_date', 'outcome_status', 'outcome_source_url', 'outcome_source_quote', 'outcome_quote_translation'] as const;
+export const isRemedyOutcome = (t: Target, x: ResearchLine) => t.dataset === 'accountability' && String(x.record_kind ?? '').trim().toLowerCase() === 'remedy_outcome';
+/** The reviewed outcome values of a research file (`<file>.outcomes.jsonl` beside `<file>.jsonl`), by research key. */
+export function readOutcomeSidecar(file: string): Map<string, Record<string, unknown>> {
+  const side = file.replace(/\.jsonl$/, '') + '.outcomes.jsonl';
+  const out = new Map<string, Record<string, unknown>>();
+  if (!fs.existsSync(side)) return out;
+  for (const l of fs.readFileSync(side, 'utf8').split('\n')) {
+    if (!l.trim()) continue;
+    const v = JSON.parse(l) as Record<string, unknown>;
+    if (typeof v.key === 'string') out.set(v.key, v);
+  }
+  return out;
+}
+/** The line with its sidecar outcome merged in (outcome keys and a `left_out` reason only; the research values stay as they are). */
+export function withOutcome(x: ResearchLine, side: Map<string, Record<string, unknown>>): ResearchLine {
+  const o = typeof x.key === 'string' ? side.get(x.key) : undefined;
+  if (!o) return x;
+  const y: ResearchLine = { ...x };
+  for (const k of OUTCOME_KEYS) if (k in o) y[k] = o[k];
+  if (typeof o.left_out === 'string' && o.left_out.trim()) y.outcome_left_out = o.left_out.trim();
+  return y;
+}
 /** Law & Standards: a line the researcher or the checker calls an update of an existing record is held (merging is the owner's call). */
 const UPDATE_OF_EXISTING = /\b(updates?|update of)\s+(the|an)\s+existing record|merged?\s+(into|there)\b|should be merged/i;
 export function outcomeIssues(t: Target, x: ResearchLine): string[] {
@@ -789,10 +816,15 @@ export function outcomeIssues(t: Target, x: ResearchLine): string[] {
   }
   if (OBSERVATORY_RECORD_DATASETS.includes(t.dataset) && str(x.possible_duplicate_of))
     return [`possible duplicate of an existing record (research note: ${str(x.possible_duplicate_of)!.slice(0, 300)}): held so a person decides whether it is new or belongs to that record, never shown twice`];
-  if (t.dataset !== 'accountability' || String(x.record_kind ?? '').trim().toLowerCase() !== 'remedy_outcome') return [];
+  if (!isRemedyOutcome(t, x)) return [];
+  if (str(x.outcome_left_out)) return [`remedy outcome left out of publication: ${str(x.outcome_left_out)}`];
+  const src = urlKey(x.outcome_source_url);
+  const cited = src ? (x.sources ?? []).find((s) => urlKey(s.url) === src) : undefined;
+  const official = cited && ['official_legal_text', 'official_gazette', 'institution_page', 'official_guidance', 'annual_report', 'decision'].includes(String(cited.source_type ?? ''));
+  if (str(x.outcome_type) && official && str(x.outcome_source_quote)) return [];
   const v = (k: string) => { const s = x[k] == null ? null : Array.isArray(x[k]) ? (x[k] as unknown[]).join(', ') : typeof x[k] === 'object' ? JSON.stringify(x[k]) : String(x[k]); return s && s.trim() ? `${k}: ${s.trim()}` : null; };
   const kept = ['outcome_kind', 'outcome_date', 'outcome_status', 'amount', 'currency', 'people_covered', 'related_cases', 'practical_status', 'practical_text', 'practical_source'].map(v).filter(Boolean).join(' | ');
-  return [`remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: ${kept || 'none'})`];
+  return [`remedy outcome record without a structured outcome (type, an official source cited on the record and a quotation from it; migration 391): held until one is recorded (outcome values kept here: ${kept || 'none'})`];
 }
 /**
  * The line as the mechanism table can hold it: the research's practical_* answer describes the OUTCOME (an offer announced,
@@ -800,8 +832,12 @@ export function outcomeIssues(t: Target, x: ResearchLine): string[] {
  * guidance address) refuse it. It is therefore stored as "not assessed" (kept verbatim in the hold reason; never guessed).
  */
 export function asMechanism(t: Target, x: ResearchLine): ResearchLine {
-  if (t.dataset !== 'accountability' || !outcomeIssues(t, x).length) return x;
-  return { ...x, practical_status: 'not_assessed', practical_text: null, practical_source: null };
+  if (!isRemedyOutcome(t, x)) return x;
+  const y: ResearchLine = { ...x, practical_status: 'not_assessed', practical_text: null, practical_source: null };
+  // no structured outcome (or left out): no outcome column is written (database rule acc_outcome_has_its_source); the
+  // research's own outcome_date and free-text values stay in the line and in the hold reason
+  if (outcomeIssues(t, x).length) for (const k of OUTCOME_KEYS) delete y[k];
+  return y;
 }
 
 // ------------------------------------------------------------------ outcome
@@ -1113,8 +1149,11 @@ async function recheckHeld(db: Db, t: Target, x: ResearchLine, d: Decision, id: 
   await applyCheckCorrections(db, t.def!, id, { fields: m.fields, sources: m.sources }, SYSTEM.name, `Research import re-mapped from ${path.basename(file)} line ${n} after an importer mapping fix (source types, "not stated" values, sanction and appeal codes).`);
   if (reasons.length) return { outcome: 'held' as const, reason: reasons.join('; ') };
   try {
-    await publishByOwnerDecision(db, t.def!, id, { ...DECISION, checkedOn: String(holds[0]!.checked_on).slice(0, 10), note: `Published under decision P after the independent check (${path.basename(file)}, line ${n}); held earlier only by an importer mapping fault since corrected.` });
-    for (const h of holds) await decideHold(db, h.id, 'published', { name: SYSTEM.name, staffId: null }, 'importer mapping corrected; published under decision P, not yet reviewed by a person');
+    const outcome = isRemedyOutcome(t, x);
+    await publishByOwnerDecision(db, t.def!, id, { ...DECISION, checkedOn: String(holds[0]!.checked_on).slice(0, 10), note: outcome
+      ? `Published under decision P after the independent check (${path.basename(file)}, line ${n}); held earlier only because the record had no outcome fields. Owner decision 6 of 8 Dec 2026 added them (migration 391); the outcome is recorded with its official source and a quotation.`
+      : `Published under decision P after the independent check (${path.basename(file)}, line ${n}); held earlier only by an importer mapping fault since corrected.` });
+    for (const h of holds) await decideHold(db, h.id, 'published', { name: SYSTEM.name, staffId: null }, outcome ? 'outcome fields added (owner decision 6 of 8 Dec 2026, migration 391); published under decision P, not yet reviewed by a person' : 'importer mapping corrected; published under decision P, not yet reviewed by a person');
     return { outcome: 'published' as const, reason: null };
   } catch (e) {
     if (!(e instanceof ObservatoryError)) throw e;
@@ -1130,6 +1169,7 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
   const out: FileOutcome = { dataset, file: path.basename(file), gate, dry_run: !!o.dryRun, lines: 0, counts: { published: 0, held: 0, dropped: 0, duplicate: 0, existing: 0, invalid: 0, unsupported: 0 },
     per_target: {}, results: [], complete_back_to: null, report: null };
   const indexes = new Map<string, DupIndex>();
+  const outcomes = dataset === 'remedy' ? readOutcomeSidecar(file) : new Map<string, Record<string, unknown>>();
   const text = fs.readFileSync(file, 'utf8').split('\n');
   let earliest: string | null = null;
   for (let i = 0; i < text.length; i++) {
@@ -1142,7 +1182,7 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
       (out.per_target[r.target] ??= {})[r.outcome] = ((out.per_target[r.target]![r.outcome] ?? 0) + 1);
     };
     let raw: ResearchLine;
-    try { raw = JSON.parse(text[i]!); if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('not a JSON object'); }
+    try { raw = JSON.parse(text[i]!); if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('not a JSON object'); raw = withOutcome(raw, outcomes); }
     catch (e) { push({ id: null, research_id: null, target: dataset, outcome: 'invalid', reason: `line is not JSON: ${(e as Error).message.slice(0, 200)}` }); continue; }
     const b = blockStart(raw.block); if (b && (!earliest || b < earliest)) earliest = b;
     const rid = str(raw.id) ?? str(raw.research_id);   // some research files name the id research_id (Rules in Practice)

@@ -1,0 +1,10 @@
+/* Values added from the source (field-level provenance of backfilled values, Track B1): a small, plain note. */
+.dv-fprov__note { margin: 0 0 8px; font-size: .9em; }
+.dv-fprov__list { margin: 0; }
+.dv-fprov__list > div { padding: 8px 0; border-top: 1px solid var(--line, rgba(0,0,0,.12)); }
+.dv-fprov__list dt { font-weight: 600; }
+.dv-fprov__list dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.dv-fprov__q { margin: 0 0 4px; padding-left: 10px; border-left: 3px solid var(--line, rgba(0,0,0,.2)); font-size: .92em; }
+.dv-fprov__list p { margin: 2px 0; font-size: .88em; }
+.dv-fprov__proxy { font-size: .88em; }
+.dv-fprov__note, .dv-fprov__m { color: var(--muted, inherit); }

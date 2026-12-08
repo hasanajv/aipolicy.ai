@@ -6,11 +6,12 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, routeKey, sourceRole, modelKey, developmentKind, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, readOutcomeSidecar, routeKey, sourceRole, modelKey, developmentKind, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -321,19 +322,68 @@ describe('research importer: enforcement batch as the checker writes it (Phase 3
   });
 });
 
-describe('research importer: remedy outcome lines (Phase 3, dataset 4)', () => {
-  it('holds remedy outcome lines with their outcome values in the reason; mechanism lines and other datasets are untouched', () => {
+describe('research importer: remedy outcome lines (Phase 3, dataset 4; outcome fields of owner decision 6, migration 391)', () => {
+  it('an outcome line without a structured outcome is held with its values in the reason; mechanism lines and other datasets are untouched', () => {
     const t = targetOf('remedy', {} as ResearchLine);
     const r = outcomeIssues(t, { record_kind: 'remedy_outcome', outcome_kind: 'compensation', amount: '365,000', currency: 'USD', related_cases: ['ENF-1'] } as ResearchLine);
     expect(r).toHaveLength(1);
-    expect(r[0]).toMatch(/owner decides the record shape/);
+    expect(r[0]).toMatch(/without a structured outcome/);
     expect(r[0]).toMatch(/amount: 365,000 \| currency: USD \| related_cases: ENF-1/);
     expect(outcomeIssues(t, { mechanism_type: 'human_review' } as ResearchLine)).toEqual([]);
-    const o = { record_kind: 'remedy_outcome', practical_status: 'observed_in_use', practical_text: 'Paid.', practical_source: 'https://gov.example.org/a' } as ResearchLine;
+    const o = { record_kind: 'remedy_outcome', practical_status: 'observed_in_use', practical_text: 'Paid.', practical_source: 'https://gov.example.org/a', outcome_date: '2026-01-02' } as ResearchLine;
     expect(asMechanism(t, o)).toMatchObject({ practical_status: 'not_assessed', practical_text: null, practical_source: null });
+    expect(asMechanism(t, o).outcome_date).toBeUndefined();   // no outcome type: no outcome column is written
     expect(outcomeIssues(t, o)[0]).toMatch(/practical_status: observed_in_use \| practical_text: Paid\./);
     expect(asMechanism(t, { practical_status: 'observed_in_use' } as ResearchLine).practical_status).toBe('observed_in_use');
     expect(outcomeIssues(targetOf('enforcement', {} as ResearchLine), { record_kind: 'remedy_outcome' } as ResearchLine)).toEqual([]);
+    // a structured outcome needs an official source cited on the line and a quotation
+    const src = { url: 'https://gov.example.org/decision', source_type: 'decision', role: 'establishes the status' };
+    const ok = { record_kind: 'remedy_outcome', sources: [src], outcome_type: 'compensation', outcome_source_url: src.url, outcome_source_quote: 'pays EUR 10' } as ResearchLine;
+    expect(outcomeIssues(t, ok)).toEqual([]);
+    expect(outcomeIssues(t, { ...ok, sources: [{ ...src, source_type: 'press' }] })[0]).toMatch(/without a structured outcome/);
+    expect(outcomeIssues(t, { ...ok, outcome_source_quote: null })[0]).toMatch(/without a structured outcome/);
+    expect(outcomeIssues(t, { ...ok, outcome_source_url: 'https://elsewhere.example.org/x' })[0]).toMatch(/without a structured outcome/);
+    expect(outcomeIssues(t, { ...ok, outcome_left_out: 'court site not readable' })[0]).toMatch(/left out of publication: court site not readable/);
+  });
+  it('the 8 held outcomes of batch 1: the reviewed sidecar releases the 7 with an official source and quotation; Robodebt stays unpublished', async () => {
+    const real = new URL('../data/research-2026-12/p3-remedy/batch-1.jsonl', import.meta.url);
+    const lines = fs.readFileSync(real, 'utf8').split('\n').filter(Boolean);
+    expect(lines).toHaveLength(8);
+    const f = batch(lines, 'PASSED');
+    const { db } = await setup();
+    const first = await importResearchFile(db, 'remedy', f, {});   // no sidecar yet: all held, as on 8 Dec 2026 00:30
+    expect(first.counts).toMatchObject({ published: 0, held: 8 });
+    const side = readOutcomeSidecar(fileURLToPath(real));
+    expect(side.size).toBe(8);
+    fs.copyFileSync(new URL('../data/research-2026-12/p3-remedy/batch-1.outcomes.jsonl', import.meta.url), f.replace(/\.jsonl$/, '.outcomes.jsonl'));
+    const r = await importResearchFile(db, 'remedy', f, { recheck: true });
+    expect(r.results.filter((x) => x.outcome !== 'held').map((x) => x.reason)).toEqual([null, null, null, null, null, null, null]);
+    expect(r.counts).toMatchObject({ published: 7, held: 1, invalid: 0 });
+    const held = r.results.find((x) => x.outcome === 'held')!;
+    expect(held.reason).toMatch(/uncertain/);
+    expect(held.reason).toMatch(/left out of publication: no official source could be read/);
+    const rows = (await db.query<any>(`SELECT x.*, o.key, o.state, o.title FROM obs_records o JOIN acc_mechanisms x ON x.id = o.id WHERE o.dataset = 'accountability' AND o.key LIKE 'research:remedy:%'`)).rows;
+    const by = (k: string) => rows.find((x) => x.title.includes(k));
+    expect(by('Robodebt')).toMatchObject({ state: 'candidate', outcome_type: null, outcome_date: null, outcome_amount: null });
+    expect(by('iTutorGroup')).toMatchObject({ state: 'published', outcome_type: 'settlement', outcome_currency: 'USD', outcome_date: '2023-09-11',
+      outcome_source_url: 'https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit' });
+    expect(Number(by('iTutorGroup').outcome_amount)).toBe(365000);
+    expect(by('iTutorGroup').outcome_other_types).toEqual(['compensation', 'policy_change']);
+    expect(Number(by('fixed compensation').outcome_people_covered)).toBe(22000);
+    expect(by('fixed compensation')).toMatchObject({ outcome_type: 'compensation', outcome_currency: 'EUR' });
+    expect(by('fixed compensation').outcome_quote_translation).toMatch(/EUR 80 million/);
+    expect(by('Social Insurance Agency')).toMatchObject({ state: 'published', outcome_type: 'policy_change', outcome_amount: null, practical_status: 'not_assessed' });
+    // every published outcome quotes its source, and that source is cited on the record as an official source
+    for (const x of rows.filter((y) => y.state === 'published')) {
+      expect(x.outcome_source_quote.length).toBeGreaterThan(10);
+      const s = (await db.query<any>(`SELECT source_type FROM obs_sources WHERE record_id = $1 AND url = $2`, [x.id, x.outcome_source_url])).rows[0];
+      expect(['decision', 'official_guidance', 'institution_page']).toContain(s?.source_type);
+    }
+    // the database refuses an outcome value without its type, and an amount without its currency
+    const id = by('Social Insurance Agency').id;
+    await expect(db.query(`UPDATE acc_mechanisms SET outcome_amount = 5 WHERE id = $1`, [id])).rejects.toThrow(/acc_outcome_amount_currency/);
+    await expect(db.query(`UPDATE acc_mechanisms SET outcome_status = 'x' WHERE id = $1`, [by('Robodebt').id])).rejects.toThrow(/acc_outcome_has_its_source/);
+    await expect(db.query(`UPDATE acc_mechanisms SET outcome_type = 'reversal' WHERE id = $1`, [id])).rejects.toThrow(/acc_outcome_type_code/);
   });
   it('routes in one law text are not duplicates: same address + same kind + same provision is (deep research round 2)', () => {
     const t = targetOf('remedy', {} as ResearchLine);

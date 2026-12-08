@@ -15,6 +15,8 @@ import '../../../styles/hub-records.css';
 import { registerProvenance as RP } from '../../../content/drafts/public-fields.json';
 import { U, AR, useAr, useArMeta, safeUrl, fill, longDate, sourceDate, arUrl, systemHref, systemsHref, arCountryHref, flag, countryName, enumLabel, kindLabel, kindDefinition, langName, isBlank, hostOf, isUrl, ArState } from './lib.jsx';
 import { brandify } from '../../Brand.jsx';
+import FieldProvenance from '../../dbviz/FieldProvenance.jsx';   // values backfilled from the source (Track B1)
+import FP from '../../../content/field-provenance.json';
 
 const P = U.system, C = U.common;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{1,80}$/;
@@ -160,6 +162,8 @@ export default function SystemPage() {
             </table></div>
           </section>
 
+          {!!r.field_provenance?.length && <div class="hd-panel"><FieldProvenance items={r.field_provenance} id="ar-fprov" /></div>}
+
           <section class="hd-panel" aria-labelledby="ar-hist">
             <h2 class="hd-h" id="ar-hist">{P.histTitle}</h2>
             {edits.length ? (
@@ -183,6 +187,7 @@ export default function SystemPage() {
               <div><dt>{P.prov.licence}</dt><dd>{src.licence ? <Linked text={src.licence} /> : <Blank />}</dd></div>
               <div><dt>{P.prov.entry}</dt><dd>{entryUrl ? <Ext href={entryUrl}>{hostOf(entryUrl)}</Ext> : <Blank />}{r.source_record_id && <span class="ar-prov__a">{P.prov.sourceId}: <code>{r.source_record_id}</code></span>}</dd></div>
               <div data-anchor="date"><dt>{P.prov.retrieved}</dt><dd>{r.retrieved_at ? <time datetime={r.retrieved_at}>{longDate(r.retrieved_at)}</time> : <Blank />}</dd></div>
+              {r.first_published && <div data-first-published><dt>{FP.firstPublished}</dt><dd>{sourceDate(r.first_published)}</dd></div>}
               <div><dt>{P.prov.sourceUpdated}</dt><dd>{r.source_updated ? sourceDate(r.source_updated) : <Blank />}</dd></div>
               {r.first_seen && <div><dt>{P.prov.firstSeen}</dt><dd>{longDate(r.first_seen)}</dd></div>}
               {r.last_seen && <div><dt>{P.prov.lastSeen}</dt><dd>{longDate(r.last_seen)}</dd></div>}

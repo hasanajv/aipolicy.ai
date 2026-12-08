@@ -37,7 +37,8 @@
       "legal": "Legal basis",
       "practical": "Practical availability",
       "country": "Country",
-      "all": "All"
+      "all": "All",
+      "outcome": "Outcome"
     },
     "columns": {
       "record": "Mechanism",
@@ -45,7 +46,8 @@
       "institution": "Institution",
       "legal": "Legal basis",
       "practical": "Practical availability",
-      "country": "Country"
+      "country": "Country",
+      "outcome": "Outcome"
     },
     "count": "{n} published records",
     "download": "Download (CSV, Excel, JSON): open data under CC BY 4.0, free with a reader account",
@@ -100,7 +102,19 @@
     "steps": "Steps",
     "related": "Related records",
     "changes": "Changes to this record",
-    "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record."
+    "correction": "Something wrong or out of date? Write to us through the contact page; corrections are dated and listed on the record.",
+    "outcomeHead": "Outcome: what the people affected got",
+    "outcomeNote": "Recorded only with its official source and a quotation from it. Amounts are shown as the source states them, never converted or added together.",
+    "outcome": {
+      "type": "Outcome",
+      "otherTypes": "Also",
+      "amount": "Amount (as stated)",
+      "people": "People covered (as stated)",
+      "date": "Date of the outcome",
+      "status": "Where it stands",
+      "quote": "From the source",
+      "translation": "Translation (aipolicy)"
+    }
   },
   "methodology": {
     "pageTitle": "Methodology — AI Remedy Database — aipolicy",

@@ -53,10 +53,11 @@ const list = (v: unknown): string[] => (Array.isArray(v) ? v : v == null || v ==
 const pick = (...v: unknown[]) => v.find((x) => x !== undefined && x !== null && x !== '');
 
 const PORTAL_HOSTS: [RegExp, string][] = [[/(^|\.)ted\.europa\.eu$/, 'ted'], [/(^|\.)sam\.gov$/, 'sam_gov'], [/(^|\.)usaspending\.gov$/, 'usaspending'],
-  [/(^|\.)contractsfinder\.service\.gov\.uk$/, 'contracts_finder'], [/(^|\.)find-tender\.service\.gov\.uk$/, 'find_a_tender']];
+  [/(^|\.)contractsfinder\.service\.gov\.uk$/, 'contracts_finder'], [/(^|\.)find-tender\.service\.gov\.uk$/, 'find_a_tender'],
+  [/(^|\.)tenders\.gov\.au$/, 'other_official']];   // AusTender (Australian Government, Department of Finance): round 2, 8 Dec 2026
 export function portalOf(v: unknown, url?: unknown): string | null {
   const k = String(v ?? '').trim().toLowerCase().replace(/[\s.-]+/g, '_');
-  const alias: Record<string, string> = { tenders_electronic_daily: 'ted', samgov: 'sam_gov', sam: 'sam_gov', usa_spending: 'usaspending', contractsfinder: 'contracts_finder', findatender: 'find_a_tender', find_tender: 'find_a_tender', fts: 'find_a_tender', cf: 'contracts_finder' };
+  const alias: Record<string, string> = { tenders_electronic_daily: 'ted', samgov: 'sam_gov', sam: 'sam_gov', usa_spending: 'usaspending', contractsfinder: 'contracts_finder', findatender: 'find_a_tender', find_tender: 'find_a_tender', fts: 'find_a_tender', cf: 'contracts_finder', austender: 'other_official' };
   const t = alias[k] ?? k;
   if (['ted', 'sam_gov', 'usaspending', 'contracts_finder', 'find_a_tender', 'other_official'].includes(t)) return t;
   const h = host(url);
@@ -84,9 +85,10 @@ export function buyerLevel(v: unknown): string | null {
 /** Country names the research files write out → ISO codes (only names that occur; anything else stays as written and fails the ISO check). */
 const COUNTRY_NAMES: Record<string, string> = { 'UNITED KINGDOM': 'GB', UK: 'GB', 'GREAT BRITAIN': 'GB', 'UNITED STATES': 'US', USA: 'US', 'UNITED STATES OF AMERICA': 'US', 'EUROPEAN UNION': 'EU',
   AUSTRIA: 'AT', BELGIUM: 'BE', BULGARIA: 'BG', CROATIA: 'HR', CYPRUS: 'CY', CZECHIA: 'CZ', 'CZECH REPUBLIC': 'CZ', DENMARK: 'DK', ESTONIA: 'EE', FINLAND: 'FI', FRANCE: 'FR', GERMANY: 'DE', GREECE: 'GR',
-  HUNGARY: 'HU', IRELAND: 'IE', ITALY: 'IT', LATVIA: 'LV', LITHUANIA: 'LT', LUXEMBOURG: 'LU', MALTA: 'MT', NETHERLANDS: 'NL', POLAND: 'PL', PORTUGAL: 'PT', ROMANIA: 'RO', SLOVAKIA: 'SK', SLOVENIA: 'SI', SPAIN: 'ES', SWEDEN: 'SE', NORWAY: 'NO' };
+  HUNGARY: 'HU', IRELAND: 'IE', ITALY: 'IT', LATVIA: 'LV', LITHUANIA: 'LT', LUXEMBOURG: 'LU', MALTA: 'MT', NETHERLANDS: 'NL', POLAND: 'PL', PORTUGAL: 'PT', ROMANIA: 'RO', SLOVAKIA: 'SK', SLOVENIA: 'SI', SPAIN: 'ES', SWEDEN: 'SE', NORWAY: 'NO',
+  AUSTRALIA: 'AU', ICELAND: 'IS', SWITZERLAND: 'CH', MOLDOVA: 'MD', 'REPUBLIC OF MOLDOVA': 'MD' };
 export const isoCountry = (v: unknown) => { const s = String(v ?? '').trim().toUpperCase(); return /^[A-Z]{2}$/.test(s) ? s : COUNTRY_NAMES[s] ?? s; };
-const JURISDICTIONS: Record<string, string> = { 'UNITED KINGDOM': 'UK', UK: 'UK', GB: 'UK', 'UNITED STATES': 'US', US: 'US', 'EUROPEAN UNION': 'EU', EU: 'EU' };
+const JURISDICTIONS: Record<string, string> = { 'UNITED KINGDOM': 'UK', UK: 'UK', GB: 'UK', 'UNITED STATES': 'US', US: 'US', 'EUROPEAN UNION': 'EU', EU: 'EU', 'EUROPEAN UNION (TED)': 'EU', AUSTRALIA: 'AU', 'AUSTRALIA (FEDERAL)': 'AU', AU: 'AU' };
 const JURISDICTION_OF: Record<string, string> = { ted: 'EU', sam_gov: 'US', usaspending: 'US', contracts_finder: 'UK', find_a_tender: 'UK' };
 
 export interface ResearchLine { [k: string]: any }
@@ -130,14 +132,32 @@ export function mapLine(x: ResearchLine, o: { gate: Gate; verdict?: { status: Ch
   const whyAi = str(pick(x.why_ai_quote, id.why_ai_quote, x.why_ai));
   for (const [f, q] of [['purpose_quote', purposeQuote], ['why_ai_quote', whyAi]] as const) if (q && !claims.some((c) => c.field === f)) claims.push({ field: f, quote: q, source_index: sourceIndexFor(q) });
   // Money as stated: one value (flat, money.value/amount/awarded_value, or a single money.values[] entry). Several values are
-  // never added up: the amount stays empty and the label lists them as stated.
-  const vals: any[] = Array.isArray(m.values) ? m.values.filter((v: any) => v && typeof v.amount === 'number') : [];
+  // never added up: the amount stays empty and the label lists them as stated. Round 2 (8 Dec 2026) forms: TED
+  // notice_result_value (labelled), estimated_values_by_lot[], winning_tender_values[]; AusTender contract_value; a Find a
+  // Tender value whose net amount is "not stated" but whose gross amount is given. A figure of 1 or less is a placeholder in
+  // the notice data (independent check, 8 Dec 2026), never shown as a price.
+  const cur0 = str(m.currency);
+  let vals: any[] = Array.isArray(m.values) ? m.values.filter((v: any) => v && (typeof v.amount === 'number' || typeof v.amount_gross === 'number'))
+    .map((v: any) => (typeof v.amount === 'number' ? v : { ...v, amount: v.amount_gross, label: `${v.label ?? 'value'} including VAT (gross), as stated; the net value is not stated` })) : [];
+  if (!vals.length && Array.isArray(m.estimated_values_by_lot)) vals = m.estimated_values_by_lot.filter((v: any) => typeof v === 'number').map((a: number, k: number, all: number[]) => ({ amount: a, currency: cur0, label: all.length > 1 ? `lot ${k + 1}` : null }));
+  const winning = Array.isArray(m.winning_tender_values) ? m.winning_tender_values.filter((v: any) => typeof v === 'number') : [];
+  const winCur = Array.isArray(m.winning_tender_currency) && m.winning_tender_currency.length === 1 ? str(m.winning_tender_currency[0]) : null;
+  const onlyWinning = !vals.length && winning.length && pick(x.value_amount, m.value, m.amount, m.awarded_value, m.notice_result_value, m.contract_value) === undefined;
+  if (onlyWinning) vals = winning.map((a: number, k: number, all: number[]) => ({ amount: a, currency: winCur, label: all.length > 1 ? `winning tender ${k + 1}` : 'value of the winning tender, as stated in the notice' }));
   const one = vals.length === 1 ? vals[0] : null;
-  const amountRaw = pick(x.value_amount, m.value, m.amount, m.awarded_value, one?.amount, typeof x.value === 'number' || typeof x.value === 'string' ? x.value : null);
-  const amount = amountRaw == null || amountRaw === 'not stated' ? null : Number(String(amountRaw).replace(/[,\s]/g, ''));
-  const currency = str(pick(x.value_currency, m.currency, one?.currency, x.currency))?.toUpperCase() ?? null;
-  const valueLabel = str(pick(x.value_label, typeof m.label === 'string' ? m.label : null, one?.label, m.awarded_value != null ? 'awarded value' : null))
-    ?? (vals.length > 1 ? `several values: ${vals.map((v) => `${v.label ?? 'value'} ${v.amount} ${v.currency ?? ''}`.trim()).join('; ')}`.slice(0, 200) : null);
+  const amountRaw = pick(x.value_amount, m.value, m.amount, m.awarded_value, m.notice_result_value, m.contract_value, one?.amount, typeof x.value === 'number' || typeof x.value === 'string' ? x.value : null);
+  let amount = amountRaw == null || amountRaw === 'not stated' ? null : Number(String(amountRaw).replace(/[,\s]/g, ''));
+  const currency = str(pick(x.value_currency, m.currency, one?.currency, x.currency, winCur))?.toUpperCase() ?? null;
+  const stated = str(pick(x.value_label, typeof m.label === 'string' ? m.label : null, one?.label, m.awarded_value != null ? 'awarded value' : null));
+  const several = vals.length > 1 ? `several values, not added up: ${vals.map((v) => `${v.label ?? 'value'} ${v.amount} ${v.currency ?? ''}`.trim()).join('; ')}` : null;
+  let valueLabel = amount == null && several ? several : stated ?? several;
+  let moneyNote: string | null = null;
+  if (amount != null && Number.isFinite(amount) && amount <= 1) { moneyNote = `The notice data gives ${amount} as the value: a placeholder, not a price${stated ? ` (label: ${stated})` : ''}.`; valueLabel = `placeholder figure in the notice data (${amount}); not a price`; amount = null; }
+  if (valueLabel && valueLabel.length > 200) {   // the field holds 200 characters: cut at a clause, keep the full text in the notes
+    moneyNote = [moneyNote, `Value as stated in full: ${valueLabel}.`].filter(Boolean).join(' ');
+    const cut = valueLabel.slice(0, 199); const k = Math.max(cut.lastIndexOf('; '), cut.lastIndexOf('. '));
+    valueLabel = k >= 60 ? `${cut.slice(0, k)} (see notes)`.slice(0, 200) : `${cut.slice(0, 186).replace(/\s+\S*$/, '')}… (see notes)`;
+  }
   const rawCodes: any = pick(x.classification_codes, id.classification_codes, x.cpv_codes);
   const codes = rawCodes && !Array.isArray(rawCodes) && Array.isArray(rawCodes.codes)
     ? rawCodes.codes.map((c: any) => [rawCodes.scheme, c?.code ?? c, c?.description ? `(${c.description})` : null].filter(Boolean).join(' ')).filter(Boolean) as string[]
@@ -149,7 +169,7 @@ export function mapLine(x: ResearchLine, o: { gate: Gate; verdict?: { status: Ch
   const regOk = regId && (!o.registerIds || o.registerIds.has(regId));
   const status = checkStatus(x.check?.status) ?? o.verdict?.status ?? null;
   const kind = noticeKind(pick(x.notice_kind, id.notice_kind, x.notice_type, x.record_kind));
-  const notes = [str(x.notes), b.level_basis && b.level ? `Buyer level "${b.level}" (${b.level_basis}).` : null, regId && !regOk ? `Register entry ${regId} was named but is not in the Register; not linked.` : null].filter(Boolean).join(' ') || null;
+  const notes = [str(x.notes), b.level_basis && b.level ? `Buyer level "${b.level}" (${b.level_basis}).` : null, regId && !regOk ? `Register entry ${regId} was named but is not in the Register; not linked.` : null, moneyNote].filter(Boolean).join(' ') || null;
   const fields: Record<string, unknown> = {
     title: (str(x.title) ?? `${buyer}: ${(purposeQuote ?? 'notice').slice(0, 120)}`).slice(0, 300),
     country, notice_kind: kind, portal, search_jurisdiction: JURISDICTIONS[String(pick(x.search_jurisdiction, x.jurisdiction) ?? '').trim().toUpperCase()] ?? JURISDICTION_OF[portal] ?? null,

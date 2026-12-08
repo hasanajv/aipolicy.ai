@@ -16,6 +16,16 @@ export const NOT_REVIEWED_LABEL = 'not yet reviewed by a person';
 export const proxyNote = (proxy: string, officialUrl: string) =>
   `Official source could not be opened automatically; checked via ${proxy}. Readers can verify it at ${officialUrl}.`;
 
+/** The gate of a backfill batch, read from its independent check file: imported only when the check states PASSED; a
+ *  HELD batch (more than 5% of the checked values failed) is refused. */
+export function backfillGate(checkText: string | null): { ok: boolean; reason: string } {
+  if (checkText == null) return { ok: false, reason: 'no independent check file' };
+  const gate = /\*\*Gate[^*]*?:\s*([^*]+)\*\*/i.exec(checkText)?.[1]?.trim() ?? '';
+  if (/HELD/i.test(gate) && !/not held/i.test(gate)) return { ok: false, reason: `the check holds the batch: ${gate}` };
+  if (!/PASS/i.test(gate)) return { ok: false, reason: `the check file states no PASSED gate (found "${gate || 'nothing'}")` };
+  return { ok: true, reason: gate };
+}
+
 export interface FieldProvenanceRow {
   field: string; value: string; quote: string; translation: string | null; source_url: string; archive_url: string | null; archive_note: string | null;
   basis: string | null; check_result: BackfillCheckResult; official_url: string | null; proxy_name: string | null; checked_on: string | null; retrieved: string | null;

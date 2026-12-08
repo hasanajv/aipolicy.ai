@@ -207,7 +207,10 @@ export async function publicRecord(db: Db, d: ObservatoryDef, rawId: string, o: 
     record_version: r.record_version,
     // Track B1 (migration 388): the evidence of every backfilled field (quotation, source, archived copy, check result,
     // the proxy note where the official site could not be opened automatically; not yet reviewed by a person).
-    field_provenance: await publicFieldProvenance(db, d.recordType, id, { shows: (f) => v.shows(f) && d.fields.some((x) => x.name === f && isPublicField(x)), labels: Object.fromEntries(d.fields.map((f) => [f.name, f.label])) }),
+    // a backfilled date of the instrument is stored as an event ("event.<type>", shown with the events)
+    field_provenance: await publicFieldProvenance(db, d.recordType, id, {
+      shows: (f) => (f.startsWith('event.') ? !!d.eventTypes?.[f.slice(6)] : v.shows(f) && d.fields.some((x) => x.name === f && isPublicField(x))),
+      labels: { ...Object.fromEntries(d.fields.map((f) => [f.name, f.label])), ...Object.fromEntries(Object.entries(d.eventTypes ?? {}).map(([k, x]) => [`event.${k}`, `Date: ${x.label}`])) } }),
   };
 }
 

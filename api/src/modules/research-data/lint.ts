@@ -49,7 +49,10 @@ export function lintBackfillLine(x: Record<string, unknown>, line: number, seenI
     seenIds.add(x.id);
   }
   if (!/^[A-Z]{2}-[0-9A-F]{6,16}$/.test(String(x.record_id))) add('C1_id', 'error', 'record_id', `"${String(x.record_id).slice(0, 30)}" is not a record id`);
-  const filled = x.value != null && x.value !== '';
+  // a placeholder spelling of the same standard code as "missing_reason" (value "not stated", missing_reason "not_stated")
+  // is a missing-value line, not a filled value
+  const placeholder = typeof x.missing_reason === 'string' && MISSING_CODE_SET.has(x.missing_reason) && readMissing(x.value).code === x.missing_reason;
+  const filled = x.value != null && x.value !== '' && !placeholder;
   const field = String(x.field);
   if (filled) {
     if (x.missing_reason != null) add('C4_missing', 'error', 'missing_reason', 'a value and a missing-value reason on the same line');

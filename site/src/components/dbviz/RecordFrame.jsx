@@ -10,7 +10,8 @@ import '../../styles/dbviz.css';
 import { useState } from 'preact/hooks';
 import { W, fmtDate, useJson } from './lib.js';
 import { safeUrl } from '../observatory/lib.js';
-import { RecordSheet } from '../ds/record/RecordSheet.jsx';   // the record as an annotated sheet (design pass, part 2); "Plain page" shows this frame as it was
+import { RecordSheet } from '../ds/record/RecordSheet.jsx';
+import FieldProvenance from './FieldProvenance.jsx';   // values backfilled from the source, with their quotation and check (Track B1)   // the record as an annotated sheet (design pass, part 2); "Plain page" shows this frame as it was
 
 const RW = W.record;
 // Where a record of each database is read (for a Knowledge Engine link, which names the dataset and the id only).
@@ -50,6 +51,7 @@ export default function RecordFrame({ r, T, dataset, base, chips = [], notes = [
           <h2 id="rec-facts-h">{RW.keyFacts}</h2>
           {children}
         </section>
+        <FieldProvenance items={r.field_provenance} />
         <section class="dv-rec__sec" id="rec-sources" aria-labelledby="rec-sources-h">
           <h2 id="rec-sources-h">{R.sources ?? RW.sources} <span class="dv-muted">{r.sources?.length ?? 0}</span></h2>
           <ol class="dv-srcs">{(r.sources ?? []).map((s, i) => (

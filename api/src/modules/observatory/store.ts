@@ -662,7 +662,7 @@ export async function acceptOwnerDecisionRecord(outer: Db, d: ObservatoryDef, id
  * check named in the trail; a person's edit uses updateRecord). Same cleaning, normalisation, trail, claims and version as
  * an edit. `fields`: values by field name; `sources`: the full new source list, when the check corrected a source.
  */
-export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: string, patch: { fields?: Record<string, unknown>; sources?: ObsSource[] }, by: string, note: string, o: { allowPublished?: boolean } = {}) {
+export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: string, patch: { fields?: Record<string, unknown>; sources?: ObsSource[]; events?: ObsEvent[] }, by: string, note: string, o: { allowPublished?: boolean } = {}) {
   const actor: Actor = { name: by, kind: 'system' };
   return outer.transaction(async (db) => {
     const cur = await loadRecord(db, d, id);
@@ -674,14 +674,19 @@ export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: st
     const diff: Diff[] = Object.entries(values).filter(([k, v]) => canon(cur[k] ?? (Array.isArray(v) ? [] : null)) !== canon(v ?? (Array.isArray(v) ? [] : null))).map(([field, to]) => ({ field, from: cur[field] ?? null, to }));
     await writeColumns(db, d, id, Object.fromEntries(diff.map((x) => [x.field, x.to])));
     if (patch.sources) await writeSources(db, d, id, patch.sources, actor);
+    // events (a backfilled date of the instrument, Track B1): the caller passes the full list, the existing events first
+    if (patch.events) await writeEvents(db, d, id, patch.events);
     await checkQuotations(db, d, id);
-    if (cur.state === 'published' && (diff.length || patch.sources)) {
+    if (cur.state === 'published' && (diff.length || patch.sources || patch.events)) {
       await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'updated',$2,$3)`, [id, note.slice(0, 600), by]);
       await db.query(`UPDATE obs_records SET public_updated_at = now() WHERE id = $1`, [id]);
     }
-    if (cur.state === 'published' && !diff.length && !patch.sources) return { changed: [], sources: false };
-    await afterWrite(db, d, id, actor, 'corrected_by_check', patch.sources ? [...diff, { field: 'sources', from: cur.sources.length, to: patch.sources.length }] : diff, note.slice(0, 4000));
-    return { changed: diff.map((x) => x.field), sources: !!patch.sources };
+    if (cur.state === 'published' && !diff.length && !patch.sources && !patch.events) return { changed: [], sources: false };
+    const parts: Diff[] = [...diff];
+    if (patch.sources) parts.push({ field: 'sources', from: cur.sources.length, to: patch.sources.length });
+    if (patch.events) parts.push({ field: 'events', from: cur.events.length, to: patch.events.length });
+    await afterWrite(db, d, id, actor, 'corrected_by_check', parts, note.slice(0, 4000));
+    return { changed: diff.map((x) => x.field), sources: !!patch.sources, events: !!patch.events };
   });
 }
 

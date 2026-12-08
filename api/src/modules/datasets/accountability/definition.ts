@@ -92,6 +92,18 @@ export const REMEDY_TYPES: VocabMap = {
   fine_or_sanction: { label: 'Fine or sanction on the organisation' }, compensation_paid: { label: 'Compensation' }, recommendation: { label: 'Recommendation' }, finding_published: { label: 'Finding or opinion published' },
   mediation: { label: 'Mediation or settlement' }, other: { label: 'Other' },
 };
+/** Outcomes: what people got back (owner decision 6 of 8 Dec 2026; migration 391). One main code, further codes in a list. */
+export const OUTCOME_TYPE: VocabMap = {
+  compensation: { label: 'Compensation', definition: 'Money paid or offered to the people affected for the damage, as the source states it.' },
+  settlement: { label: 'Settlement', definition: 'A case or complaint ended by agreement (a consent order or decree, a settlement approved by a court).' },
+  refund: { label: 'Refund or repayment', definition: 'Fines, recoveries or charges reversed and paid back.' },
+  reinstatement: { label: 'Reinstatement', definition: 'A benefit, account, job or status given back.' },
+  apology: { label: 'Apology', definition: 'A public apology by the body responsible.' },
+  policy_change: { label: 'Policy change', definition: 'A system taken out of use, a practice stopped or changed, data deleted, as the source states it.' },
+  other: { label: 'Other outcome' },
+};
+/** The subset of records the outcome fields apply to (the completeness rule judges them within it). */
+const OUTCOME_SUBSET = { subset: 'x.outcome_type IS NOT NULL', label: 'records of an outcome (what people got back)' };
 export const USE: VocabMap = { stated: { label: 'Evidence of use stated', definition: 'A source states how often the mechanism was used, for a stated period.' }, not_stated: { label: 'No evidence of use recorded' } };
 export const SOURCE_TYPES: VocabMap = {
   official_legal_text: { label: 'Official text of a law or treaty' }, official_gazette: { label: 'Official journal or gazette' },
@@ -176,6 +188,20 @@ const FIELDS: FieldDef[] = [
   { name: 'use_period_from', label: 'Period from', kind: 'date', table: 'specific', required: (r) => r.use_status === 'stated' && !r.use_period_to },
   { name: 'use_period_to', label: 'Period until', kind: 'date', table: 'specific' },
   { name: 'use_source', label: 'Evidence of use: source', kind: 'url', table: 'specific', required: (r) => r.use_status === 'stated' },
+  // Outcome (owner decision 6 of 8 Dec 2026; migration 391): only on a record of what people got back, with its official source and a quotation
+  { name: 'outcome_type', label: 'Outcome', kind: 'enum', table: 'specific', vocab: OUTCOME_TYPE, filter: true, facet: true, visibility: OUTCOME_SUBSET,
+    help: 'Only for a record of an outcome (compensation, settlement, refund, reinstatement, apology, policy change), with its official source and a quotation. Empty for a route to a remedy.' },
+  { name: 'outcome_other_types', label: 'Other kinds of outcome', kind: 'list', table: 'specific', visibility: { with: 'outcome_type' }, help: `Codes: ${Object.keys(OUTCOME_TYPE).join(', ')}.` },
+  { name: 'outcome_amount', label: 'Amount (as stated)', kind: 'number', table: 'specific', visibility: OUTCOME_SUBSET, help: 'As the source states it, never converted. Say in the note what the amount is.' },
+  { name: 'outcome_currency', label: 'Currency', kind: 'currency', table: 'specific', visibility: { with: 'outcome_amount' }, required: (r) => r.outcome_amount != null },
+  { name: 'outcome_amount_note', label: 'What the amount is', kind: 'text', table: 'specific', max: 600, visibility: { with: 'outcome_amount' }, help: 'In the source\'s terms: a total reserved, an expected cost, a sum per person, money paid to an authority.' },
+  { name: 'outcome_people_covered', label: 'People covered (as stated)', kind: 'number', table: 'specific', visibility: OUTCOME_SUBSET },
+  { name: 'outcome_people_note', label: 'People covered: as the source puts it', kind: 'text', table: 'specific', max: 600, visibility: { with: 'outcome_people_covered' } },
+  { name: 'outcome_date', label: 'Date of the outcome', kind: 'date', table: 'specific', visibility: OUTCOME_SUBSET, required: (r) => !!r.outcome_type },
+  { name: 'outcome_status', label: 'Where the outcome stands', kind: 'text', table: 'specific', max: 600, visibility: OUTCOME_SUBSET, help: 'As the sources read show it, e.g. "offer announced; payments made so far not stated", "proposed order".' },
+  { name: 'outcome_source_url', label: 'Outcome: official source', kind: 'url', table: 'specific', visibility: { with: 'outcome_type' }, required: (r) => !!r.outcome_type },
+  { name: 'outcome_source_quote', label: 'Outcome: quotation from the source', kind: 'longtext', table: 'specific', max: 1000, exportQuote: EXPORT_QUOTE, quoteLimit: { max: EXPORT_QUOTE, source: 'outcome_source_url' }, visibility: { with: 'outcome_type' }, required: (r) => !!r.outcome_type },
+  { name: 'outcome_quote_translation', label: 'Outcome: quotation translated (translation: aipolicy)', kind: 'longtext', table: 'specific', max: 1000, visibility: { with: 'outcome_type' } },
   { name: 'status_as_of', label: 'Last verified', kind: 'date', table: 'specific', required: true, help: 'The date on which a source last confirmed the mechanism.' },
   { name: 'selection_basis', label: 'Selection rule (internal)', kind: 'text', table: 'specific', public: false, max: 1000 },
 ];
@@ -200,7 +226,9 @@ function checklist(r: FullRecord): CheckItem[] {
     { id: 'law_not_practice', ok: !EFFECT_WORDS.test(own) || practiced, blocking: true,
       text: !EFFECT_WORDS.test(own) ? 'Our own words do not say that the mechanism works or is available in practice' : practiced ? 'Our own words describe practice; a source on practice is recorded' : 'Our own words say the mechanism works or is available in practice, but its practical availability is not assessed',
       hint: 'A right in law is not evidence that it is available or effective. Record the practical availability with its own source, or remove the claim.' },
-    { id: 'legal_basis_checked', ok: r.legal_basis_status !== 'not_checked', blocking: true,
+    // a record of an OUTCOME (what people got back) rests on the outcome's official source and quotation (item outcome_source):
+    // its legal basis not yet checked is a warning there, shown as such, never filled in (owner decision 6 of 8 Dec 2026)
+    { id: 'legal_basis_checked', ok: r.legal_basis_status !== 'not_checked', ...(r.outcome_type ? { warn: true } : { blocking: true }),
       text: r.legal_basis_status !== 'not_checked' ? 'The legal basis is recorded (quoted, named by a source, or none stated)' : 'The legal basis has not been checked: quote the provision from the official text, or record that the source names none' },
     { id: 'legal_basis_source', ok: r.legal_basis_status === 'not_checked' || inSources(r, r.legal_basis_source), blocking: true,
       text: r.legal_basis_status === 'not_checked' ? 'No legal basis recorded yet' : inSources(r, r.legal_basis_source) ? 'The legal basis has its source on the record' : 'The legal basis needs its source (the official text), cited on the record' },
@@ -217,6 +245,13 @@ function checklist(r: FullRecord): CheckItem[] {
     { id: 'codes', ok: !badTypes.length && !badRemedies.length && !badSectors.length, blocking: true,
       text: !badTypes.length && !badRemedies.length && !badSectors.length ? 'Kinds, remedy types and sectors are codes from the lists' : `Not a code: ${[...badTypes, ...badRemedies, ...badSectors].join(', ')}` },
   ];
+  if (r.outcome_type) {
+    const badOutcome = (Array.isArray(r.outcome_other_types) ? r.outcome_other_types : []).filter((c: string) => !(c in OUTCOME_TYPE));
+    const src = r.sources.find((x) => x.url === r.outcome_source_url);
+    items.push({ id: 'outcome_source', ok: !!src && OFFICIAL_SOURCE_TYPES.includes(src.source_type ?? '') && !!r.outcome_source_quote, blocking: true,
+      text: src && OFFICIAL_SOURCE_TYPES.includes(src.source_type ?? '') && r.outcome_source_quote ? 'The outcome has its official source and a quotation from it' : 'The outcome needs an official source cited on the record and a quotation from it' });
+    items.push({ id: 'outcome_codes', ok: !badOutcome.length, blocking: true, text: !badOutcome.length ? 'Kinds of outcome are codes from the list' : `Not an outcome code: ${badOutcome.join(', ')}` });
+  }
   for (const c of CONTENTS) {
     if (r[`${c.key}_status`] === 'stated') items.push({ id: `content_${c.key}`, ok: !!r[`${c.key}_text`] && inSources(r, r[`${c.key}_source`]), blocking: true,
       text: r[`${c.key}_text`] && inSources(r, r[`${c.key}_source`]) ? `${c.label}: quoted with its source` : `${c.label}: stated contents are quoted as published, from a source cited on the record` });
@@ -246,7 +281,7 @@ export const ACCOUNTABILITY = defineObservatory({
   checklist, normalise,
   searchText: (r) => [r.institution_name, r.legal_basis_instrument, r.legal_basis_provision, TYPE[r.mechanism_type]?.label].filter(Boolean).join(' ').slice(0, 4000),
   card: (r) => ({ mechanism_type: r.mechanism_type ?? null, type_label: TYPE[r.mechanism_type]?.label ?? null, institution: r.institution_status === 'named' ? r.institution_name : null, institution_kind: r.institution_kind ?? null,
-    legal_basis: r.legal_basis_status ?? null, instrument: r.legal_basis_instrument ?? null, provision: r.legal_basis_provision ?? null, practical_status: r.practical_status ?? null, not_legal_advice: true, law_is_not_practice: true }),
+    legal_basis: r.legal_basis_status ?? null, instrument: r.legal_basis_instrument ?? null, provision: r.legal_basis_provision ?? null, practical_status: r.practical_status ?? null, outcome_type: r.outcome_type ?? null, outcome_label: OUTCOME_TYPE[r.outcome_type]?.label ?? null, outcome_amount: r.outcome_amount ?? null, outcome_currency: r.outcome_currency ?? null, outcome_people_covered: r.outcome_people_covered ?? null, outcome_date: r.outcome_date ?? null, not_legal_advice: true, law_is_not_practice: true }),
   keywords: ['complaint', 'complain', 'appeal', 'redress', 'remedy', 'explanation', 'human review', 'ombudsman', 'contest', 'object'],
   staleAfterDays: 365,
   sorts: { type: 'x.mechanism_type', institution: 'lower(x.institution_name)', instrument: 'lower(x.legal_basis_instrument)', verified: 'x.status_as_of' },

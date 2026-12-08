@@ -16,7 +16,8 @@
 //     the research line, source, quotation, archived copy and check result; the trail of the dataset is kept;
 //   - one rec_field_provenance row per filled field carries the evidence and the version it created. Every value is
 //     labelled "not yet reviewed by a person" until a person confirms it.
-// Datasets: Algorithm Register entries (AR-, algo_systems) and Impact Assessments (IA-, observatory records). Other record
+// Datasets: Algorithm Register entries (AR-, algo_systems), Impact Assessments (IA-, observatory records) and
+// Accountability & Remedy mechanisms (AM-, observatory records; rules in modules/research-data/backfill-accountability.ts). Other record
 // types are reported as "unsupported" and left alone. Idempotent: a line already imported (provenance row exists) is skipped.
 // Runs the pending migrations first (388 creates the provenance table). PGlite: openDb takes the folder's lock.
 import fs from 'node:fs';
@@ -27,10 +28,12 @@ import { openDb } from '../src/open-db.js';
 import { migrate } from '../src/migrate.js';
 import { lintBatch } from '../src/modules/research-data/lint.js';
 import { recordVersion } from '../src/modules/publishing/versions.js';
-import { BACKFILL_CHECK_RESULTS, NOT_REVIEWED_LABEL } from '../src/modules/research-data/field-provenance.js';
+import { BACKFILL_CHECK_RESULTS, NOT_REVIEWED_LABEL, backfillGate } from '../src/modules/research-data/field-provenance.js';
 import '../src/modules/datasets/index.js';   // registers every observatory's version subject
 import { IMPACT_ASSESSMENTS } from '../src/modules/datasets/impact-assessments/definition.js';
 import { applyCheckCorrections, loadRecord } from '../src/modules/observatory/store.js';
+import { ACCOUNTABILITY } from '../src/modules/datasets/accountability/definition.js';
+import { ACC_FIELDS, applyAccountabilityFill, type AccLine } from '../src/modules/research-data/backfill-accountability.js';
 
 const API = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -41,20 +44,17 @@ interface Line {
   id: string; record_id: string; field: string; value: unknown; quote: string; source_url: string; archive_url?: string | null; archive_note?: string | null;
   basis?: string | null; translation?: string | { text?: string } | null; check_result: string; check_note?: string | null; checked_on?: string | null; checked_by?: string | null;
   retrieved?: string | null; official_url?: string | null; proxy_name?: string | null;
+  // spellings of other research files: "checked" for checked_on, "date_basis" for basis, "language" of the source
+  checked?: string | null; date_basis?: string | null; language?: string | null; missing_reason?: string | null;
 }
 const isEmpty = (v: unknown) => v == null || (typeof v === 'string' && v.trim() === '') || (Array.isArray(v) && !v.length);
 const translationOf = (t: Line['translation']) => (t == null ? null : typeof t === 'string' ? t : t.text ?? null);
 const short = (s: string, n = 300) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** Gate: the check file must exist and say PASSED; a HELD batch is refused. */
-export function gateOf(file: string): { ok: boolean; reason: string } {
+export function gateOf(file: string) {
   const check = file.replace(/\.jsonl$/, '-check.md');
-  if (!fs.existsSync(check)) return { ok: false, reason: `no independent check file (${path.basename(check)})` };
-  const text = fs.readFileSync(check, 'utf8');
-  const gate = /\*\*Gate[^*]*?:\s*([^*]+)\*\*/i.exec(text)?.[1] ?? '';
-  if (/HELD/i.test(gate) && !/not held/i.test(gate)) return { ok: false, reason: `the check holds the batch: ${gate.trim()}` };
-  if (!/PASS/i.test(gate)) return { ok: false, reason: `the check file states no PASSED gate (found "${gate.trim() || 'nothing'}")` };
-  return { ok: true, reason: gate.trim() };
+  return backfillGate(fs.existsSync(check) ? fs.readFileSync(check, 'utf8') : null);
 }
 
 // ------------------------------------------------------------------ the datasets
@@ -62,6 +62,9 @@ interface Fill { line: Line; value: string }
 interface Outcome { filled: Fill[]; conflicts: { line: Line; existing: unknown }[]; blocked?: { line: Line; rule: string }[]; version: number | null; derived?: { field: string; from: unknown; to: unknown }[] }
 interface Target { subjectType: string; fields: Record<string, true>; apply(db: Db, id: string, fills: Line[], note: string): Promise<Outcome | null> }
 
+/** The record as stored before the backfill, as a version of its own when none records it yet (a record never versioned,
+ *  or changed since by a path without a hook), so the backfill's version shows exactly what it changed. */
+const before = (db: Db, t: string, id: string) => recordVersion(db, t, id, { by: 'versions (state before backfill B1)', reason: 'The record as stored before the backfill B1; no version recorded it yet', origin: 'backfill' });
 const latestVersion = async (db: Db, t: string, id: string) =>
   Number((await db.query<{ v: number | null }>(`SELECT max(version) AS v FROM rec_versions WHERE subject_type = $1 AND subject_id = $2`, [t, id])).rows[0]?.v ?? 0) || null;
 
@@ -73,6 +76,7 @@ const REGISTER: Target = {
     const cur = (await db.query<Record<string, unknown>>(`SELECT id, start_date, end_date, source_updated, first_published FROM algo_systems WHERE id = $1`, [id])).rows[0];
     if (!cur) return null;
     const out: Outcome = { filled: [], conflicts: [], version: null };
+    await before(db, 'algo_systems', id);
     for (const l of lines) {
       if (!isEmpty(cur[l.field])) { out.conflicts.push({ line: l, existing: cur[l.field] }); continue; }
       const value = String(l.value);
@@ -122,6 +126,7 @@ const ASSESSMENTS: Target = {
       out.filled.push({ line: l, value });
     }
     if (!out.filled.length) return out;
+    await before(db, IMPACT_ASSESSMENTS.recordType, id);
     await applyCheckCorrections(db, IMPACT_ASSESSMENTS, id, { fields }, ACTOR, note, { allowPublished: true });
     const after = await loadRecord(db, IMPACT_ASSESSMENTS, id) as Record<string, any>;
     // fields derived by the dataset's own rule (date_key from the assessment date) are reported, never hidden
@@ -131,7 +136,18 @@ const ASSESSMENTS: Target = {
     return out;
   },
 };
-const TARGETS: Record<string, Target> = { AR: REGISTER, IA: ASSESSMENTS };
+/** Accountability & Remedy mechanisms: content texts, legal basis, status, evidence of use, instrument dates (events). */
+const MECHANISMS: Target = {
+  subjectType: ACCOUNTABILITY.recordType,
+  fields: ACC_FIELDS,
+  async apply(db, id, lines, note) {
+    const plan = await applyAccountabilityFill(db, id, lines as unknown as AccLine[], ACTOR, note);
+    if (!plan) return null;
+    return { filled: plan.filled as unknown as Fill[], conflicts: plan.conflicts as unknown as Outcome['conflicts'], blocked: plan.blocked as unknown as Outcome['blocked'], derived: plan.derived,
+      version: plan.filled.length ? await latestVersion(db, ACCOUNTABILITY.recordType, id) : null };
+  },
+};
+const TARGETS: Record<string, Target> = { AR: REGISTER, IA: ASSESSMENTS, AM: MECHANISMS };
 
 // ------------------------------------------------------------------ the run
 async function main() {
@@ -146,7 +162,8 @@ async function main() {
   const lint = lintBatch(rel, lines as unknown as Record<string, unknown>[]);
   if (lint.summary.errors) { console.error(`NOT IMPORTED: research lint found ${lint.summary.errors} errors ${JSON.stringify(lint.summary.byRule)}`); process.exit(4); }
 
-  const take = lines.filter((l) => (BACKFILL_CHECK_RESULTS as readonly string[]).includes(l.check_result) && !isEmpty(l.value));
+  for (const l of lines) { l.checked_on ??= l.checked ?? null; l.basis ??= l.date_basis ?? null; }
+  const take = lines.filter((l) => (BACKFILL_CHECK_RESULTS as readonly string[]).includes(l.check_result) && !isEmpty(l.value) && !l.missing_reason);
   const unsupported = take.filter((l) => !TARGETS[l.record_id.slice(0, 2)]?.fields[l.field]);
   const byRecord = new Map<string, Line[]>();
   for (const l of take) if (!unsupported.includes(l)) byRecord.set(l.record_id, [...(byRecord.get(l.record_id) ?? []), l]);

@@ -68,6 +68,17 @@ describe('Public AI Procurement: mapping a research line', () => {
     expect(mapLine(line('e', { register_entry_id: 'AR-0000000000' }) as any, { gate: 'passed', registerIds: new Set() }).fields).toMatchObject({ register_entry_id: null, register_status: 'not_checked' });
     expect(mapLine(line('f', { register_status: 'not_found' }) as any, { gate: 'passed' }).lead).toBe(true);
     expect(() => mapLine(line('g', { portal: 'a news site', notice_url: 'https://news.example.com/x' }) as any, { gate: 'passed' })).toThrow(/official portals/);
+    // round 2 shapes (8 Dec 2026): AusTender, TED notice_result_value / lots / placeholders, gross-only values
+    const base = { purpose_quote: 'An AI tool (sample).', check: { status: 'passed' }, record_kind: 'contract award' };
+    const au = mapLine({ ...base, id: 'au', jurisdiction: 'Australia (federal)', portal: 'AusTender', buyer: { name: 'Sample department', country: 'Australia', level: 'federal (Commonwealth)' },
+      money: { contract_value: 445280, currency: 'AUD', label: 'contract value (sample)' }, identification: { notice_id: 'CN1', url: 'https://www.tenders.gov.au/Cn/Show/CN1', why_ai_quote: 'AI' } } as any, { gate: 'passed' });
+    expect(au.fields).toMatchObject({ portal: 'other_official', country: 'AU', search_jurisdiction: 'AU', buyer_level: 'national', value_amount: 445280, value_currency: 'AUD' });
+    const ted = (money: unknown) => mapLine({ ...base, id: 't', portal: 'Tenders Electronic Daily (TED)', buyer: { name: 'Sample body', country: 'Iceland' }, money,
+      identification: { notice_id: '1-2026', url: 'https://ted.europa.eu/en/notice/-/detail/1-2026', why_ai_quote: 'AI' } } as any, { gate: 'passed' }).fields;
+    expect(ted({ notice_result_value: 1000, currency: 'EUR', label: 'x'.repeat(150) + '; ' + 'y'.repeat(100) })).toMatchObject({ country: 'IS', value_amount: 1000, value_label: 'x'.repeat(150) + ' (see notes)' });
+    expect(ted({ notice_result_value: -1, currency: 'EUR', label: 'total value' })).toMatchObject({ value_amount: null, value_label: expect.stringMatching(/placeholder/) });
+    expect(ted({ estimated_values_by_lot: [10, 20], currency: 'EUR', label: 'estimate per lot' })).toMatchObject({ value_amount: null, value_label: 'several values, not added up: lot 1 10 EUR; lot 2 20 EUR' });
+    expect(ted({ values: [{ label: 'award value', amount: 'not stated', amount_gross: 1200, currency: 'GBP' }] })).toMatchObject({ value_amount: 1200, value_label: expect.stringMatching(/including VAT/) });
   });
 });
 

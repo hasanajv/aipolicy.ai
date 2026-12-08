@@ -1,0 +1,1619 @@
+{
+ "records_before": 957,
+ "records_after": 1506,
+ "snapshot": "2026-12-08",
+ "files": [
+  {
+   "file": "deep-r2-procurement.jsonl",
+   "gate": "passed",
+   "lines": 549,
+   "published": [
+    "PP-3C64E08F",
+    "PP-48CAC6B4",
+    "PP-F6BA08D0",
+    "PP-8C9B0656",
+    "PP-E8E4108C",
+    "PP-C51E2E0A",
+    "PP-BD5EAA44",
+    "PP-3E6EC698",
+    "PP-530A0CAA",
+    "PP-47A74A84",
+    "PP-F2644BEC",
+    "PP-EAD5D378",
+    "PP-B4030CAC",
+    "PP-FA4B2CB9",
+    "PP-FDAD1F14",
+    "PP-CCE3DE42",
+    "PP-C56C883A",
+    "PP-0D6FF27F",
+    "PP-99FD0597",
+    "PP-2B44CBB7",
+    "PP-B250A4DE",
+    "PP-6C70BD3E",
+    "PP-9747FE33",
+    "PP-452CE523",
+    "PP-AC9C43F2",
+    "PP-AE2F0309",
+    "PP-8EFB2F93",
+    "PP-F32073DF",
+    "PP-728D8334",
+    "PP-582E6C1E",
+    "PP-428945CB",
+    "PP-435879AA",
+    "PP-7711ED45",
+    "PP-0946A04C",
+    "PP-5BCC0FF9",
+    "PP-55B9F5B8",
+    "PP-CD87764C",
+    "PP-8D786A9B",
+    "PP-9AFFB859",
+    "PP-6A86861E",
+    "PP-898C4A67",
+    "PP-D96B6DD5",
+    "PP-E1BC273F",
+    "PP-4A3800C7",
+    "PP-1944C5B4",
+    "PP-2E9B973A",
+    "PP-FE61FA58",
+    "PP-A44F4E4D",
+    "PP-6334272B",
+    "PP-CCAE9CFE",
+    "PP-088C5705",
+    "PP-3356ECA9",
+    "PP-D5DC61F7",
+    "PP-D56D18FC",
+    "PP-8A1BA36E",
+    "PP-2D893FBF",
+    "PP-A7AAF5F9",
+    "PP-BFB4B3E6",
+    "PP-B9158312",
+    "PP-5AD6E362",
+    "PP-06B15F7E",
+    "PP-6A452F26",
+    "PP-AD04D569",
+    "PP-B2402CCC",
+    "PP-F8D83D3D",
+    "PP-AE55A7F1",
+    "PP-BEB01F7D",
+    "PP-DBC0B991",
+    "PP-B6CAE925",
+    "PP-5093B0F2",
+    "PP-4DB38564",
+    "PP-E1D81F3F",
+    "PP-3A7D9E20",
+    "PP-D3F3C1AC",
+    "PP-0806046A",
+    "PP-D8875F63",
+    "PP-FED1EA82",
+    "PP-4500453E",
+    "PP-05B532ED",
+    "PP-AF55686D",
+    "PP-D37CC830",
+    "PP-0C2D9975",
+    "PP-C61BC8FD",
+    "PP-B296F7F6",
+    "PP-B45DB6B9",
+    "PP-3BC26A98",
+    "PP-37AC80AE",
+    "PP-9F662C78",
+    "PP-0C47508A",
+    "PP-25C658F7",
+    "PP-3C7BA3CB",
+    "PP-1E40A891",
+    "PP-F133FBF3",
+    "PP-30065062",
+    "PP-43F439BF",
+    "PP-3046D197",
+    "PP-783E690F",
+    "PP-46387267",
+    "PP-3F2EBECE",
+    "PP-26A64E6A",
+    "PP-2E0D107C",
+    "PP-3861B163",
+    "PP-D453DCA1",
+    "PP-267EC02D",
+    "PP-54ED2770",
+    "PP-9FD64519",
+    "PP-2A873D73",
+    "PP-F4959CC3",
+    "PP-F5585074",
+    "PP-C4D5AC41",
+    "PP-695BA7CD",
+    "PP-022B56CE",
+    "PP-73C4B779",
+    "PP-0DF957C7",
+    "PP-A708F1B6",
+    "PP-BAF59660",
+    "PP-FA2D8BFB",
+    "PP-0769BFB6",
+    "PP-ACABB805",
+    "PP-401DB656",
+    "PP-533D1EF7",
+    "PP-728BE9DC",
+    "PP-267DC98D",
+    "PP-11E4900D",
+    "PP-36E5E1A9",
+    "PP-2CF24D05",
+    "PP-B64F6DC8",
+    "PP-5D6623C4",
+    "PP-9FFB7482",
+    "PP-2B9F86AB",
+    "PP-7828FCA1",
+    "PP-BE9354C7",
+    "PP-74EB585C",
+    "PP-28BED988",
+    "PP-A451C0A1",
+    "PP-D675EAE4",
+    "PP-9180D143",
+    "PP-AE3863F4",
+    "PP-DAAD749E",
+    "PP-DF78AAE3",
+    "PP-8CAB0570",
+    "PP-F8251A5A",
+    "PP-17C83991",
+    "PP-58731D43",
+    "PP-A322EE67",
+    "PP-1B8EE593",
+    "PP-4F04FA68",
+    "PP-C83C3547",
+    "PP-4AB52186",
+    "PP-D2EAE062",
+    "PP-E1820232",
+    "PP-E2F20001",
+    "PP-5C2BF68E",
+    "PP-D32FFFF9",
+    "PP-B11EB5EA",
+    "PP-C7741249",
+    "PP-8C4049F6",
+    "PP-018CDF5A",
+    "PP-6152437C",
+    "PP-F8569A10",
+    "PP-1C591367",
+    "PP-637ABC04",
+    "PP-5BF9B0CB",
+    "PP-A758B959",
+    "PP-305B5427",
+    "PP-6EB491A8",
+    "PP-D56B8E8A",
+    "PP-87CE168A",
+    "PP-46D67E4E",
+    "PP-FD75873C",
+    "PP-B714A56E",
+    "PP-C65C092A",
+    "PP-942BF964",
+    "PP-38EE677F",
+    "PP-C1CDD1F9",
+    "PP-CAE4A03C",
+    "PP-C8B9E50A",
+    "PP-B14D003F",
+    "PP-FC764BC8",
+    "PP-345866C5",
+    "PP-D084F412",
+    "PP-65BDF42A",
+    "PP-7F39096D",
+    "PP-6E1BC711",
+    "PP-B055FAF5",
+    "PP-919AABB3",
+    "PP-EF5D49E7",
+    "PP-2A484326",
+    "PP-025108AD",
+    "PP-31244CA3",
+    "PP-8D9A483C",
+    "PP-4F1F51AC",
+    "PP-D4BCB761",
+    "PP-6380B705",
+    "PP-849291FC",
+    "PP-EFF261E8",
+    "PP-605D6D81",
+    "PP-7564726E",
+    "PP-D7A5D24E"
+   ],
+   "held": [
+    {
+     "id": "PP-DD46AD07",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-96D7B889",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A0935603",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1671CCDF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B96A4C37",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6B30C4FB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F0732A6D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-084ED2F6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8EF6585D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-147EC595",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C49E8044",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B12A557A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F7F32BA1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2BBCF9C5",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A46A1EF2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FFDF399B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1C2208E7",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A6F4BF73",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5F39C415",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0F43F477",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9F4E659C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2DB2C010",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D64F5C69",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FC9F5FF6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0065A450",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-91E51483",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-3E04AD44",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D52B89B8",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-26E6F437",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-06563784",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-428F8857",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1DB9A28A",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-225FA1EE",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1DBD8DB7",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C7A8D1FB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CA85B607",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E3D4DB5A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-80761146",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8E7952EB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-937FDD4E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5F3B360A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8F34C523",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CF536A00",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-40917197",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B348C2EF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E4A17D9C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CFD4D4DF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E31E660D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A9FB92E3",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EF37B012",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7823B65D",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CAE33D08",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6723D16A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6901BB58",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-741FFCC7",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-84FBDFD2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F5B60986",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0490199B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D48EE36B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2EDD7FBD",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F24EDF7E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A128A370",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CD6EE8A1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-714227BC",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-77B0FD9F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5D9AC0F6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-11DB0721",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-33AE0E84",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6EBC1C42",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F2BB70A7",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6B352323",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F08880F2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EDACD7A6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B9700411",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7034EBD2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C70A86EC",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-ED78101C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FF019A26",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5B2A5796",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D220AD09",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B9A8AD88",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E95A66D6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-03FBBB4F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6F92B9AA",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A7E9EA12",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D738BBC7",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-AA243162",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-83B4254B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5FD17671",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D0F2775C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8F42F540",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FDDCB1AB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F5CA3111",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6DC7AC08",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B5913B7D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A35B9822",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-3244CB4A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B65855EB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-75A434DA",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1AFC49FB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CFAF329A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-537FCC76",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-47E0EFCE",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A38C7397",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EFE31A32",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5919EE3F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0D7E6B1B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2FC13CE6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EC6FE3FD",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-396BCB36",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D18FA5AC",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E7825921",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-155A277E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-39373ACB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EC6E760D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6B49C9B7",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-460C38AE",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A1527C29",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C02A9AC2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6846D7E1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F3AC6E35",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-944416CB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B6099836",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-17B2CAEE",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-928DC489",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-67D744BE",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7B000415",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-52725B65",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0BD803C9",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E8512A51",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-DC4C5CA0",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7B034629",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-06A16C2E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-590AEEDF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-39947CCC",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-50A35311",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-43E6BA4F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D24E30F6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C5F3CB2F",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-77CD9623",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-13830EE6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FAB74033",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0D5DCAC2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-686EB56A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D71D98ED",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7929E4FF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8F512738",
+     "reason": "named private individual; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B611BFD1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C6EAF869",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-36393342",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D51438E9",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-77648D87",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-3595D1F4",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E44D0FCB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5753D1DD",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-BCB732E4",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B50E532F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-58F17263",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-80373646",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B8EAC33B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-40C1065E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FA04DE74",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A2D2D7EF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E3FE7790",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-33DF93A9",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F319B6FC",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-071FDE5C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6AAD111A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9031B482",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1A9631D4",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-708D4B15",
+     "reason": "named private individual; the independent check: uncertain"
+    },
+    {
+     "id": "PP-992C6BA1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A0663C42",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8AD3AD50",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-69403E64",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-3A5484D8",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-85DCEA04",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-ADAC88F3",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-23BFE524",
+     "reason": "named private individual; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A2F7642A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1D0FF585",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8E58B1B7",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8F9814E8",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D76FD663",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A46B4B82",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E8E429A4",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5490DC84",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-900623AB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1F42C444",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-18FAF243",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D7EDA2CF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-618FCAD4",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D592C3F6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7A3E055C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D2FA7A96",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F22B373F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-4821351D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D2CC87BC",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-356E2F4B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-BC359C03",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-49AE29A6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CB7B4C5E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B585B734",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-68D1730C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-82638806",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7799EA6D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F7830E56",
+     "reason": "named private individual; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D0BD689A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-355A46CA",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-689ED66B",
+     "reason": "named private individual; the independent check: uncertain"
+    },
+    {
+     "id": "PP-841327CE",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F2BC3038",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0E90DFF9",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A82CDD0E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-37BD2CF2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D44B5867",
+     "reason": "named private individual; the independent check: uncertain"
+    },
+    {
+     "id": "PP-4860A045",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F0F378D5",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9ACA97CB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-80A12D1B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-39BA7C35",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6EB28EA2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0FB432B0",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-92BA33E4",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B1E9B846",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C9123037",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F8C488E3",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FE1FACB4",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-3CFCC428",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-22EF027D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0E884F58",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D5063F82",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B0C6816C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0C4D9B0B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-829DB601",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EB4BC724",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B74AC9CF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-792084F9",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-31AD947E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6A75FFDD",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-88847CC9",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-4D3D17C1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C192FFD9",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FF4A00BE",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-45DCFBBA",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-986E2D08",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C7E4AA40",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-4A5A869B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-97BD2DFF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EEAF498A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6F1A8404",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-4191A90F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F7B1F45B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C669A5F6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A437F4E9",
+     "reason": "not in scope; the independent check: uncertain"
+    },
+    {
+     "id": "PP-AB1CCB50",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B911D29B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-3726650B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CB0E93CB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F6DD9181",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9EF550F1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-46CA82BB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E537D485",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6164FA75",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-4333D493",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-CA034CC2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6AEEFE2C",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-3B709BF1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9DE49B3B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-94482EAB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-4D766EEB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6879C413",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9C0788A2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5124372D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E58EE49D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EE1F1757",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D818D348",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-53004485",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-80FE07FC",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-92F77B2E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7334510B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C6A638C8",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-29333829",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A42E5A08",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-6F0FE742",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-187E972B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-93DD9182",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A95EFC4D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-789943CF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A6BE3CD7",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-992153D3",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-87C57061",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-292D6A33",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E86E64FF",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-928BE1E2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F904E38A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-39516EC6",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-8BFCB67D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-81EE3626",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-915947B9",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-89C2F0E2",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9A17E38E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7899E087",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0FCA3950",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1AEC57FB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5C3B7FF3",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-4AA39944",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-5AA33FF0",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-856E438F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2A4C10F1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-E790DCEA",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C12C4B21",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FC8ACDC7",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EC76BD48",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-AEB4373E",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2DFD9E33",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2CCD8FA1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-743BBA0D",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-29822646",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-D214AEA5",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-97511FB1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9526C452",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-84744AD5",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7D828510",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-EC5F4EF0",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-47D0DF78",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9E0DBE5A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1A583518",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2F447895",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-28F0CFB5",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-1DEAF55B",
+     "reason": "named private individual; the independent check: uncertain"
+    },
+    {
+     "id": "PP-BA2F664F",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-64AC408A",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-2E29FCDB",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-ACDCBC66",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-76054955",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F7CBD655",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-0CA07C51",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-B7505D69",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-9F877149",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-3CAFCE08",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-03B4D413",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-A51D2DFD",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-ADD12BC1",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-C98E79DA",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-F315EC9B",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-7E3E0D66",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-81599861",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-FFCFD795",
+     "reason": "uncertain; the independent check: uncertain"
+    },
+    {
+     "id": "PP-DFE99557",
+     "reason": "uncertain; the independent check: uncertain"
+    }
+   ],
+   "existing": 0,
+   "invalid": [],
+   "leads": 0,
+   "coverage": 0
+  }
+ ]
+}
