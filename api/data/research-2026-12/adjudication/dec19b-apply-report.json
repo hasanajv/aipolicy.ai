@@ -1,0 +1,1854 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (owner decision 19, 8 Dec 2026, panel round dec19b: two independent judges, a third on a tie; approved by Claude, AI model, for the December 2026 update)",
+ "input": "data/research-2026-12/adjudication/dec19b-final.jsonl",
+ "totals": {
+  "by": {
+   "law-standards merge → approved": 4,
+   "law-standards publish → approved": 5,
+   "law-standards reject → rejected": 1,
+   "enforcement publish → published": 7,
+   "enforcement reject → rejected": 2,
+   "law-standards correct → 2027-10-15": 1,
+   "enforcement cross-link → link already there": 1,
+   "ai-models publish → published": 134,
+   "ai-models reject → rejected": 6
+  }
+ },
+ "run": 1,
+ "approval": {},
+ "after": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "counts_before": {
+  "obs": [
+   {
+    "dataset": "ai-models",
+    "state": "in_review",
+    "n": 1
+   },
+   {
+    "dataset": "ai-models",
+    "state": "published",
+    "n": 224
+   },
+   {
+    "dataset": "ai-models",
+    "state": "rejected",
+    "n": 13
+   },
+   {
+    "dataset": "enforcement",
+    "state": "published",
+    "n": 188
+   },
+   {
+    "dataset": "enforcement",
+    "state": "rejected",
+    "n": 30
+   },
+   {
+    "dataset": "enforcement",
+    "state": "unpublished",
+    "n": 1
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "published",
+    "n": 1065
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "rejected",
+    "n": 46
+   }
+  ],
+  "law": [
+   {
+    "state": "archived",
+    "n": 3
+   },
+   {
+    "state": "published",
+    "n": 561
+   },
+   {
+    "state": "rejected",
+    "n": 10
+   }
+  ],
+  "approvals": [
+   {
+    "run_id": 1,
+    "dataset": "ai-models",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "ai-risk-assessments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "ai-risk-register",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "ai-security-incidents",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "observatory-developments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "safety-commitments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "safety-frameworks",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   }
+  ]
+ },
+ "counts": {
+  "obs": [
+   {
+    "dataset": "ai-models",
+    "state": "published",
+    "n": 225
+   },
+   {
+    "dataset": "ai-models",
+    "state": "rejected",
+    "n": 13
+   },
+   {
+    "dataset": "enforcement",
+    "state": "published",
+    "n": 188
+   },
+   {
+    "dataset": "enforcement",
+    "state": "rejected",
+    "n": 30
+   },
+   {
+    "dataset": "enforcement",
+    "state": "unpublished",
+    "n": 1
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "published",
+    "n": 1065
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "rejected",
+    "n": 46
+   }
+  ],
+  "law": [
+   {
+    "state": "archived",
+    "n": 3
+   },
+   {
+    "state": "published",
+    "n": 561
+   },
+   {
+    "state": "rejected",
+    "n": 10
+   }
+  ],
+  "approvals": [
+   {
+    "run_id": 1,
+    "dataset": "ai-models",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "ai-risk-assessments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "ai-risk-register",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "ai-security-incidents",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "observatory-developments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "safety-commitments",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   },
+   {
+    "run_id": 1,
+    "dataset": "safety-frameworks",
+    "decision": "approved",
+    "staff_name": "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)"
+   }
+  ]
+ },
+ "outcomes": [
+  {
+   "id": "P4-LAW-CO-001",
+   "dataset": "law-standards",
+   "line": 10,
+   "decision": "merge",
+   "before": "approved",
+   "after": "approved",
+   "record": "e186eec6-3043-4673-83c8-b4cd683e8c66",
+   "note": "already decided"
+  },
+  {
+   "id": "P4-LAW-PE-001",
+   "dataset": "law-standards",
+   "line": 11,
+   "decision": "merge",
+   "before": "approved",
+   "after": "approved",
+   "record": "c5c7fc47-60bd-41c3-a8a3-0660a4b1a63d",
+   "note": "already decided"
+  },
+  {
+   "id": "P4-LAW-VN-001",
+   "dataset": "law-standards",
+   "line": 12,
+   "decision": "merge",
+   "before": "approved",
+   "after": "approved",
+   "record": "34cf6944-a48b-4fbe-9ade-31b581adeb5f",
+   "note": "already decided"
+  },
+  {
+   "id": "P4-LAW-KE-001",
+   "dataset": "law-standards",
+   "line": 13,
+   "decision": "merge",
+   "before": "approved",
+   "after": "approved",
+   "record": "5f08a6b7-f575-4097-a51a-abaab9361b1a",
+   "note": "already decided"
+  },
+  {
+   "id": "P4-LAW-CA-003",
+   "dataset": "law-standards",
+   "line": 14,
+   "decision": "publish",
+   "before": "approved",
+   "after": "approved",
+   "record": "f51ef5d8-dbe6-43a6-9d1e-df8d849c8c7f",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-LAW-CL-001",
+   "dataset": "law-standards",
+   "line": 15,
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "note": "already decided"
+  },
+  {
+   "id": "P4-LAW-CO-002",
+   "dataset": "law-standards",
+   "line": 16,
+   "decision": "publish",
+   "before": "approved",
+   "after": "approved",
+   "record": "d7932c3f-2d83-4c7f-8129-963c521b3a91",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-LAW-AR-002",
+   "dataset": "law-standards",
+   "line": 17,
+   "decision": "publish",
+   "before": "approved",
+   "after": "approved",
+   "record": "0b3c6cf3-4aa8-4167-b5ff-875d0e028a48",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-LAW-AR-003",
+   "dataset": "law-standards",
+   "line": 18,
+   "decision": "publish",
+   "before": "approved",
+   "after": "approved",
+   "record": "b9257566-a498-42f9-878d-71347c566c1f",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-LAW-AE-002",
+   "dataset": "law-standards",
+   "line": 19,
+   "decision": "publish",
+   "before": "approved",
+   "after": "approved",
+   "record": "a20c838e-c85a-43e5-8a08-13af6994a484",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-ENF-CO-001",
+   "dataset": "enforcement",
+   "line": 1,
+   "decision": "publish",
+   "before": "published",
+   "record": "EN-E5DD0FCF",
+   "after": "published",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-ENF-KR-002",
+   "dataset": "enforcement",
+   "line": 2,
+   "decision": "reject",
+   "before": "rejected",
+   "record": "EN-D1A67CA6",
+   "after": "rejected",
+   "note": "already decided"
+  },
+  {
+   "id": "P4-ENF-KR-004",
+   "dataset": "enforcement",
+   "line": 3,
+   "decision": "reject",
+   "before": "rejected",
+   "record": "EN-0179894B",
+   "after": "rejected",
+   "note": "already decided"
+  },
+  {
+   "id": "P4-ENF-MX-001",
+   "dataset": "enforcement",
+   "line": 4,
+   "decision": "publish",
+   "before": "published",
+   "record": "EN-36B21AAD",
+   "after": "published",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-ENF-MX-002",
+   "dataset": "enforcement",
+   "line": 5,
+   "decision": "publish",
+   "before": "published",
+   "record": "EN-0B592467",
+   "after": "published",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-ENF-CO-004",
+   "dataset": "enforcement",
+   "line": 6,
+   "decision": "publish",
+   "before": "published",
+   "record": "EN-5EE60C81",
+   "after": "published",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-ENF-CO-005",
+   "dataset": "enforcement",
+   "line": 7,
+   "decision": "publish",
+   "before": "published",
+   "record": "EN-7BDFE0D7",
+   "after": "published",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-ENF-CO-003",
+   "dataset": "enforcement",
+   "line": 8,
+   "decision": "publish",
+   "before": "published",
+   "record": "EN-516A7D89",
+   "after": "published",
+   "note": "published by the import"
+  },
+  {
+   "id": "P4-ENF-ZA-001",
+   "dataset": "enforcement",
+   "line": 9,
+   "decision": "publish",
+   "before": "published",
+   "record": "EN-56CA0B73",
+   "after": "published",
+   "note": "published by the import"
+  },
+  {
+   "id": "95a0a3d8-3a7b-444b-9d10-b90eff84fab4",
+   "dataset": "law-standards",
+   "line": 0,
+   "decision": "correct",
+   "before": "2027-10-15",
+   "after": "2027-10-15",
+   "note": "already corrected"
+  },
+  {
+   "id": "P4-ENF-BR-002",
+   "dataset": "enforcement",
+   "line": 0,
+   "decision": "cross-link",
+   "before": "no link",
+   "record": "EN-FE5BA698",
+   "after": "link already there"
+  },
+  {
+   "id": "MD-016BDA51",
+   "dataset": "ai-models",
+   "line": 20,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-0200847B",
+   "dataset": "ai-models",
+   "line": 21,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-043DC05B",
+   "dataset": "ai-models",
+   "line": 22,
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "note": "The source is the ChatGPT Pro plan post, an availability/pricing change, not a model release; o1 was first announced as o1-preview in September 2024, before the window, so under the earliest-date rule it falls outside it."
+  },
+  {
+   "id": "MD-05255C0D",
+   "dataset": "ai-models",
+   "line": 23,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-0810E6CA",
+   "dataset": "ai-models",
+   "line": 24,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-096E8025",
+   "dataset": "ai-models",
+   "line": 25,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-0C1EA307",
+   "dataset": "ai-models",
+   "line": 26,
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "note": "The developer's QwQ-32B post (6 March 2025) was re-opened and its quote found. The developer's own QwQ-32B-Preview post is dated 28 November 2024, with the same name and 32B size, so it is the same version. Under codebook rule 47, a preview and its release form one entry dated from the earliest anno"
+  },
+  {
+   "id": "MD-1127E4B6",
+   "dataset": "ai-models",
+   "line": 27,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-11A8EDA7",
+   "dataset": "ai-models",
+   "line": 28,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-13154EDB",
+   "dataset": "ai-models",
+   "line": 29,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-13BEA7E8",
+   "dataset": "ai-models",
+   "line": 30,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-14AB04D0",
+   "dataset": "ai-models",
+   "line": 31,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-16E182B7",
+   "dataset": "ai-models",
+   "line": 32,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-18A88B9C",
+   "dataset": "ai-models",
+   "line": 33,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-191FF724",
+   "dataset": "ai-models",
+   "line": 34,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-1A9D9F40",
+   "dataset": "ai-models",
+   "line": 35,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-1BA566C3",
+   "dataset": "ai-models",
+   "line": 36,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-1BB68924",
+   "dataset": "ai-models",
+   "line": 37,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-1C2253AD",
+   "dataset": "ai-models",
+   "line": 38,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-20EC59C6",
+   "dataset": "ai-models",
+   "line": 39,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-21AEF80A",
+   "dataset": "ai-models",
+   "line": 40,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-23AD551B",
+   "dataset": "ai-models",
+   "line": 41,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-278852A0",
+   "dataset": "ai-models",
+   "line": 42,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-2850FA9E",
+   "dataset": "ai-models",
+   "line": 43,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-2C4529CB",
+   "dataset": "ai-models",
+   "line": 44,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-324EC4E6",
+   "dataset": "ai-models",
+   "line": 45,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-36F49E79",
+   "dataset": "ai-models",
+   "line": 46,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-3B15B9F0",
+   "dataset": "ai-models",
+   "line": 47,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-3C7BBB44",
+   "dataset": "ai-models",
+   "line": 48,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-3D03C5DD",
+   "dataset": "ai-models",
+   "line": 49,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-3E52C4B3",
+   "dataset": "ai-models",
+   "line": 50,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-406016F2",
+   "dataset": "ai-models",
+   "line": 51,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-40FF6A45",
+   "dataset": "ai-models",
+   "line": 52,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-413A4823",
+   "dataset": "ai-models",
+   "line": 53,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-439D5B7E",
+   "dataset": "ai-models",
+   "line": 54,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-4785E377",
+   "dataset": "ai-models",
+   "line": 55,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-488C3B00",
+   "dataset": "ai-models",
+   "line": 56,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-496ACF87",
+   "dataset": "ai-models",
+   "line": 57,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-4BECD880",
+   "dataset": "ai-models",
+   "line": 58,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-5004BE22",
+   "dataset": "ai-models",
+   "line": 59,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-50E729D0",
+   "dataset": "ai-models",
+   "line": 60,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-5231525C",
+   "dataset": "ai-models",
+   "line": 61,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-52520EA4",
+   "dataset": "ai-models",
+   "line": 62,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-5275ADA6",
+   "dataset": "ai-models",
+   "line": 63,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-5491D752",
+   "dataset": "ai-models",
+   "line": 64,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-5E022710",
+   "dataset": "ai-models",
+   "line": 65,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-5E0E806B",
+   "dataset": "ai-models",
+   "line": 66,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-603C24E0",
+   "dataset": "ai-models",
+   "line": 67,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-6532F867",
+   "dataset": "ai-models",
+   "line": 68,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-6617143E",
+   "dataset": "ai-models",
+   "line": 69,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-69BB1F05",
+   "dataset": "ai-models",
+   "line": 70,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-6B67A8F2",
+   "dataset": "ai-models",
+   "line": 71,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-6C61B23C",
+   "dataset": "ai-models",
+   "line": 72,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-6CD8AF41",
+   "dataset": "ai-models",
+   "line": 73,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-6EE2532D",
+   "dataset": "ai-models",
+   "line": 74,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-6F08FC11",
+   "dataset": "ai-models",
+   "line": 75,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-7346B985",
+   "dataset": "ai-models",
+   "line": 76,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-75A5A87B",
+   "dataset": "ai-models",
+   "line": 77,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-75ACB092",
+   "dataset": "ai-models",
+   "line": 78,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-7703AD5A",
+   "dataset": "ai-models",
+   "line": 79,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-779D579E",
+   "dataset": "ai-models",
+   "line": 80,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-798EAE0D",
+   "dataset": "ai-models",
+   "line": 81,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-7A320C7D",
+   "dataset": "ai-models",
+   "line": 82,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-7BE4BFA6",
+   "dataset": "ai-models",
+   "line": 83,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-7E133B1B",
+   "dataset": "ai-models",
+   "line": 84,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-7F44F073",
+   "dataset": "ai-models",
+   "line": 85,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-80ADB77C",
+   "dataset": "ai-models",
+   "line": 86,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-83D4FBE3",
+   "dataset": "ai-models",
+   "line": 87,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-85677FAF",
+   "dataset": "ai-models",
+   "line": 88,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-856DF20E",
+   "dataset": "ai-models",
+   "line": 89,
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "note": "Mistral Multimodal Embed is an embedding model; embedding models are not separate releases under the significant-release rule."
+  },
+  {
+   "id": "MD-87A10008",
+   "dataset": "ai-models",
+   "line": 90,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-8895D9DC",
+   "dataset": "ai-models",
+   "line": 91,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-8AF30054",
+   "dataset": "ai-models",
+   "line": 92,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-8B0B1351",
+   "dataset": "ai-models",
+   "line": 93,
+   "decision": "publish",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "note": "already published"
+  },
+  {
+   "id": "MD-8BBA4454",
+   "dataset": "ai-models",
+   "line": 94,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "announcement_url",
+    "announced_on",
+    "announced_basis",
+    "weights_access",
+    "weights_source_url",
+    "sources"
+   ]
+  },
+  {
+   "id": "MD-8F8CAD8F",
+   "dataset": "ai-models",
+   "line": 95,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-8FBA910D",
+   "dataset": "ai-models",
+   "line": 96,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-919F53D0",
+   "dataset": "ai-models",
+   "line": 97,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-93733BB2",
+   "dataset": "ai-models",
+   "line": 98,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-93B4D9A2",
+   "dataset": "ai-models",
+   "line": 99,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-9C78CE0A",
+   "dataset": "ai-models",
+   "line": 100,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-9D1FB54F",
+   "dataset": "ai-models",
+   "line": 101,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-9D4AC0F8",
+   "dataset": "ai-models",
+   "line": 102,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-9DF9BED6",
+   "dataset": "ai-models",
+   "line": 103,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-9E2CF602",
+   "dataset": "ai-models",
+   "line": 104,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-9E51A942",
+   "dataset": "ai-models",
+   "line": 105,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "model_name",
+    "title",
+    "model_card_url",
+    "sources"
+   ],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-9FD950F8",
+   "dataset": "ai-models",
+   "line": 106,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-A22BB87A",
+   "dataset": "ai-models",
+   "line": 107,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-A41A8BDF",
+   "dataset": "ai-models",
+   "line": 108,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-A4479668",
+   "dataset": "ai-models",
+   "line": 109,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-A471A1DF",
+   "dataset": "ai-models",
+   "line": 110,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-A625E964",
+   "dataset": "ai-models",
+   "line": 111,
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "note": "The page announces an Amazon Bedrock API with safeguards, not a new model; it is a product/availability feature."
+  },
+  {
+   "id": "MD-A747B13A",
+   "dataset": "ai-models",
+   "line": 112,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-AB639B0F",
+   "dataset": "ai-models",
+   "line": 113,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-ACB33B83",
+   "dataset": "ai-models",
+   "line": 114,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-AE9DDD16",
+   "dataset": "ai-models",
+   "line": 115,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-AF200B6A",
+   "dataset": "ai-models",
+   "line": 116,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-AF782810",
+   "dataset": "ai-models",
+   "line": 117,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-B21BE3E0",
+   "dataset": "ai-models",
+   "line": 118,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-B2F8188E",
+   "dataset": "ai-models",
+   "line": 119,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-B3DA51B3",
+   "dataset": "ai-models",
+   "line": 120,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-B7B076BB",
+   "dataset": "ai-models",
+   "line": 121,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-B8A5FF69",
+   "dataset": "ai-models",
+   "line": 122,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-B8C7A27A",
+   "dataset": "ai-models",
+   "line": 123,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-B92C060C",
+   "dataset": "ai-models",
+   "line": 124,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-BCC82F24",
+   "dataset": "ai-models",
+   "line": 125,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-BDFF9535",
+   "dataset": "ai-models",
+   "line": 126,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-C2287A46",
+   "dataset": "ai-models",
+   "line": 127,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-C34B63B4",
+   "dataset": "ai-models",
+   "line": 128,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [
+    "modalities"
+   ],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-C8839530",
+   "dataset": "ai-models",
+   "line": 129,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-C9038F3C",
+   "dataset": "ai-models",
+   "line": 130,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-C96DF908",
+   "dataset": "ai-models",
+   "line": 131,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-CAFBF7C4",
+   "dataset": "ai-models",
+   "line": 132,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-CBC4474E",
+   "dataset": "ai-models",
+   "line": 133,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-CBD07074",
+   "dataset": "ai-models",
+   "line": 134,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-CCDFD9B7",
+   "dataset": "ai-models",
+   "line": 135,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-D0CB8357",
+   "dataset": "ai-models",
+   "line": 136,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-D10E390A",
+   "dataset": "ai-models",
+   "line": 137,
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "note": "The page announces availability of an existing OpenAI offering in AWS GovCloud; availability changes are not model releases."
+  },
+  {
+   "id": "MD-D1BF60F2",
+   "dataset": "ai-models",
+   "line": 138,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-D31B32C1",
+   "dataset": "ai-models",
+   "line": 139,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-D4621510",
+   "dataset": "ai-models",
+   "line": 140,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-D4F3001F",
+   "dataset": "ai-models",
+   "line": 141,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-D56C0141",
+   "dataset": "ai-models",
+   "line": 142,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-DCCD84E8",
+   "dataset": "ai-models",
+   "line": 143,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-E0C7F782",
+   "dataset": "ai-models",
+   "line": 144,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-E5489F66",
+   "dataset": "ai-models",
+   "line": 145,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-E732A864",
+   "dataset": "ai-models",
+   "line": 146,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-E7D662DD",
+   "dataset": "ai-models",
+   "line": 147,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-E8491ED5",
+   "dataset": "ai-models",
+   "line": 148,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-E97182AF",
+   "dataset": "ai-models",
+   "line": 149,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-E9CC935E",
+   "dataset": "ai-models",
+   "line": 150,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-EBF7B534",
+   "dataset": "ai-models",
+   "line": 151,
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "note": "Duplicate of MD-9E51A942 (same release, Hugging Face repository) and it carries no date or quote; the announcement record is kept instead."
+  },
+  {
+   "id": "MD-F008DCFC",
+   "dataset": "ai-models",
+   "line": 152,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-F0BBA090",
+   "dataset": "ai-models",
+   "line": 153,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-F0FA0640",
+   "dataset": "ai-models",
+   "line": 154,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-F17D71D2",
+   "dataset": "ai-models",
+   "line": 155,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-F60FD653",
+   "dataset": "ai-models",
+   "line": 156,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-F73B1E98",
+   "dataset": "ai-models",
+   "line": 157,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-F87D07D4",
+   "dataset": "ai-models",
+   "line": 158,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  },
+  {
+   "id": "MD-FDDCEF3D",
+   "dataset": "ai-models",
+   "line": 159,
+   "decision": "publish",
+   "before": "in_review",
+   "after": "published",
+   "changed": [],
+   "adopted_run": 1
+  }
+ ]
+}

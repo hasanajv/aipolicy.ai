@@ -18,9 +18,9 @@
 //     an update proposal with the Ley 21.855 quote as evidence. Backfill line lawbf-2026-12-b1-344 was corrected in its file.
 //   - AI Models candidates (collector, no run stamp): exactly as scripts/dec19-apply-2026-12-08.mts did for its observatory
 //     items. Reject: rejectByDecision. Publish: the panel's fixes through applyCheckCorrections, the December 2026 monthly
-//     update (#1, opened and cancelled by dec19, carrying adopted items only) gets the approval of AI Models by the
+//     update (#1, opened and cancelled by dec19, carrying adopted items only) takes the items, then the approval of AI Models by the
 //     delegated account "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)" with the
-//     note "approved by Claude under owner decision 19 (...)", the items are adopted into it, then publishByOwnerDecision
+//     note "approved by Claude under owner decision 19 (...)" is recorded, then publishByOwnerDecision
 //     (labelled "not yet reviewed by a person"). The publication checklist is a blocking rule and is never bypassed: an item
 //     it refuses ends rejected with that reason (owner: nothing left pending).
 // Idempotent: an item already in its final state is left as it is.
@@ -32,7 +32,7 @@ import { openDb } from '../src/open-db.js';
 import { audit } from '../src/admin/auth.js';
 import '../src/modules/datasets/index.js';
 import { observatory } from '../src/modules/observatory/registry.js';
-import { applyCheckCorrections, cleanValue, loadRecord, publishByOwnerDecision, rejectByDecision, ObservatoryError } from '../src/modules/observatory/store.js';
+import { applyCheckCorrections, cleanValue, loadRecord, proposeLink, publishByOwnerDecision, rejectByDecision, withdrawForAudit, ObservatoryError } from '../src/modules/observatory/store.js';
 import type { FullRecord, ObservatoryDef, ObsSource } from '../src/modules/observatory/types.js';
 import { decideHold } from '../src/modules/publishing/holds.js';
 import { adoptIntoRun, gateVerdict } from '../src/modules/publishing/monthly-gate.js';
@@ -88,6 +88,10 @@ async function modelPatch(db: Db, def: ObservatoryDef, d: Decision, cur: FullRec
     if (!sources.some((s) => norm(s.url) === norm(card.value))) sources.push({ url: card.value, title: 'Official Hugging Face model card (developer organisation)', publisher: sources[0]!.publisher ?? null,
       source_type: 'model_repository', role: sources[0]!.role === 'primary' ? 'supporting' : sources[0]!.role ?? null, quote: null } as ObsSource);
   }
+  // a stated fact carries the source that states it (aim_stated_with_source): the page the panel read for it
+  const src = String(card?.value ?? (fields.announcement_url as string | undefined) ?? (cur as any).announcement_url ?? cur.sources[0]?.url ?? '');
+  if ('weights_access' in fields && fields.weights_access !== 'not_stated' && !(cur as any).weights_source_url && fd('weights_source_url')) fields.weights_source_url = src;
+  if ('modalities' in fields && (fields.modalities as unknown[]).length && !(cur as any).modalities_source_url && fd('modalities_source_url')) fields.modalities_source_url = src;
   if (sources && canon(sources) === canon(cur.sources)) sources = null;
   for (const k of Object.keys(fields)) if (canon(fields[k]) === canon((cur as any)[k])) delete fields[k];
   return { fields, sources, done, notes };
@@ -115,7 +119,19 @@ async function applyModel(db: Db, d: Decision, dry: boolean, adopt: string[], ph
     if (before === 'published') throw new Error(`${d.id}: published; a reject would need an unpublish with a reason`);
     return reject(d.reason);
   }
-  if (before === 'published') return { ...base, after: 'published', changed: [], note: 'already published' };
+  if (before === 'published') {
+    // The approval of AI Models for update #1 (decideDataset) publishes the items a run carries through the normal path as the
+    // approving account's own review (approval basis 'person'). The delegated account is Claude, not a person: such an item
+    // is withdrawn to review with the reason, gets the panel's fixes, and is published again by owner decision 19, labelled
+    // "not yet reviewed by a person". The checklist is not relaxed by this step (publishByOwnerDecision runs it again).
+    const ap = (await db.query<{ approval_basis: string; approved_by_staff: string | null }>(`SELECT approval_basis, approved_by_staff FROM obs_records WHERE id = $1`, [d.id])).rows[0]!;
+    const delegate = (await db.query<{ id: string }>(`SELECT id FROM staff_users WHERE email = $1`, [DELEGATE.email])).rows[0]?.id;
+    if (ap.approval_basis !== 'person' || !delegate || ap.approved_by_staff !== delegate) return { ...base, after: 'published', changed: [], note: 'already published' };
+    if (dry) return { ...base, after: 'published', note: 'to be relabelled: published by the update approval as a person\'s review' };
+    runId ??= await decemberRun(db);
+    await withdrawForAudit(db, def, d.id, ACTOR, `Correction (${DECISION}): published by the approval of monthly update #${runId} as if a person had reviewed it; the approving account is Claude (AI model) under owner decision 19. Published again by that decision with the panel's fixes, labelled not yet reviewed by a person.`);
+    return applyModel(db, d, dry, adopt, 'adopted', runId);
+  }
   if (before !== 'candidate' && before !== 'in_review') return { ...base, after: before, note: `state ${before}: left as it is` };
   const gate = await gateVerdict(db, def.dataset, d.id);
   if (gate && phase === 'first') {
@@ -257,6 +273,20 @@ async function applyEnforcement(db: Db, d: Decision, dry: boolean): Promise<Outc
   return { ...base, after, note: d.reason.slice(0, 300) };
 }
 
+// BR-002 (ANPD measure on World ID payments) and the incident map case IM-0A115D describe the same matter: cross-linked,
+// not merged (r2 Americas check, line 2). A system step only PROPOSES a link; a person confirms it.
+async function crossLinkBR002(db: Db, dry: boolean): Promise<Outcome> {
+  const def = observatory('enforcement')!;
+  const rec = (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE key = 'research:enforcement:P4-ENF-BR-002'`)).rows[0];
+  const im = (await db.query<{ id: string }>(`SELECT id FROM im_cases WHERE id = 'IM-0A115D'`)).rows[0];
+  if (!rec || !im) throw new Error('BR-002 or IM-0A115D not found');
+  const base = { id: 'P4-ENF-BR-002', dataset: 'enforcement', line: 0, decision: 'cross-link', before: 'no link', record: rec.id };
+  if (dry) return { ...base, after: 'link proposed' };
+  const added = await proposeLink(db, def, rec.id, { target_type: 'im_cases', target_id: im.id, relation: 'RELATES_TO', basis: 'shared_entity_and_name',
+    note: 'Same matter as the incident map case (ANPD measures on World ID iris-scan payments; the case cites the CD-10/2025 votes, this record the CD-17/2025 votes). Cross-linked, not merged: r2 Americas independent check, 8 Dec 2026.' } as any, { name: ACTOR, kind: 'system' } as any);
+  return { ...base, after: added ? 'link proposed' : 'link already there' };
+}
+
 export async function applyDec19b(db: Db, o: { dry?: boolean; log?: (s: string) => void } = {}) {
   const log = o.log ?? (() => {});
   const dry = !!o.dry;
@@ -267,18 +297,34 @@ export async function applyDec19b(db: Db, o: { dry?: boolean; log?: (s: string) 
   for (const d of finals.filter((x) => x.dataset === 'law-standards')) push(await applyLaw(db, d, dry));
   for (const d of finals.filter((x) => x.dataset === 'enforcement')) push(await applyEnforcement(db, d, dry));
   push(await applyChile(db, dry));
+  push(await crossLinkBR002(db, dry));
   const models = finals.filter((x) => x.dataset === 'ai-models');
   const adopt: string[] = [];
   for (const d of models) push(await applyModel(db, d, dry, adopt, 'first'));
   let runId: number | null = null;
   const approval: Record<string, unknown> = {};
+  if (!adopt.length && !dry) {
+    // a re-run: items the approval published as a person's review are corrected (see applyModel)
+    runId = await decemberRun(db);
+    for (const d of models.filter((x) => x.decision === 'publish')) {
+      const r = await applyModel(db, d, false, adopt, 'adopted', runId);
+      if (r.note !== 'already published') { out[out.findIndex((x) => x.id === d.id)] = r; log(`${d.id}: corrected ${r.before} → ${r.after}${r.changed?.length ? ` (${r.changed.join(', ')})` : ''}${r.note ? ` [${r.note.slice(0, 160)}]` : ''}`); }
+    }
+  }
+  if (!dry && runId) {
+    const fixed = (await db.query<{ id: string }>(`SELECT DISTINCT o.id FROM obs_records o JOIN obs_history h ON h.record_id = o.id WHERE o.dataset = 'ai-models' AND o.run_id = $1 AND h.action = 'unpublished' AND h.note LIKE 'Correction (%' AND o.approval_basis = 'owner_decision'`, [runId])).rows.map((r) => r.id);
+    if (fixed.length) await db.query(`UPDATE mu_dataset_approvals SET outcome = coalesce(outcome, '{}'::jsonb) || $3::jsonb WHERE run_id = $1 AND dataset = $2`, [runId, 'ai-models', JSON.stringify({
+      relabelled_owner_decision: fixed.length, relabel_note: 'The approval published the adopted items through the normal path as a person\'s review; the approving account is Claude under owner decision 19, so each was withdrawn to review, given the panel\'s fixes and published again by owner decision 19 (not yet reviewed by a person).' })]);
+  }
   if (adopt.length && !dry) {
     runId = await decemberRun(db);
     const staff = await delegateAccount(db);
     const cur = (await db.query<{ decision: string }>(`SELECT decision FROM mu_dataset_approvals WHERE run_id = $1 AND dataset = 'ai-models'`, [runId])).rows[0];
-    if (!cur) await decideDataset(db, runId, 'ai-models', 'approve', staff, `${NOTE}. Items: the ${adopt.length} AI Models records the decision-17 panel (round dec19b) decided to publish, adopted into this update right after this approval (${REL}).`);
+    // update #1 was opened (by dec19) for six other databases: AI Models is in it only once it carries items, so the panel's
+    // items are adopted first and the approval is recorded right after (decideDataset refuses a database a run never touched)
     const n = await adoptIntoRun(db, 'ai-models', adopt, runId);
-    log(`ai-models: approval recorded for monthly update #${runId}; ${n} item(s) adopted`);
+    if (!cur) await decideDataset(db, runId, 'ai-models', 'approve', staff, `${NOTE}. Items: the ${adopt.length} AI Models records the decision-17 panel (round dec19b) decided to publish, adopted into this update right before this approval (${REL}).`);
+    log(`ai-models: ${n} item(s) adopted into monthly update #${runId}; approval recorded`);
     for (const d of models.filter((x) => adopt.includes(x.id))) {
       const r = await applyModel(db, d, false, adopt, 'adopted', runId);
       out[out.findIndex((x) => x.id === d.id)] = r;
