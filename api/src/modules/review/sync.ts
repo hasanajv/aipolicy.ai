@@ -41,6 +41,13 @@ export interface QueueDef {
   /** The select returns two more columns, dataset and area, per row (a queue that spans datasets, M4.8). */
   perRow?: boolean;
 }
+/**
+ * Owner decision 17 (8 Dec 2026): no human review queue. Law & Standards records published on the final decision of the
+ * independent judges (scripts/adjudication-apply-*.mts, actor "import (adjudication …, owner decision 17 …)") are not listed
+ * as waiting for a person in the primary-source review or the status-mapping queue. Their public label stays "not yet
+ * reviewed by a person" (their law_reviews row is kept, not reviewed); an editor can still open them in the review tools.
+ */
+export const DECIDED_BY_JUDGES = (recordIdSql: string) => `NOT EXISTS (SELECT 1 FROM intel_records j WHERE j.id = ${recordIdSql} AND j.verified_by LIKE 'import (adjudication %owner decision 17%')`;
 export const QUEUES: QueueDef[] = [
   { queue: 'hub_proposal', label: 'Law & Standards proposals (Verify)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_proposals',
     select: `SELECT p.id::text AS legacy_id, CASE WHEN p.target_type = 'institution' THEN 'intel_institutions' ELSE 'intel_records' END AS subject_type, p.target_id::text AS subject_id,
@@ -57,16 +64,16 @@ export const QUEUES: QueueDef[] = [
     select: `SELECT w.record_id::text, 'intel_records', w.record_id::text, 'editorial_review', w.title, 1, 'C', (w.priority_group + 2), 'normal',
       ARRAY['Bulk-published, not individually reviewed', CASE w.priority_group WHEN 1 THEN 'Binding law in force' WHEN 2 THEN 'Adopted, not yet in force' WHEN 3 THEN 'Drafts and proposals' WHEN 4 THEN 'Strategies and policies' ELSE 'Other instruments' END],
       'open', w.state, NULL::text, '#/hub/law-review/' || w.record_id, (SELECT lr.bulk_published_at FROM law_reviews lr WHERE lr.record_id = w.record_id), false
-      FROM law_review_worklist w WHERE w.state <> 'reviewed'`,
-    native: `SELECT count(*)::int AS n FROM law_review_worklist WHERE state <> 'reviewed'` },
+      FROM law_review_worklist w WHERE w.state <> 'reviewed' AND ${DECIDED_BY_JUDGES('w.record_id')}`,
+    native: `SELECT count(*)::int AS n FROM law_review_worklist w WHERE w.state <> 'reviewed' AND ${DECIDED_BY_JUDGES('w.record_id')}` },
   // M2.5: published Law & Standards records whose native status is ambiguous for the brief's legal-status vocabulary
   // (derived in intel_status_briefs by the job legal-status-brief), until a person maps them (here or in the M2.6 note).
   { queue: 'legal_status_brief', label: 'Law & Standards legal status to map (ambiguous native status)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_status_briefs',
     select: `SELECT v.record_id::text, 'intel_records', v.record_id::text, 'editorial_review', r.title, 1, 'C', 6, 'normal',
       CASE WHEN v.mapping_stale THEN ARRAY['The status changed since a person mapped it'] || v.reasons ELSE v.reasons END,
       'open', coalesce(v.native_status, 'no status'), NULL::text, '#/hub/legal-status/' || v.record_id, v.derived_at, false
-      FROM intel_legal_status_brief v JOIN intel_records r ON r.id = v.record_id WHERE v.awaiting_person AND v.record_state = 'published'`,
-    native: `SELECT count(*)::int AS n FROM intel_legal_status_brief WHERE awaiting_person AND record_state = 'published'` },
+      FROM intel_legal_status_brief v JOIN intel_records r ON r.id = v.record_id WHERE v.awaiting_person AND v.record_state = 'published' AND ${DECIDED_BY_JUDGES('v.record_id')}`,
+    native: `SELECT count(*)::int AS n FROM intel_legal_status_brief v WHERE v.awaiting_person AND v.record_state = 'published' AND ${DECIDED_BY_JUDGES('v.record_id')}` },
   { queue: 'hub_source', label: 'Suggested sources (Law & Standards)', dataset: 'law-and-standards', area: 'hub', legacy_table: 'intel_source_suggestions',
     select: `SELECT s.id::text, NULL::text, NULL::text, 'source_trust', coalesce(s.name, s.domain), 1, 'C', 6, 'normal', ARRAY[s.reason, 'seen ' || s.seen || ' time(s)'], 'open', s.status, NULL::text,
       '#/hub/sources?tab=suggestions', s.created_at, false FROM intel_source_suggestions s WHERE s.status = 'pending'`,

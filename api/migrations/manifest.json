@@ -892,6 +892,10 @@
   {
    "file": "391_remedy_outcomes.sql",
    "sha256": "8a5b80d77eda0f0a66c4b719f35ecceab619e3b89160f2aa87318f9b5909c9d5"
+  },
+  {
+   "file": "392_lpm_record_changed_text_cast.sql",
+   "sha256": "c00d49ee96ba843db72c60d7ce51364046b70a8fd10fd544fb665cb3ba2fea8f"
   }
  ]
 }
