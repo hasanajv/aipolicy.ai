@@ -2,6 +2,17 @@
   "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026. Entry v1.22.0 (8 Dec 2026) is published under the owner's decision 3 of 8 Dec 2026.",
   "entries": [
     {
+      "_status": "Published on 8 Dec 2026 under the owner's approval of the same day.",
+      "version": "v1.23.1",
+      "date": "2026-12-08",
+      "tag": "correction",
+      "title": "Home film: \"jurisdictions covered\" corrected to \"jurisdictions with published records\"",
+      "desc": "The count under the home film said \"jurisdictions covered\". The number counts jurisdictions with at least one published record. \"Covered\" means a stricter internal measure (laws, regulator and enforcement fully researched) that no jurisdiction meets yet, so the wording was corrected.",
+      "bullets": [
+        "The number itself is unchanged and is still read live from the public data."
+      ]
+    },
+    {
       "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md, decisions 7, 8, 14 and 17).",
       "version": "v1.23.0",
       "date": "2026-12-08",
