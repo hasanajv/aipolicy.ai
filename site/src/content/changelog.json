@@ -2,6 +2,26 @@
   "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026. Entry v1.22.0 (8 Dec 2026) is published under the owner's decision 3 of 8 Dec 2026.",
   "entries": [
     {
+      "_status": "Published on 8 Dec 2026 under the owner's request of the same day to review the website, databases and observatories and fix errors and inconsistencies (docs/prompts/OWNER-DECISIONS-2026-12-08.md, decisions 8 and 17).",
+      "version": "v1.23.2",
+      "date": "2026-12-08",
+      "tag": "correction",
+      "title": "How records are checked, scores, names and counts: statements brought up to date",
+      "desc": "A review of the whole site found statements that described how aipolicy worked before 8 December. They are corrected here. Since decision 17 of 8 December no record waits for a person: records are published after an independent check against their sources and keep the label \"not yet reviewed by a person\"; a record the check does not pass is decided by two independent judges, with a third reading when they disagree, and what they reject stays unpublished with its reason.",
+      "bullets": [
+        "\"Approved by a person\", \"no automatic approval\" and \"nothing is published automatically\" (Home, How we verify, the method pages of the databases and observatories, Compare article by article, Deadlines for governments, about 80 sentences) now describe the independent check and the two judges. \"Recorded with the name of the person\" now reads \"with the account that made it\".",
+        "Home \"Why aipolicy\": \"Monthly updates are approved by a person before they are published\" became \"Each record says whether a person has reviewed it.\"",
+        "Scores: \"No scores\" (Home), \"none is a score or a ranking\" (Research & Analysis), the glossary entry \"Not a ranking\" and the plain-words line now say that the analysis tools count and never score, and that the one index, the AI Accountability Index, scores a jurisdiction only where enough evidence is recorded.",
+        "Research library: entries are added \"after an independent check against their sources\", no longer \"after an editor has cleared them\". Research Publications: papers in other languages are not admitted by rule (before: \"wait for a person\").",
+        "Methodology: last reviewed 8 December 2026 (was August 2026); \"We run a paid advisory service\" (was \"are building\"); \"separate from the fee-earning Advisory service\" (was \"the commercial arms\"); specialist staffing is stated as intent. Advisory: \"The aipolicy databases\" (was \"The ten\"). Services: engagements are declined from any organisation whose systems aipolicy is examining (was \"under open investigation\"), as on Methodology and Advisory.",
+        "Databases page: \"across 9 databases\" (was 10); the Commitments Tracker, part of the Frontier AI & Commitments Observatory, is no longer listed as a tenth database.",
+        "Commitments Tracker: \"Check by\" shows the stated due date where that date is the check-by date (was \"None stated\" for every promise); \"Not recorded\" where it comes from a report date the record does not give.",
+        "Policy Pipeline Observatory card: it now says it has no tracker of its own with a published item yet, and that its parts open national strategies, international agreements, bills step by step and the deadlines for governments (before: its bills, consultations and deadlines held nothing).",
+        "Names approved on 7 December now appear everywhere, including titles, breadcrumbs and how-to-cite lines: Rules in Practice Tracker (Governance implementation, Standards implementation) and Global Algorithm Register: Impact assessments.",
+        "Menus: no search in the phone menu (decision 18); the duplicate \"aipolicy News\" footer link is gone; WhatsApp sign-in is hidden until it operates."
+      ]
+    },
+    {
       "_status": "Published on 8 Dec 2026 under the owner's approval of the same day.",
       "version": "v1.23.1",
       "date": "2026-12-08",
