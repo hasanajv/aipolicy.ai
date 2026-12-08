@@ -1,0 +1,284 @@
+{
+ "dataset": "law-standards",
+ "models": [
+  "sonnet",
+  "opus"
+ ],
+ "passes": {
+  "sonnet": {
+   "cc364c2c": {
+    "id": "cc364c2c",
+    "decision": "reject",
+    "reason_code": "SOURCE_DOES_NOT_SUPPORT",
+    "stopped_at": "L3",
+    "why": "The listed source does not mention the law and the replacement sources (IRIS Merlin, Armenpress) were never opened, so no opened source names the instrument."
+   },
+   "e186eec6": {
+    "id": "e186eec6",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "L6",
+    "why": "The opened Gaceta del Congreso names PL 025 de 2026 Cámara, filed 21 July 2026, on AI, supporting identity, scope and status, with an official primary source."
+   },
+   "d2112d81": {
+    "id": "d2112d81",
+    "decision": "reject",
+    "reason_code": "SOURCE_DOES_NOT_SUPPORT",
+    "stopped_at": "L3",
+    "why": "The listed source does not mention the guidance and the Pearl Cohen and MoFo notes and the authority's page were never opened."
+   },
+   "8b0ce58b": {
+    "id": "8b0ce58b",
+    "decision": "reject",
+    "reason_code": "SOURCE_DOES_NOT_SUPPORT",
+    "stopped_at": "L3",
+    "why": "The opened King & Spalding page does not mention Kuwait and the Digital Watch entry (a grade E lead) was never opened."
+   },
+   "722478b5": {
+    "id": "722478b5",
+    "decision": "reject",
+    "reason_code": "WRONG_SUBJECT",
+    "stopped_at": "L3",
+    "why": "The opened source shows the draft strategy is Cambodia's (Open Development Cambodia, Phnom Penh ministry), not Laos, so the jurisdiction is wrong."
+   },
+   "1fb910a1": {
+    "id": "1fb910a1",
+    "decision": "reject",
+    "reason_code": "SOURCE_DOES_NOT_SUPPORT",
+    "stopped_at": "L3",
+    "why": "The listed blog post is about a different instrument and the Times of Oman and Oman Observer reports were never opened."
+   },
+   "2843a1c2": {
+    "id": "2843a1c2",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "A published record for ISO/IEC 22989:2022 already exists."
+   },
+   "77762fc9": {
+    "id": "77762fc9",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "A published record for ISO/IEC 23894:2023 already exists."
+   },
+   "14addcbc": {
+    "id": "14addcbc",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "A published record for ISO/IEC 42001:2023 already exists."
+   },
+   "cc6af482": {
+    "id": "cc6af482",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "Both ISO/IEC 42005:2025 and ISO/IEC 42006:2025 are already published as separate records."
+   },
+   "proposal:4f8c0104": {
+    "id": "proposal:4f8c0104",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "Published record 0cede388 is the same BIS rule, Federal Register 2026-00789."
+   },
+   "proposal:64e31c1f": {
+    "id": "proposal:64e31c1f",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "L2",
+    "why": "A Commission opinion assessing the published code (record 7ed37390) is a step of that record, not an instrument adopting rules."
+   },
+   "proposal:a0d68da8": {
+    "id": "proposal:a0d68da8",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "The Act of 3 July 2026, Dz.U. 2026 item 1003, is already published."
+   },
+   "74134528": {
+    "id": "74134528",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "L3",
+    "why": "Morocco World News returned 403 and the Digital Policy Alert entry was never opened, so no opened source names the bill."
+   },
+   "fe320c03": {
+    "id": "fe320c03",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "L6",
+    "why": "The opened Expansión article names the Mexican Senate initiative on AI regulation and supports its status and scope; the label is secondary source only."
+   },
+   "bd0f1331": {
+    "id": "bd0f1331",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "Published record 33f0ed90 is the same Africa Declaration on Artificial Intelligence."
+   },
+   "2f094c40": {
+    "id": "2f094c40",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "L6",
+    "why": "The opened airmap.my copy holds the full MOSTI roadmap text and supports the record; the host is named and the label is a copy of the text."
+   },
+   "a1907f8c": {
+    "id": "a1907f8c",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "L6",
+    "why": "The opened Oman Observer article names Royal Decree 50/2026 establishing the AI Special Zone, supporting identity, scope and status; the label is secondary source only."
+   }
+  },
+  "opus": {
+   "cc364c2c": {
+    "id": "cc364c2c",
+    "decision": "reject",
+    "reason_code": "SOURCE_DOES_NOT_SUPPORT",
+    "stopped_at": "L3",
+    "why": "The opened PanARMENIAN article does not mention a labelling law, and the repair search turned up only search-result snippets (IRIS Merlin, Armenpress) that were never opened or logged, so no opened source names this instrument; re-admit when a supporting source is opened."
+   },
+   "e186eec6": {
+    "id": "e186eec6",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "L6",
+    "why": "Publish with fixes: replace the Asuntos Legales opinion piece, which predates the bill and does not name it, with the opened official Gaceta del Congreso, which names PL 025 de 2026 Cámara on AI and supports the status 'bill filed' on 21 July 2026; label 'verified against a primary source'."
+   },
+   "d2112d81": {
+    "id": "d2112d81",
+    "decision": "reject",
+    "reason_code": "SOURCE_DOES_NOT_SUPPORT",
+    "stopped_at": "L3",
+    "why": "The opened regulations.ai page does not mention the guidance, and the Pearl Cohen note, the MoFo list and the authority's own page were seen only as search results and never opened, so no opened source names the instrument; re-admit when one is opened."
+   },
+   "8b0ce58b": {
+    "id": "8b0ce58b",
+    "decision": "reject",
+    "reason_code": "SOURCE_DOES_NOT_SUPPORT",
+    "stopped_at": "L3",
+    "why": "The King & Spalding page, opened via an alternate route, does not mention Kuwait or its AI strategy, and the Digital Watch entry (a grade E lead in any case) and the draft text were not opened; re-admit when the draft or an official page is opened."
+   },
+   "722478b5": {
+    "id": "722478b5",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "The opened source shows this is Cambodia's draft National AI Strategy 2025-2030 (published by Open Development Cambodia, Pentagonal Strategy, MPTC Phnom Penh), and that is already published as record 50cea060; the Laos jurisdiction comes only from the host website (C4); fix for 50cea060: note the version 5 draft and this library copy."
+   },
+   "1fb910a1": {
+    "id": "1fb910a1",
+    "decision": "reject",
+    "reason_code": "SOURCE_DOES_NOT_SUPPORT",
+    "stopped_at": "L3",
+    "why": "The opened decree.om post is about the separate draft National AI Policy, and the Times of Oman and Oman Observer reports on the programme were seen only in search results and never opened; re-admit when one of them is opened."
+   },
+   "2843a1c2": {
+    "id": "2843a1c2",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "ISO/IEC 22989:2022 is already published as a record from ISO Open Data, so this is the same standard number and year."
+   },
+   "77762fc9": {
+    "id": "77762fc9",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "ISO/IEC 23894:2023 is already published as a record."
+   },
+   "14addcbc": {
+    "id": "14addcbc",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "ISO/IEC 42001:2023 is already published as a record."
+   },
+   "cc6af482": {
+    "id": "cc6af482",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "This record covers two units, and both ISO/IEC 42005:2025 and ISO/IEC 42006:2025 are already published as separate records, so under C5 it is a duplicate and no split is needed."
+   },
+   "proposal:4f8c0104": {
+    "id": "proposal:4f8c0104",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "Federal Register document 2026-00789 is the same BIS rule already published as record 0cede388, and the opened FR API record matches its title, agency and dates."
+   },
+   "proposal:64e31c1f": {
+    "id": "proposal:64e31c1f",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "L2",
+    "why": "The Commission opinion (9 Jul 2026) assesses the adequacy of the published Code of Practice (record 7ed37390) and does not itself adopt rules, so it is a step; add it to 7ed37390 as a status event."
+   },
+   "proposal:a0d68da8": {
+    "id": "proposal:a0d68da8",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "Dz.U. 2026 poz. 1003, the Act of 3 July 2026 on AI systems, is already published as a record."
+   },
+   "74134528": {
+    "id": "74134528",
+    "decision": "reject",
+    "reason_code": "SOURCE_NOT_OPENED",
+    "stopped_at": "L3",
+    "why": "Morocco World News answered 403 and has no stored copy, and the Digital Policy Alert entry was seen only as a search result, so no source naming the bill was opened by anyone; re-admit when a copy is opened."
+   },
+   "fe320c03": {
+    "id": "fe320c03",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "L6",
+    "why": "The opened Expansión Política article (21 Apr 2026) names a Mexican Senate initiative to regulate AI, which is in scope and supports the status 'Senate initiative'; publish with the date 21 Apr 2026 marked as 'reported', duties shown as 'not stated', and the label 'secondary source only'."
+   },
+   "bd0f1331": {
+    "id": "bd0f1331",
+    "decision": "reject",
+    "reason_code": "DUPLICATE",
+    "stopped_at": "L1",
+    "why": "The Africa Declaration on AI (Kigali) is already published as record 33f0ed90; fix for 33f0ed90: add the adoption date of 4 Apr 2025 if it is missing."
+   },
+   "2f094c40": {
+    "id": "2f094c40",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "L6",
+    "why": "The opened airmap.my page hosts the full text of MOSTI's roadmap, which counts as a complete copy under C2 and supports the record; publish naming airmap.my as host, with the label 'secondary source only' because it is an independent archive."
+   },
+   "a1907f8c": {
+    "id": "a1907f8c",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "L6",
+    "why": "The opened Oman Observer report (1 May 2026) names Royal Decree No. 50/2026 establishing an AI Special Zone in Muscat, an AI-specific instrument created by an official act; publish with duties and dates beyond issuance shown as 'not stated' and the label 'secondary source only'."
+   }
+  }
+ },
+ "n": 18,
+ "agree": 18,
+ "missing": [],
+ "match_reference": {
+  "sonnet": 4,
+  "opus": 4
+ },
+ "with_reference": 5,
+ "agree_by_set": {
+  "disagreement": [
+   13,
+   13
+  ],
+  "control": [
+   5,
+   5
+  ]
+ },
+ "disagree": []
+}
