@@ -1,0 +1,4068 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-pipeline-us.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 505,
+ "counts": {
+  "published": 485,
+  "held": 20,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "published": 485,
+   "held": 20
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-001",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-002",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-003",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-004",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-005",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-006",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-007",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-008",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-009",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-010",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-011",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-012",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-013",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-014",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-015",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-016",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-017",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-018",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-019",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-020",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-021",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-022",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-023",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-024",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-025",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-026",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-027",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-028",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-029",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-030",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-031",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-032",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-033",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-034",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-035",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-036",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-037",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-038",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-039",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-040",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-041",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-042",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-043",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-044",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-045",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 46,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-046",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-047",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-048",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-049",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-050",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-051",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 52,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-052",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 53,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-053",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 54,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-054",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 55,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-055",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 56,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-056",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 57,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-057",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 58,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-058",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 59,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-059",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 60,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-060",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 61,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-061",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 62,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-062",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 63,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-063",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 64,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-064",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 65,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-065",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 66,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-066",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 67,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-067",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 68,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-068",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 69,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-069",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 70,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-070",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 71,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-071",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 72,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-072",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 73,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-073",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 74,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-074",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 75,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-075",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 76,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-076",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 77,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-077",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 78,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-078",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 79,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-079",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 80,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-080",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 81,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-081",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 82,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-082",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 83,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-083",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 84,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-084",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 85,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-085",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 86,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-086",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 87,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-087",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 88,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-088",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 89,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-089",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 90,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-090",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 91,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-091",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 92,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-092",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 93,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-093",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 94,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-094",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 95,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-095",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 96,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-096",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 97,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-097",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 98,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-098",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 99,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-099",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 100,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-100",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 101,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-101",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 102,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-102",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 103,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-103",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 104,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-104",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 105,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-105",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 106,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-106",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 107,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-107",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 108,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-108",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 109,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-109",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 110,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-110",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 111,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-111",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 112,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-112",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 113,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-113",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 114,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-114",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 115,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-115",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 116,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-116",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 117,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-117",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 118,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-118",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 119,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-119",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Bill Status XML re-read: title, introduced date, latest action (date and text), committees, cosponsor and action counts, policy area and history lines match; stage agrees with the action list. Held: scope uncertain: al)"
+  },
+  {
+   "line": 120,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-120",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 121,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-121",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 122,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-122",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 123,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-123",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 124,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-124",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 125,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-125",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 126,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-126",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 127,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-127",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 128,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-128",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 129,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-129",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 130,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-130",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 131,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-131",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 132,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-132",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 133,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-133",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 134,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-134",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 135,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-135",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 136,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-136",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 137,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-137",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 138,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-138",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 139,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-139",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 140,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-140",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 141,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-141",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 142,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-142",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 143,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-143",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 144,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-144",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 145,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-145",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 146,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-146",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 147,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-147",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 148,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-148",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 149,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-149",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 150,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-150",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 151,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-151",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 152,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-152",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 153,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-153",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 154,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-154",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 155,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-155",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 156,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-156",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 157,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-157",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 158,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-158",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 159,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-159",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 160,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-160",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 161,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-161",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 162,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-162",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 163,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-163",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 164,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-164",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 165,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-165",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 166,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-166",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 167,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-167",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 168,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-168",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 169,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-169",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 170,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-170",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 171,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-171",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 172,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-172",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 173,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-173",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 174,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-174",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 175,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-175",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 176,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-176",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 177,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-177",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 178,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-178",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 179,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-179",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 180,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-180",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 181,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-181",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 182,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-182",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 183,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-183",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 184,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-184",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 185,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-185",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 186,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-186",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 187,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-187",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 188,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-188",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 189,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-189",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 190,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-190",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 191,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-191",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 192,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-192",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 193,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-193",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 194,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-194",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 195,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-195",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 196,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-196",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 197,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-197",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 198,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-198",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 199,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-199",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 200,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-200",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 201,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-201",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 202,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-202",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 203,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-203",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 204,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-204",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 205,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-205",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 206,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-206",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 207,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-207",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 208,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-208",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 209,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-209",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Bill Status XML re-read: title, introduced date, latest action (date and text), committees, cosponsor and action counts, policy area and history lines match; stage agrees with the action list. Held: scope uncertain: al)"
+  },
+  {
+   "line": 210,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-210",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 211,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-211",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 212,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-212",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 213,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-213",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 214,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-214",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 215,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-215",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 216,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-216",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 217,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-217",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 218,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-218",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 219,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-219",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 220,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-220",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 221,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-221",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 222,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-222",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 223,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-223",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 224,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-224",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 225,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-225",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 226,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-226",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 227,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-227",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Bill Status XML re-read: title, introduced date, latest action (date and text), committees, cosponsor and action counts, policy area and history lines match; stage agrees with the action list. Held: scope uncertain: al)"
+  },
+  {
+   "line": 228,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-228",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 229,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-229",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 230,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-230",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 231,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-231",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 232,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-232",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Bill Status XML re-read: title, introduced date, latest action (date and text), committees, cosponsor and action counts, policy area and history lines match; stage agrees with the action list. Held: scope uncertain: al)"
+  },
+  {
+   "line": 233,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-233",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 234,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-234",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 235,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-235",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 236,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-236",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 237,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-237",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 238,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-238",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 239,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-239",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 240,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-240",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 241,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-241",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 242,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-242",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 243,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-243",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 244,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-244",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 245,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-245",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 246,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-246",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 247,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-247",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 248,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-248",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 249,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-249",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 250,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-250",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 251,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-251",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 252,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-252",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 253,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-253",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 254,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-254",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 255,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-255",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 256,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-256",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 257,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-257",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 258,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-258",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 259,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-259",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 260,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-260",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 261,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-261",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 262,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-262",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 263,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-263",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 264,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-264",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 265,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-265",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 266,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-266",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 267,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-267",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 268,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-268",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 269,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-269",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Bill Status XML re-read: title, introduced date, latest action (date and text), committees, cosponsor and action counts, policy area and history lines match; stage agrees with the action list. Held: scope uncertain: al)"
+  },
+  {
+   "line": 270,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-270",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Bill Status XML re-read: title, introduced date, latest action (date and text), committees, cosponsor and action counts, policy area and history lines match; stage agrees with the action list. Held: scope uncertain: al)"
+  },
+  {
+   "line": 271,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-271",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 272,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-272",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 273,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-273",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 274,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-274",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 275,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-275",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 276,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-276",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 277,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-277",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 278,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-278",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 279,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-279",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 280,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-280",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 281,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-281",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 282,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-282",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 283,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-283",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 284,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-284",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 285,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-285",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 286,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-286",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 287,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-287",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 288,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-288",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 289,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-289",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 290,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-290",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 291,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-291",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 292,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-292",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 293,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-293",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 294,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-294",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Bill Status XML re-read: title, introduced date, latest action (date and text), committees, cosponsor and action counts, policy area and history lines match; stage agrees with the action list. Held: scope uncertain: al)"
+  },
+  {
+   "line": 295,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-295",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 296,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-296",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 297,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-297",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 298,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-298",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 299,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-299",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 300,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-300",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 301,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-301",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 302,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-302",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 303,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-303",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 304,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-304",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 305,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-305",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 306,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-306",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 307,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-307",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 308,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-308",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 309,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-309",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 310,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-310",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 311,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-311",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 312,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-312",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 313,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-313",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 314,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-314",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 315,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-315",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 316,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-316",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 317,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-317",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 318,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-318",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 319,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-319",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 320,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-320",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 321,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-321",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 322,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-322",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 323,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-323",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 324,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-324",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 325,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-325",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 326,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-326",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 327,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-327",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 328,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-328",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 329,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-329",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 330,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-330",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill )"
+  },
+  {
+   "line": 331,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-331",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 332,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-332",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 333,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-333",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 334,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-334",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 335,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-335",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 336,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-336",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 337,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-337",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 338,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-338",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 339,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-339",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 340,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-340",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 341,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-341",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 342,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-342",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 343,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-343",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 344,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-344",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 345,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-345",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 346,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-346",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 347,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-347",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 348,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-348",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 349,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-349",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 350,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-350",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 351,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-351",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 352,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-352",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 353,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-353",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 354,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-354",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 355,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-355",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 356,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-356",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 357,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-357",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 358,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-358",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 359,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-359",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 360,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-360",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 361,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-361",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 362,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-362",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 363,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-363",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 364,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-364",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 365,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-365",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 366,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-366",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 367,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-367",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 368,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-368",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 369,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-369",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 370,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-370",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 371,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-371",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 372,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-372",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 373,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-373",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 374,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-374",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 375,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-375",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 376,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-376",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 377,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-377",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 378,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-378",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 379,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-379",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 380,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-380",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 381,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-381",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 382,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-382",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 383,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-383",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 384,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-384",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checke)"
+  },
+  {
+   "line": 385,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-385",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 386,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-386",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 387,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-387",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 388,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-388",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 389,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-389",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 390,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-390",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill )"
+  },
+  {
+   "line": 391,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-391",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 392,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-392",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 393,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-393",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 394,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-394",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 395,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-395",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 396,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-396",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 397,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-397",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 398,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-398",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 399,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-399",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 400,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-400",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 401,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-401",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 402,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-402",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 403,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-403",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 404,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-404",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 405,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-405",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill )"
+  },
+  {
+   "line": 406,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-406",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 407,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-407",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 408,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-408",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 409,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-409",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill )"
+  },
+  {
+   "line": 410,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-410",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 411,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-411",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 412,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-412",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 413,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-413",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 414,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-414",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 415,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-415",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 416,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-416",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 417,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-417",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 418,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-418",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 419,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-419",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 420,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-420",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 421,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-421",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 422,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-422",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 423,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-423",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 424,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-424",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 425,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-425",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 426,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-426",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 427,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-427",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 428,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-428",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checke)"
+  },
+  {
+   "line": 429,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-429",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 430,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-430",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 431,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-431",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 432,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-432",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 433,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-433",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 434,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-434",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 435,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-435",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 436,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-436",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 437,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-437",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 438,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-438",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 439,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-439",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 440,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-440",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 441,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-441",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 442,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-442",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 443,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-443",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 444,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-444",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 445,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-445",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 446,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-446",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 447,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-447",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 448,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-448",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 449,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-449",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 450,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-450",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 451,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-451",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 452,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-452",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 453,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-453",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 454,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-454",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 455,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-455",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checke)"
+  },
+  {
+   "line": 456,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-456",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 457,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-457",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 458,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-458",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 459,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-459",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 460,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-460",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 461,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-461",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 462,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-462",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 463,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-463",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 464,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-464",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 465,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-465",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 466,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-466",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 467,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-467",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill )"
+  },
+  {
+   "line": 468,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-468",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 469,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-469",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 470,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-470",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 471,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-471",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 472,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-472",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 473,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-473",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 474,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-474",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 475,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-475",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 476,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-476",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 477,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-477",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 478,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-478",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 479,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-479",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checke)"
+  },
+  {
+   "line": 480,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-480",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 481,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-481",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 482,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-482",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 483,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-483",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: facial recognition; neither the official title nor the bill text (opened by the checke)"
+  },
+  {
+   "line": 484,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-484",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 485,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-485",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 486,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-486",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 487,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-487",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 488,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-488",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 489,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-489",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 490,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-490",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 491,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-491",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 492,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-492",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 493,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-493",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 494,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-494",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 495,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-495",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 496,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-496",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 497,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-497",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 498,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-498",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill )"
+  },
+  {
+   "line": 499,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-499",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 500,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-500",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill )"
+  },
+  {
+   "line": 501,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-501",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill text (opened by the checker) names artificial intelligence, machine learning or automated decision systems; the independent check: uncertain (Source re-opened on 8 Dec 2026 and every quote re-matched by script (100% check). Legislature record re-read: title/synopsis and last action (with date) match; stage agrees with the history. Held: scope uncertain: algorithmic pricing / ranking / risk-scoring; neither the official title nor the bill )"
+  },
+  {
+   "line": 502,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-502",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 503,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-503",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 504,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-504",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 505,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tpu-505",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-pipeline-us-import-dry-run.json",
+ "written": "2026-12-08T15:44:02.592Z",
+ "dropped_or_not_imported": []
+}
