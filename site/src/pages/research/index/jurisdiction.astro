@@ -1,10 +1,11 @@
 ---
 // One jurisdiction of the aipolicy AI Accountability Index (?code=XX): the six pillars, the paper-vs-practice gap, every
 // indicator with the records behind it, and changes over time. Hidden with the index (features.json accountabilityIndex).
+// Record-like (?code=…): noindex and left out of the sitemap, like the other jurisdiction pages.
 import Shell from '../../../components/accountability-index/IndexShell.astro';
 import IndexPage from '../../../components/accountability-index/IndexPage.jsx';
 import T from '../../../content/accountability-index.json';
 ---
-<Shell title={T.name} pageTitle={T.jurisdiction.pageTitle} section="jurisdiction">
+<Shell title={T.name} pageTitle={T.jurisdiction.pageTitle} section="jurisdiction" noindex>
   <IndexPage client:load view="unit" />
 </Shell>

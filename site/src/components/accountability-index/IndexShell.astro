@@ -8,11 +8,11 @@ import T from '../../content/accountability-index.json';
 import '../../styles/hub.css';
 import '../../styles/accountability-index.css';
 
-interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'jurisdiction' | 'method' }
-const { title, lede, pageTitle, description, section = '' } = Astro.props;
+interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'jurisdiction' | 'method'; noindex?: boolean }
+const { title, lede, pageTitle, description, section = '', noindex = false } = Astro.props;
 const trail = [{ name: T.crumb.label, href: T.crumb.href }, { name: T.name, href: '/research/index/' }, ...(section === '' ? [] : [{ name: title }])];
 ---
-<BaseLayout title={pageTitle ?? `${title} — ${T.titleSuffix}`} description={description ?? lede} active="research" breadcrumbs={trail}>
+<BaseLayout title={pageTitle ?? `${title} — ${T.titleSuffix}`} description={description ?? lede} active="research" noindex={noindex} breadcrumbs={trail}>
   <div class="hb aai">
     <header class="hb-head hb-head--sub" data-database="accountability-index">
       <div class="hb-wrap hb-head__top">
