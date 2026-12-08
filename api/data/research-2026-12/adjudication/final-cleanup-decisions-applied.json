@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-08",
+  "dry": false,
+  "regrouping_article": {
+    "id": 1,
+    "before": "held",
+    "decision": "reject"
+  },
+  "launch_articles_unpublished": [
+    {
+      "id": 2,
+      "subject": "launch:bills-step-by-step",
+      "before": "published"
+    },
+    {
+      "id": 3,
+      "subject": "launch:compare-proposals",
+      "before": "published"
+    }
+  ],
+  "br002_link": {
+    "record": "EN-FE5BA698",
+    "link": 577,
+    "before": "proposed",
+    "decision": "confirm",
+    "result": {
+      "from": "proposed",
+      "to": "confirmed",
+      "unchanged": false
+    }
+  }
+}

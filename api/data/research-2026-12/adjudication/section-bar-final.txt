@@ -1,0 +1,133 @@
+Final publication bar (owner decisions 14-16), 8 Dec 2026, after the deep research (decision 15).
+Measured with api/scripts/section-bar.mts on the preview database (scratchpad/phase1-pg-after, read under its lock).
+Bar: section >= 50 checked published records, >= 10 independent sources, >= 5 jurisdictions; part page >= 20 records from >= 5 sources.
+Exempt: aipolicy Bias Registry (decision 14); AI Remedy Database kept (decision 16).
+
+== A. Measured BEFORE the removal (the basis of the decision) ==
+
+| Section / part | Records | Sources | Jurisdictions | Verdict |
+|---|---:|---:|---:|---|
+| **1 AI Law & Standards Database** | 561 | 409 | 118 | PASS |
+| &nbsp;&nbsp;↳ Laws, bills and regulations (/intelligence-hub/regulations/) | 333 | 244 | 73 | PASS |
+| &nbsp;&nbsp;↳ Policies and strategies (/intelligence-hub/policies/) | 196 | 176 | 102 | PASS |
+| &nbsp;&nbsp;↳ International agreements (/intelligence-hub/international/) | 32 | 36 | 0 | PASS |
+| &nbsp;&nbsp;↳ Compare article by article (/ai-law-provisions/), cells | 894 | 19 | 18 | PASS |
+| &nbsp;&nbsp;↳ Provision changes (/ai-law-provisions/changes/), text versions | 32 | 19 | 18 | PASS |
+| &nbsp;&nbsp;↳ Implementation tracker (/intelligence-hub/implementation/) | 0 | 0 | 0 | REMOVE |
+| &nbsp;&nbsp;↳ Bills step by step (/intelligence-hub/law-and-standards/bills/) | 11 | 4 | 2 | REMOVE |
+| &nbsp;&nbsp;↳ Compare proposals (/intelligence-hub/law-and-standards/compare-proposals/) | 8 | 6 | 0 | REMOVE |
+| **2 Rules in Practice Tracker** | 635 | 96 | 76 | PASS |
+| &nbsp;&nbsp;↳ Governance implementation (/rules-in-practice/) | 80 | 61 | 54 | PASS |
+| &nbsp;&nbsp;↳ Standards implementation (/rules-in-practice/standards/) | 41 | 8 | 6 | PASS |
+| &nbsp;&nbsp;↳ Duties on the state (/ai-law-provisions/state-duties/), duties | 101 | 9 | 9 | PASS |
+| &nbsp;&nbsp;↳ Duties on the state: delivery checks | 413 | 39 | 36 | PASS |
+| **3 Global Algorithm Register** | 10214 | 50 | 48 | PASS |
+| &nbsp;&nbsp;↳ Systems (/intelligence-hub/algorithm-register/) | 9989 | 36 | 48 | PASS |
+| &nbsp;&nbsp;↳ Impact assessments (/intelligence-hub/algorithm-register/impact-assessments/) | 225 | 19 | 5 | PASS |
+| &nbsp;&nbsp;↳ Register changes (/intelligence-hub/algorithm-register/changes/) | 0 | 0 | 0 | REMOVE |
+| **4 AI Evaluation & Audit Database** | 136 | 25 | 7 | PASS |
+| **5 AI Incident Map** | 203 | 295 | 35 | PASS |
+| &nbsp;&nbsp;↳ Incident Map changes (/registry/incident-map/changes/) | 266 | 295 | 35 | PASS |
+| **6 aipolicy Bias Registry** | 0 | 0 | 0 | EXEMPT (owner, decision 14) |
+| **7 AI Enforcement & Litigation Tracker** | 188 | 72 | 34 | PASS |
+| **8 AI Remedy Database** | 109 | 53 | 25 | KEPT (owner, decision 16) |
+| **9 Where to turn (hidden until go-live)** | 72 | 69 | 47 | PASS |
+| **10 Public AI Procurement Database (hidden until go-live)** | 977 | 5 | 31 | REMOVE |
+| **O1 Frontier AI & Commitments Observatory** | 845 | 50 | 16 | PASS |
+| &nbsp;&nbsp;↳ Models (/observatories/frontier-ai-commitments/models/) | 225 | 26 | 15 | PASS |
+| &nbsp;&nbsp;↳ Commitments Tracker (/observatories/frontier-ai-commitments/commitments/) | 558 | 22 | 3 | PASS |
+| &nbsp;&nbsp;↳ Chips and export controls (/observatories/frontier-ai-commitments/export-controls/) | 0 | 0 | 0 | REMOVE |
+| &nbsp;&nbsp;↳ Frontier developments (feed) | 62 | 19 | 10 | PASS |
+| **O2 AI Policy Pipeline Observatory** | 816 | 86 | 41 | PASS |
+| &nbsp;&nbsp;↳ Strategic measures (own records) | 3 | 3 | 2 | REMOVE |
+| &nbsp;&nbsp;↳ Geopolitics developments (held from view by placeOf) | 807 | 79 | 41 | PASS |
+| &nbsp;&nbsp;↳ Where the debates stand (/observatories/policy-pipeline/debates/) | 6 | 9 | 0 | REMOVE |
+| **O3 AI Safety & Risk Observatory** | 453 | 37 | 25 | PASS |
+| &nbsp;&nbsp;↳ Safety commitments | 44 | 11 | 0 | PASS |
+| &nbsp;&nbsp;↳ Safety frameworks | 34 | 18 | 5 | PASS |
+| &nbsp;&nbsp;↳ Risk register | 44 | 6 | 5 | PASS |
+| &nbsp;&nbsp;↳ Security incidents | 75 | 6 | 1 | PASS |
+| &nbsp;&nbsp;↳ Risk assessments | 12 | 6 | 5 | REMOVE |
+| &nbsp;&nbsp;↳ Safety research (view of research publications) | 168 | 7 | 19 | PASS |
+| &nbsp;&nbsp;↳ Safety and risk developments (feed) | 76 | 11 | 7 | PASS |
+| &nbsp;&nbsp;↳ PROPOSED: Risk register, assessments and security incidents as one part | 131 | 12 | 5 | PASS |
+| &nbsp;&nbsp;↳ PROPOSED: Developments of the remaining observatories, one feed | 138 | 28 | 14 | PASS |
+| **O4 AI & Society Observatory** | 1053 | 44 | 71 | PASS |
+| &nbsp;&nbsp;↳ Official indicators | 117 | 5 | 37 | PASS |
+| &nbsp;&nbsp;↳ Public opinion | 808 | 8 | 64 | PASS |
+| &nbsp;&nbsp;↳ Evidence tracker (studies) | 16 | 4 | 4 | REMOVE (within 30%) |
+| &nbsp;&nbsp;↳ Society developments (feed) | 112 | 33 | 17 | PASS |
+| &nbsp;&nbsp;↳ Research & Analysis: library / AI Research publications (/research/library/, /observatories/ai-research/) | 168 | 7 | 19 | PASS |
+
+== B. What was decided per row below the bar ==
+
+Removed permanently (decision 15). Pages, navigation, cards, counts, sitemap, film beat, API endpoints (410 Gone) and docs updated; old addresses forward (docs/REDIRECTS-2026-12.md). Records unpublished with the reason "section removed (owner decision 15)", never deleted (api/scripts/section-removal-2026-12-08.mts; report section-removal-applied.json):
+- Part Implementation tracker (/intelligence-hub/implementation/): 0 published records. Page removed; forwards to /intelligence-hub/law-and-standards/.
+- Part Bills step by step (/intelligence-hub/law-and-standards/bills/): 11 step pages (4 sources, 2 jurisdictions). The 11 bills remain AI Law & Standards records; the 11 step pages and 7 key texts unpublished with the reason. Forwards to /intelligence-hub/regulations/.
+- Part Compare proposals (/intelligence-hub/law-and-standards/compare-proposals/): 8 rows (6 sources). Unpublished with the reason; the chart embed 'compare-proposals' removed. Forwards to /intelligence-hub/law-and-standards/.
+- Part Register changes (/intelligence-hub/algorithm-register/changes/): 0 records. Page removed; forwards to /intelligence-hub/algorithm-register/.
+- Database 10 Public AI Procurement Database (hidden, never public): 977 published notices from 5 source domains (bar 10). No other database holds contract notices: all 977 unpublished with the reason. Pages, feature switch and public API removed (admin workspace kept, labelled not public).
+- Part Chips and export controls (/observatories/frontier-ai-commitments/export-controls/): 0 records. Part removed; forwards to /observatories/frontier-ai-commitments/.
+- Part Where the debates stand (/observatories/policy-pipeline/debates/): 6 debates (4 pages shown), 0 jurisdictions coded. Unpublished with the reason; pages forward to /observatories/policy-pipeline/.
+
+Not part pages (kept): tracker tables shown inside a part page that passes, measured with that page:
+- Risk assessments (12 records, 6 sources, 5 jurisdictions): a tracker on the part page "Risk" of the AI Safety & Risk Observatory (/observatories/safety-risk/risk/), next to the risk register and security incidents. That page holds 131 records from 12 sources in 5 jurisdictions (row "PROPOSED: Risk register, assessments and security incidents as one part"): PASS. Its records fit that part and stay there.
+- Strategic measures (3 records): a tracker on the part page "National strategies" of the AI Policy Pipeline Observatory, which shows the AI Law & Standards policies (196) and agreements (32) as views: PASS.
+- Evidence tracker (16 studies): a tracker on the only part page of the AI & Society Observatory (1,053 records, 44 sources, 71 jurisdictions): PASS.
+
+== C. Measured AFTER the removal ==
+
+| Section / part | Records | Sources | Jurisdictions | Verdict |
+|---|---:|---:|---:|---|
+| **1 AI Law & Standards Database** | 561 | 409 | 118 | PASS |
+| &nbsp;&nbsp;↳ Laws, bills and regulations (/intelligence-hub/regulations/) | 333 | 244 | 73 | PASS |
+| &nbsp;&nbsp;↳ Policies and strategies (/intelligence-hub/policies/) | 196 | 176 | 102 | PASS |
+| &nbsp;&nbsp;↳ International agreements (/intelligence-hub/international/) | 32 | 36 | 0 | PASS |
+| &nbsp;&nbsp;↳ Compare article by article (/ai-law-provisions/), cells | 894 | 19 | 18 | PASS |
+| &nbsp;&nbsp;↳ Provision changes (/ai-law-provisions/changes/), text versions | 32 | 19 | 18 | PASS |
+| &nbsp;&nbsp;↳ Implementation tracker (/intelligence-hub/implementation/) | 0 | 0 | 0 | REMOVED (owner decision 15, 8 Dec 2026) |
+| &nbsp;&nbsp;↳ Bills step by step (/intelligence-hub/law-and-standards/bills/) | 0 | 0 | 0 | REMOVED (owner decision 15, 8 Dec 2026) |
+| &nbsp;&nbsp;↳ Compare proposals (/intelligence-hub/law-and-standards/compare-proposals/) | 0 | 0 | 0 | REMOVED (owner decision 15, 8 Dec 2026) |
+| **2 Rules in Practice Tracker** | 635 | 96 | 76 | PASS |
+| &nbsp;&nbsp;↳ Governance implementation (/rules-in-practice/) | 80 | 61 | 54 | PASS |
+| &nbsp;&nbsp;↳ Standards implementation (/rules-in-practice/standards/) | 41 | 8 | 6 | PASS |
+| &nbsp;&nbsp;↳ Duties on the state (/ai-law-provisions/state-duties/), duties | 101 | 9 | 9 | PASS |
+| &nbsp;&nbsp;↳ Duties on the state: delivery checks | 413 | 39 | 36 | PASS |
+| **3 Global Algorithm Register** | 10214 | 50 | 48 | PASS |
+| &nbsp;&nbsp;↳ Systems (/intelligence-hub/algorithm-register/) | 9989 | 36 | 48 | PASS |
+| &nbsp;&nbsp;↳ Impact assessments (/intelligence-hub/algorithm-register/impact-assessments/) | 225 | 19 | 5 | PASS |
+| &nbsp;&nbsp;↳ Register changes (/intelligence-hub/algorithm-register/changes/) | 0 | 0 | 0 | REMOVED (owner decision 15, 8 Dec 2026) |
+| **4 AI Evaluation & Audit Database** | 136 | 25 | 7 | PASS |
+| **5 AI Incident Map** | 203 | 295 | 35 | PASS |
+| &nbsp;&nbsp;↳ Incident Map changes (/registry/incident-map/changes/) | 266 | 295 | 35 | PASS |
+| **6 aipolicy Bias Registry** | 0 | 0 | 0 | EXEMPT (owner, decision 14) |
+| **7 AI Enforcement & Litigation Tracker** | 188 | 72 | 34 | PASS |
+| **8 AI Remedy Database** | 109 | 53 | 25 | KEPT (owner, decision 16) |
+| **9 Where to turn (hidden until go-live)** | 72 | 69 | 47 | PASS |
+| **10 Public AI Procurement Database (hidden until go-live)** | 0 | 0 | 0 | REMOVED (owner decision 15, 8 Dec 2026) |
+| **O1 Frontier AI & Commitments Observatory** | 845 | 50 | 16 | PASS |
+| &nbsp;&nbsp;↳ Models (/observatories/frontier-ai-commitments/models/) | 225 | 26 | 15 | PASS |
+| &nbsp;&nbsp;↳ Commitments Tracker (/observatories/frontier-ai-commitments/commitments/) | 558 | 22 | 3 | PASS |
+| &nbsp;&nbsp;↳ Chips and export controls (/observatories/frontier-ai-commitments/export-controls/) | 0 | 0 | 0 | REMOVED (owner decision 15, 8 Dec 2026) |
+| &nbsp;&nbsp;↳ Frontier developments (feed) | 62 | 19 | 10 | PASS |
+| **O2 AI Policy Pipeline Observatory** | 810 | 80 | 41 | PASS |
+| &nbsp;&nbsp;↳ Strategic measures (own records) | 3 | 3 | 2 | BLOCK on the part page "National strategies" (passes with it) |
+| &nbsp;&nbsp;↳ Geopolitics developments (held from view by placeOf) | 807 | 79 | 41 | PASS |
+| &nbsp;&nbsp;↳ Where the debates stand (/observatories/policy-pipeline/debates/) | 0 | 0 | 0 | REMOVED (owner decision 15, 8 Dec 2026) |
+| **O3 AI Safety & Risk Observatory** | 453 | 37 | 25 | PASS |
+| &nbsp;&nbsp;↳ Safety commitments | 44 | 11 | 0 | PASS |
+| &nbsp;&nbsp;↳ Safety frameworks | 34 | 18 | 5 | PASS |
+| &nbsp;&nbsp;↳ Risk register | 44 | 6 | 5 | PASS |
+| &nbsp;&nbsp;↳ Security incidents | 75 | 6 | 1 | PASS |
+| &nbsp;&nbsp;↳ Risk assessments | 12 | 6 | 5 | BLOCK on the part page "Risk" (passes with it, see the PROPOSED fold row) |
+| &nbsp;&nbsp;↳ Safety research (view of research publications) | 168 | 7 | 19 | PASS |
+| &nbsp;&nbsp;↳ Safety and risk developments (feed) | 76 | 11 | 7 | PASS |
+| &nbsp;&nbsp;↳ PROPOSED: Risk register, assessments and security incidents as one part | 131 | 12 | 5 | PASS |
+| &nbsp;&nbsp;↳ PROPOSED: Developments of the remaining observatories, one feed | 138 | 28 | 14 | PASS |
+| **O4 AI & Society Observatory** | 1053 | 44 | 71 | PASS |
+| &nbsp;&nbsp;↳ Official indicators | 117 | 5 | 37 | PASS |
+| &nbsp;&nbsp;↳ Public opinion | 808 | 8 | 64 | PASS |
+| &nbsp;&nbsp;↳ Evidence tracker (studies) | 16 | 4 | 4 | BLOCK on the part page "Work, public services and society" (passes with it) (within 30%) |
+| &nbsp;&nbsp;↳ Society developments (feed) | 112 | 33 | 17 | PASS |
+| &nbsp;&nbsp;↳ Research & Analysis: library / AI Research publications (/research/library/, /observatories/ai-research/) | 168 | 7 | 19 | PASS |
+
