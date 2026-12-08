@@ -1,0 +1,48 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-frontier-chips.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 54,
+ "counts": {
+  "published": 3,
+  "held": 4,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 47,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "existing": 47,
+   "published": 3,
+   "held": 4
+  }
+ },
+ "complete_back_to": null,
+ "report": "/home/user/aipolicy.ai/design_handoff_aipolicy_site/api/data/research-2026-12/p3-observatories/deep-thin-frontier-chips-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "observatory-developments",
+    "proposed": 72,
+    "open": 72
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  }
+ }
+}

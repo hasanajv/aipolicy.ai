@@ -1,0 +1,381 @@
+{
+ "dataset": "evaluation-audit",
+ "file": "deep-thin-evals-third.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 39,
+ "counts": {
+  "published": 18,
+  "held": 19,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 2,
+  "unsupported": 0
+ },
+ "per_target": {
+  "evaluations": {
+   "published": 18,
+   "held": 19,
+   "invalid": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EV-A839F08E",
+   "research_id": "eva-2026-12-b3-third-001",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "EV-4888721F",
+   "research_id": "eva-2026-12-b3-third-002",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "EV-9BA6AD74",
+   "research_id": "eva-2026-12-b3-third-003",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "EV-42E90A70",
+   "research_id": "eva-2026-12-b3-third-004",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "EV-0FFD7322",
+   "research_id": "eva-2026-12-b3-third-005",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "EV-257E4A5F",
+   "research_id": "eva-2026-12-b3-third-006",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "EV-197ABB27",
+   "research_id": "eva-2026-12-b3-third-007",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Evaluation of an organisation's R&D process rather than of one named system (SEARCH-RULES: owner decision pending on evaluations of organisations); for the judge panel.; the independent check: uncertain (Source re-opened 8 Dec 2026 (publisher's own page/PDF, HTTP 200) and read; every quoted passage found word for word (script match after whitespace/quote-mark normalisation); publication date confirmed on the page; no duplicate in the DB copy (72 evaluation rows) or any research-2026-12 file. Hold co)"
+  },
+  {
+   "line": 8,
+   "id": "EV-9DB96CA6",
+   "research_id": "eva-2026-12-b3-third-008",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "EV-67239955",
+   "research_id": "eva-2026-12-b3-third-009",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "EV-A4C8E3D2",
+   "research_id": "eva-2026-12-b3-third-010",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Incident investigation: decide between this database and the Incident Map (SEARCH-RULES held category); for the judge panel.; the independent check: uncertain (Source re-opened 8 Dec 2026 (publisher's own page/PDF, HTTP 200) and read; every quoted passage found word for word (script match after whitespace/quote-mark normalisation); publication date confirmed on the page; no duplicate in the DB copy (72 evaluation rows) or any research-2026-12 file. Hold co)"
+  },
+  {
+   "line": 11,
+   "id": "EV-D3C9DE99",
+   "research_id": "eva-2026-12-b3-third-011",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "EV-1C1DFA32",
+   "research_id": "eva-2026-12-b3-third-012",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "eva-2026-12-b3-third-013",
+   "target": "evaluations",
+   "outcome": "invalid",
+   "reason": "new row for relation \"evo_evaluations\" violates check constraint \"evo_developer_has_its_source\""
+  },
+  {
+   "line": 14,
+   "id": "EV-D8A8B0B5",
+   "research_id": "eva-2026-12-b3-third-014",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "EV-28049BC0",
+   "research_id": "eva-2026-12-b3-third-015",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "EV-460A8089",
+   "research_id": "eva-2026-12-b3-third-016",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "EV-91B9E4AC",
+   "research_id": "eva-2026-12-b3-third-017",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "EV-6CF25AB5",
+   "research_id": "eva-2026-12-b3-third-018",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "EV-2E153150",
+   "research_id": "eva-2026-12-b3-third-019",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "EV-7A639CCC",
+   "research_id": "eva-2026-12-b3-third-020",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "EV-7802EBB9",
+   "research_id": "eva-2026-12-b3-third-021",
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "EV-47041A05",
+   "research_id": "eva-2026-12-b3-third-022",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 23,
+   "id": "EV-4F15A24E",
+   "research_id": "eva-2026-12-b3-third-023",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "No results, figures or stated scope published (only that areas for improvement were found and recommendations implemented); same ground as the batch-1 Apollo Codex auto-review record. For the judge panel.; the independent check: uncertain (Source re-opened 8 Dec 2026 (publisher's own page/PDF, HTTP 200) and read; every quoted passage found word for word (script match after whitespace/quote-mark normalisation); publication date confirmed on the page; no duplicate in the DB copy (72 evaluation rows) or any research-2026-12 file. Hold co); clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 24,
+   "id": "EV-5F70161F",
+   "research_id": "eva-2026-12-b3-third-024",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 25,
+   "id": "EV-C5A61D7A",
+   "research_id": "eva-2026-12-b3-third-025",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 26,
+   "id": "EV-C60F997D",
+   "research_id": "eva-2026-12-b3-third-026",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 27,
+   "id": "EV-8E4BAABC",
+   "research_id": "eva-2026-12-b3-third-027",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 28,
+   "id": "EV-1584CB73",
+   "research_id": "eva-2026-12-b3-third-028",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Held by checker: multi-developer study of 77 model variants; SEARCH-RULES EVA-7 says studies not tied to one model are leads. Fields and quotes confirmed; the independent check: uncertain (Source re-opened 8 Dec 2026 (publisher's own page/PDF, HTTP 200) and read; every quoted passage found word for word (script match after whitespace/quote-mark normalisation); publication date confirmed on the page; no duplicate in the DB copy (72 evaluation rows) or any research-2026-12 file. Held by); clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 29,
+   "id": "EV-C08166C4",
+   "research_id": "eva-2026-12-b3-third-029",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 30,
+   "id": null,
+   "research_id": "eva-2026-12-b3-third-030",
+   "target": "evaluations",
+   "outcome": "invalid",
+   "reason": "new row for relation \"evo_evaluations\" violates check constraint \"evo_developer_has_its_source\""
+  },
+  {
+   "line": 31,
+   "id": "EV-11B792A8",
+   "research_id": "eva-2026-12-b3-third-031",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 32,
+   "id": "EV-767E970B",
+   "research_id": "eva-2026-12-b3-third-032",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 33,
+   "id": "EV-F5D81A67",
+   "research_id": "eva-2026-12-b3-third-033",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Held by checker: benchmark study of six models (EVA-7: studies not tied to one model are leads; researcher flagged the same). Fields confirmed; the independent check: uncertain (Source re-opened 8 Dec 2026 (publisher's own page/PDF, HTTP 200) and read; every quoted passage found word for word (script match after whitespace/quote-mark normalisation); publication date confirmed on the page; no duplicate in the DB copy (72 evaluation rows) or any research-2026-12 file. Held by); clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 34,
+   "id": "EV-2352A2B4",
+   "research_id": "eva-2026-12-b3-third-034",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Held: developer self-report (system card; EVA-9 says held until the owner decision on self-reports); the independent check: uncertain (Source re-opened 8 Dec 2026 (publisher's own page/PDF, HTTP 200) and read; every quoted passage found word for word (script match after whitespace/quote-mark normalisation); publication date confirmed on the page; no duplicate in the DB copy (72 evaluation rows) or any research-2026-12 file. Held: d)"
+  },
+  {
+   "line": 35,
+   "id": "EV-D6288BF8",
+   "research_id": "eva-2026-12-b3-third-035",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 36,
+   "id": "EV-326C4715",
+   "research_id": "eva-2026-12-b3-third-036",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 37,
+   "id": "EV-43C6CF23",
+   "research_id": "eva-2026-12-b3-third-037",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: country: not given by the sources (not_found), left empty for a person to fill"
+  },
+  {
+   "line": 38,
+   "id": "EV-4A6018D6",
+   "research_id": "eva-2026-12-b3-third-038",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Held: developer self-report (system card; EVA-9); the independent check: uncertain (Source re-opened 8 Dec 2026 (publisher's own page/PDF, HTTP 200) and read; every quoted passage found word for word (script match after whitespace/quote-mark normalisation); publication date confirmed on the page; no duplicate in the DB copy (72 evaluation rows) or any research-2026-12 file. Held: d)"
+  },
+  {
+   "line": 39,
+   "id": "EV-C6FAE134",
+   "research_id": "eva-2026-12-b3-third-039",
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "Held: developer self-report (model card; EVA-9); the independent check: uncertain (Source re-opened 8 Dec 2026 (publisher's own page/PDF, HTTP 200) and read; every quoted passage found word for word (script match after whitespace/quote-mark normalisation); publication date confirmed on the page; no duplicate in the DB copy (72 evaluation rows) or any research-2026-12 file. Held: d)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-evals-third-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "evaluations",
+    "proposed": 7,
+    "open": 7
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "evaluations",
+    "version": "2026-12-08.5",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T16:36:12.084Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 13,
+   "research_id": "eva-2026-12-b3-third-013",
+   "outcome": "invalid",
+   "reason": "new row for relation \"evo_evaluations\" violates check constraint \"evo_developer_has_its_source\""
+  },
+  {
+   "line": 30,
+   "research_id": "eva-2026-12-b3-third-030",
+   "outcome": "invalid",
+   "reason": "new row for relation \"evo_evaluations\" violates check constraint \"evo_developer_has_its_source\""
+  }
+ ]
+}

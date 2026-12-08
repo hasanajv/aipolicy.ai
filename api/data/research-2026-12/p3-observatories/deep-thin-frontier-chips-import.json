@@ -1,0 +1,484 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-frontier-chips.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 54,
+ "counts": {
+  "published": 3,
+  "held": 4,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 47,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "existing": 47,
+   "published": 3,
+   "held": 4
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "OD-7F3BC4E4",
+   "research_id": "obs-2026-12-b3-tfc-001",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "OD-1900895B",
+   "research_id": "obs-2026-12-b3-tfc-002",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "OD-14C88D8E",
+   "research_id": "obs-2026-12-b3-tfc-003",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "OD-9D557D29",
+   "research_id": "obs-2026-12-b3-tfc-004",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "OD-73CC8DB6",
+   "research_id": "obs-2026-12-b3-tfc-005",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "OD-7A75BDC5",
+   "research_id": "obs-2026-12-b3-tfc-006",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "OD-6AAEEED1",
+   "research_id": "obs-2026-12-b3-tfc-007",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "OD-8CEE2A4F",
+   "research_id": "obs-2026-12-b3-tfc-008",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "OD-3363AB9C",
+   "research_id": "obs-2026-12-b3-tfc-009",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "OD-4D72534B",
+   "research_id": "obs-2026-12-b3-tfc-010",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "OD-7F868668",
+   "research_id": "obs-2026-12-b3-tfc-011",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "OD-93F30EDC",
+   "research_id": "obs-2026-12-b3-tfc-012",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "OD-BFD7C6C5",
+   "research_id": "obs-2026-12-b3-tfc-013",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "OD-9BC819EC",
+   "research_id": "obs-2026-12-b3-tfc-014",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "OD-E84E6A5E",
+   "research_id": "obs-2026-12-b3-tfc-015",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "OD-20C97444",
+   "research_id": "obs-2026-12-b3-tfc-016",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "OD-640B9815",
+   "research_id": "obs-2026-12-b3-tfc-017",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "OD-1263141F",
+   "research_id": "obs-2026-12-b3-tfc-018",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "OD-CCAFDBBA",
+   "research_id": "obs-2026-12-b3-tfc-019",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "OD-E98EB0BA",
+   "research_id": "obs-2026-12-b3-tfc-020",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "OD-92676AC1",
+   "research_id": "obs-2026-12-b3-tfc-021",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "OD-9CF96C24",
+   "research_id": "obs-2026-12-b3-tfc-022",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "OD-18AE18EE",
+   "research_id": "obs-2026-12-b3-tfc-023",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "OD-B05011C2",
+   "research_id": "obs-2026-12-b3-tfc-024",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "OD-64A3AC76",
+   "research_id": "obs-2026-12-b3-tfc-025",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "OD-777554F0",
+   "research_id": "obs-2026-12-b3-tfc-026",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "OD-C31C73A8",
+   "research_id": "obs-2026-12-b3-tfc-027",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "OD-1B471686",
+   "research_id": "obs-2026-12-b3-tfc-028",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "OD-10473540",
+   "research_id": "obs-2026-12-b3-tfc-029",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "OD-92722569",
+   "research_id": "obs-2026-12-b3-tfc-030",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "OD-7CF1F9BD",
+   "research_id": "obs-2026-12-b3-tfc-031",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. A Wayback snapshot exists (stored).; the independent check: uncertain (uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. A Wayback snapshot exists (stored).)"
+  },
+  {
+   "line": 32,
+   "id": "OD-040063B8",
+   "research_id": "obs-2026-12-b3-tfc-032",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. Kanpo contents of 30 Nov 2026 confirm METI Notice No. 153 (reporting on critical technologies) but its PDF has no extractable text.; the independent check: uncertain (uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. Kanpo contents of 30 Nov 2026 confirm METI Notice No. 153 (reporting on critical technologies) but its PDF has no extractable text.)"
+  },
+  {
+   "line": 33,
+   "id": "OD-D9479A7C",
+   "research_id": "obs-2026-12-b3-tfc-033",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. A Wayback snapshot exists (stored).; the independent check: uncertain (uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. A Wayback snapshot exists (stored).)"
+  },
+  {
+   "line": 34,
+   "id": "OD-A1781331",
+   "research_id": "obs-2026-12-b3-tfc-034",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "OD-9D19D721",
+   "research_id": "obs-2026-12-b3-tfc-035",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "OD-E47AE4D1",
+   "research_id": "obs-2026-12-b3-tfc-036",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": "OD-397E17B7",
+   "research_id": "obs-2026-12-b3-tfc-037",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "OD-97A76AA1",
+   "research_id": "obs-2026-12-b3-tfc-038",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "OD-A226414C",
+   "research_id": "obs-2026-12-b3-tfc-039",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "OD-ACCB5EDD",
+   "research_id": "obs-2026-12-b3-tfc-040",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "OD-84BFD089",
+   "research_id": "obs-2026-12-b3-tfc-041",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": "OD-341FC8A2",
+   "research_id": "obs-2026-12-b3-tfc-042",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "OD-C0FA3346",
+   "research_id": "obs-2026-12-b3-tfc-043",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "OD-3B0104A6",
+   "research_id": "obs-2026-12-b3-tfc-044",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": "OD-80B30256",
+   "research_id": "obs-2026-12-b3-tfc-045",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: a trade-remedy (anti-discrimination) investigation, not an export-control measure or chip industrial-policy act; it does name US AI-chip measures. Quotes re-matched; facts correct.; the independent check: uncertain (scope uncertain: a trade-remedy (anti-discrimination) investigation, not an export-control measure or chip industrial-policy act; it does name US AI-chip measures. Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 46,
+   "id": "OD-02AE2448",
+   "research_id": "obs-2026-12-b3-tfc-046",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": "OD-1AC0BE42",
+   "research_id": "obs-2026-12-b3-tfc-047",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "OD-9D1FDA62",
+   "research_id": "obs-2026-12-b3-tfc-048",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": "OD-37CD8926",
+   "research_id": "obs-2026-12-b3-tfc-049",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": "OD-5126A323",
+   "research_id": "obs-2026-12-b3-tfc-050",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": "OD-66A13F22",
+   "research_id": "obs-2026-12-b3-tfc-051",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 52,
+   "id": "OD-93AB9757",
+   "research_id": "obs-2026-12-b3-tfc-052",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 53,
+   "id": "OD-6103EB2E",
+   "research_id": "obs-2026-12-b3-tfc-053",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 54,
+   "id": "OD-62F2B130",
+   "research_id": "obs-2026-12-b3-tfc-054",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-frontier-chips-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "observatory-developments",
+    "proposed": 72,
+    "open": 72
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  }
+ },
+ "written": "2026-12-08T16:42:13.527Z",
+ "dropped_or_not_imported": []
+}

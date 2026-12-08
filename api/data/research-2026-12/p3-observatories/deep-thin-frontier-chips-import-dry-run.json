@@ -1,0 +1,472 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-frontier-chips.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 54,
+ "counts": {
+  "published": 37,
+  "held": 16,
+  "dropped": 0,
+  "duplicate": 1,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "published": 36,
+   "duplicate": 1,
+   "held": 16
+  },
+  "strategic-measures": {
+   "published": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-001",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-002",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-003",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-004",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-005",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-006",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-007",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-008",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-009",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-010",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-011",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-012",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-013",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-014",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-015",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-016",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-017",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-018",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-019",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-020",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-021",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "obs-2026-12-b3-tfc-021",
+   "research_id": "obs-2026-12-b3-tfc-022",
+   "target": "observatory-developments",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: obs-2026-12-b3-tfc-021"
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-023",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-024",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: procedural notice of the American AI Exports Program (RFI / call for proposals), not an export-control rule or chip measure; the FR collection rule excludes procedural notices.; the independent check: uncertain (scope uncertain: procedural notice of the American AI Exports Program (RFI / call for proposals), not an export-control rule or chip measure; the FR collection rule excludes procedural notices.)"
+  },
+  {
+   "line": 25,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-025",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: procedural notice of the American AI Exports Program (RFI / call for proposals), not an export-control rule or chip measure; the FR collection rule excludes procedural notices. Same FR document is already in deep-thin-pipeline-us.jsonl (Policy Pipeline).; the independent check: uncertain (scope uncertain: procedural notice of the American AI Exports Program (RFI / call for proposals), not an export-control rule or chip measure; the FR collection rule excludes procedural notices. Same FR document is already in deep-thin-pipeline-us.jsonl (Policy Pipeline).)"
+  },
+  {
+   "line": 26,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-026",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: procedural notice of the American AI Exports Program (RFI / call for proposals), not an export-control rule or chip measure; the FR collection rule excludes procedural notices. Same FR document is already in deep-thin-pipeline-us.jsonl (Policy Pipeline).; the independent check: uncertain (scope uncertain: procedural notice of the American AI Exports Program (RFI / call for proposals), not an export-control rule or chip measure; the FR collection rule excludes procedural notices. Same FR document is already in deep-thin-pipeline-us.jsonl (Policy Pipeline).)"
+  },
+  {
+   "line": 27,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-027",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: an international agreement; the strategic-measures inclusion rule (curated.ts, OBSERVATORIES.md §26 point 4) puts agreements in the Law & Standards database, never here. Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: an international agreement; the strategic-measures inclusion rule (curated.ts, OBSERVATORIES.md §26 point 4) puts agreements in the Law & Standards database, never here. Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 28,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-028",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-029",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-030",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-031",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. A Wayback snapshot exists (stored).; the independent check: uncertain (uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. A Wayback snapshot exists (stored).); clean step: kind: invalid"
+  },
+  {
+   "line": 32,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-032",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. Kanpo contents of 30 Nov 2026 confirm METI Notice No. 153 (reporting on critical technologies) but its PDF has no extractable text.; the independent check: uncertain (uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. Kanpo contents of 30 Nov 2026 confirm METI Notice No. 153 (reporting on critical technologies) but its PDF has no extractable text.); clean step: kind: invalid"
+  },
+  {
+   "line": 33,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-033",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. A Wayback snapshot exists (stored).; the independent check: uncertain (uncertain: the checker could not re-open the source (meti.go.jp answered 403 to curl and WebFetch); quotes not re-confirmed. A Wayback snapshot exists (stored).); clean step: kind: invalid"
+  },
+  {
+   "line": 34,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-034",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-035",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: gallium/germanium/antimony/superhard-material controls; the text names no chip, chip-making equipment or AI (inclusion rule: export controls on AI chips or chip-making equipment). Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: gallium/germanium/antimony/superhard-material controls; the text names no chip, chip-making equipment or AI (inclusion rule: export controls on AI chips or chip-making equipment). Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 36,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-036",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-037",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: gallium/germanium/antimony/superhard-material controls; the text names no chip, chip-making equipment or AI (inclusion rule: export controls on AI chips or chip-making equipment). Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: gallium/germanium/antimony/superhard-material controls; the text names no chip, chip-making equipment or AI (inclusion rule: export controls on AI chips or chip-making equipment). Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 38,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-038",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-039",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-040",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: rare-earth controls whose text names no chip, chip-making equipment or AI. Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: rare-earth controls whose text names no chip, chip-making equipment or AI. Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 41,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-041",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: rare-earth controls whose text names no chip, chip-making equipment or AI. Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: rare-earth controls whose text names no chip, chip-making equipment or AI. Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 42,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-042",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: rare-earth controls whose text names no chip, chip-making equipment or AI. Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: rare-earth controls whose text names no chip, chip-making equipment or AI. Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 43,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-043",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: rare-earth controls whose text names no chip, chip-making equipment or AI. Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: rare-earth controls whose text names no chip, chip-making equipment or AI. Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 44,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-044",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: gallium/germanium/antimony/superhard-material controls; the text names no chip, chip-making equipment or AI (inclusion rule: export controls on AI chips or chip-making equipment). Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: gallium/germanium/antimony/superhard-material controls; the text names no chip, chip-making equipment or AI (inclusion rule: export controls on AI chips or chip-making equipment). Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 45,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-045",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "scope uncertain: a trade-remedy (anti-discrimination) investigation, not an export-control measure or chip industrial-policy act; it does name US AI-chip measures. Quotes re-matched; facts correct.; the independent check: uncertain (scope uncertain: a trade-remedy (anti-discrimination) investigation, not an export-control measure or chip industrial-policy act; it does name US AI-chip measures. Quotes re-matched; facts correct.); clean step: kind: invalid"
+  },
+  {
+   "line": 46,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-046",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-047",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "out of scope: an international agreement; the strategic-measures inclusion rule (curated.ts, OBSERVATORIES.md §26 point 4) puts agreements in the Law & Standards database, never here. Quotes re-matched; facts correct.; the independent check: uncertain (out of scope: an international agreement; the strategic-measures inclusion rule (curated.ts, OBSERVATORIES.md §26 point 4) puts agreements in the Law & Standards database, never here. Quotes re-matched; facts correct.)"
+  },
+  {
+   "line": 48,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-048",
+   "target": "strategic-measures",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-049",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-050",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-051",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 52,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-052",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 53,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-053",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 54,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfc-054",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-frontier-chips-import-dry-run.json",
+ "written": "2026-12-08T16:37:42.833Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 22,
+   "research_id": "obs-2026-12-b3-tfc-022",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: obs-2026-12-b3-tfc-021",
+   "repeats": "obs-2026-12-b3-tfc-021"
+  }
+ ]
+}
