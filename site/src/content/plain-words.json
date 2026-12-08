@@ -690,25 +690,6 @@
         "fkGrade": 7.0
       }
     },
-    "hub-implementation": {
-      "route": "/intelligence-hub/implementation/",
-      "name": "Implementation",
-      "kind": "tool",
-      "what": "For each AI law that has been passed: what has happened since, such as guidance, new bodies, sandboxes and enforcement.",
-      "do": "Follow a law from its adoption to the steps that put it to work.",
-      "notTell": "Passing a law is not the same as putting it to work. A date that passed without proof is marked as such.",
-      "terms": [
-        "implementation",
-        "adopted",
-        "regulatory-sandbox"
-      ],
-      "basis": "hub/ui.json implementation.lede",
-      "_check": {
-        "sentences": 4,
-        "words": 56,
-        "fkGrade": 4.4
-      }
-    },
     "hub-international": {
       "route": "/intelligence-hub/international/",
       "name": "International agreements",

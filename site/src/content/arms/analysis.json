@@ -82,10 +82,6 @@
       "href": "/intelligence-hub/coverage/"
     },
     {
-      "from": "hub-ui#implementation",
-      "href": "/intelligence-hub/implementation/"
-    },
-    {
       "from": "governance#home",
       "href": "/rules-in-practice/"
     }
@@ -263,7 +259,12 @@
       {
         "title": "Published records only",
         "text": "Every tool reads only published records of an aipolicy database or observatory. Each record links to its official source; how each database checks its records is on its methodology page. Not every record was reviewed one by one by a person: each record's evidence class says how it was checked. Drafts, candidates and hidden entries are never counted.",
-        "more": [{ "text": "The Bias Registry's confidential reports are never read.", "liveWhen": "biasReporting" }]
+        "more": [
+          {
+            "text": "The Bias Registry's confidential reports are never read.",
+            "liveWhen": "biasReporting"
+          }
+        ]
       },
       {
         "title": "The same number as the database",

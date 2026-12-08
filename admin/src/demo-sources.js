@@ -70,7 +70,7 @@ const DS = [
   // Phase 2 databases (7 Dec 2026); Where to turn and the Commitments Tracker are public since 8 Dec 2026 (owner decisions 7, 8)
   ['where-to-turn', 12, 'Where to turn', 'database', 'in_development', true, { routes: 0, jurisdictions: 0 }, 'monthly', '/where-to-turn/methodology/'],
   ['commitments-tracker', 13, 'Commitments Tracker', 'observatory', 'in_development', true, { promises: 0, organisations: 0 }, 'monthly', null],
-  ['public-procurement', 14, 'Public AI Procurement Database', 'database', 'in_development', false, { records: 0, countries: 0 }, 'monthly', '/public-procurement/methodology/'],
+  ['public-procurement', 14, 'Public AI Procurement Database', 'database', 'in_development', false, { records: 0, countries: 0 }, 'monthly', null],
 ].map(([id, number, name, kind, status, pub, records, frequency, methodology_url]) => [id, number, name, kind, status, pub,
   // sample figures only: each count is labelled "(sample)" so it is never read as the live figure
   records && Object.fromEntries(Object.entries(records).map(([k, v]) => [`${k} (sample)`, v])), frequency, methodology_url])

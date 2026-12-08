@@ -107,10 +107,6 @@
         "Compare"
       ],
       [
-        "implementation",
-        "Implementation"
-      ],
-      [
         "international",
         "International"
       ],
@@ -181,10 +177,6 @@
       [
         "ask",
         "Ask aipolicy"
-      ],
-      [
-        "implementation",
-        "Implementation tracker"
       ]
     ],
     "moreLabel": "More",
@@ -913,7 +905,11 @@
     ],
     "monthlyNote": "A monitoring cycle publishes nothing by itself: candidates stay in the review queue. The automatic schedule is built and tested but has not yet run on the live service; the front page shows the date of the latest completed monitoring run and says so when there is none. That date is different from the \"last verified\" date of a single record.",
     "aiParas": [
-      {"when": "aiWriting", "on": "AI is used to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. Program code, not the model, then checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed.", "off": "The Hub is built to use AI to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. AI tasks on the platform are switched off at present, so these steps do not run now; summaries published earlier keep their label. Program code, not the model, checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed."},
+      {
+        "when": "aiWriting",
+        "on": "AI is used to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. Program code, not the model, then checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed.",
+        "off": "The Hub is built to use AI to read retrieved documents, to propose the structured fields of a record with the passage that supports each, and to draft summaries. AI tasks on the platform are switched off at present, so these steps do not run now; summaries published earlier keep their label. Program code, not the model, checks that every quoted passage really occurs in the retrieved text; values without a supporting passage are removed."
+      },
       "Summaries are labelled as AI-assisted wherever they appear, with whether an editor reviewed them. A summary is not the legal text. English titles of foreign-language documents may be machine translations and are marked; the original-language text is authoritative."
     ],
     "indicatorsText": "The dashboard and the comparison pages use the country-level indicators and groupings below. They are folded here to keep the page readable.",

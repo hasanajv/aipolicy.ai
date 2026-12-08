@@ -1,6 +1,6 @@
 # Restructure spec: the publication bar (owner decisions 14, 15, 16), 8 Dec 2026
 
-Status: **provisional, counts of 8 Dec morning.** Decision 15 says deep research comes first and the bar is applied only after it. Nothing in this spec is removed yet. When research on the thin sections ends, rerun the bar (§1.1). Then apply §2–§6 only to the rows that still fail. A section that still fails after that rerun is removed permanently.
+Status: **applied 8 Dec 2026 (final clean-up).** The bar was rerun after the deep research; the rows that still failed are listed, with what was done, in `api/data/research-2026-12/adjudication/section-bar-final.txt` (Changelog v1.24.0). Most rows of this provisional spec passed by then and were not removed. **provisional, counts of 8 Dec morning.** Decision 15 says deep research comes first and the bar is applied only after it. Nothing in this spec is removed yet. When research on the thin sections ends, rerun the bar (§1.1). Then apply §2–§6 only to the rows that still fail. A section that still fails after that rerun is removed permanently.
 
 Decision 14 set the bar. Decision 15 set the order and what happens to records. Decision 16 keeps the Remedy Database whatever the bar says. The **aipolicy Bias Registry is EXEMPT** (decision 14 addendum). It stays exactly as it is (pages, form, structure) and is left out of every removal and film edit below. The **AI Remedy Database is KEPT (owner, decision 16)**, also outside the bar.
 

@@ -1,4 +1,0 @@
-{
-  "_note": "Written by the API job public-procurement:live (api/src/jobs/public-procurement-live.ts). The site feature publicProcurement is on exactly while `jurisdictions` has an entry, which the job writes only once the go-live threshold is met (one jurisdiction complete for 2024-2026, with checked records and its search rules published). Empty: the threshold is not met yet.",
-  "jurisdictions": []
-}

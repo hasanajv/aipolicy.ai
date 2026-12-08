@@ -28,7 +28,7 @@ import { deprecationOf } from '../modules/api/deprecations.js';
 
 export const OPENAPI_VERSION = '3.1.0';
 /** The version of this description (info.version). Raised with every change of the public API; docs/API.md §3 changelog. */
-export const API_DESCRIPTION_VERSION = '1.20.0';
+export const API_DESCRIPTION_VERSION = '1.21.0';
 
 type Method = 'get' | 'post' | 'put' | 'delete';
 type Schema = Record<string, unknown>;
@@ -118,12 +118,6 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/commitments-tracker/records/{id}/status-history', tag: T.meta, summary: 'Commitments Tracker (Phase 2 B): the dated public status history of one published promise; 404 while the tracker is hidden.' },
     { method: 'get', path: '/v1/commitments-tracker/due-soon', tag: T.meta, summary: 'Commitments Tracker (Phase 10 A): "Due soon" (check-by date in the next 60 days, or past it and not yet assessed) and "Recently checked" (assessed in the last 90 days); published promises and public status only; 404 while the tracker is hidden.' },
     // Phase 10 B-E (docs/DEBATES.md): published items only, labelled "Not yet reviewed by a person" until the owner reviews them
-    { method: 'get', path: '/v1/debates/bills', tag: T.law, summary: 'Bills step by step: each bill with the stage reached, every step on the official record (date, words, official link) and side states (attached to another bill; dropped or expired).' },
-    { method: 'get', path: '/v1/debates/bills/{slug}', tag: T.law, summary: 'One bill step by step, with its dated history of stage changes (the monthly update re-checks unfinished bills).' },
-    { method: 'get', path: '/v1/debates/compare', tag: T.law, summary: 'Compare proposals: laws, bills, government recommendations and proposals about frontier or general-purpose AI on fixed questions; each answer Yes / Partly / No / Not addressed with its quote and link, or "not_researched" (never a finding). Rows by date; no score or rank.' },
-    { method: 'get', path: '/v1/debates/compare.csv', tag: T.law, summary: 'Compare proposals as CSV.', produces: 'text/csv' },
-    { method: 'get', path: '/v1/debates/key-texts', tag: T.law, summary: 'Key texts explained: what each text proposes, what is new, what has actually been done, and the original. Summary by aipolicy; the original text is the authority.' },
-    { method: 'get', path: '/v1/debates/pages', tag: T.law, summary: 'Where the debates stand: one page per debate (question, what happened, positions on record, what is next). Empty until at least 4 complete pages passed the balance check; the status says how many are ready.' },
     { method: 'get', path: '/v1/series/status-history/{dataset}/{id}', tag: T.meta, summary: 'The dated status history of a Commitments promise or a Rules in Practice item (public statuses of published items only).' },
     // Phase 8: "In numbers" blocks and risk profiles, counted from published records only (routes/numbers.ts)
     { method: 'get', path: '/v1/numbers/{key}', tag: T.meta, summary: 'The "In numbers" block of one database or observatory page: figures, charts, their base, the data date, how far back research is complete, and what is not counted and why. Counted from published records only.' },
@@ -315,7 +309,7 @@ export function operations(): Op[] {
     { method: 'get', path: '/v1/algorithms/export.r.zip', tag: T.al, summary: 'Register entries for R (filters as /systems); README lists the licence of each source register.', description: R_PACKAGE, query: alList, produces: 'application/zip' },
     { method: 'get', path: '/v1/algorithms/dataset', tag: T.al, summary: 'The Register workbook (Excel).', produces: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
     // observatories (generated)
-    ...OBSERVATORY_DEFS.flatMap(observatoryOps),
+    ...OBSERVATORY_DEFS.filter((d) => d.dataset !== 'public-procurement').flatMap(observatoryOps),   // Public AI Procurement: removed 8 Dec 2026 (owner decision 15; 410 Gone)
     // Governance Implementation
     { method: 'get', path: '/v1/governance-implementation/meta', tag: T.gov, summary: 'Dimensions, layers, value statuses, counts, licence and citation (never a score).' },
     { method: 'get', path: '/v1/governance-implementation/indicators', tag: T.gov, summary: 'The codebook (draft and approved indicators, each labelled; no values).', query: [q('dimension', 'Dimension id.'), q('layer', 'Layer.'), q('status', 'draft or approved.')] },

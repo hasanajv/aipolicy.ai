@@ -103,8 +103,7 @@ export const OBSERVATORIES: readonly ObservatoryEntry[] = [
     page: '/observatories/frontier-ai-commitments/', row: 'frontier-ai-observatory', from: ['frontier-ai', 'ai-geopolitics'],
     parts: [
       { id: 'models', label: 'Frontier AI & Models', slugs: ['frontier-ai'] },
-      { id: 'export-controls', label: 'Chips and export controls', draws: [{ slug: 'ai-geopolitics', draw: 'instruments' }],
-        trackers: [{ slug: 'ai-geopolitics', draw: 'export_controls' }, { slug: 'ai-geopolitics', draw: 'thresholds' }] },
+      // 'export-controls' (Chips and export controls) removed 8 Dec 2026: below the publication bar (owner decisions 14-15)
     ] },
   { key: 'policy-pipeline', number: 2, name: 'AI Policy Pipeline Observatory', short: 'AI Policy Pipeline',
     one_line: 'What governments plan and promise: bills in progress, consultations, national strategies, upcoming deadlines.',

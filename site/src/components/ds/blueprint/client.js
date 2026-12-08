@@ -114,7 +114,7 @@ async function counts() {
   // any of its parts is listed); a database of a feature that is off is not counted (Bias Registry, Phase 2 additions).
   const listed = new Set((ds?.items ?? []).map((d) => d.id));
   if (matrix?.laws?.length) listed.add('law-provisions');
-  const OFF = { 'bias-registry': 'biasReporting', 'where-to-turn': 'whereToTurn', 'public-procurement': 'publicProcurement' };
+  const OFF = { 'bias-registry': 'biasReporting', 'where-to-turn': 'whereToTurn' };
   const dbs = DBC.groups.flatMap((g) => g.items).filter((id) => !OFF[id] || on(OFF[id]))
     .filter((id) => listed.has(id) || (DBC.items[id]?.parts ?? []).some((p) => p.dataset && listed.has(p.dataset)));
   if (listed.size && dbs.length) n.databases = dbs.length;

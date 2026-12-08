@@ -35,7 +35,7 @@ const S = Object.fromEntries(B.sections.map((s) => [s.id, s]));
 // Everything visible is Live (owner, 1 Dec 2026): only the Live chip is shown; items of a feature that is off are left out.
 const st = (s?: string | null) => (s === 'live' ? { cls: 'ds-live hb-live', word: (A.status as Record<string, string>)[s] } : null);
 const dbStatus = (id: string) => (A.databaseStatus as Record<string, string>)[id] ?? A.databaseStatus.default;
-const groups = DB.cards.groups.map((g: any) => ({ ...g, list: g.items.filter((id: string) => (id !== 'bias-registry' || on('biasReporting')) && (id !== 'where-to-turn' || on('whereToTurn')) && (id !== 'public-procurement' || on('publicProcurement'))).map((id: string) => ({ id, ...(DB.cards.items as any)[id] })) }));
+const groups = DB.cards.groups.map((g: any) => ({ ...g, list: g.items.filter((id: string) => (id !== 'bias-registry' || on('biasReporting')) && (id !== 'where-to-turn' || on('whereToTurn'))).map((id: string) => ({ id, ...(DB.cards.items as any)[id] })) }));
 const ARM = Object.fromEntries(A.arms.map((a: any) => [a.id, a]));
 ---
 <section id={sectionId ?? B.id} class:list={["hb", { "hb--bare": bare }]} aria-labelledby={heading ? "hb-title" : undefined} data-no-justify>

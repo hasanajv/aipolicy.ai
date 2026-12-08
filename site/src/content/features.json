@@ -239,23 +239,6 @@
       ],
       "fallback": "/observatories/frontier-ai-commitments/"
     },
-    "publicProcurement": {
-      "on": false,
-      "onWhenData": {
-        "file": "public-procurement-live.json",
-        "list": "jurisdictions"
-      },
-      "label": "Public AI Procurement Database (database 10, The systems): the database page, the record pages and the method page with the search rules (shown by itself once the go-live threshold is met: one jurisdiction complete for 2024-2026, with checked records and its search rules published; content/public-procurement-live.json, written by the API job public-procurement:live)",
-      "needs": [
-        "firstRelease"
-      ],
-      "routes": [
-        "/public-procurement/",
-        "/public-procurement/record/",
-        "/public-procurement/methodology/"
-      ],
-      "fallback": "/databases/"
-    },
     "accountabilityIndex": {
       "on": true,
       "onWhenData": {
@@ -300,54 +283,6 @@
         "/embed/"
       ],
       "fallback": "/databases/"
-    },
-    "billsStepByStep": {
-      "on": false,
-      "onWhenData": {
-        "file": "debates-switch.json",
-        "list": "bills"
-      },
-      "label": "Bills step by step (Monday prompt Phase 10 B; inside the AI Law & Standards Database, also linked from the AI Policy Pipeline Observatory): the bills list and one page per bill. Shown by itself while content/debates-switch.json lists at least one published bill (written by the API job debates:live; decision P).",
-      "needs": [],
-      "routes": [
-        "/intelligence-hub/law-and-standards/bills/"
-      ],
-      "routePrefixes": [
-        "/intelligence-hub/law-and-standards/bills/"
-      ],
-      "fallback": "/intelligence-hub/law-and-standards/"
-    },
-    "compareProposals": {
-      "on": false,
-      "onWhenData": {
-        "file": "debates-switch.json",
-        "list": "compare"
-      },
-      "label": "Compare proposals (Monday prompt Phase 10 C; a view of the AI Law & Standards Database, linked from the Frontier AI & Commitments Observatory) with the key-text cards (Phase 10 E). Shown by itself while content/debates-switch.json lists at least one published row.",
-      "needs": [],
-      "routes": [
-        "/intelligence-hub/law-and-standards/compare-proposals/"
-      ],
-      "routePrefixes": [
-        "/intelligence-hub/law-and-standards/compare-proposals/"
-      ],
-      "fallback": "/intelligence-hub/law-and-standards/"
-    },
-    "debatePages": {
-      "on": false,
-      "onWhenData": {
-        "file": "debates-switch.json",
-        "list": "debates"
-      },
-      "label": "Where the debates stand (Monday prompt Phase 10 D; in the AI Policy Pipeline Observatory). The job debates:live lists debates only once at least 4 pages are complete and passed the balance check; until then the list is empty and the pages are hidden.",
-      "needs": [],
-      "routes": [
-        "/observatories/policy-pipeline/debates/"
-      ],
-      "routePrefixes": [
-        "/observatories/policy-pipeline/debates/"
-      ],
-      "fallback": "/observatories/policy-pipeline/"
     },
     "riskProfiles": {
       "on": false,

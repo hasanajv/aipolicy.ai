@@ -317,7 +317,7 @@ function Overview({ items, series, juris, shapes, groupOf, cards }) {
 }
 
 // Databases that are shown only while their feature operates (everything visible is Live).
-const HIDDEN = new Set([...(on('biasReporting') ? [] : ['bias-registry']), ...(on('whereToTurn') ? [] : ['where-to-turn']), ...(on('publicProcurement') ? [] : ['public-procurement'])]);
+const HIDDEN = new Set([...(on('biasReporting') ? [] : ['bias-registry']), ...(on('whereToTurn') ? [] : ['where-to-turn'])]);
 const MATRIX = C.partItems['law-provisions'];
 /** The Provision Matrix as a database card, from its own meta (approved cells only). */
 const matrixItem = (m) => m && ({

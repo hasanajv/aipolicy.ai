@@ -5,7 +5,7 @@
 // database page sit under Databases. Returns 'databases' | 'observatories' | 'research' | 'publications' | 'services'
 // or undefined (search, account, legal pages: no arm).
 const ANALYSIS = ['/intelligence-hub/profiles/', '/intelligence-hub/atlas/', '/intelligence-hub/coverage/',
-  '/intelligence-hub/implementation/', '/intelligence-hub/countries/'];
+  '/intelligence-hub/countries/'];
 export const armOf = (p) =>
   p.startsWith('/observatories/') ? 'observatories'
   : ANALYSIS.some((r) => p.startsWith(r)) ? 'research'

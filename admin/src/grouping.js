@@ -21,8 +21,9 @@ export const DATABASES_8 = [
   { n: 3, key: 'register', group: 'systems', name: 'Global Algorithm Register', oneLine: 'The AI systems public bodies use, each with its impact assessment where one is published.',
     parts: [['algorithm-register', null], ['impact-assessments', 'Impact assessments']] },
   { n: 4, key: 'evaluations', group: 'systems', name: 'AI Evaluation & Audit Database', oneLine: 'Whether AI systems were tested, and what the tests found.', parts: [['evaluations', null]] },
-  // Database 10 (Monday prompt, Phase 2 C, 7 Dec 2026): approved name and description. Public pages stay hidden until the go-live threshold.
-  { n: 10, key: 'publicProcurement', group: 'systems', name: 'Public AI Procurement Database', oneLine: 'What governments buy: public contracts and tenders for AI systems, linked to the official notice.', parts: [['public-procurement', null]] },
+  // Database 10 (Monday prompt, Phase 2 C, 7 Dec 2026). Removed from the public site on 8 Dec 2026 (owner decision 15: below the
+  // publication bar of decision 14); its records stay here, unpublished with the reason. Research may continue.
+  { n: 10, key: 'publicProcurement', group: 'systems', name: 'Public AI Procurement Database', oneLine: 'Not public: section below the bar (decision 14), removed under owner decision 15. What governments buy: public contracts and tenders for AI systems.', parts: [['public-procurement', null]] },
   { n: 5, key: 'incidents', group: 'harms', name: 'AI Incident Map', oneLine: 'Documented cases where AI harmed people.', parts: [['incident-map', null]] },
   { n: 6, key: 'registry', group: 'harms', name: 'aipolicy Bias Registry', oneLine: 'What people report to us, as anonymous counts only.', parts: [['bias-registry', null]] },
   { n: 7, key: 'enforcement', group: 'consequences', name: 'AI Enforcement & Litigation Tracker', oneLine: 'What regulators and courts did.', parts: [['enforcement', null]] },
@@ -35,7 +36,7 @@ export const OBSERVATORIES_4 = [
   { n: 1, key: 'obsvFrontier', name: 'Frontier AI & Commitments Observatory', oneLine: 'What AI companies release and promise.',
     parts: [['frontier-ai-observatory', null], ['ai-models', 'AI models'], ['observatory-developments', 'Developments (all four observatories)'], ['commitments-tracker', 'Commitments Tracker']] },
   { n: 2, key: 'obsvPipeline', name: 'AI Policy Pipeline Observatory', oneLine: 'What governments plan and promise: bills in progress, consultations, national strategies, upcoming deadlines.',
-    parts: [['ai-geopolitics-observatory', 'Strategies and export controls (geopolitics records)'], ['strategic-measures', 'Strategic measures']] },
+    parts: [['ai-geopolitics-observatory', 'Strategies (geopolitics records)'], ['strategic-measures', 'Strategic measures']] },
   { n: 3, key: 'obsvSafetyRisk', name: 'AI Safety & Risk Observatory', oneLine: 'How serious risks develop.',
     parts: [['ai-safety-observatory', 'Safety'], ['ai-risk-observatory', 'Risk'], ['safety-commitments', 'Safety commitments'], ['safety-frameworks', 'Safety frameworks'],
       ['ai-risk-register', 'Risk register'], ['ai-security-incidents', 'Security incidents'], ['ai-risk-assessments', 'Risk assessments']] },

@@ -25,7 +25,6 @@ import EVO from '../../content/evaluations.json';
 import STD from '../../content/standards-implementation.json';
 import ACC from '../../content/accountability.json';
 import WTT from '../../content/where-to-turn.json';
-import PPR from '../../content/public-procurement.json';
 import GOV from '../../content/governance-implementation.json';
 import { useApi as useObs } from '../observatory/lib.js';
 import { brandify } from '../Brand.jsx';
@@ -70,7 +69,7 @@ const OBS = { enforcement: { T: ENF }, 'impact-assessments': { T: IAR }, evaluat
   accountability: { T: ACC }, 'governance-implementation': { T: GOV, shape: governancePanel },
   // Databases 9 and 10 (Phase 2 A and C, 7 Dec 2026), shown only once their switches are on. Where to turn has no panel texts
   // of its own: its kicker is its own "inDevelopment" line and its figure labels are the shared ones (no new wording).
-  'where-to-turn': { T: { ...WTT, panel: { tag: 'W', kicker: WTT.common.inDevelopment, figures: ACC.panel.figures } } }, 'public-procurement': { T: PPR } };
+  'where-to-turn': { T: { ...WTT, panel: { tag: 'W', kicker: WTT.common.inDevelopment, figures: ACC.panel.figures } } } };
 
 /** One observatory's panel (Hub entrance and the AI Bias arm page). */
 /** Each Hub panel's address (content/arms/databases.json `hub`; moved pages since the Phase 1 regrouping, 7 Dec 2026). */
@@ -123,7 +122,7 @@ function HubPanel({ dataset: key, level, law, reg }) {
   return <ObservatoryPanel id={key} level={level} name={key} parts={parts} />;
 }
 /** The groups and databases of the entrance; the Bias Registry only once it operates (content rule 1). */
-const HUB_GROUPS = C.groups.map((g) => ({ id: g.id, title: g.title, items: g.items.filter((k) => (k !== 'bias-registry' || on('biasReporting')) && (k !== 'where-to-turn' || on('whereToTurn')) && (k !== 'public-procurement' || on('publicProcurement'))) }));
+const HUB_GROUPS = C.groups.map((g) => ({ id: g.id, title: g.title, items: g.items.filter((k) => (k !== 'bias-registry' || on('biasReporting')) && (k !== 'where-to-turn' || on('whereToTurn'))) }));
 /** The dataset whose date of the data and next update a database's row shows (its main or first part). */
 const ROW_DATASET = { 'rules-in-practice': 'governance-implementation' };
 

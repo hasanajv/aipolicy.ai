@@ -155,6 +155,15 @@ const DEFS: Def[] = [
     OBS('research-publications', 'rp_publications', 't.landing_url, t.abstract_source_url')] },
 ];
 
+// Removed permanently on 8 Dec 2026 (owner decision 15; section-bar-final.txt, scripts/section-removal-2026-12-08.mts).
+const REMOVED: Record<string, string> = Object.fromEntries(['db1.implementation', 'db1.bills', 'db1.compare', 'db3.changes', 'db10', 'o1.export', 'o2.debates']
+  .map((k) => [k, 'REMOVED (owner decision 15, 8 Dec 2026)']));
+// Tracker tables shown inside a part page, not part pages of their own: measured with the part page that shows them.
+const BLOCK: Record<string, string> = {
+  'o2.measures': 'BLOCK on the part page "National strategies" (passes with it)',
+  'o3.assess': 'BLOCK on the part page "Risk" (passes with it, see the PROPOSED fold row)',
+  'o4.evidence': 'BLOCK on the part page "Work, public services and society" (passes with it)',
+};
 interface Result { key: string; name: string; kind: Kind; parent?: string; records: number; sources: number; jurisdictions: number; verdict: string; near: boolean; top_sources: string[] }
 
 const db = await openDb(url);
@@ -184,7 +193,7 @@ const results: Result[] = DEFS.map((d) => {
   const pass = ids.size >= bar.records && src.size >= bar.sources && jur.size >= bar.jurisdictions;
   const near = !pass && ids.size >= bar.records * NEAR && src.size >= bar.sources * NEAR && jur.size >= bar.jurisdictions * NEAR;
   return { key: d.key, name: d.name, kind: d.kind, parent: d.parent, records: ids.size, sources: src.size, jurisdictions: jur.size,
-    verdict: d.exempt ?? (pass ? 'PASS' : 'REMOVE'), near,
+    verdict: d.exempt ?? (REMOVED[d.key] ?? (pass ? 'PASS' : (BLOCK[d.key] ?? 'REMOVE'))), near,
     top_sources: [...src.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([s, n]) => `${s} ${n}`) };
 });
 

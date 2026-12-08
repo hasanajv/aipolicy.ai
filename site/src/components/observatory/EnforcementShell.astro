@@ -2,10 +2,10 @@
 // Page frame of the AI Enforcement & Litigation Tracker (/enforcement/…). Listed since the owner's instruction of
 // 18 Nov 2026, evening (DECISIONS.md, Procurement decisions, item 1): indexed, in the sitemap, a panel on the
 // Intelligence Hub's entrance and an entry in the app's AI Hub list (the Explore menu was removed on 24 Nov 2026). Wording in content/enforcement.json. Drawn with the
-// Hub's classes (hub.css) and its breadcrumb ("Intelligence Hub / …"), so it reads as one family with the Hub databases.
+// Hub's classes (hub.css) and its breadcrumb ("Databases / …", like every database since 8 Dec 2026), so it reads as one family with the Hub databases.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import T from '../../content/enforcement.json';
-import TL from '../../content/hub/ui.json';
+import DB from '../../content/arms/databases.json';   // breadcrumb root "Databases" (the approved 8 + 4 structure)
 import '../../styles/hub.css';
 
 interface Props { title: string; lede?: string; pageTitle?: string; description?: string; section?: '' | 'record' | 'methodology'; noindex?: boolean;
@@ -15,13 +15,13 @@ interface Props { title: string; lede?: string; pageTitle?: string; description?
 const { title, lede, pageTitle, description, section = '', noindex = false, robots, jsonLd, sitemapGroup, lastmod } = Astro.props;
 const C = T.common;
 // The breadcrumb as the page shows it, ending with the page's h1 (BreadcrumbList JSON-LD; existing labels only).
-const trail = [{ name: TL.common.eyebrow, href: '/intelligence-hub/' }, { name: C.name, href: '/enforcement/' }, ...(section === '' ? [] : [{ name: title }])];
+const trail = [{ name: DB.bias.crumb.label, href: DB.bias.crumb.href }, { name: C.name, href: '/enforcement/' }, ...(section === '' ? [] : [{ name: title }])];
 ---
 <BaseLayout title={pageTitle ?? `${title} — ${C.titleSuffix}`} description={description ?? lede} active="services" noindex={noindex} robots={robots} jsonLd={jsonLd} breadcrumbs={trail} sitemapGroup={sitemapGroup} lastmod={lastmod}>
   <div class="hb">
     <header class="hb-head hb-head--sub" data-database="enforcement">
       <div class="hb-wrap hb-head__top">
-        <p class="hb-eyebrow hb-crumb"><a href="/intelligence-hub/">{TL.common.eyebrow}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/enforcement/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
+        <p class="hb-eyebrow hb-crumb"><a href={DB.bias.crumb.href}>{DB.bias.crumb.label}</a><span class="hb-crumb__sep" aria-hidden="true">/</span>{section === '' ? <span>{C.name}</span> : <a href="/enforcement/">{C.name}</a>}<span class="hb-dev">{C.inDevelopment}</span></p>
         <h1 class="hb-title">{title}</h1>
         {lede && <p class="hb-lede is-open">{lede}</p>}
       </div>

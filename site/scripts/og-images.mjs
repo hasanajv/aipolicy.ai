@@ -48,9 +48,19 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) =
 walk(dist);
 
 fs.mkdirSync(path.join(dist, 'og'), { recursive: true });
-for (const { slug, title } of pages) {
-  const svg = await satori(card(title), { width: 1200, height: 630, fonts });
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
-  fs.writeFileSync(path.join(dist, 'og', `${slug}.png`), png);
+// Rendering keeps native memory that is not given back (satori/resvg): with about 2,600 pages one process grew past the
+// build machine's memory limit (8 Dec 2026). The pages are therefore rendered in batches, each in its own child process.
+const BATCH = 300;
+const arg = process.argv.find((a) => a.startsWith('--batch='));
+if (arg) {
+  const [from, to] = arg.slice(8).split(':').map(Number);
+  for (const { slug, title } of pages.slice(from, to)) {
+    const svg = await satori(card(title), { width: 1200, height: 630, fonts });
+    const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+    fs.writeFileSync(path.join(dist, 'og', `${slug}.png`), png);
+  }
+} else {
+  const { execFileSync } = await import('node:child_process');
+  for (let i = 0; i < pages.length; i += BATCH) execFileSync(process.execPath, [fileURLToPath(import.meta.url), `--batch=${i}:${i + BATCH}`], { stdio: 'inherit' });
+  console.log(`✓ ${pages.length} sharing images written to dist/og/`);
 }
-console.log(`✓ ${pages.length} sharing images written to dist/og/`);

@@ -185,11 +185,17 @@ export interface WriteOptions { by: string; runId?: number | null; now?: Date; h
 /** The date an article appears on: its scheduled time, its publication, or when it was written. */
 const APPEARS = `coalesce(s.scheduled_for, s.published_at, a.created_at)`;
 
-/** Why an article of this kind with these facts waits for the owner (null: it may publish after the check). */
+/** The panel of owner decision 17 (8 Dec 2026): two independent judges decide separately, a third breaks a tie. */
+export const JUDGE_PANEL = 'the independent judges (owner decision 17: two judges decide separately, a third breaks a tie)';
+/**
+ * Why an article of this kind with these facts is held for the independent judges (null: it may publish after the check).
+ * Owner decision 17 of 8 Dec 2026: nothing waits for the owner; a held article is decided by the judge panel
+ * (decideUpdateArticleByPanel). A private individual is never named: the name is removed and the rest is judged.
+ */
 export function heldReasonOf(kind: UpdateKind, facts: any): string | null {
-  if (kind === 'promise_status' && facts?.status === 'not_kept') return 'About a "not kept" status: published only after the owner accepts it.';
-  if (facts?.names_private_individual) return 'Names a private individual: published only after the owner accepts it.';
-  if (facts?.held_for_review) return 'About a record held for the owner\'s review.';
+  if (kind === 'promise_status' && facts?.status === 'not_kept') return `About a "not kept" status: decided by ${JUDGE_PANEL}.`;
+  if (facts?.names_private_individual) return `Names a private individual: the name is removed and the article is decided by ${JUDGE_PANEL}.`;
+  if (facts?.held_for_review) return `About a record held back: decided by ${JUDGE_PANEL}.`;
   return null;
 }
 
@@ -221,7 +227,7 @@ export async function writeUpdateArticle(db: Db, kind: UpdateKind, subjectKey: s
     const sid = (await tx.query<{ id: string }>(`INSERT INTO news_stories (status, headline, dek, body, slug, category, tags, jurisdictions, words, published_at, approved_by, approved_at, review_reasons, research_note, scheduled_for)
       VALUES ($1,$2,$3,$4,$5,$6,'{}',$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id`,
       [held ? 'awaiting_verification' : at ? 'scheduled' : 'published', draft.headline, draft.dek, body, slug, UPDATE_CATEGORY, Array.isArray(facts?.jurisdictions) ? facts.jurisdictions : [], check.words,   // a launch's `jurisdictions` is a count
-        held || at ? null : now.toISOString(), held ? null : 'decision P (aipolicy update, check passed)', held ? null : now.toISOString(), held ? ['aipolicy update: held for the owner'] : [],
+        held || at ? null : now.toISOString(), held ? null : 'decision P (aipolicy update, check passed)', held ? null : now.toISOString(), held ? ['aipolicy update: held for the independent judges (owner decision 17)'] : [],
         `aipolicy update (${kind}), template v${TEMPLATE_VERSION}, written by ${o.by}`, held ? null : at?.toISOString() ?? null])).rows[0]!.id;
     await saveVersion(tx, sid, 'system', o.by, `aipolicy update (${kind})${!held && at ? `, scheduled for ${at.toISOString()}` : ''}`);
     const a = (await tx.query<any>(`INSERT INTO news_update_articles (story_id, kind, subject_key, template_version, facts, links, check_result, held, held_reason, state, run_id, written_by)
@@ -270,6 +276,37 @@ export async function acceptUpdateArticle(db: Db, id: number, by: string, note?:
     await tx.query(`UPDATE news_update_articles SET state = 'accepted', held = false, decided_by = $2, decided_at = now(), decision_note = $3 WHERE id = $1`, [id, by, note ?? null]);
   });
   return { id, state: 'accepted' };
+}
+/**
+ * Record the final decision of the judge panel (owner decision 17) on a held article. publish: the article is published as
+ * the panel fixed it (exact text replacements, every figure checked again against the facts); it is not marked "accepted"
+ * (that is a person's review). reject: it stays unpublished with the panel's reason; nothing is deleted.
+ */
+export async function decideUpdateArticleByPanel(db: Db, id: number, d: { decision: 'publish' | 'reject'; reason: string; panel: string; fixes?: { from: string; to: string }[] }) {
+  const reason = d.reason?.trim();
+  if (!reason || reason.length < 3) throw new UpdateArticleError('reason_required', 'Give the panel\'s reason.', 400);
+  const a = await one(db, id);
+  if (a.state !== 'held') throw new UpdateArticleError('wrong_state', 'Only a held article is decided by the panel.');
+  const by = `${d.panel} (owner decision 17)`.slice(0, 300);
+  if (d.decision === 'reject') {
+    await db.transaction(async (tx) => {
+      await tx.query(`UPDATE news_stories SET review_reasons = array_append(review_reasons, 'aipolicy update rejected by the independent judges'), updated_at = now() WHERE id = $1`, [a.story_id]);
+      await tx.query(`UPDATE news_update_articles SET state = 'unpublished', held = false, decided_by = $2, decided_at = now(), decision_note = $3 WHERE id = $1`, [id, by, `Rejected by the independent judges: ${reason}`.slice(0, 2000)]);
+    });
+    return { id, state: 'unpublished' as const };
+  }
+  const s = (await db.query<any>(`SELECT headline, dek, body FROM news_stories WHERE id = $1`, [a.story_id])).rows[0];
+  const fix = (t: string) => (d.fixes ?? []).reduce((x, f) => x.split(f.from).join(f.to), t);
+  const draft: Draft = { headline: fix(s.headline), dek: fix(s.dek ?? ''), paragraphs: fix(s.body).split(/\n{2,}/).filter(Boolean), links: a.links };
+  const check = checkDraft(draft, a.facts);
+  if (!check.ok) throw new UpdateArticleError('check_failed', `The panel's text does not pass the check: ${check.problems.join('; ')}`, 400);
+  await db.transaction(async (tx) => {
+    await tx.query(`UPDATE news_stories SET headline = $2, dek = $3, body = $4, words = $5, status = 'published', published_at = coalesce(published_at, now()), approved_by = $6, approved_at = now(), updated_at = now() WHERE id = $1`,
+      [a.story_id, draft.headline, draft.dek, draft.paragraphs.join('\n\n'), check.words, by]);
+    await saveVersion(tx, a.story_id, 'system', by, 'aipolicy update decided by the independent judges');
+    await tx.query(`UPDATE news_update_articles SET state = 'published', held = false, check_result = $4::jsonb, decided_by = $2, decided_at = now(), decision_note = $3 WHERE id = $1`, [id, by, `Published by the independent judges: ${reason}`.slice(0, 2000), JSON.stringify(check)]);
+  });
+  return { id, state: 'published' as const, check };
 }
 /** Edit: the person's text; the figures are checked again against the facts. A published article stays published. */
 export async function editUpdateArticle(db: Db, id: number, patch: { headline?: string; dek?: string; body?: string }, by: string) {

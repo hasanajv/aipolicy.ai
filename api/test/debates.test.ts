@@ -101,23 +101,14 @@ describe('Phase 10: the database (versions, never deleted), the monthly re-check
     expect(pts.find((p: any) => p.measure === 'bills_by_stage' && p.breakdown === 'total')?.value).toBe(11);
     expect(pts.some((p: any) => p.measure === 'bill_stage_dates' && p.kind === 'a')).toBe(true);
 
-    // public API: published only, labelled
-    const bills = (await (await ctx.call('GET', '/v1/debates/bills')).json()) as any;
-    expect(bills.items).toHaveLength(11);
-    const one = (await (await ctx.call('GET', '/v1/debates/bills/us-s2937')).json()) as any;
-    expect(one).toMatchObject({ stage_reached: 'passed_first_chamber', review: 'Not yet reviewed by a person' });
-    expect(one.history.some((h: any) => h.change === 'stage_changed')).toBe(true);
-    const cmp = (await (await ctx.call('GET', '/v1/debates/compare')).json()) as any;
-    expect(cmp.rows.map((x: any) => x.slug)).not.toContain('us-ca-sb53');
-    const csv = await ctx.call('GET', '/v1/debates/compare.csv');
-    expect(csv.headers.get('content-type')).toMatch(/text\/csv/);
-    expect(((await (await ctx.call('GET', '/v1/debates/pages')).json()) as any).items).toEqual([]);
+    // public API: removed on 8 Dec 2026 (owner decision 15, below the publication bar): 410 Gone with a pointer
+    for (const p of ['/v1/debates/bills', '/v1/debates/bills/us-s2937', '/v1/debates/compare', '/v1/debates/compare.csv', '/v1/debates/pages']) {
+      const r = await ctx.call('GET', p);
+      expect(r.status, p).toBe(410);
+      expect(((await r.json()) as any)).toMatchObject({ error: 'gone', reason: 'section removed (owner decision 15)' });
+    }
     const emb = await ctx.call('GET', '/v1/embeds/page/compare-proposals');
-    expect(emb.status).toBe(200);
-    const html = await emb.text();
-    expect(html).toContain('Compare proposals');
-    expect(html).not.toMatch(/<script/i);
-    expect(emb.headers.get('content-security-policy')).toMatch(/frame-ancestors \*/);
+    expect(await emb.text()).not.toContain('Compare proposals');
 
     // admin: the owner's review; unpublish needs a reason; an unpublished item stays unpublished after a re-import
     const advisor = await staffCaller(ctx, 'advisor');

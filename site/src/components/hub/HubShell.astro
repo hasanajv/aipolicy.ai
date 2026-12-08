@@ -5,11 +5,12 @@ import { hiddenHref } from '../../lib/features.js';
 // works without JavaScript). The page body goes in the default slot.
 //   - The entrance (/intelligence-hub/) has the hero with the arm number and no menu: it leads to the two databases.
 //   - A database's dashboard (`landing`) keeps a large header: headline, one line, a large search field.
-//   - Every other page has a compact header: a breadcrumb ("Intelligence Hub / Countries"), a small h1, the lede on one
+//   - Every other page has a compact header: a breadcrumb ("Databases / AI Law & Standards Database / Countries"), a small h1, the lede on one
 //     line (the whole text opens with "More") and a compact search field in the section-menu row.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TL from '../../content/hub/ui.json';
 import TR from '../../content/hub/ui-register.json';
+import DB from '../../content/arms/databases.json';
 import '../../styles/hub.css';
 import '../../styles/hub-register.css';
 
@@ -36,7 +37,8 @@ const live = ([id]: [string, string]) => !hiddenHref(id === 'compare' ? '/resear
 const N = { ...N0, primary: N0.primary.filter(live), more: N0.more.filter(live) };
 const S = reg ? TR.search : TL.search;
 const searchAction = reg ? `${HUB}/systems/` : `${ROOT}/search/`;
-const dbName = reg ? E.register.short : E.law.short;
+// Breadcrumb: "Databases / <approved database name> / …", as on every database page (the approved 8 + 4 structure).
+const dbName = reg ? E.register.name : E.law.name;
 const other = reg ? { href: `${ROOT}/law-and-standards/`, label: E.law.short } : { href: `${ROOT}/algorithm-register/`, label: E.register.short };
 const devNote = entrance ? E.devNote : reg ? TR.common.devNote : T.common.devNote;
 // The menu item of this page: the dashboard is "Overview"; a page without a section of its own (search, a record) highlights nothing.
@@ -46,11 +48,11 @@ const navHref = (id: string) => (id === 'compare' ? '/research/compare/' : `${HU
 const inMore = N.more.some(([id]) => isCurrent(id));
 const crumb = landing ? null : [...N.primary, ...N.more, ['methodology', N.methodology]].find(([id]) => id !== '' && id === section);
 const big = landing || entrance;
-// The breadcrumb as the page shows it (Intelligence Hub / database / section), ending with the page's own h1: written as
+// The breadcrumb as the page shows it (Databases / database / section), ending with the page's own h1: written as
 // BreadcrumbList JSON-LD by BaseLayout. Labels are the existing ones; nothing is added.
 const crumbFor = crumbSection ? [...N.primary, ...N.more].find(([id]) => id === crumbSection) ?? crumb : crumb;
 const trail = entrance ? [] : [
-  { name: T.common.eyebrow, href: `${ROOT}/` },
+  { name: DB.bias.crumb.label, href: DB.bias.crumb.href },
   { name: dbName, href: HOME },
   ...(crumbFor ? [{ name: crumbFor[1], href: `${HUB}/${crumbFor[0]}/` }] : []),
   ...(landing || (crumbFor && crumbFor[1] === title) ? [] : [{ name: title }]),
@@ -63,7 +65,7 @@ const trail = entrance ? [] : [
         {entrance && <p class="hb-eyebrow hb-eyebrow--arm"><span class="hb-disc" aria-hidden="true">03</span>{E.eyebrow}<span class="hb-dev">{T.common.inDevelopment}</span></p>}
         {!entrance && (
           <p class="hb-eyebrow hb-crumb">
-            <a href={`${ROOT}/`}>{T.common.eyebrow}</a>
+            <a href={DB.bias.crumb.href}>{DB.bias.crumb.label}</a>
             <span class="hb-crumb__sep" aria-hidden="true">/</span>{landing ? <span>{dbName}</span> : <a href={HOME}>{dbName}</a>}
             {crumbFor && <Fragment><span class="hb-crumb__sep" aria-hidden="true">/</span>{crumbFor[1] === title ? <span>{crumbFor[1]}</span> : <a href={`${HUB}/${crumbFor[0]}/`}>{crumbFor[1]}</a>}</Fragment>}
             <span class="hb-dev">{T.common.inDevelopment}</span>

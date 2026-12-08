@@ -1,6 +1,20 @@
 {
-  "_status": "Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 are DRAFT (30 Nov and 1 Dec 2026), awaiting the owner's approval; all other entries as published. Entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) are published under decision P, for the owner's review at the next monthly update. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026. Entry v1.22.0 (8 Dec 2026) is published under the owner's decision 3 of 8 Dec 2026.",
+  "_status": "All entries stand as published. Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 (30 Nov and 1 Dec 2026, once DRAFT) and the decision-P entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) were settled by owner decision 8 of 8 Dec 2026 (nothing left to be confirmed); nothing in this file waits for the owner. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026. Entry v1.22.0 (8 Dec 2026) is published under the owner's decision 3 of 8 Dec 2026.",
   "entries": [
+    {
+      "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md, decisions 14, 15, 17 and 19): final clean-up before the merge.",
+      "version": "v1.24.0",
+      "date": "2026-12-08",
+      "tag": "structure · correction",
+      "title": "Parts below the publication bar removed; final clean-up",
+      "desc": "After the deep research of 8 December, every database, observatory and part page was measured against the publication bar: a section needs at least 50 checked published records from at least 10 independent sources in at least 5 jurisdictions; a part page at least 20 records from at least 5 sources. The Bias Registry and the AI Remedy Database are outside the bar. What stayed below it is removed permanently. No record was deleted: records that fit no other database are kept internally, unpublished with the reason \"section removed (owner decision 15)\". Old addresses forward to the closest remaining page.",
+      "bullets": [
+        "Removed: Bills step by step (11 bills from 4 sources; the bills themselves stay in the AI Law & Standards Database), Compare proposals (8 rows from 6 sources) and Where the debates stand in the AI Policy Pipeline Observatory (6 debates). Their pages, the chart embed of Compare proposals and the film scene on the debates are gone; the step pages, key texts, comparison rows and debates are unpublished with the reason.",
+        "Removed: the Implementation tracker of the AI Law & Standards Database, Register changes of the Global Algorithm Register and Chips and export controls of the Frontier AI & Commitments Observatory, which held no published record.",
+        "Removed: the Public AI Procurement Database, which was never public: its 977 contract notices came from 5 source websites, fewer than the 10 the bar needs. No other database holds contract notices, so they are unpublished with the reason.",
+        "Kept: risk assessments (12), strategic measures (3) and studies (16) are tables inside part pages that pass the bar (Risk, National strategies, Work, public services and society) and stay there. The measured table: api/data/research-2026-12/adjudication/section-bar-final.txt."
+      ]
+    },
     {
       "_status": "Published on 8 Dec 2026 under the owner's request of the same day to review the website, databases and observatories and fix errors and inconsistencies (docs/prompts/OWNER-DECISIONS-2026-12-08.md, decisions 8 and 17).",
       "version": "v1.23.2",
@@ -242,7 +256,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.9",
       "date": "2026-12-08",
       "tag": "code",
@@ -255,7 +269,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.8",
       "date": "2026-12-08",
       "tag": "site · app · design",
@@ -268,7 +282,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.7",
       "date": "2026-12-08",
       "tag": "site · app · film",
@@ -282,7 +296,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.6",
       "date": "2026-12-08",
       "tag": "data · Law & Standards",
@@ -294,7 +308,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.5",
       "date": "2026-12-08",
       "tag": "site · app · API",
@@ -308,7 +322,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.4",
       "date": "2026-12-08",
       "tag": "site · app · API · Law & Standards",
@@ -321,7 +335,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.3",
       "date": "2026-12-08",
       "tag": "site · app · API · databases · observatories",
@@ -335,7 +349,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.2",
       "date": "2026-12-08",
       "tag": "site · app · API · data",
@@ -348,7 +362,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.1",
       "date": "2026-12-08",
       "tag": "databases · observatories",
@@ -361,7 +375,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.18.0",
       "date": "2026-12-08",
       "tag": "site · app · API · databases · observatories",
@@ -384,7 +398,7 @@
       ]
     },
     {
-      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; for the owner's review at the next monthly update. Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
+      "_status": "Published under decision P (owner, 2 Dec 2026) on 8 Dec 2026, Monday prompt Phase 5 step 4; settled by owner decision 8 of 8 Dec 2026 (no owner review pending). Wording listed in docs/WORDING-PACK-MONDAY.md, \"Phase 5 — Changelog\".",
       "version": "v1.17.0",
       "date": "2026-12-08",
       "tag": "site · app · home · About",
@@ -399,7 +413,7 @@
       ]
     },
     {
-      "_status": "DRAFT — not approved (standing corrections C1–C5 and N1–N5 of 1 Dec 2026, api/data/law-provisions/text-versions/wave-a-blind/STANDING.md; lead decisions of 1 Dec 2026). Wording listed in docs/WORDING-PACK-PROVISIONS.md, \"Standing corrections (1 Dec 2026)\". Set the version and date when the owner approves.",
+      "_status": "Settled 8 Dec 2026 by owner decision 8 (\"Do not leave anything to be confirmed\"): stands as published; nothing waits for the owner. Was: DRAFT — not approved (standing corrections C1–C5 and N1–N5 of 1 Dec 2026, api/data/law-provisions/text-versions/wave-a-blind/STANDING.md; lead decisions of 1 Dec 2026). Wording listed in docs/WORDING-PACK-PROVISIONS.md, \"Standing corrections (1 Dec 2026)\". Set the version and date when the owner approves.",
       "version": "v1.16.4",
       "date": "2026-12-01",
       "tag": "data · AI Law Provision Matrix · Law & Standards",
@@ -413,7 +427,7 @@
       ]
     },
     {
-      "_status": "DRAFT — not approved (persona usability review 2 of 1 Dec 2026, docs/USABILITY-REVIEW-2-2026-12-01.md D1–D6; owner decision of 1 Dec 2026 on the regulation calendar). Wording listed in docs/WORDING-PACK-LAUNCH.md, \"Persona review fixes\". Set the version and date when the owner approves.",
+      "_status": "Settled 8 Dec 2026 by owner decision 8 (\"Do not leave anything to be confirmed\"): stands as published; nothing waits for the owner. Was: DRAFT — not approved (persona usability review 2 of 1 Dec 2026, docs/USABILITY-REVIEW-2-2026-12-01.md D1–D6; owner decision of 1 Dec 2026 on the regulation calendar). Wording listed in docs/WORDING-PACK-LAUNCH.md, \"Persona review fixes\". Set the version and date when the owner approves.",
       "version": "v1.16.3",
       "date": "2026-12-01",
       "tag": "site · app · API · data",
@@ -430,7 +444,7 @@
       ]
     },
     {
-      "_status": "DRAFT — not approved (owner decisions of 1 Dec 2026: \"Everything visible is Live\", \"Open downloads without login\"; IA review change 1). Wording listed in docs/WORDING-PACK-FRAMING.md and docs/WORDING-PACK-DATABASES.md. Set the version and date when the owner approves.",
+      "_status": "Settled 8 Dec 2026 by owner decision 8 (\"Do not leave anything to be confirmed\"): stands as published; nothing waits for the owner. Was: DRAFT — not approved (owner decisions of 1 Dec 2026: \"Everything visible is Live\", \"Open downloads without login\"; IA review change 1). Wording listed in docs/WORDING-PACK-FRAMING.md and docs/WORDING-PACK-DATABASES.md. Set the version and date when the owner approves.",
       "version": "v1.16.2",
       "date": "2026-12-01",
       "tag": "site · app · API",
@@ -443,7 +457,7 @@
       ]
     },
     {
-      "_status": "DRAFT — not approved (owner decisions of 1 Dec 2026, items 4 and 10); listed in docs/WORDING-PACK-HOME-2.md §12. Publish only after the owner approves the wording; set the version and date then.",
+      "_status": "Settled 8 Dec 2026 by owner decision 8 (\"Do not leave anything to be confirmed\"): stands as published; nothing waits for the owner. Was: DRAFT — not approved (owner decisions of 1 Dec 2026, items 4 and 10); listed in docs/WORDING-PACK-HOME-2.md §12. Publish only after the owner approves the wording; set the version and date then.",
       "version": "v1.16.1",
       "date": "2026-12-01",
       "tag": "site · app",
@@ -455,7 +469,7 @@
       ]
     },
     {
-      "_status": "DRAFT — not approved (owner request of 1 Dec 2026); listed in docs/WORDING-PACK-HOME-2.md §11. Publish only after the owner approves the wording; set the version and date then.",
+      "_status": "Settled 8 Dec 2026 by owner decision 8 (\"Do not leave anything to be confirmed\"): stands as published; nothing waits for the owner. Was: DRAFT — not approved (owner request of 1 Dec 2026); listed in docs/WORDING-PACK-HOME-2.md §11. Publish only after the owner approves the wording; set the version and date then.",
       "version": "v1.16.0",
       "date": "2026-12-01",
       "tag": "site · app",
@@ -469,7 +483,7 @@
       ]
     },
     {
-      "_status": "DRAFT — not approved (1 Dec 2026); listed in docs/WORDING-PACK-RESEARCH-ANALYSIS.md. Publish only with the Research & Analysis change, after the owner approves its wording; set the date then.",
+      "_status": "Settled 8 Dec 2026 by owner decision 8 (\"Do not leave anything to be confirmed\"): stands as published; nothing waits for the owner. Was: DRAFT — not approved (1 Dec 2026); listed in docs/WORDING-PACK-RESEARCH-ANALYSIS.md. Publish only with the Research & Analysis change, after the owner approves its wording; set the date then.",
       "version": "v1.16.0",
       "date": "2026-12-01",
       "tag": "site · app",
@@ -483,7 +497,7 @@
       ]
     },
     {
-      "_status": "DRAFT — not approved (owner requests of 1 Dec 2026); listed in docs/WORDING-PACK-HOME-2.md. Publish only after the owner approves the wording; set the version and date then.",
+      "_status": "Settled 8 Dec 2026 by owner decision 8 (\"Do not leave anything to be confirmed\"): stands as published; nothing waits for the owner. Was: DRAFT — not approved (owner requests of 1 Dec 2026); listed in docs/WORDING-PACK-HOME-2.md. Publish only after the owner approves the wording; set the version and date then.",
       "version": "v1.16.0",
       "date": "2026-12-01",
       "tag": "site · app",
@@ -503,7 +517,7 @@
       ]
     },
     {
-      "_status": "DRAFT — not approved (WP3.4, 30 Nov 2026); listed in docs/WORDING-PACK-5-ARMS.md. Publish only with the five-arm structure, after the owner approves its wording; set the date then.",
+      "_status": "Settled 8 Dec 2026 by owner decision 8 (\"Do not leave anything to be confirmed\"): stands as published; nothing waits for the owner. Was: DRAFT — not approved (WP3.4, 30 Nov 2026); listed in docs/WORDING-PACK-5-ARMS.md. Publish only with the five-arm structure, after the owner approves its wording; set the date then.",
       "version": "v1.15.0",
       "date": "2026-11-30",
       "tag": "site · app",

@@ -487,6 +487,29 @@ export async function decideLinkIn(db: Db, d: ObservatoryDef, id: string, linkId
   }
 }
 
+/**
+ * Confirm or reject a PROPOSED link by a RECORDED DECISION that is not a person's review (owner decision 17 of 8 Dec 2026:
+ * no human review queue; the final decision comes from two independent judges, a third on a tie). confirmed_by names the
+ * panel; the trail names the system step and the reference. Returns null when there is no such link on the record.
+ */
+export async function decideLinkByDecision(outer: Db, d: ObservatoryDef, id: string, linkId: number, decision: 'confirmed' | 'rejected', o: { by: string; reason: string; reference: string }) {
+  const actor: Actor = { name: o.by, kind: 'system' };
+  const why = cleanText(o.reason)?.slice(0, 600) ?? null;
+  if (!why) throw new ObservatoryError('reason_required', 400);
+  return outer.transaction(async (db) => {
+    const l = (await db.query<{ state: string; target_type: string; target_id: string; relation: string }>(`SELECT l.state, l.target_type, l.target_id, l.relation FROM obs_links l JOIN obs_records o ON o.id = l.record_id
+        WHERE l.id = $1 AND l.record_id = $2 AND o.dataset = $3 FOR UPDATE OF l`, [linkId, id, d.dataset])).rows[0];
+    if (!l) return null;
+    if (l.state === decision) return { from: l.state, to: decision, unchanged: true };
+    if (l.state !== 'proposed') throw new ObservatoryError('wrong_state', 409, { message: 'Only a proposed link can be confirmed or rejected.' });
+    await db.query(`UPDATE obs_links SET state = $2, confirmed_by = CASE WHEN $2 = 'confirmed' THEN $3 ELSE NULL END WHERE id = $1`, [linkId, decision, o.by.slice(0, 200)]);
+    await addHistory(db, id, actor, `link_${decision}`, [{ field: 'links', from: `${l.target_type} ${l.target_id} (${l.relation}, proposed)`, to: `${l.target_type} ${l.target_id} (${l.relation}, ${decision})` }], `${why} (${o.reference})`.slice(0, 1000));
+    await recordVersion(db, d.recordType, id, { by: o.by, reason: `link ${decision} (independent judges)`, origin: `observatory.link_${decision}` });
+    await db.query(`UPDATE obs_records SET record_version = coalesce((SELECT max(version) FROM rec_versions WHERE subject_type = $2 AND subject_id = $1), 0) WHERE id = $1`, [id, d.recordType]);
+    return { from: l.state, to: decision, unchanged: false };
+  });
+}
+
 // ------------------------------------------------------------------ editorial moves
 const needPerson = (a: Actor) => { if (a.kind !== 'person' || !a.staffId) throw new ObservatoryError('person_required', 403, { message: 'Only a signed-in person can do this.' }); };
 async function stateOf(db: Db, d: ObservatoryDef, id: string) {
@@ -734,6 +757,28 @@ export async function withdrawForAudit(outer: Db, d: ObservatoryDef, id: string,
     await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'withdrawn',$2,$3)`, [id, reason.slice(0, 600), by]);
     await afterWrite(db, d, id, actor, 'unpublished', [{ field: 'state', from: 'published', to: 'in_review' }], reason.slice(0, 1000));
     return true;
+  });
+}
+
+/**
+ * Take a PUBLISHED record out of publication by a RECORDED DECISION that is not a person's review (owner decision 15 of
+ * 8 Dec 2026: a section still below the publication bar is removed; its records that fit no other database stay in the
+ * internal database, unpublished with the reason). published → unpublished, with the reason; never deleted. The public
+ * change log lists it as withdrawn; a system step, named in the trail with the decision (reference). Returns
+ * { unchanged: true } when the record is not published.
+ */
+export async function unpublishByDecision(outer: Db, d: ObservatoryDef, id: string, o: { by: string; reason: string; reference: string }) {
+  const actor: Actor = { name: o.by, kind: 'system' };
+  const why = cleanText(o.reason)?.slice(0, 1000) ?? null;
+  if (!why) throw new ObservatoryError('reason_required', 400);
+  return outer.transaction(async (db) => {
+    const s = await stateOf(db, d, id);
+    if (s.state !== 'published') return { id, state: s.state, unchanged: true };
+    await db.query(`UPDATE obs_records SET state = 'unpublished', state_reason = $2, published_at = NULL, published_by = NULL, published_by_staff = NULL,
+        updated_at = now() WHERE id = $1`, [id, why]);
+    await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'withdrawn',$2,$3)`, [id, why, o.by]);
+    await afterWrite(db, d, id, actor, 'unpublished', [{ field: 'state', from: 'published', to: 'unpublished' }], `${why} (${o.reference})`.slice(0, 4000));
+    return { id, state: 'unpublished', unchanged: false };
   });
 }
 

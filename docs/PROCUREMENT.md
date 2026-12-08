@@ -1,5 +1,7 @@
 # Public AI Procurement Database (database 10, group "The systems")
 
+> **Removed on 8 Dec 2026 (owner decision 15).** The Public AI Procurement Database (977 notices from 5 source domains; the bar needs 10) stayed below the publication bar of decision 14 after the deep research (`api/data/research-2026-12/adjudication/section-bar-final.txt`) and was removed permanently from the website, the app, the film and the public API (`/v1/...` answers 410 Gone). Its records are kept in the internal database, unpublished with the reason "section removed (owner decision 15)" (`api/scripts/section-removal-2026-12-08.mts`); nothing was deleted. Old addresses forward (`docs/REDIRECTS-2026-12.md`). It comes back only when it meets the bar, as a new release with a Changelog entry. The text below describes the removed feature and is kept for the record.
+
 Monday prompt of 7 Dec 2026, Phase 2 C. Built on the shared observatory scaffold, the same way as the Enforcement tracker
 (`docs/ENFORCEMENT.md`) and Where to turn (`docs/WHERE-TO-TURN.md`).
 

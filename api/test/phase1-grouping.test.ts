@@ -92,8 +92,9 @@ describe('Phase 1 grouping: 8 databases in 4 groups, 4 observatories', () => {
   it('observatory parts show only their own records: links, developments and trackers under the new names and addresses', () => {
     expect(developmentsHidden('ai-geopolitics')).toBe(true);
     expect(developmentsHidden('frontier-ai')).toBe(false);
-    expect(partOfTracker('ai-geopolitics', 'export_controls')?.part.id).toBe('export-controls');
-    expect(partOfTracker('ai-geopolitics', 'thresholds')?.observatory.key).toBe('frontier-ai-commitments');
+    // the part "Chips and export controls" was removed on 8 Dec 2026 (owner decision 15, below the publication bar)
+    expect(partOfTracker('ai-geopolitics', 'export_controls')).toBeNull();
+    expect(partOfTracker('ai-geopolitics', 'thresholds')).toBeNull();
     expect(partOfTracker('ai-risk', 'register')?.part.id).toBe('risk');
     expect(databaseLink('accountability', { label: 'x', href: '/x/' })).toEqual({ label: 'AI Remedy Database', href: '/accountability/' });
     expect(databaseLink('impact-assessments', { label: 'x', href: '/impact-assessments/' }).href).toBe('/intelligence-hub/algorithm-register/impact-assessments/');

@@ -14,6 +14,7 @@ record ids are unchanged.
 - **Check:** `node site/scripts/check-redirects-2026-12.mjs [dist] [--app]` reads this table and checks, for every row,
   that the JSON list agrees, that the new address is a page of the build, that the old address has a forward page to it,
   and (website build) that `_redirects` holds the 301. It also fails on any internal link in the build to an old address.
+- **Sections removed under owner decision 15 (8 Dec 2026):** the parts and the hidden database that stayed below the publication bar of decision 14 (`api/data/research-2026-12/adjudication/section-bar-final.txt`) are removed permanently; their old addresses forward to the closest remaining page (rows marked "Removed under owner decision 15").
 - `/ai-law-provisions/state-duties/` stays where it is (hidden while the feature `stateDuties` is off); it is shown as the
   part "Deadlines for governments" of the Rules in Practice Tracker and of the AI Policy Pipeline Observatory once it operates.
 
@@ -29,6 +30,30 @@ record ids are unchanged.
 | /observatories/ai-risk/ | /observatories/safety-risk/risk/ | AI Safety & Risk Observatory, part "Risk" |
 | /observatories/ai-socioeconomic/ | /observatories/ai-society/ | AI & Society Observatory |
 | /observatories/ai-research/ | /research/intelligence/ | AI Research Intelligence (a tool of Research & Analysis) |
+| /intelligence-hub/implementation/ | /intelligence-hub/law-and-standards/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/compare-proposals/ | /intelligence-hub/law-and-standards/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/algorithm-register/changes/ | /intelligence-hub/algorithm-register/ | Removed under owner decision 15 (below the publication bar of decision 14): Global Algorithm Register |
+| /public-procurement/ | /databases/ | Removed under owner decision 15 (below the publication bar of decision 14): Databases |
+| /public-procurement/record/ | /databases/ | Removed under owner decision 15 (below the publication bar of decision 14): Databases |
+| /public-procurement/methodology/ | /databases/ | Removed under owner decision 15 (below the publication bar of decision 14): Databases |
+| /observatories/frontier-ai-commitments/export-controls/ | /observatories/frontier-ai-commitments/ | Removed under owner decision 15 (below the publication bar of decision 14): Frontier AI & Commitments Observatory |
+| /observatories/policy-pipeline/debates/ | /observatories/policy-pipeline/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Policy Pipeline Observatory |
+| /intelligence-hub/law-and-standards/bills/eu-2025-0359-cod/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-s2938/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-hr8800/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-s4784/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-hr8170/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-hr3447/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-hr6875/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-hr5388/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-s2937/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-hr1-moratorium/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /intelligence-hub/law-and-standards/bills/us-s1705/ | /intelligence-hub/regulations/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Law & Standards Database |
+| /observatories/policy-pipeline/debates/eu-simplification/ | /observatories/policy-pipeline/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Policy Pipeline Observatory |
+| /observatories/policy-pipeline/debates/international/ | /observatories/policy-pipeline/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Policy Pipeline Observatory |
+| /observatories/policy-pipeline/debates/liability/ | /observatories/policy-pipeline/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Policy Pipeline Observatory |
+| /observatories/policy-pipeline/debates/us-preemption/ | /observatories/policy-pipeline/ | Removed under owner decision 15 (below the publication bar of decision 14): AI Policy Pipeline Observatory |
 
 New addresses without an old one: `/observatories/frontier-ai-commitments/export-controls/` (part "Chips and export
 controls"). Unchanged addresses that now carry a part row: `/intelligence-hub/law-and-standards/` (Records · Compare article

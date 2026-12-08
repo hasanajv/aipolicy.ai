@@ -206,30 +206,10 @@
           "api": "frontier-ai"
         },
         {
-          "key": "export-controls",
-          "label": "Chips and export controls",
-          "api": "ai-geopolitics",
-          "scope": {
-            "trackers": [
-              "thresholds",
-              "export_controls"
-            ],
-            "related": [
-              "/intelligence-hub/law-and-standards/"
-            ]
-          }
-        },
-        {
           "key": "commitments",
           "label": "Commitments Tracker",
           "href": "/observatories/frontier-ai-commitments/commitments/",
           "liveWhen": "commitmentsTracker"
-        },
-        {
-          "key": "compare-proposals",
-          "label": "Compare proposals",
-          "href": "/intelligence-hub/law-and-standards/compare-proposals/",
-          "liveWhen": "compareProposals"
         }
       ]
     },
@@ -261,18 +241,6 @@
           "label": "Deadlines for governments",
           "href": "/ai-law-provisions/state-duties/",
           "liveWhen": "stateDuties"
-        },
-        {
-          "key": "bills",
-          "label": "Bills step by step",
-          "href": "/intelligence-hub/law-and-standards/bills/",
-          "liveWhen": "billsStepByStep"
-        },
-        {
-          "key": "debates",
-          "label": "Where the debates stand",
-          "href": "/observatories/policy-pipeline/debates/",
-          "liveWhen": "debatePages"
         }
       ]
     },
@@ -354,10 +322,8 @@
       "api": "ai-geopolitics",
       "num": "2.4",
       "name": "AI Geopolitics & Strategy Observatory",
-      "short": "How states compete and cooperate on AI: the thresholds their laws set and their export controls and chip policy.",
+      "short": "How states set their AI policy: national strategies, agreements and the bills and rules that follow.",
       "monitors": [
-        "Compute and capability thresholds written in law",
-        "Export controls, entity listings and chip policy",
         "Public AI investments, as stated and per currency (shown once enough official sources are read)",
         "National strategies and agreements: in the AI Law & Standards Database"
       ]

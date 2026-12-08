@@ -105,19 +105,19 @@ export const TARGETS: readonly TargetDef[] = [
   scaffold('accountability', 'AI Remedy Database', 'acc_mechanisms', { kind: 'step', step: 'accountability-collect' }, { kind: 'database', firstReleaseOpen: false, adminLabel: 'Accountability & Remedy' }),
   // Where to turn (database 9, The consequences; Monday prompt Phase 2 A, migration 377): routes come from research runs
   // checked by the independent check and published under decision P; nothing is collected automatically and no monthly run
-  // gates them (the owner accepts or rejects each route in its review queue, admin/where-to-turn.ts).
+  // gates them (routes not yet decided go to the independent judges under owner decision 17; admin/where-to-turn.ts lists them).
   scaffold('where-to-turn', 'Where to turn', 'wtt_routes', { kind: 'admin_entry' }, { kind: 'database', run: false, gated: false, slaDays: 40, firstReleaseOpen: true,
-    failClosed: false, failClosedNote: 'Routes arrive from research runs, not collector jobs; each is published only after the independent check passed (wtt_owner_decision_needs_passed_check) and waits for the owner in its review queue.',
+    failClosed: false, failClosedNote: 'Routes arrive from research runs, not collector jobs; each is published only after the independent check passed (wtt_owner_decision_needs_passed_check); anything not yet decided goes to the independent judges (owner decision 17), not to the owner.',
     adminLabel: 'Where to turn', adminExtra: { monthly: false } }),
   // Commitments Tracker (inside the Frontier AI & Commitments Observatory; Monday prompt Phase 2 B, migration 378): promises
-  // come from research runs checked independently and published under decision P; "not kept" waits for the owner.
+  // come from research runs checked independently and published under decision P; "not kept" is decided by the independent judges (owner decision 17).
   scaffold('commitments-tracker', 'Commitments Tracker', 'ctr_promises', { kind: 'admin_entry' }, { run: false, gated: false, slaDays: 40, firstReleaseOpen: true,
-    failClosed: false, failClosedNote: 'Promises arrive from research runs, not collector jobs; each is published only after the independent check passed (ctr_owner_decision_needs_passed_check) and waits for the owner in its review queue.',
+    failClosed: false, failClosedNote: 'Promises arrive from research runs, not collector jobs; each is published only after the independent check passed (ctr_owner_decision_needs_passed_check); anything not yet decided goes to the independent judges (owner decision 17), not to the owner.',
     adminLabel: 'Commitments Tracker', adminExtra: { monthly: false } }),
   // Public AI Procurement Database (database 10, The systems; Monday prompt Phase 2 C, migration 379): contracts come from
   // research runs with the written search rules, checked independently and published under decision P.
   scaffold('public-procurement', 'Public AI Procurement Database', 'ppr_contracts', { kind: 'admin_entry' }, { kind: 'database', run: false, gated: false, slaDays: 40, firstReleaseOpen: true,
-    failClosed: false, failClosedNote: 'Contracts arrive from research runs with the written search rules (docs/PROCUREMENT.md), not collector jobs; each is published only after the independent check passed (ppr_owner_decision_needs_passed_check) and waits for the owner in its review queue.',
+    failClosed: false, failClosedNote: 'Contracts arrive from research runs with the written search rules (docs/PROCUREMENT.md), not collector jobs; each is published only after the independent check passed (ppr_owner_decision_needs_passed_check); anything not yet decided goes to the independent judges (owner decision 17), not to the owner.',
     adminLabel: 'Public AI Procurement', adminExtra: { monthly: false } }),
   { id: 'law-and-standards', label: 'AI Law & Standards Database', kind: 'database', dsDataset: true, recordTables: ['intel_records', 'intel_proposals'], collector: { kind: 'step', step: 'law-monitor' }, run: true, gated: true,
     failClosed: false, failClosedNote: 'The Intelligence Hub pipeline (hub-monthly, crawl and document processing) still runs outside the monthly update runs (review G5); every proposal is decided one by one by a person in Verify. Stamped proposals are gated by their run; set to fail closed once hub-monthly is a step of the run.',

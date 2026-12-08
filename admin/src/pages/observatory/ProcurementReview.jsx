@@ -115,7 +115,7 @@ function Rules() {
   if (loading) return <Loading />;
   return (
     <>
-      <p class="muted">The written search rules, one version per jurisdiction. They are published on the method page. A change is a new version with its date and reason (POST /admin/api/public-procurement/rules); a version is never edited. Full text: docs/PROCUREMENT.md §3.</p>
+      <p class="muted">The written search rules, one version per jurisdiction. Not public: the database was removed from the site on 8 Dec 2026 (owner decision 15, below the publication bar of decision 14). A change is a new version with its date and reason (POST /admin/api/public-procurement/rules); a version is never edited. Full text: docs/PROCUREMENT.md §3.</p>
       <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table"><thead><tr><th>Version</th><th>Jurisdiction</th><th>Written</th><th>Replaces</th><th>Why it changed</th><th>Where it is written</th></tr></thead>
         <tbody>{(data?.items ?? []).map((r) => <tr key={r.version}><td>{r.version}</td><td>{r.jurisdiction}</td><td>{r.written_on}</td><td>{r.replaces ?? '—'}</td><td>{r.change_reason ?? '—'}</td><td class="small">{r.document}</td></tr>)}</tbody></table></div>
     </>

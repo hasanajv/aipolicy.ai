@@ -13,7 +13,7 @@ const word = (n) => WORDS[n] ?? String(n);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const lower = (s) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);   // "The rules" → "the rules"; "AI in government" stays
 
-const hidden = new Set([...(on('biasReporting') ? [] : ['bias-registry']), ...(on('whereToTurn') ? [] : ['where-to-turn']), ...(on('publicProcurement') ? [] : ['public-procurement'])]);   // Where to turn: until its go-live threshold (Phase 2 A, 7 Dec 2026)
+const hidden = new Set([...(on('biasReporting') ? [] : ['bias-registry']), ...(on('whereToTurn') ? [] : ['where-to-turn'])]);   // Where to turn: until its go-live threshold (Phase 2 A, 7 Dec 2026)
 // Phase 1 regrouping (7 Dec 2026): the databases are the cards of `cards.items` (8); the parts of a merged database
 // (`cards.partItems`) are not counted on their own.
 const ids = Object.keys(C.items).filter((id) => !hidden.has(id));

@@ -53,7 +53,6 @@
     "hub-atlas": "/intelligence-hub/atlas/",
     "hub-coverage": "/intelligence-hub/coverage/",
     "hub-developments": "/intelligence-hub/developments/",
-    "hub-implementation": "/intelligence-hub/implementation/",
     "hub-international": "/intelligence-hub/international/",
     "hub-institutions": "/intelligence-hub/institutions/",
     "hub-changes": "/intelligence-hub/changes/",
@@ -111,8 +110,7 @@
       ],
       "appearsOn": [
         "law-and-standards",
-        "research-signals",
-        "hub-implementation"
+        "research-signals"
       ],
       "basis": "routes/intel.ts definitions.adopted_not_in_force",
       "_check": {
@@ -1366,7 +1364,6 @@
       ],
       "appearsOn": [
         "law-and-standards",
-        "hub-implementation",
         "obs-ai-geopolitics"
       ],
       "basis": "strategic-measures MEASURE_STATUS.guidance (\"Guidance (not binding)\")",
@@ -1510,7 +1507,6 @@
         "adopted"
       ],
       "appearsOn": [
-        "hub-implementation",
         "governance-implementation"
       ],
       "basis": "hub/ui.json implementation.lede",
@@ -1531,8 +1527,7 @@
         "guidance"
       ],
       "appearsOn": [
-        "ai-law-provisions",
-        "hub-implementation"
+        "ai-law-provisions"
       ],
       "basis": "law-provisions/codebook.ts RULES_V3 (implementing instruments)",
       "_check": {
@@ -2609,8 +2604,7 @@
         "implementation"
       ],
       "appearsOn": [
-        "ai-law-provisions",
-        "hub-implementation"
+        "ai-law-provisions"
       ],
       "basis": "law-provisions/codebook.ts sandboxes + general meaning (wording beyond the code; please check)",
       "_check": {

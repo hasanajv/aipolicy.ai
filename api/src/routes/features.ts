@@ -47,9 +47,6 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   // data-driven on the site (site/src/content/commitments-tracker-live.json, written by jobs/commitments-tracker-live.ts once
   // every promise of the 2023 and 2024 commitments is recorded and checked); ds_datasets.public decides the listing
   commitmentsTracker: [],
-  // data-driven on the site (site/src/content/public-procurement-live.json, written by jobs/public-procurement-live.ts once
-  // one jurisdiction is complete for 2024-2026 with checked records and its search rules published); ds_datasets.public decides the listing
-  publicProcurement: [],
   // Phase 6: data-driven on the site (site/src/content/accountability-index-live.json, once the first edition is published with the owner's OK)
   accountabilityIndex: [],
   // Phase 9 A: data-driven on the site (site/src/content/office-lookup-live.json, written by `npm run office-lookup:live` once
@@ -57,11 +54,8 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   officeLookup: [],
   // Phase 9 B: charts others can embed; on since 8 Dec 2026 (owner decision 2: CC BY 4.0), no server prerequisite
   chartEmbeds: [],
-  // Phase 10: Bills step by step, Compare proposals and the debate pages are data-driven on the site (each shown once its
-  // records pass their check); owner decisions, not server prerequisites
-  billsStepByStep: [],
-  compareProposals: [],
-  debatePages: [],
+  // Removed 8 Dec 2026 (owner decision 15: below the publication bar of decision 14): publicProcurement, billsStepByStep,
+  // compareProposals, debatePages.
   // Phase 8 A2: risk profiles are shown by themselves once a profile passes its link check (rp_link_checks)
   riskProfiles: [],
 };

@@ -1,7 +1,8 @@
 // AIPolicy News → aipolicy updates (Monday prompt of 7 Dec 2026, Phase 4 item 6): short articles written from fixed
 // templates when a database changes (a launch, an Index edition, the monthly round-up, a promise's status, a bill's stage,
 // a correction). No AI writes them: every figure comes from the records and is checked. Held kinds (a "not kept" promise,
-// a named private individual) wait for the owner. Accept, Edit, Unpublish; nothing is deleted (api/src/admin/news-update-articles.ts).
+// a named private individual, a record held back) are decided by the independent judges (owner decision 17: nothing waits for
+// the owner; POST /:id/panel-decision records their decision). Accept, Edit, Unpublish; nothing is deleted (api/src/admin/news-update-articles.ts).
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, fmtDateTime, toast, errText } from '../../ui.jsx';
 import { Pill } from './common.jsx';

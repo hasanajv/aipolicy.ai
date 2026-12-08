@@ -141,13 +141,9 @@ describe('Public AI Procurement: public API, leads and the owner\'s review', () 
     const [a, b] = o.published as [string, string];
     const held = o.held[0]!.id;
     expect(o.leads).toBe(1);
-    const list = await (await ctx.call('GET', '/v1/public-procurement/records')).json() as any;
-    expect(list.total).toBe(2);
-    expect((await ctx.call('GET', `/v1/public-procurement/records/${held}`)).status).toBe(404);
-    const pub = await (await ctx.call('GET', `/v1/public-procurement/records/${a}`)).json() as any;
-    expect(pub).toMatchObject({ id: a, notice_kind: 'award', labels: { notice_kind: 'Contract award' } });
-    for (const k of ['register_status', 'register_note', 'check_status', 'research_notes', 'held_reason', 'possible_duplicate_of']) expect(pub[k], k).toBeUndefined();
-    expect(JSON.stringify(list)).not.toMatch(/not_found|not registered/i);
+    // the public endpoints were removed on 8 Dec 2026 (owner decision 15: the database stayed below the publication bar)
+    for (const p of ['/v1/public-procurement/records', `/v1/public-procurement/records/${held}`, `/v1/public-procurement/records/${a}`]) expect((await ctx.call('GET', p)).status, p).toBe(410);
+    expect(((await (await ctx.call('GET', '/v1/public-procurement/records')).json()) as any).reason).toBe('section removed (owner decision 15)');
     const ds = await (await ctx.call('GET', '/v1/datasets')).json() as any;
     expect(ds.items.map((d: any) => d.id)).not.toContain('public-procurement');
     expect((await ctx.call('GET', '/v1/datasets/public-procurement/snapshots')).status).toBe(404);
@@ -216,10 +212,9 @@ describe('Public AI Procurement: the go-live threshold', () => {
     expect((await db.query<any>(`SELECT public FROM ds_datasets WHERE id = 'public-procurement'`)).rows[0].public).toBe(true);
   });
 
-  it('the rollback switch: a retired dataset answers 404', async () => {
+  it('removed section (owner decision 15): the public endpoints answer 410 Gone', async () => {
     const ctx = await setup();
-    await ctx.db.query(`UPDATE ds_datasets SET status = 'retired', public = false WHERE id = 'public-procurement'`);
-    expect((await ctx.call('GET', '/v1/public-procurement/meta')).status).toBe(404);
+    expect((await ctx.call('GET', '/v1/public-procurement/meta')).status).toBe(410);
   });
 });
 

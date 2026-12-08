@@ -13,7 +13,7 @@ import { countSeries, readSeries, SERIES, MIN_POINTS, statusHistory } from '../s
 import { STEPS, plan } from '../src/jobs/monthly-update.js';
 import { registerPhase2Sources } from '../src/modules/sources/phase2.js';
 import { monthlyEntries, pendingReview } from '../src/admin/monthly-review.js';
-import { TEMPLATES, UPDATE_KINDS, checkDraft, writeRoundup, writeUpdateArticle, acceptUpdateArticle, unpublishUpdateArticle, editUpdateArticle, WORDS } from '../src/news/update-articles.js';
+import { TEMPLATES, UPDATE_KINDS, checkDraft, writeRoundup, writeUpdateArticle, acceptUpdateArticle, unpublishUpdateArticle, editUpdateArticle, decideUpdateArticleByPanel, heldReasonOf, WORDS } from '../src/news/update-articles.js';
 
 const ids = new Map<string, string>();
 /** A test label → a valid record id (^[A-Z]{2}-[0-9A-F]{8,12}$). */
@@ -211,6 +211,20 @@ describe('Phase 4: "aipolicy update" articles', () => {
     await unpublishUpdateArticle(db, held.article.id, 'Test owner', 'wrong organisation');
     expect((await db.query<any>(`SELECT state FROM news_update_articles WHERE id = $1`, [held.article.id])).rows[0].state).toBe('unpublished');
     await expect(db.query(`DELETE FROM news_update_articles WHERE id = $1`, [held.article.id])).rejects.toThrow(/never deleted/);
+
+    // owner decision 17: a held article goes to the independent judge panel, never to the owner
+    for (const r of [heldReasonOf('promise_status', { status: 'not_kept' }), heldReasonOf('correction' as any, { names_private_individual: true })]) {
+      expect(r).toMatch(/independent judges \(owner decision 17/);
+      expect(r).not.toMatch(/owner accepts/);
+    }
+    const h2 = await writeUpdateArticle(db, 'promise_status', 'promise:y:not_kept', { organisation: 'Example AI', promise: 'publish a model card', status: 'not_kept', status_label: 'not kept', instrument: 'the Frontier AI Safety Commitments (2024)', path: '/observatories/frontier-ai-commitments/commitments/record/?id=y', accepted: true }, { by: 'test' });
+    expect(h2.article.held_reason).toMatch(/independent judges/);
+    await expect(decideUpdateArticleByPanel(db, h2.article.id, { decision: 'publish', reason: '', panel: 'Judges A and B' })).rejects.toThrow(/reason/);
+    expect(await decideUpdateArticleByPanel(db, h2.article.id, { decision: 'reject', reason: 'primary source does not show the status', panel: 'Judges A and B' })).toMatchObject({ state: 'unpublished' });
+    const d2 = (await db.query<any>(`SELECT a.state, a.decided_by, a.decision_note, s.status FROM news_update_articles a JOIN news_stories s ON s.id = a.story_id WHERE a.id = $1`, [h2.article.id])).rows[0];
+    expect(d2).toMatchObject({ state: 'unpublished', status: 'awaiting_verification' });
+    expect(d2.decided_by).toMatch(/owner decision 17/);
+    await expect(decideUpdateArticleByPanel(db, h2.article.id, { decision: 'publish', reason: 'again', panel: 'Judges' })).rejects.toThrow(/held/);
 
     // at most 3 other update articles in 7 days
     for (let i = 0; i < 3; i++) await writeUpdateArticle(db, 'bill_stage', `bill:${i}`, { bill: `Bill ${i}`, jurisdiction: 'Example State', stage_label: 'passed the Senate', date: '2026-11-30', path: '/intelligence-hub/record/?id=b' }, { by: 'test' });

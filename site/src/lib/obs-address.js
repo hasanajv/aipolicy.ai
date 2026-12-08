@@ -12,7 +12,7 @@ export const OBS_PARTS = O.items.flatMap((obs) => (obs.parts ?? []).map((part, i
 })));
 
 /** The public address of a former observatory view, by its API slug; with a tracker key, the part that shows that tracker
- *  (a view split between parts, e.g. AI Geopolitics: its trackers are in "Chips and export controls"). */
+ *  (a view split between parts, where a part names the trackers it shows in its scope). */
 export function obsHref(apiKey, tracker) {
   if (apiKey === O.researchTool.slug) return '/research/intelligence/';
   const all = OBS_PARTS.filter((p) => p.part.api === apiKey);
