@@ -900,6 +900,10 @@
   {
    "file": "393_sd_owner_decision_approval.sql",
    "sha256": "d4f08617cd4c094df721c0670647ca1019276ae4518ee264a8929202e529c6d6"
+  },
+  {
+   "file": "394_wtt_ctr_judges_decision.sql",
+   "sha256": "61bfc808994259ad73042f1a2f2b030540c45f5b461b19afbb970155d8a54af1"
   }
  ]
 }

@@ -45,3 +45,24 @@ Owner decision 17 says there is no human review queue. Every held or candidate r
 
 - `commitments-wtt-final.jsonl`: one line per item (id, dataset, decision, basis, reason, fixes, redact_names). Status updates for existing records are carried as fixes with a `CT-…` field prefix (CT-6FA7F485, CT-56B14DC3, CT-3992CEDF). The duplicate research lines r2-001 to r2-011 are rejected and merged into the TII CT-* records.
 - Next step, not done here: apply the decisions to the preview database under the importer's `.aipolicy.lock`.
+
+## Applied to the preview database (8 Dec 2026)
+
+Applied by `api/scripts/adjudication-apply-commitments-wtt-2026-12-08.mts` under the database's `.aipolicy.lock`; full report in `commitments-wtt-applied.json`.
+
+| | Commitments | Where to turn | Total |
+|---|---|---|---|
+| Decided publish | 74 | 39 | 113 |
+| Published (label "not yet reviewed by a person") | 74 | 23 | 97 |
+| Decided publish, not published (completeness rule) | 0 | 16 | 16 |
+| Rejected: database record kept unpublished with the reason | 17 | 7 | 24 |
+| Rejected: research line or lead, never a record | 16 | 15 | 31 |
+
+- Of the 74 Commitments published: 13 held candidates and the 4 Phase 10 Anthropic promises (created from `phase10/commitments-proposed.jsonl` through the importer's mapping) were published now; 57 research lines already published under decision P keep their publication, with the judges' decision recorded as the approval decision.
+- 11 TII duplicates (r2-001 to r2-011) had been published under decision P; they are withdrawn (public change log) and unpublished with the judges' reason. Nothing is deleted.
+- Status updates applied with their evidence: CT-6FA7F485 kept (Microsoft framework of February 2026), CT-56B14DC3 kept for this cycle (Meta Version 2.1, 2 October 2026), CT-3992CEDF partly kept (what is missing is stated in the record's summary).
+- Reader notes the judges gave as `notes`, `source_note`, `scope_note` or `authority_type_note` (for example the proxy-source note of owner decision 11) are in each record's summary, which the record page shows as its lead.
+- **16 Where to turn routes are not published although the judges decided publish.** Every published route must state a way to complain and the law with its quoted words (database rule `wtt_route_complete`, kept). Five data protection authorities checked through the EDPB list (LT, CY, PL, FI, BG) state no channel or complaint page; eleven routes (BE Unia, CO CCRD, SG FIDReC and PDPC, UK Financial Ombudsman, NY DHR, IL DHR, CHRC Canada, consumidor.gov.br, Japan PPC, RBI India) do not quote the law. Their fixes are applied and the decision and what is missing are written on the record and its hold. They can be published under the same decision once the missing part is researched from an official source.
+- Migration 394 lets a publication whose recorded decision names owner decision 17 pass the "independent check passed" rule of migrations 377 and 378. The completeness rules are unchanged.
+- The owner-review screens of both datasets no longer list records decided by the judges. Only the 16 unpublished routes stay listed (held: research needed).
+- Commitments published: 552 -> 558. Where to turn published: 51 -> 57.

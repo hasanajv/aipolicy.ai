@@ -14,7 +14,9 @@ import type { Db } from '../src/db.js';
 import { WHERE_TO_TURN, codeDecisionAreas } from '../src/modules/datasets/where-to-turn/index.js';
 import { importFile, importWhereToTurn, mapLine, readGate, authorityType } from '../src/jobs/where-to-turn-import.js';
 import { applyLive, liveStatus } from '../src/jobs/where-to-turn-live.js';
-import { checklist, loadRecord } from '../src/modules/observatory/store.js';
+import { checklist, loadRecord, publishByOwnerDecision, recordOwnerDecision } from '../src/modules/observatory/store.js';
+import { reviewQueue as wttReviewQueue } from '../src/admin/where-to-turn.js';
+import { decideHold } from '../src/modules/publishing/holds.js';
 import { syncVersions } from '../src/modules/publishing/versions.js';
 
 const line = (id: string, o: Record<string, unknown> = {}) => ({
@@ -119,6 +121,29 @@ describe('Where to turn: import under decision P', () => {
       .rejects.toThrow(/wtt_route_complete/);
     const items = checklist(WHERE_TO_TURN, (await loadRecord(db, WHERE_TO_TURN, id))!);
     expect(items.find((x) => x.id === 'legal_basis')).toMatchObject({ ok: false, blocking: true });
+  });
+
+  it('owner decision 17: the judges\' recorded decision publishes a held route (label not reviewed), keeps the completeness rule, and leaves the owner\'s review list', async () => {
+    const { db } = await setup();
+    const o = await importFile(db, batch([line('j-1', { check: { status: 'uncertain' } }), line('j-2'), line('j-3', { check: { status: 'uncertain' } })], 'passed'));
+    const [held, , incomplete] = [o.held[0]!.id, o.published[0]!, o.held[1]!.id];
+    const decision = { approver: 'Owner decision 17 (sample)', publisher: 'Adjudication sample publication', checkedOn: '2026-12-08', note: 'judges (sample)',
+      reference: 'docs/prompts/OWNER-DECISIONS-2026-12-08.md, owner decision 17; sample line 1' };
+    await publishByOwnerDecision(db, WHERE_TO_TURN, held, decision);
+    for (const h of (await db.query<{ id: number }>(`SELECT id::int AS id FROM pub_holds WHERE subject_id = $1 AND state = 'held'`, [held])).rows) await decideHold(db, h.id, 'published', { name: 'judges (sample)', staffId: null }, 'owner decision 17 (sample)');
+    expect((await db.query<any>(`SELECT state, approval_basis FROM obs_records WHERE id = $1`, [held])).rows[0]).toEqual({ state: 'published', approval_basis: 'owner_decision' });
+    // the completeness rule still refuses an incomplete route, whatever the decision
+    await db.query(`UPDATE wtt_routes SET legal_basis_quote = 'not stated' WHERE id = $1`, [incomplete]);
+    await expect(publishByOwnerDecision(db, WHERE_TO_TURN, incomplete, decision)).rejects.toThrow();
+    // a route published earlier under decision P: the judges' decision is recorded and it leaves the review list
+    const earlier = o.published[0]!;
+    expect((await wttReviewQueue(db)).map((i) => i.id)).toContain(earlier);
+    await recordOwnerDecision(db, WHERE_TO_TURN, earlier, decision);
+    const listed = (await wttReviewQueue(db)).map((i) => i.id);
+    expect(listed).not.toContain(earlier);
+    expect(listed).not.toContain(held);
+    expect(listed).toContain(incomplete);   // not published: still to be completed
+    expect((await db.query<any>(`SELECT approval_basis FROM obs_records WHERE id = $1`, [earlier])).rows[0].approval_basis).toBe('owner_decision');
   });
 });
 

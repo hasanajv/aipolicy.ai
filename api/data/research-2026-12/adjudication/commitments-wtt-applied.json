@@ -1,0 +1,2535 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (adjudication 2026-12-08, owner decision 17: independent judges, not yet reviewed by a person)",
+ "publisher": "Adjudication 2026-12-08 publication",
+ "input": "data/research-2026-12/adjudication/commitments-wtt-final.jsonl",
+ "outcomes": [
+  {
+   "item": "CT-02E472A4",
+   "line": 1,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-02E472A4",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Elysee English text of the Paris statement (11 Feb 2025). The sentence reads 'We recognize the need to enhance our shared knowledge on the impacts of AI in the job market, though the creation of network of Observatories'. It recognises a need; it does not promise an act. The record'"
+  },
+  {
+   "item": "CT-0AA9866B",
+   "line": 2,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-0AA9866B",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-1F408A36",
+   "line": 3,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-1F408A36",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-27EBEC7E",
+   "line": 4,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-27EBEC7E",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-7CD20159",
+   "line": 5,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-7CD20159",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-8102F38A",
+   "line": 6,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-8102F38A",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "promise_quote",
+    "assessed_evidence_quote",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "promise_quote",
+     "disposition": "applied: promise_quote is the change-log sentence; the marking \"taken from the v2 change log; first version's own text not opened\" is in the summary (a quotation holds the source's words only)"
+    },
+    {
+     "field": "assessed_evidence_quote",
+     "disposition": "applied: assessed_evidence_quote written"
+    },
+    {
+     "field": "status",
+     "disposition": "applied: assessed_status \"withdrawn\" (as before); \"replaced in v2.0 of 7 April 2026\" in the summary"
+    }
+   ]
+  },
+  {
+   "item": "CT-8F17CE9F",
+   "line": 7,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-8F17CE9F",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-A2424DC8",
+   "line": 8,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-A2424DC8",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "promise_summary",
+    "summary",
+    "research_notes"
+   ],
+   "fixes": [
+    {
+     "field": "notes",
+     "disposition": "applied: in the summary (the record page's lead)"
+    },
+    {
+     "field": "promise_summary",
+     "disposition": "applied: promise_summary written"
+    },
+    {
+     "field": "assessed_note",
+     "disposition": "applied: in the research notes (internal); the public summary carries the same facts for the Seoul participants"
+    }
+   ]
+  },
+  {
+   "item": "CT-C0D430DA",
+   "line": 9,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-C0D430DA",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-D398C31B",
+   "line": 10,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-D398C31B",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "promise_summary",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "promise_summary",
+     "disposition": "applied: promise_summary written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-D3FF1324",
+   "line": 11,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-D3FF1324",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-EFCE4B46",
+   "line": 12,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-EFCE4B46",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-F2672BCC",
+   "line": 13,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-F2672BCC",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "CT-FDF03512",
+   "line": 14,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-FDF03512",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "organisation_type",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "organisation_type",
+     "disposition": "applied: organisation_type written"
+    },
+    {
+     "field": "country",
+     "disposition": "applied: country written"
+    }
+   ]
+  },
+  {
+   "item": "WT-005D877F",
+   "line": 15,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-005D877F",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "changed": [
+    "legal_basis_quote",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "source_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Official source could not be opened automatically; checked via the EDPB members list (edpb.europa.eu). Readers can verif\""
+    },
+    {
+     "field": "legal_basis_quote",
+     "disposition": "applied: legal_basis_quote written"
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-099FC71E",
+   "line": 16,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-099FC71E",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "what_it_covers",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "what_it_covers",
+     "disposition": "applied: what_it_covers written"
+    },
+    {
+     "field": "source_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Official source could not be opened automatically on 8 Dec 2026; checked via the EDPB members list. Readers can verify i\""
+    }
+   ]
+  },
+  {
+   "item": "WT-1EFF65CE",
+   "line": 17,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": "WT-1EFF65CE",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-break: reject (B). Both judges found the quotes, but the route rests on Colorado SB26-189, which takes effect only on 1 January 2027 ('This new law and its provisions go into effect January 1, 2027.'), and the complaint page does not name the act. A right that does not exist yet is not claimed ("
+  },
+  {
+   "item": "WT-21E095B4",
+   "line": 18,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-21E095B4",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "changed": [
+    "legal_basis_quote",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "source_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Official source could not be opened automatically; checked via the EDPB members list (edpb.europa.eu). Readers can verif\""
+    },
+    {
+     "field": "legal_basis_quote",
+     "disposition": "applied: legal_basis_quote written"
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-3226AE52",
+   "line": 19,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-3226AE52",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "changed": [
+    "legal_basis_quote",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "source_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Official source could not be opened automatically; checked via the EDPB members list (edpb.europa.eu). Readers can verif\""
+    },
+    {
+     "field": "legal_basis_quote",
+     "disposition": "applied: legal_basis_quote written"
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-41CF69EB",
+   "line": 20,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-41CF69EB",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law, the law's quoted words)",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "scope_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Handles discrimination complaints in employment, housing and public accommodations whatever way the decision was made; t\""
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-477BEC77",
+   "line": 21,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-477BEC77",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law, the law's quoted words)",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "authority_type_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Independent dispute resolution institution, not a public authority; handles disputes with subscribed financial instituti\""
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-60FB91ED",
+   "line": 22,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-60FB91ED",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law, the law's quoted words)",
+   "changed": [
+    "lawyer_needed",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "lawyer_needed",
+     "disposition": "applied: lawyer_needed written"
+    },
+    {
+     "field": "scope_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Handles discrimination reports whatever way the decision was made; the page does not mention automated decisions.\""
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-69AFB6DD",
+   "line": 23,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": "WT-69AFB6DD",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: No source supports the record: the California Civil Rights Department site answered 403 on 7 Dec and again on 8 Dec 2026, and the name and address come from the researcher's own knowledge. Every field is 'not stated'. Re-research through an official proxy (decision 11) before publication. | B: No"
+  },
+  {
+   "item": "WT-6AE429CA",
+   "line": 24,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-6AE429CA",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "changed": [
+    "legal_basis_quote",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "source_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Official source could not be opened automatically; checked via the EDPB members list (edpb.europa.eu). Readers can verif\""
+    },
+    {
+     "field": "legal_basis_quote",
+     "disposition": "applied: legal_basis_quote written"
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-7D497FCE",
+   "line": 25,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-7D497FCE",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law's quoted words)",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "source_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Text read from the data embedded in the PDPC page (loaded by script); readers can verify it at https://www.pdpc.gov.sg/\""
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-88D5D0E5",
+   "line": 26,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-88D5D0E5",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law's quoted words)",
+   "changed": [
+    "languages_accepted"
+   ],
+   "fixes": [
+    {
+     "field": "languages_accepted",
+     "disposition": "applied: languages_accepted written"
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-8D9E0DEA",
+   "line": 27,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-8D9E0DEA",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "WT-95AF46AD",
+   "line": 28,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": "WT-95AF46AD",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Source could not be re-opened: twc.texas.gov answered HTTP 202 with an empty body on 7 Dec and again on 8 Dec 2026, so none of the deadline, cost or lawyer quotes can be confirmed. Re-research via an official proxy (decision 11) before publication. | B: The Texas Workforce Commission page returne"
+  },
+  {
+   "item": "WT-95EEF67E",
+   "line": 29,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-95EEF67E",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "changed": [
+    "legal_basis_quote",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "source_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Official source could not be opened automatically; checked via the EDPB members list (edpb.europa.eu). Readers can verif\""
+    },
+    {
+     "field": "legal_basis_quote",
+     "disposition": "applied: legal_basis_quote written"
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-A0D3E4C5",
+   "line": 30,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": "WT-A0D3E4C5",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-break: reject (B). Both judges confirm the Belgian DPA page says complaints temporarily cannot be lodged ('il ne sera temporairement plus possible d'introduire une plainte'), with no reopening date. A closed route is not shown as a place to turn (content rule 1: what cannot operate is not shown)"
+  },
+  {
+   "item": "WT-A89E6994",
+   "line": 31,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": "WT-A89E6994",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: No source at all; name and address unverified; the complaint route may not be open while the DPDP Rules are phased in. Nothing can be checked. | B: No source could be opened (dpb.gov.in, meity.gov.in, indiacode.nic.in all failed); name and web address unverified. Cannot publish."
+  },
+  {
+   "item": "WT-A9C5BC9E",
+   "line": 32,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-A9C5BC9E",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law, the law's quoted words)",
+   "changed": [
+    "authority_name",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "authority_name",
+     "disposition": "applied: authority_name written"
+    },
+    {
+     "field": "notes",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The authority's page does not mention automated or algorithmic decisions; listed as the general route for complaints in \""
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-B37DE097",
+   "line": 33,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-B37DE097",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law's quoted words)",
+   "changed": [
+    "channel",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "channel",
+     "disposition": "applied: channel written"
+    },
+    {
+     "field": "notes",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The authority's page does not mention automated or algorithmic decisions; listed as the general route for complaints in \""
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-B3CB8D30",
+   "line": 34,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": "WT-B3CB8D30",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-break: reject (B). PIPL Arts 24 and 65 were found by both judges, but Art. 65 sends complaints to 'the departments performing personal information protection duties', which under Art. 60 include other State Council departments as well as the CAC. The only channel on file (12377) is the Illegal a"
+  },
+  {
+   "item": "WT-B433F8E5",
+   "line": 35,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": "WT-B433F8E5",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-break: reject (B). The OAIC site answered 403 to both judges; the only text re-opened is the Privacy Act 1988 contents list ('23A Individual may complain about a breach of a provision', '36 Complaints'). Channel, scope, cost, deadline and the right itself are all 'not stated', and no operative t"
+  },
+  {
+   "item": "WT-CD9A3B4D",
+   "line": 36,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-CD9A3B4D",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law's quoted words)",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "notes",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The authority's page does not mention automated or algorithmic decisions; listed as the general route for complaints in \""
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-E452C31A",
+   "line": 37,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-E452C31A",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law's quoted words)",
+   "changed": [
+    "possible_outcomes",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "notes",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The authority's page does not mention automated or algorithmic decisions; listed as the general route for complaints in \""
+    },
+    {
+     "field": "possible_outcomes",
+     "disposition": "applied: possible_outcomes written"
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-EA11C686",
+   "line": 38,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-EA11C686",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law's quoted words)",
+   "changed": [
+    "channel",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "notes",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The authority's page does not mention automated or algorithmic decisions; listed as the general route for complaints in \""
+    },
+    {
+     "field": "channel",
+     "disposition": "applied: channel written"
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "WT-EAC7A954",
+   "line": 39,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-EAC7A954",
+   "before": "candidate",
+   "after": "not published (decided publish; missing: the law, the law's quoted words)",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "notes",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The authority's page does not mention automated or algorithmic decisions; listed as the general route for complaints in \""
+    }
+   ],
+   "note": "database rule wtt_route_complete"
+  },
+  {
+   "item": "cmt-2026-12-r2-001",
+   "line": 40,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-54C151F5",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-0AA9866B (same TII promise F on the GOV.UK Seoul page; also overlaps draft SC-685D673C). Its addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-0AA9866B as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute"
+  },
+  {
+   "item": "cmt-2026-12-r2-002",
+   "line": 41,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-0E9B8278",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-27EBEC7E (same TII promise U on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-27EBEC7E as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment (it"
+  },
+  {
+   "item": "cmt-2026-12-r2-003",
+   "line": 42,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-2A637BC5",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-D398C31B (same TII promise B on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-D398C31B as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment (it"
+  },
+  {
+   "item": "cmt-2026-12-r2-004",
+   "line": 43,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-B640E690",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-8F17CE9F (same TII promise I on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-8F17CE9F as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment (it"
+  },
+  {
+   "item": "cmt-2026-12-r2-005",
+   "line": 44,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-87524C4F",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-EFCE4B46 (same TII promise II on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-EFCE4B46 as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment (i"
+  },
+  {
+   "item": "cmt-2026-12-r2-006",
+   "line": 45,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-1B570624",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-D3FF1324 (same TII promise III on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-D3FF1324 as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment ("
+  },
+  {
+   "item": "cmt-2026-12-r2-007",
+   "line": 46,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-F1857AB4",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-1F408A36 (same TII promise IV on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-1F408A36 as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment (i"
+  },
+  {
+   "item": "cmt-2026-12-r2-008",
+   "line": 47,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-98686457",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-F2672BCC (same TII promise V on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-F2672BCC as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment (it"
+  },
+  {
+   "item": "cmt-2026-12-r2-009",
+   "line": 48,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-93EDA131",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-7CD20159 (same TII promise VI on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-7CD20159 as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment (i"
+  },
+  {
+   "item": "cmt-2026-12-r2-010",
+   "line": 49,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-EA0B53E8",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-FDF03512 (same TII promise VII on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-FDF03512 as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment ("
+  },
+  {
+   "item": "cmt-2026-12-r2-011",
+   "line": 50,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-83A7404A",
+   "before": "published",
+   "after": "unpublished",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Duplicate of DB record CT-C0D430DA (same TII promise VIII on the GOV.UK Seoul page). Its only addition, organisation type government / country AE from tii.ae/about-us, is carried into CT-C0D430DA as a fix. | B: Duplicate. Same organisation (Technology Innovation Institute), same Seoul commitment "
+  },
+  {
+   "item": "cmt-2026-12-r2-012",
+   "line": 51,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-CD419B12",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-013",
+   "line": 52,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-6E72F23A",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-014",
+   "line": 53,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-9CD2BCC8",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-015",
+   "line": 54,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-11477C7D",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-016",
+   "line": 55,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-B350B8A7",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-017",
+   "line": 56,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-01D78E41",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-018",
+   "line": 57,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-AE74F685",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-019",
+   "line": 58,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-CF5AD04E",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-020",
+   "line": 59,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-E8D059A4",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-021",
+   "line": 60,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-B434A2F5",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-022",
+   "line": 61,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-93A45922",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-023",
+   "line": 62,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-0E7F3E25",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-024",
+   "line": 63,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-DACE411B",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-025",
+   "line": 64,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-A912512F",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-026",
+   "line": 65,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-1B42A1E2",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-027",
+   "line": 66,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-BE29F88A",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-028",
+   "line": 67,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-4FDD5C92",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-029",
+   "line": 68,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-817799F2",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "CT-6FA7F485.status",
+     "disposition": "CT-6FA7F485: applied: status kept with its evidence (assessed_status, assessed_evidence_url, assessed_evidence_quote, assessed_evidence_type, assessed_evidence_date, assessed_on, summary, sources)"
+    },
+    {
+     "field": "CT-6FA7F485.assessed_evidence_url",
+     "disposition": "CT-6FA7F485: applied: status kept with its evidence (assessed_status, assessed_evidence_url, assessed_evidence_quote, assessed_evidence_type, assessed_evidence_date, assessed_on, summary, sources)"
+    }
+   ],
+   "note": "Not a separate record; both judges agree on the substance. Re-opened by both: Microsoft Frontier Governance Framework v1 has 'We will update our framework to keep pace with new developments.' and the February 2026 file's change log reads 'February 2026 One year update following finalization of the E"
+  },
+  {
+   "item": "cmt-2026-12-r2-030",
+   "line": 69,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-09118931",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-031",
+   "line": 70,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-8324322F",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-032",
+   "line": 71,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-E51C82AB",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-033",
+   "line": 72,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-2FFD26A2",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-034",
+   "line": 73,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-7E6A895C",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-035",
+   "line": 74,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-12CD73B0",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "CT-56B14DC3.status",
+     "disposition": "CT-56B14DC3: applied: status kept with its evidence (assessed_status, assessed_evidence_url, assessed_evidence_quote, assessed_evidence_type, assessed_evidence_date, assessed_on, summary, sources)"
+    },
+    {
+     "field": "CT-56B14DC3.assessed_evidence_url",
+     "disposition": "CT-56B14DC3: applied: status kept with its evidence (assessed_status, assessed_evidence_url, assessed_evidence_quote, assessed_evidence_type, assessed_evidence_date, assessed_on, summary, sources)"
+    }
+   ],
+   "note": "Not a separate record; both judges agree on the substance. Re-opened by both: 'or at least every twelve months, whichever is sooner' is in Meta v2 (April 7, 2026) and v2.1, and v2.1 is dated 'October 2, 2026 (Meta v2.1)', within twelve months. The research line is unpublished as a duplicate; its sta"
+  },
+  {
+   "item": "cmt-2026-12-r2-036",
+   "line": 75,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-5B887B39",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "CT-3992CEDF.status",
+     "disposition": "CT-3992CEDF: applied: status partly_kept with its evidence (assessed_status, assessed_evidence_url, assessed_evidence_quote, assessed_evidence_type, assessed_evidence_date, assessed_on, summary, sources)"
+    }
+   ],
+   "note": "Agreed reject (A and B): not a separate record, same promise as CT-3992CEDF (research line cmt-2026-12-b2-082). Fixes differed: A applies 'partly kept' to CT-3992CEDF; B keeps 'not yet assessed'. Tie-break: A's status update applies. Both judges confirm the same facts from Meta's own v2 and v2.1 fil"
+  },
+  {
+   "item": "cmt-2026-12-r2-037",
+   "line": 76,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-EE0D32FB",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-break: reject (B). Both judges found 'We plan to release an updated version of this policy within three months.' in xAI's draft, but the draft states no date of its own (2025-02-20 is only in the file name), so the three-month term cannot be counted and no status can ever be set from the source;"
+  },
+  {
+   "item": "cmt-2026-12-r2-038",
+   "line": 77,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-7A7171F6",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-039",
+   "line": 78,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-BD2FB2CE",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-040",
+   "line": 79,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-288E868B",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-041",
+   "line": 80,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-B38781B9",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-042",
+   "line": 81,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-235E0818",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-043",
+   "line": 82,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-562CB31C",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-044",
+   "line": 83,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-3D6F0C5B",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-045",
+   "line": 84,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-31ADC38D",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-046",
+   "line": 85,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-8FBBF724",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-047",
+   "line": 86,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-458866D4",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-048",
+   "line": 87,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-FB638C74",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-049",
+   "line": 88,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-CA71AECA",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-050",
+   "line": 89,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-C2095D16",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-051",
+   "line": 90,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-AE567FDC",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-052",
+   "line": 91,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-0ED86E43",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-053",
+   "line": 92,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-413E455A",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-054",
+   "line": 93,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-0625CF0F",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-055",
+   "line": 94,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": "CT-29E40F4A",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened Inflection AI's page: 'Our next milestone is the publication of a more in-depth technical safety paper' has no promise wording (no will, commit, intend or plan) and no date. Under the dataset rule only sentences where the organisation says what it will or will not do are promises. Not i"
+  },
+  {
+   "item": "cmt-2026-12-r2-056",
+   "line": 95,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-9B7F158D",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-057",
+   "line": 96,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-86BD3A94",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-058",
+   "line": 97,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-1735BD8A",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-059",
+   "line": 98,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-787C365D",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-060",
+   "line": 99,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-9154BFB5",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-061",
+   "line": 100,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-6DB84C98",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-062",
+   "line": 101,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-237EF97D",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-063",
+   "line": 102,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-2FA97F81",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-064",
+   "line": 103,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-91F40EE6",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-065",
+   "line": 104,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-7E2356D7",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-066",
+   "line": 105,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-A156C39F",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-067",
+   "line": 106,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-73F0FBC2",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-068",
+   "line": 107,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-56EA07B0",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-069",
+   "line": 108,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-6E49192C",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-070",
+   "line": 109,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-3F18907A",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-071",
+   "line": 110,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-3497EF09",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-072",
+   "line": 111,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-A8714A88",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "cmt-2026-12-r2-073",
+   "line": 112,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-8EEE24D4",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "p10-ctr-anthropic-p1-publish",
+   "line": 113,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-3470B02B",
+   "before": "not imported",
+   "after": "published",
+   "changed": [
+    "promise_quote",
+    "promise_summary"
+   ],
+   "fixes": [
+    {
+     "field": "promise_quote",
+     "disposition": "applied: promise_quote written"
+    },
+    {
+     "field": "promise_summary",
+     "disposition": "applied: promise_summary written"
+    }
+   ]
+  },
+  {
+   "item": "p10-ctr-anthropic-p2-release-pause",
+   "line": 114,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-EC39C509",
+   "before": "not imported",
+   "after": "published",
+   "changed": [
+    "what_would_show_kept",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "notes",
+     "disposition": "applied: in the summary"
+    },
+    {
+     "field": "what_would_show_kept",
+     "disposition": "applied: what_would_show_kept written"
+    }
+   ]
+  },
+  {
+   "item": "p10-ctr-anthropic-p2-pretraining-delay",
+   "line": 115,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-D91AA8F0",
+   "before": "not imported",
+   "after": "published",
+   "changed": [
+    "check_by_quote",
+    "promise_quote",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "check_by_quote",
+     "disposition": "applied: check_by_quote written"
+    },
+    {
+     "field": "check_by_basis",
+     "disposition": "applied: check_by_basis \"report or decision date\"; the explanation in the summary"
+    },
+    {
+     "field": "promise_quote",
+     "disposition": "applied: promise_quote written"
+    }
+   ]
+  },
+  {
+   "item": "p10-ctr-anthropic-p2-staff-moves",
+   "line": 116,
+   "dataset": "commitments-tracker",
+   "decision": "publish",
+   "record": "CT-0BA3CF7E",
+   "before": "not imported",
+   "after": "published",
+   "changed": [
+    "promise_summary"
+   ],
+   "fixes": [
+    {
+     "field": "promise_summary",
+     "disposition": "applied: promise_summary written"
+    }
+   ]
+  },
+  {
+   "item": "wtt-2026-12-r2-01",
+   "line": 117,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-1DDB3567",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-02",
+   "line": 118,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-DD903501",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-03",
+   "line": 119,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-EB667C41",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-04",
+   "line": 120,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-9B055341",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-05",
+   "line": 121,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-F7EF2416",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-06",
+   "line": 122,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-3232C74C",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-07",
+   "line": 123,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-6B64C969",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-08",
+   "line": 124,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-4CCD1B95",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-09",
+   "line": 125,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-C35245C9",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-10",
+   "line": 126,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-B96D2072",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-11",
+   "line": 127,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-3F9FB095",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-12",
+   "line": 128,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-282EED30",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-13",
+   "line": 129,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-FA5A7049",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-14",
+   "line": 130,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-1F26AD32",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-15",
+   "line": 131,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-0C02F852",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-16",
+   "line": 132,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-599541B1",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-17",
+   "line": 133,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-11C11BE0",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "notes",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Procedure, channel, cost and outcomes come from the Data Protection (Complaints Handling Procedure and Enforcement) Regu\""
+    },
+    {
+     "field": "complaint_page_url",
+     "disposition": "applied: complaint_page_url left empty (\"not stated\"); the explanation in the summary"
+    },
+    {
+     "field": "source_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"Act quoted from the 2019 gazetted text; later amendments not checked.\""
+    }
+   ]
+  },
+  {
+   "item": "wtt-2026-12-r2-18",
+   "line": 134,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-55818AB8",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "complaint_page_url",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "complaint_page_url",
+     "disposition": "applied: complaint_page_url left empty (\"not stated\"); the explanation in the summary"
+    },
+    {
+     "field": "notes",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The NDPC electronic complaint platform named in the Directive was not confirmed; the Act allows complaints by any reason\""
+    }
+   ]
+  },
+  {
+   "item": "wtt-2026-12-r2-19",
+   "line": 135,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-336F3171",
+   "before": "published",
+   "after": "published",
+   "changed": [],
+   "fixes": []
+  },
+  {
+   "item": "wtt-2026-12-r2-20",
+   "line": 136,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-AEFF47F0",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "legal_basis_law",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "legal_basis_law",
+     "disposition": "applied: legal_basis_law written"
+    },
+    {
+     "field": "scope_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The pages do not mention automated decisions.\""
+    }
+   ]
+  },
+  {
+   "item": "wtt-2026-12-r2-21",
+   "line": 137,
+   "dataset": "where-to-turn",
+   "decision": "publish",
+   "record": "WT-8C8B03EC",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "scope_note",
+     "disposition": "applied: reader note in the summary (the record page's lead): \"The page does not mention automated decisions; last change shown on the page: 25 February 2022.\""
+    }
+   ]
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-01",
+   "line": 138,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. The OpenAI PDF was re-fetched (200) but the lead itself says the docume"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-02",
+   "line": 139,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. Same open point as cmt-2026-12-r2-037: the draft has no date of its own"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-03",
+   "line": 140,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); the versions have not be"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-04",
+   "line": 141,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); the document carries no "
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-05",
+   "line": 142,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. A company's own statement of a closed pilot bug bounty is not conclusiv"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-06",
+   "line": 143,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); no later Inflection page"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-07",
+   "line": 144,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. Anthropic's own mapping is self-report; needs item-by-item coding befor"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-08",
+   "line": 145,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); not coded into promises."
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-09",
+   "line": 146,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); not coded into promises."
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-10",
+   "line": 147,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); not coded into promises."
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-11",
+   "line": 148,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (PDF, HTTP 200); the detail-section "
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-12",
+   "line": 149,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); the 2024 and 2025 report"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-13",
+   "line": 150,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. G42 PDF answered 403 again on 8 Dec 2026. | B: Lead, not a record: the "
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-14",
+   "line": 151,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. Meta's first version still not reachable; CT-8102F38A is published on M"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-15",
+   "line": 152,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. No source URL at all; a statement that nothing was searched cannot be p"
+  },
+  {
+   "item": "cmt-2026-12-r2-lead-16",
+   "line": 153,
+   "dataset": "commitments-tracker",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. No source URL; guessed addresses returned 404/403. | B: Lead, not a rec"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-01",
+   "line": 154,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. Law text loaded by script and agency site unreachable; that the new reg"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-02",
+   "line": 155,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. The page describes the Commission's tool, not a route to Latvijas Banka"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-03",
+   "line": 156,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened the AI Act Service Desk page on Art "
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-04",
+   "line": 157,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); channel, cost and the Is"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-05",
+   "line": 158,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened the gov.cy/dataprotection home page "
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-06",
+   "line": 159,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); the page has not been re"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-07",
+   "line": 160,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); not read in full and the"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-08",
+   "line": 161,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened the home page (HTTP 200); the compla"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-09",
+   "line": 162,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200) but the page text loads b"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-10",
+   "line": 163,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); the AI and chatbot categ"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-11",
+   "line": 164,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened (HTTP 200); nothing read shows that "
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-12",
+   "line": 165,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: re-opened the Saxony home page (HTTP 200); it "
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-13",
+   "line": 166,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. | B: Lead, not a record: island.is re-opened (HTTP 200) but the authori"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-14",
+   "line": 167,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. No source URL (points to BLOCKED.md); sites not reached. | B: Lead, not"
+  },
+  {
+   "item": "wtt-2026-12-r2-lead-15",
+   "line": 168,
+   "dataset": "where-to-turn",
+   "decision": "reject",
+   "record": null,
+   "before": "no database record (research line or lead, not imported)",
+   "after": "not imported (rejected; decision and reason kept in this report)",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Research lead, not a record: the research file marks it 'not confirmed, not a record', it carries no quote, and it holds no confirmed fields that a reader could rely on. Keep unpublished as a lead for the next research round. No source URL (points to BLOCKED.md); a note about unreadable law sites"
+  }
+ ],
+ "pairs": [],
+ "pairs_open": 0,
+ "after": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  },
+  "owner_review_lists": {
+   "where_to_turn_listed": 50,
+   "commitments_listed": 484,
+   "of_these_still_listed": [
+    "WT-60FB91ED (held)",
+    "WT-95EEF67E (held)",
+    "WT-A9C5BC9E (held)",
+    "WT-CD9A3B4D (held)",
+    "WT-21E095B4 (held)",
+    "WT-6AE429CA (held)",
+    "WT-EAC7A954 (held)",
+    "WT-EA11C686 (held)",
+    "WT-88D5D0E5 (held)",
+    "WT-005D877F (held)",
+    "WT-3226AE52 (held)",
+    "WT-477BEC77 (held)",
+    "WT-7D497FCE (held)",
+    "WT-41CF69EB (held)",
+    "WT-E452C31A (held)",
+    "WT-B37DE097 (held)"
+   ],
+   "open_review_tasks_for_these": [
+    {
+     "queue": "publication_held",
+     "n": 16
+    }
+   ]
+  }
+ },
+ "counts_before": {
+  "records": [
+   {
+    "dataset": "commitments-tracker",
+    "state": "candidate",
+    "n": 19
+   },
+   {
+    "dataset": "commitments-tracker",
+    "state": "published",
+    "n": 552
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "candidate",
+    "n": 29
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "published",
+    "n": 51
+   }
+  ],
+  "holds_still_held": 48,
+  "decided_by_judges_published": []
+ },
+ "counts": {
+  "records": [
+   {
+    "dataset": "commitments-tracker",
+    "state": "published",
+    "n": 558
+   },
+   {
+    "dataset": "commitments-tracker",
+    "state": "rejected",
+    "n": 6
+   },
+   {
+    "dataset": "commitments-tracker",
+    "state": "unpublished",
+    "n": 11
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "candidate",
+    "n": 16
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "published",
+    "n": 57
+   },
+   {
+    "dataset": "where-to-turn",
+    "state": "rejected",
+    "n": 7
+   }
+  ],
+  "holds_still_held": 16,
+  "decided_by_judges_published": [
+   {
+    "dataset": "commitments-tracker",
+    "n": 74
+   },
+   {
+    "dataset": "where-to-turn",
+    "n": 23
+   }
+  ]
+ },
+ "totals": {
+  "publish": 113,
+  "published": 97,
+  "decided_publish_not_published": [
+   "WT-005D877F: not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "WT-21E095B4: not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "WT-3226AE52: not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "WT-41CF69EB: not published (decided publish; missing: the law, the law's quoted words)",
+   "WT-477BEC77: not published (decided publish; missing: the law, the law's quoted words)",
+   "WT-60FB91ED: not published (decided publish; missing: the law, the law's quoted words)",
+   "WT-6AE429CA: not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "WT-7D497FCE: not published (decided publish; missing: the law's quoted words)",
+   "WT-88D5D0E5: not published (decided publish; missing: the law's quoted words)",
+   "WT-95EEF67E: not published (decided publish; missing: a way to complain (complaint page or channel))",
+   "WT-A9C5BC9E: not published (decided publish; missing: the law, the law's quoted words)",
+   "WT-B37DE097: not published (decided publish; missing: the law's quoted words)",
+   "WT-CD9A3B4D: not published (decided publish; missing: the law's quoted words)",
+   "WT-E452C31A: not published (decided publish; missing: the law's quoted words)",
+   "WT-EA11C686: not published (decided publish; missing: the law's quoted words)",
+   "WT-EAC7A954: not published (decided publish; missing: the law, the law's quoted words)"
+  ],
+  "reject": 55,
+  "by_dataset": {
+   "commitments-tracker reject": 33,
+   "commitments-tracker publish": 74,
+   "where-to-turn publish": 39,
+   "where-to-turn reject": 22
+  },
+  "rejected_without_record": 31,
+  "fixes": 78,
+  "by_disposition": {
+   "applied": 73,
+   "status update": 5
+  }
+ }
+}

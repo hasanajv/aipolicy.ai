@@ -25,7 +25,7 @@ import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
 import { can, type Capability } from './permissions.js';
 import { COMMITMENTS_TRACKER, STATUS, reviewRisk } from '../modules/datasets/commitments-tracker/definition.js';
-import { acceptOwnerDecisionRecord, moveRecord, publishRecord, submitRecord, updateRecord, ObservatoryError, type Actor } from '../modules/observatory/store.js';
+import { acceptOwnerDecisionRecord, moveRecord, publishRecord, submitRecord, updateRecord, ObservatoryError, NOT_DECIDED_BY_JUDGES, type Actor } from '../modules/observatory/store.js';
 import { liveStatus } from '../jobs/commitments-tracker-live.js';
 import { safeCell } from '../modules/observatory/public.js';
 
@@ -58,7 +58,7 @@ const toItem = (r: any): ReviewItem => {
 
 /** Everything waiting for the owner, sorted by risk, then organisation and instrument. */
 export async function reviewQueue(db: Db): Promise<ReviewItem[]> {
-  const rows = (await db.query<any>(`${BASE} AND ((o.state = 'published' AND (o.approval_basis = 'owner_decision' OR (x.assessed_status = 'not_kept' AND x.not_kept_accepted_at IS NULL)))
+  const rows = (await db.query<any>(`${BASE} AND ((o.state = 'published' AND ((o.approval_basis = 'owner_decision' AND ${NOT_DECIDED_BY_JUDGES('o')}) OR (x.assessed_status = 'not_kept' AND x.not_kept_accepted_at IS NULL)))
       OR o.state IN ('candidate','in_review') OR h.id IS NOT NULL)`)).rows;
   return rows.map(toItem).sort((a, b) => a.risk_rank - b.risk_rank || String(a.organisation_name).localeCompare(String(b.organisation_name))
     || String(a.instrument_name).localeCompare(String(b.instrument_name)) || a.id.localeCompare(b.id));
