@@ -12,3 +12,4 @@ the order BR, CA, MX, CL, CO, AR, PE.
 
 ## Log (append-only)
 - 8 Dec: setup; dedup index built from all of api/data/research-2026-12 and the preview data (595 Americas lines).
+- 8 Dec: BR done. law: P4-LAW-BR-002 (CNJ Res. 615/2025), BR-003 (CFM Res. 2.454/2026, C4 health), BR-004 (Decree 13.135/2026); enf: P4-ENF-BR-001 (CADE Meta/WhatsApp AI chatbots), BR-002 (ANPD World ID). TSE Res. 23.755/2026 not recorded (tse.jus.br 403). Coverage BR C1-C7 written. Next: CA.
