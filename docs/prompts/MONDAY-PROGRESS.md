@@ -103,3 +103,7 @@ Phase 3: deep research, one dataset at a time (first: more Where to turn routes 
 - After Phase 3 finished (and Phases 9 and 10 were pushed by the build run): website v69, app v77, admin panel v33, at the usual links.
 - Visible: new pages for the big debates (bills step by step, compare proposals) and the public-office lookup are built in, but stay behind their switches. The Phase 3 records are in the preview database; the static preview data files did not change in this build, so the new records show in the admin panel's review lists, not yet in the static preview pages.
 - Note: one Phase 3 helper (Enforcement import) was flagged by the safety check for changing shared files. It changed the shared importer code (readGate) and re-checked 9 records in the preview database, with a log line per change. Both are within the preview; nothing live was touched.
+
+## Published (8 Dec, after Phases 6–10 and 8 B)
+- Website v71, app v79, admin v34 republished at their usual links: Phase 7 (new intro film, drawings, 8 + 4 counts), Phase 8 ("In numbers" on 7 database and 4 observatory pages) and the 8 B design fixes are visible. Index, office lookup, debate pages and risk profiles stay behind their switches.
+- Phase 5 started as workflow monday-phase-5 (run wf_5217cdc9-61c): completeness audit, clean-up, full tests and fixes (incl. boundary rule R4), server readiness, Changelog, update articles. On a restart: Workflow({scriptPath, resumeFromRunId:'wf_5217cdc9-61c'}).
