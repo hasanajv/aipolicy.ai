@@ -4,6 +4,11 @@ Written 7 Dec 2026 (Monday prompt, Phase 4 item 3). A short version of Phase 3 f
 this file. **No schedule is created yet:** the schedule (first Monday of each month, Europe/Zurich, outside 15:00-18:00
 Zurich time) waits for the owner's OK (docs/prompts/MONDAY-PROGRESS.md, "Waiting for owner").
 
+> **Start from `docs/prompts/DO-THE-UPDATE.md` (8 Dec 2026).** Where this file differs, that one wins: Opus 5.5 only
+> (no Fable or Haiku), save-as-you-go and the 15-minute autosave, other trackers as leads only, 100% checking, and
+> records not published by the checker go to two judges and a tie-break instead of waiting for the owner
+> (owner decision 17). From January 2027 each run covers the new month; the back-fill to 31 Dec 2026 is the baseline.
+
 ## 0. Rules for the whole run
 - **Platform AI stays off.** You (Claude Code) research and write; the platform's own AI switch is never turned on.
 - **Public primary sources only.** No record from a search snippet: open and read the source. No secrets in files. The
