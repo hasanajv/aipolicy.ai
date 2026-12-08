@@ -1,0 +1,4092 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-pipeline-us.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 505,
+ "counts": {
+  "published": 2,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 503,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "existing": 503,
+   "published": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "OD-E1010287",
+   "research_id": "obs-2026-12-b3-tpu-001",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "OD-7A016391",
+   "research_id": "obs-2026-12-b3-tpu-002",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "OD-991D4DF3",
+   "research_id": "obs-2026-12-b3-tpu-003",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "OD-7C160E78",
+   "research_id": "obs-2026-12-b3-tpu-004",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "OD-9353248F",
+   "research_id": "obs-2026-12-b3-tpu-005",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "OD-06EABD11",
+   "research_id": "obs-2026-12-b3-tpu-006",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "OD-EA24B07B",
+   "research_id": "obs-2026-12-b3-tpu-007",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "OD-9C0672BC",
+   "research_id": "obs-2026-12-b3-tpu-008",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "OD-BB48419A",
+   "research_id": "obs-2026-12-b3-tpu-009",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "OD-F46374A6",
+   "research_id": "obs-2026-12-b3-tpu-010",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "OD-F24D030D",
+   "research_id": "obs-2026-12-b3-tpu-011",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "OD-2523A48F",
+   "research_id": "obs-2026-12-b3-tpu-012",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "OD-906188F7",
+   "research_id": "obs-2026-12-b3-tpu-013",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "OD-BAA89C36",
+   "research_id": "obs-2026-12-b3-tpu-014",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "OD-CEE656C7",
+   "research_id": "obs-2026-12-b3-tpu-015",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "OD-BEAEA6FE",
+   "research_id": "obs-2026-12-b3-tpu-016",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "OD-046E2F07",
+   "research_id": "obs-2026-12-b3-tpu-017",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "OD-A5C683C9",
+   "research_id": "obs-2026-12-b3-tpu-018",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "OD-6ADA9E22",
+   "research_id": "obs-2026-12-b3-tpu-019",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "OD-577F3A92",
+   "research_id": "obs-2026-12-b3-tpu-020",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "OD-AD3D9836",
+   "research_id": "obs-2026-12-b3-tpu-021",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "OD-BE23CB51",
+   "research_id": "obs-2026-12-b3-tpu-022",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "OD-2D8A7DB0",
+   "research_id": "obs-2026-12-b3-tpu-023",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "OD-D05493B1",
+   "research_id": "obs-2026-12-b3-tpu-024",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "OD-1CC574A6",
+   "research_id": "obs-2026-12-b3-tpu-025",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "OD-BD23B691",
+   "research_id": "obs-2026-12-b3-tpu-026",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "OD-0917BCB6",
+   "research_id": "obs-2026-12-b3-tpu-027",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": "OD-6AB246ED",
+   "research_id": "obs-2026-12-b3-tpu-028",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "OD-C20A7478",
+   "research_id": "obs-2026-12-b3-tpu-029",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "OD-D16E4E1A",
+   "research_id": "obs-2026-12-b3-tpu-030",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "OD-9DEBC681",
+   "research_id": "obs-2026-12-b3-tpu-031",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": "OD-A75B6E54",
+   "research_id": "obs-2026-12-b3-tpu-032",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": "OD-33E537B1",
+   "research_id": "obs-2026-12-b3-tpu-033",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "OD-3AD24DE4",
+   "research_id": "obs-2026-12-b3-tpu-034",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "OD-4BE588F5",
+   "research_id": "obs-2026-12-b3-tpu-035",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "OD-3B8E1B62",
+   "research_id": "obs-2026-12-b3-tpu-036",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": "OD-127FA318",
+   "research_id": "obs-2026-12-b3-tpu-037",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "OD-A63B5F5F",
+   "research_id": "obs-2026-12-b3-tpu-038",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "OD-A3366951",
+   "research_id": "obs-2026-12-b3-tpu-039",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "OD-C37E89BC",
+   "research_id": "obs-2026-12-b3-tpu-040",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "OD-A47F02A6",
+   "research_id": "obs-2026-12-b3-tpu-041",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": "OD-949AA893",
+   "research_id": "obs-2026-12-b3-tpu-042",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "OD-DF407A65",
+   "research_id": "obs-2026-12-b3-tpu-043",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "OD-C7CC410F",
+   "research_id": "obs-2026-12-b3-tpu-044",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": "OD-AB3A3C17",
+   "research_id": "obs-2026-12-b3-tpu-045",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 46,
+   "id": "OD-F07F05B0",
+   "research_id": "obs-2026-12-b3-tpu-046",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": "OD-9CD8DCD2",
+   "research_id": "obs-2026-12-b3-tpu-047",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "OD-31D83439",
+   "research_id": "obs-2026-12-b3-tpu-048",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": "OD-EFF3E120",
+   "research_id": "obs-2026-12-b3-tpu-049",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": "OD-D0FCC1BA",
+   "research_id": "obs-2026-12-b3-tpu-050",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": "OD-F29D25B6",
+   "research_id": "obs-2026-12-b3-tpu-051",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 52,
+   "id": "OD-F9C18675",
+   "research_id": "obs-2026-12-b3-tpu-052",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 53,
+   "id": "OD-9465BE69",
+   "research_id": "obs-2026-12-b3-tpu-053",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 54,
+   "id": "OD-1789D97C",
+   "research_id": "obs-2026-12-b3-tpu-054",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 55,
+   "id": "OD-EEEA37C6",
+   "research_id": "obs-2026-12-b3-tpu-055",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 56,
+   "id": "OD-6ACE6385",
+   "research_id": "obs-2026-12-b3-tpu-056",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 57,
+   "id": "OD-4921C782",
+   "research_id": "obs-2026-12-b3-tpu-057",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 58,
+   "id": "OD-27F69906",
+   "research_id": "obs-2026-12-b3-tpu-058",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 59,
+   "id": "OD-FE4B4789",
+   "research_id": "obs-2026-12-b3-tpu-059",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 60,
+   "id": "OD-E84E8461",
+   "research_id": "obs-2026-12-b3-tpu-060",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 61,
+   "id": "OD-75E40C51",
+   "research_id": "obs-2026-12-b3-tpu-061",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 62,
+   "id": "OD-BE893E35",
+   "research_id": "obs-2026-12-b3-tpu-062",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 63,
+   "id": "OD-2F21264F",
+   "research_id": "obs-2026-12-b3-tpu-063",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 64,
+   "id": "OD-56323E68",
+   "research_id": "obs-2026-12-b3-tpu-064",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 65,
+   "id": "OD-404DF8DA",
+   "research_id": "obs-2026-12-b3-tpu-065",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 66,
+   "id": "OD-A68D7A3F",
+   "research_id": "obs-2026-12-b3-tpu-066",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 67,
+   "id": "OD-42292679",
+   "research_id": "obs-2026-12-b3-tpu-067",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 68,
+   "id": "OD-48F6C928",
+   "research_id": "obs-2026-12-b3-tpu-068",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 69,
+   "id": "OD-186D380F",
+   "research_id": "obs-2026-12-b3-tpu-069",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 70,
+   "id": "OD-8FA6B730",
+   "research_id": "obs-2026-12-b3-tpu-070",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 71,
+   "id": "OD-EE577924",
+   "research_id": "obs-2026-12-b3-tpu-071",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 72,
+   "id": "OD-A97D98F9",
+   "research_id": "obs-2026-12-b3-tpu-072",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 73,
+   "id": "OD-4549470E",
+   "research_id": "obs-2026-12-b3-tpu-073",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 74,
+   "id": "OD-B3E5465D",
+   "research_id": "obs-2026-12-b3-tpu-074",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 75,
+   "id": "OD-FF7FDBAC",
+   "research_id": "obs-2026-12-b3-tpu-075",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 76,
+   "id": "OD-178C52A3",
+   "research_id": "obs-2026-12-b3-tpu-076",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 77,
+   "id": "OD-D5609DEB",
+   "research_id": "obs-2026-12-b3-tpu-077",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 78,
+   "id": "OD-5F5E240D",
+   "research_id": "obs-2026-12-b3-tpu-078",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 79,
+   "id": "OD-4C51CF5B",
+   "research_id": "obs-2026-12-b3-tpu-079",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 80,
+   "id": "OD-6F89F2C8",
+   "research_id": "obs-2026-12-b3-tpu-080",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 81,
+   "id": "OD-7A348EE8",
+   "research_id": "obs-2026-12-b3-tpu-081",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 82,
+   "id": "OD-D7A180A8",
+   "research_id": "obs-2026-12-b3-tpu-082",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 83,
+   "id": "OD-E9F1C9E5",
+   "research_id": "obs-2026-12-b3-tpu-083",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 84,
+   "id": "OD-D87F16E5",
+   "research_id": "obs-2026-12-b3-tpu-084",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 85,
+   "id": "OD-C7967986",
+   "research_id": "obs-2026-12-b3-tpu-085",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 86,
+   "id": "OD-160CD737",
+   "research_id": "obs-2026-12-b3-tpu-086",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 87,
+   "id": "OD-FA7A9C07",
+   "research_id": "obs-2026-12-b3-tpu-087",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 88,
+   "id": "OD-2C79C2BB",
+   "research_id": "obs-2026-12-b3-tpu-088",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 89,
+   "id": "OD-A75F6877",
+   "research_id": "obs-2026-12-b3-tpu-089",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 90,
+   "id": "OD-AE21B222",
+   "research_id": "obs-2026-12-b3-tpu-090",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 91,
+   "id": "OD-40477B88",
+   "research_id": "obs-2026-12-b3-tpu-091",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 92,
+   "id": "OD-D487CA77",
+   "research_id": "obs-2026-12-b3-tpu-092",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 93,
+   "id": "OD-4B5FADC3",
+   "research_id": "obs-2026-12-b3-tpu-093",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 94,
+   "id": "OD-21FFB437",
+   "research_id": "obs-2026-12-b3-tpu-094",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 95,
+   "id": "OD-8A82D5B6",
+   "research_id": "obs-2026-12-b3-tpu-095",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 96,
+   "id": "OD-EFB50A9D",
+   "research_id": "obs-2026-12-b3-tpu-096",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 97,
+   "id": "OD-6C12B84E",
+   "research_id": "obs-2026-12-b3-tpu-097",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 98,
+   "id": "OD-29EDD8E2",
+   "research_id": "obs-2026-12-b3-tpu-098",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 99,
+   "id": "OD-E9FDD114",
+   "research_id": "obs-2026-12-b3-tpu-099",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 100,
+   "id": "OD-40C264C2",
+   "research_id": "obs-2026-12-b3-tpu-100",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 101,
+   "id": "OD-2CE6CD8A",
+   "research_id": "obs-2026-12-b3-tpu-101",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 102,
+   "id": "OD-E010007E",
+   "research_id": "obs-2026-12-b3-tpu-102",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 103,
+   "id": "OD-15D2BA5E",
+   "research_id": "obs-2026-12-b3-tpu-103",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 104,
+   "id": "OD-B929A246",
+   "research_id": "obs-2026-12-b3-tpu-104",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 105,
+   "id": "OD-98E374E1",
+   "research_id": "obs-2026-12-b3-tpu-105",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 106,
+   "id": "OD-202CB134",
+   "research_id": "obs-2026-12-b3-tpu-106",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 107,
+   "id": "OD-66E860AA",
+   "research_id": "obs-2026-12-b3-tpu-107",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 108,
+   "id": "OD-1FA95560",
+   "research_id": "obs-2026-12-b3-tpu-108",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 109,
+   "id": "OD-DA4F644E",
+   "research_id": "obs-2026-12-b3-tpu-109",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 110,
+   "id": "OD-C25F75F2",
+   "research_id": "obs-2026-12-b3-tpu-110",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 111,
+   "id": "OD-F0067A34",
+   "research_id": "obs-2026-12-b3-tpu-111",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 112,
+   "id": "OD-BC57052F",
+   "research_id": "obs-2026-12-b3-tpu-112",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 113,
+   "id": "OD-223D05D2",
+   "research_id": "obs-2026-12-b3-tpu-113",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 114,
+   "id": "OD-839273EE",
+   "research_id": "obs-2026-12-b3-tpu-114",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 115,
+   "id": "OD-BBA0D68F",
+   "research_id": "obs-2026-12-b3-tpu-115",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 116,
+   "id": "OD-D94539C8",
+   "research_id": "obs-2026-12-b3-tpu-116",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 117,
+   "id": "OD-434F16BF",
+   "research_id": "obs-2026-12-b3-tpu-117",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 118,
+   "id": "OD-BFD52FE6",
+   "research_id": "obs-2026-12-b3-tpu-118",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 119,
+   "id": "OD-35C862E2",
+   "research_id": "obs-2026-12-b3-tpu-119",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 120,
+   "id": "OD-90E80CD3",
+   "research_id": "obs-2026-12-b3-tpu-120",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 121,
+   "id": "OD-1AD9E570",
+   "research_id": "obs-2026-12-b3-tpu-121",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 122,
+   "id": "OD-85E53FC7",
+   "research_id": "obs-2026-12-b3-tpu-122",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 123,
+   "id": "OD-94E945A6",
+   "research_id": "obs-2026-12-b3-tpu-123",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 124,
+   "id": "OD-52C2249D",
+   "research_id": "obs-2026-12-b3-tpu-124",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 125,
+   "id": "OD-B91A0659",
+   "research_id": "obs-2026-12-b3-tpu-125",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 126,
+   "id": "OD-45BA03A3",
+   "research_id": "obs-2026-12-b3-tpu-126",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 127,
+   "id": "OD-17BC17BB",
+   "research_id": "obs-2026-12-b3-tpu-127",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 128,
+   "id": "OD-06887087",
+   "research_id": "obs-2026-12-b3-tpu-128",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 129,
+   "id": "OD-55373B1C",
+   "research_id": "obs-2026-12-b3-tpu-129",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 130,
+   "id": "OD-C71952D9",
+   "research_id": "obs-2026-12-b3-tpu-130",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 131,
+   "id": "OD-E31F057E",
+   "research_id": "obs-2026-12-b3-tpu-131",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 132,
+   "id": "OD-A2FEBC99",
+   "research_id": "obs-2026-12-b3-tpu-132",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 133,
+   "id": "OD-E46BB989",
+   "research_id": "obs-2026-12-b3-tpu-133",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 134,
+   "id": "OD-FF63E974",
+   "research_id": "obs-2026-12-b3-tpu-134",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 135,
+   "id": "OD-6CED2DF8",
+   "research_id": "obs-2026-12-b3-tpu-135",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 136,
+   "id": "OD-93B43C19",
+   "research_id": "obs-2026-12-b3-tpu-136",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 137,
+   "id": "OD-A1A3599C",
+   "research_id": "obs-2026-12-b3-tpu-137",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 138,
+   "id": "OD-47774E39",
+   "research_id": "obs-2026-12-b3-tpu-138",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 139,
+   "id": "OD-31BB2EE6",
+   "research_id": "obs-2026-12-b3-tpu-139",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 140,
+   "id": "OD-C5FE0402",
+   "research_id": "obs-2026-12-b3-tpu-140",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 141,
+   "id": "OD-83E18227",
+   "research_id": "obs-2026-12-b3-tpu-141",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 142,
+   "id": "OD-1CB652D9",
+   "research_id": "obs-2026-12-b3-tpu-142",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 143,
+   "id": "OD-C8CC155F",
+   "research_id": "obs-2026-12-b3-tpu-143",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 144,
+   "id": "OD-60CD623E",
+   "research_id": "obs-2026-12-b3-tpu-144",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 145,
+   "id": "OD-67D6C5F3",
+   "research_id": "obs-2026-12-b3-tpu-145",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 146,
+   "id": "OD-0CA4AB6B",
+   "research_id": "obs-2026-12-b3-tpu-146",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 147,
+   "id": "OD-924F0388",
+   "research_id": "obs-2026-12-b3-tpu-147",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 148,
+   "id": "OD-A06AE588",
+   "research_id": "obs-2026-12-b3-tpu-148",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 149,
+   "id": "OD-21B94753",
+   "research_id": "obs-2026-12-b3-tpu-149",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 150,
+   "id": "OD-E17ACD96",
+   "research_id": "obs-2026-12-b3-tpu-150",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 151,
+   "id": "OD-50BBA33F",
+   "research_id": "obs-2026-12-b3-tpu-151",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 152,
+   "id": "OD-10725575",
+   "research_id": "obs-2026-12-b3-tpu-152",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 153,
+   "id": "OD-12B6BD09",
+   "research_id": "obs-2026-12-b3-tpu-153",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 154,
+   "id": "OD-6CDD6E52",
+   "research_id": "obs-2026-12-b3-tpu-154",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 155,
+   "id": "OD-32012955",
+   "research_id": "obs-2026-12-b3-tpu-155",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 156,
+   "id": "OD-FAEE4EE2",
+   "research_id": "obs-2026-12-b3-tpu-156",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 157,
+   "id": "OD-008E61ED",
+   "research_id": "obs-2026-12-b3-tpu-157",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 158,
+   "id": "OD-4CEF2AFE",
+   "research_id": "obs-2026-12-b3-tpu-158",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 159,
+   "id": "OD-5651B042",
+   "research_id": "obs-2026-12-b3-tpu-159",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 160,
+   "id": "OD-6F56C924",
+   "research_id": "obs-2026-12-b3-tpu-160",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 161,
+   "id": "OD-D121218E",
+   "research_id": "obs-2026-12-b3-tpu-161",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 162,
+   "id": "OD-534E8010",
+   "research_id": "obs-2026-12-b3-tpu-162",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 163,
+   "id": "OD-BAB62A36",
+   "research_id": "obs-2026-12-b3-tpu-163",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 164,
+   "id": "OD-A78B955A",
+   "research_id": "obs-2026-12-b3-tpu-164",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 165,
+   "id": "OD-57C5E52B",
+   "research_id": "obs-2026-12-b3-tpu-165",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 166,
+   "id": "OD-413D5EB8",
+   "research_id": "obs-2026-12-b3-tpu-166",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 167,
+   "id": "OD-C2D31C0E",
+   "research_id": "obs-2026-12-b3-tpu-167",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 168,
+   "id": "OD-568CE55F",
+   "research_id": "obs-2026-12-b3-tpu-168",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 169,
+   "id": "OD-9107F1D8",
+   "research_id": "obs-2026-12-b3-tpu-169",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 170,
+   "id": "OD-9D2E675C",
+   "research_id": "obs-2026-12-b3-tpu-170",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 171,
+   "id": "OD-6C851F0A",
+   "research_id": "obs-2026-12-b3-tpu-171",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 172,
+   "id": "OD-3EC757DF",
+   "research_id": "obs-2026-12-b3-tpu-172",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 173,
+   "id": "OD-1C96DB78",
+   "research_id": "obs-2026-12-b3-tpu-173",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 174,
+   "id": "OD-F74B6C34",
+   "research_id": "obs-2026-12-b3-tpu-174",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 175,
+   "id": "OD-75CF4A65",
+   "research_id": "obs-2026-12-b3-tpu-175",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 176,
+   "id": "OD-D19ECDCB",
+   "research_id": "obs-2026-12-b3-tpu-176",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 177,
+   "id": "OD-6B9FC1C2",
+   "research_id": "obs-2026-12-b3-tpu-177",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 178,
+   "id": "OD-903657F7",
+   "research_id": "obs-2026-12-b3-tpu-178",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 179,
+   "id": "OD-87CF85E9",
+   "research_id": "obs-2026-12-b3-tpu-179",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 180,
+   "id": "OD-57B600AE",
+   "research_id": "obs-2026-12-b3-tpu-180",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 181,
+   "id": "OD-0A7FD7CF",
+   "research_id": "obs-2026-12-b3-tpu-181",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 182,
+   "id": "OD-E4E943C0",
+   "research_id": "obs-2026-12-b3-tpu-182",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 183,
+   "id": "OD-B503BB5F",
+   "research_id": "obs-2026-12-b3-tpu-183",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 184,
+   "id": "OD-FA01E5DA",
+   "research_id": "obs-2026-12-b3-tpu-184",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 185,
+   "id": "OD-2E526297",
+   "research_id": "obs-2026-12-b3-tpu-185",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 186,
+   "id": "OD-1B8BE0F2",
+   "research_id": "obs-2026-12-b3-tpu-186",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 187,
+   "id": "OD-2C08D79F",
+   "research_id": "obs-2026-12-b3-tpu-187",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 188,
+   "id": "OD-D774D4EA",
+   "research_id": "obs-2026-12-b3-tpu-188",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 189,
+   "id": "OD-760127D2",
+   "research_id": "obs-2026-12-b3-tpu-189",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 190,
+   "id": "OD-7CDC5570",
+   "research_id": "obs-2026-12-b3-tpu-190",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 191,
+   "id": "OD-E8EBAE2B",
+   "research_id": "obs-2026-12-b3-tpu-191",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 192,
+   "id": "OD-9972276F",
+   "research_id": "obs-2026-12-b3-tpu-192",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 193,
+   "id": "OD-428CB2A4",
+   "research_id": "obs-2026-12-b3-tpu-193",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 194,
+   "id": "OD-FA9B0352",
+   "research_id": "obs-2026-12-b3-tpu-194",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 195,
+   "id": "OD-B8FBE0E0",
+   "research_id": "obs-2026-12-b3-tpu-195",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 196,
+   "id": "OD-37E72E57",
+   "research_id": "obs-2026-12-b3-tpu-196",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 197,
+   "id": "OD-BE2E599C",
+   "research_id": "obs-2026-12-b3-tpu-197",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 198,
+   "id": "OD-AB02AAA1",
+   "research_id": "obs-2026-12-b3-tpu-198",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 199,
+   "id": "OD-5A9DF892",
+   "research_id": "obs-2026-12-b3-tpu-199",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 200,
+   "id": "OD-0C33A9F1",
+   "research_id": "obs-2026-12-b3-tpu-200",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 201,
+   "id": "OD-0BC1DCC4",
+   "research_id": "obs-2026-12-b3-tpu-201",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 202,
+   "id": "OD-B33541F0",
+   "research_id": "obs-2026-12-b3-tpu-202",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 203,
+   "id": "OD-81B9EA20",
+   "research_id": "obs-2026-12-b3-tpu-203",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 204,
+   "id": "OD-30B960C3",
+   "research_id": "obs-2026-12-b3-tpu-204",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 205,
+   "id": "OD-955F8C36",
+   "research_id": "obs-2026-12-b3-tpu-205",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 206,
+   "id": "OD-69121DC4",
+   "research_id": "obs-2026-12-b3-tpu-206",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 207,
+   "id": "OD-1321696B",
+   "research_id": "obs-2026-12-b3-tpu-207",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 208,
+   "id": "OD-54D97BCA",
+   "research_id": "obs-2026-12-b3-tpu-208",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 209,
+   "id": "OD-2F675D06",
+   "research_id": "obs-2026-12-b3-tpu-209",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 210,
+   "id": "OD-37CEEB22",
+   "research_id": "obs-2026-12-b3-tpu-210",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 211,
+   "id": "OD-401110BC",
+   "research_id": "obs-2026-12-b3-tpu-211",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 212,
+   "id": "OD-39FF6923",
+   "research_id": "obs-2026-12-b3-tpu-212",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 213,
+   "id": "OD-AA04AB23",
+   "research_id": "obs-2026-12-b3-tpu-213",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 214,
+   "id": "OD-2BB2253E",
+   "research_id": "obs-2026-12-b3-tpu-214",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 215,
+   "id": "OD-F136D21F",
+   "research_id": "obs-2026-12-b3-tpu-215",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 216,
+   "id": "OD-D4630460",
+   "research_id": "obs-2026-12-b3-tpu-216",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 217,
+   "id": "OD-917B8536",
+   "research_id": "obs-2026-12-b3-tpu-217",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 218,
+   "id": "OD-D383BC2E",
+   "research_id": "obs-2026-12-b3-tpu-218",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 219,
+   "id": "OD-D1393040",
+   "research_id": "obs-2026-12-b3-tpu-219",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 220,
+   "id": "OD-53EC17EE",
+   "research_id": "obs-2026-12-b3-tpu-220",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 221,
+   "id": "OD-90980C4A",
+   "research_id": "obs-2026-12-b3-tpu-221",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 222,
+   "id": "OD-88A5B9E1",
+   "research_id": "obs-2026-12-b3-tpu-222",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 223,
+   "id": "OD-B0ECD75D",
+   "research_id": "obs-2026-12-b3-tpu-223",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 224,
+   "id": "OD-A4DC78F4",
+   "research_id": "obs-2026-12-b3-tpu-224",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 225,
+   "id": "OD-88DF19EA",
+   "research_id": "obs-2026-12-b3-tpu-225",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 226,
+   "id": "OD-2F675C17",
+   "research_id": "obs-2026-12-b3-tpu-226",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 227,
+   "id": "OD-E643182A",
+   "research_id": "obs-2026-12-b3-tpu-227",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 228,
+   "id": "OD-DBF16FAF",
+   "research_id": "obs-2026-12-b3-tpu-228",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 229,
+   "id": "OD-91D417E4",
+   "research_id": "obs-2026-12-b3-tpu-229",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 230,
+   "id": "OD-BBF1732A",
+   "research_id": "obs-2026-12-b3-tpu-230",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 231,
+   "id": "OD-4076C2CF",
+   "research_id": "obs-2026-12-b3-tpu-231",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 232,
+   "id": "OD-49732F49",
+   "research_id": "obs-2026-12-b3-tpu-232",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 233,
+   "id": "OD-679B7B25",
+   "research_id": "obs-2026-12-b3-tpu-233",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 234,
+   "id": "OD-F1781070",
+   "research_id": "obs-2026-12-b3-tpu-234",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 235,
+   "id": "OD-BE611CDC",
+   "research_id": "obs-2026-12-b3-tpu-235",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 236,
+   "id": "OD-3C4EB4DE",
+   "research_id": "obs-2026-12-b3-tpu-236",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 237,
+   "id": "OD-F305C18E",
+   "research_id": "obs-2026-12-b3-tpu-237",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 238,
+   "id": "OD-9B266C26",
+   "research_id": "obs-2026-12-b3-tpu-238",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 239,
+   "id": "OD-B788666A",
+   "research_id": "obs-2026-12-b3-tpu-239",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 240,
+   "id": "OD-239E001A",
+   "research_id": "obs-2026-12-b3-tpu-240",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 241,
+   "id": "OD-AEC41F1A",
+   "research_id": "obs-2026-12-b3-tpu-241",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 242,
+   "id": "OD-4F4C7B2E",
+   "research_id": "obs-2026-12-b3-tpu-242",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 243,
+   "id": "OD-B9A8B08E",
+   "research_id": "obs-2026-12-b3-tpu-243",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 244,
+   "id": "OD-A03D0B56",
+   "research_id": "obs-2026-12-b3-tpu-244",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 245,
+   "id": "OD-72C2A25E",
+   "research_id": "obs-2026-12-b3-tpu-245",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 246,
+   "id": "OD-F061D5ED",
+   "research_id": "obs-2026-12-b3-tpu-246",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 247,
+   "id": "OD-90EDD0F6",
+   "research_id": "obs-2026-12-b3-tpu-247",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 248,
+   "id": "OD-8DE2BBBE",
+   "research_id": "obs-2026-12-b3-tpu-248",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 249,
+   "id": "OD-892E020B",
+   "research_id": "obs-2026-12-b3-tpu-249",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 250,
+   "id": "OD-1CF792D4",
+   "research_id": "obs-2026-12-b3-tpu-250",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 251,
+   "id": "OD-D20438D5",
+   "research_id": "obs-2026-12-b3-tpu-251",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 252,
+   "id": "OD-E921157F",
+   "research_id": "obs-2026-12-b3-tpu-252",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 253,
+   "id": "OD-29D1B52E",
+   "research_id": "obs-2026-12-b3-tpu-253",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 254,
+   "id": "OD-023E6581",
+   "research_id": "obs-2026-12-b3-tpu-254",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 255,
+   "id": "OD-F9977549",
+   "research_id": "obs-2026-12-b3-tpu-255",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 256,
+   "id": "OD-7908F6A9",
+   "research_id": "obs-2026-12-b3-tpu-256",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 257,
+   "id": "OD-ED6F88B3",
+   "research_id": "obs-2026-12-b3-tpu-257",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 258,
+   "id": "OD-FFBA7152",
+   "research_id": "obs-2026-12-b3-tpu-258",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 259,
+   "id": "OD-B1C1EB31",
+   "research_id": "obs-2026-12-b3-tpu-259",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 260,
+   "id": "OD-42B806E8",
+   "research_id": "obs-2026-12-b3-tpu-260",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 261,
+   "id": "OD-0BDE8BC2",
+   "research_id": "obs-2026-12-b3-tpu-261",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 262,
+   "id": "OD-3D225002",
+   "research_id": "obs-2026-12-b3-tpu-262",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 263,
+   "id": "OD-46DB0A15",
+   "research_id": "obs-2026-12-b3-tpu-263",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 264,
+   "id": "OD-79C9FA3C",
+   "research_id": "obs-2026-12-b3-tpu-264",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 265,
+   "id": "OD-10908434",
+   "research_id": "obs-2026-12-b3-tpu-265",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 266,
+   "id": "OD-50CD105A",
+   "research_id": "obs-2026-12-b3-tpu-266",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 267,
+   "id": "OD-40D3A845",
+   "research_id": "obs-2026-12-b3-tpu-267",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 268,
+   "id": "OD-FE6945A6",
+   "research_id": "obs-2026-12-b3-tpu-268",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 269,
+   "id": "OD-CFDC2C1B",
+   "research_id": "obs-2026-12-b3-tpu-269",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 270,
+   "id": "OD-8557E9E6",
+   "research_id": "obs-2026-12-b3-tpu-270",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 271,
+   "id": "OD-E3FA6214",
+   "research_id": "obs-2026-12-b3-tpu-271",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 272,
+   "id": "OD-822985D4",
+   "research_id": "obs-2026-12-b3-tpu-272",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 273,
+   "id": "OD-3852A493",
+   "research_id": "obs-2026-12-b3-tpu-273",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 274,
+   "id": "OD-2F83453B",
+   "research_id": "obs-2026-12-b3-tpu-274",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 275,
+   "id": "OD-BBD52311",
+   "research_id": "obs-2026-12-b3-tpu-275",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 276,
+   "id": "OD-3F2859F1",
+   "research_id": "obs-2026-12-b3-tpu-276",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 277,
+   "id": "OD-5EC63C4A",
+   "research_id": "obs-2026-12-b3-tpu-277",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 278,
+   "id": "OD-A2CD5B54",
+   "research_id": "obs-2026-12-b3-tpu-278",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 279,
+   "id": "OD-F9FCA0CD",
+   "research_id": "obs-2026-12-b3-tpu-279",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 280,
+   "id": "OD-1F26C976",
+   "research_id": "obs-2026-12-b3-tpu-280",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 281,
+   "id": "OD-D163FCB1",
+   "research_id": "obs-2026-12-b3-tpu-281",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 282,
+   "id": "OD-A2D13122",
+   "research_id": "obs-2026-12-b3-tpu-282",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 283,
+   "id": "OD-AC3AE29F",
+   "research_id": "obs-2026-12-b3-tpu-283",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 284,
+   "id": "OD-BF2F6B8F",
+   "research_id": "obs-2026-12-b3-tpu-284",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 285,
+   "id": "OD-33AB15F5",
+   "research_id": "obs-2026-12-b3-tpu-285",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 286,
+   "id": "OD-24E5CF49",
+   "research_id": "obs-2026-12-b3-tpu-286",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 287,
+   "id": "OD-57FEAF38",
+   "research_id": "obs-2026-12-b3-tpu-287",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 288,
+   "id": "OD-7239B4A8",
+   "research_id": "obs-2026-12-b3-tpu-288",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 289,
+   "id": "OD-2DB0AE1F",
+   "research_id": "obs-2026-12-b3-tpu-289",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 290,
+   "id": "OD-F491F442",
+   "research_id": "obs-2026-12-b3-tpu-290",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 291,
+   "id": "OD-36BCE488",
+   "research_id": "obs-2026-12-b3-tpu-291",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 292,
+   "id": "OD-1E2F1EC2",
+   "research_id": "obs-2026-12-b3-tpu-292",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 293,
+   "id": "OD-87E3A770",
+   "research_id": "obs-2026-12-b3-tpu-293",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 294,
+   "id": "OD-F13F8C22",
+   "research_id": "obs-2026-12-b3-tpu-294",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 295,
+   "id": "OD-40928255",
+   "research_id": "obs-2026-12-b3-tpu-295",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 296,
+   "id": "OD-4369F2F0",
+   "research_id": "obs-2026-12-b3-tpu-296",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 297,
+   "id": "OD-3F9CCFCB",
+   "research_id": "obs-2026-12-b3-tpu-297",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 298,
+   "id": "OD-AE038C9D",
+   "research_id": "obs-2026-12-b3-tpu-298",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 299,
+   "id": "OD-BBB15E65",
+   "research_id": "obs-2026-12-b3-tpu-299",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 300,
+   "id": "OD-80FBC473",
+   "research_id": "obs-2026-12-b3-tpu-300",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 301,
+   "id": "OD-E24B243B",
+   "research_id": "obs-2026-12-b3-tpu-301",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 302,
+   "id": "OD-1A1D3E9A",
+   "research_id": "obs-2026-12-b3-tpu-302",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 303,
+   "id": "OD-CE305A16",
+   "research_id": "obs-2026-12-b3-tpu-303",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 304,
+   "id": "OD-024DA1C1",
+   "research_id": "obs-2026-12-b3-tpu-304",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 305,
+   "id": "OD-1AEB52B5",
+   "research_id": "obs-2026-12-b3-tpu-305",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 306,
+   "id": "OD-33F7CE4A",
+   "research_id": "obs-2026-12-b3-tpu-306",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 307,
+   "id": "OD-1BD8A11E",
+   "research_id": "obs-2026-12-b3-tpu-307",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 308,
+   "id": "OD-6F21DE1E",
+   "research_id": "obs-2026-12-b3-tpu-308",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 309,
+   "id": "OD-BC40EE2A",
+   "research_id": "obs-2026-12-b3-tpu-309",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 310,
+   "id": "OD-5AA319DA",
+   "research_id": "obs-2026-12-b3-tpu-310",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 311,
+   "id": "OD-1AF93F62",
+   "research_id": "obs-2026-12-b3-tpu-311",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 312,
+   "id": "OD-0A0DB0A4",
+   "research_id": "obs-2026-12-b3-tpu-312",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 313,
+   "id": "OD-4DE9C0D2",
+   "research_id": "obs-2026-12-b3-tpu-313",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 314,
+   "id": "OD-00B4D58F",
+   "research_id": "obs-2026-12-b3-tpu-314",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 315,
+   "id": "OD-54951DD7",
+   "research_id": "obs-2026-12-b3-tpu-315",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 316,
+   "id": "OD-F42B73F2",
+   "research_id": "obs-2026-12-b3-tpu-316",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 317,
+   "id": "OD-3E993DCF",
+   "research_id": "obs-2026-12-b3-tpu-317",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 318,
+   "id": "OD-8D426D5E",
+   "research_id": "obs-2026-12-b3-tpu-318",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 319,
+   "id": "OD-00A7D282",
+   "research_id": "obs-2026-12-b3-tpu-319",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 320,
+   "id": "OD-E7252B18",
+   "research_id": "obs-2026-12-b3-tpu-320",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 321,
+   "id": "OD-6C53804A",
+   "research_id": "obs-2026-12-b3-tpu-321",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 322,
+   "id": "OD-DCA8FD7D",
+   "research_id": "obs-2026-12-b3-tpu-322",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 323,
+   "id": "OD-2EA40B4D",
+   "research_id": "obs-2026-12-b3-tpu-323",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 324,
+   "id": "OD-06041AA7",
+   "research_id": "obs-2026-12-b3-tpu-324",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 325,
+   "id": "OD-EB1EF819",
+   "research_id": "obs-2026-12-b3-tpu-325",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 326,
+   "id": "OD-CB37EEDB",
+   "research_id": "obs-2026-12-b3-tpu-326",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 327,
+   "id": "OD-749146B3",
+   "research_id": "obs-2026-12-b3-tpu-327",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 328,
+   "id": "OD-A148CD9F",
+   "research_id": "obs-2026-12-b3-tpu-328",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 329,
+   "id": "OD-CB465DB1",
+   "research_id": "obs-2026-12-b3-tpu-329",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 330,
+   "id": "OD-A25AB1D4",
+   "research_id": "obs-2026-12-b3-tpu-330",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 331,
+   "id": "OD-19610C70",
+   "research_id": "obs-2026-12-b3-tpu-331",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 332,
+   "id": "OD-56B5100B",
+   "research_id": "obs-2026-12-b3-tpu-332",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 333,
+   "id": "OD-C16CC4A7",
+   "research_id": "obs-2026-12-b3-tpu-333",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 334,
+   "id": "OD-167C878F",
+   "research_id": "obs-2026-12-b3-tpu-334",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 335,
+   "id": "OD-17B6C04E",
+   "research_id": "obs-2026-12-b3-tpu-335",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 336,
+   "id": "OD-BEC13A51",
+   "research_id": "obs-2026-12-b3-tpu-336",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 337,
+   "id": "OD-D8A56C51",
+   "research_id": "obs-2026-12-b3-tpu-337",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 338,
+   "id": "OD-7DCCCC2E",
+   "research_id": "obs-2026-12-b3-tpu-338",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 339,
+   "id": "OD-54083581",
+   "research_id": "obs-2026-12-b3-tpu-339",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 340,
+   "id": "OD-76E47E14",
+   "research_id": "obs-2026-12-b3-tpu-340",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 341,
+   "id": "OD-5980FEA4",
+   "research_id": "obs-2026-12-b3-tpu-341",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 342,
+   "id": "OD-A8B54CAC",
+   "research_id": "obs-2026-12-b3-tpu-342",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 343,
+   "id": "OD-CAA63658",
+   "research_id": "obs-2026-12-b3-tpu-343",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 344,
+   "id": "OD-3CBF6CE9",
+   "research_id": "obs-2026-12-b3-tpu-344",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 345,
+   "id": "OD-82E254B8",
+   "research_id": "obs-2026-12-b3-tpu-345",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 346,
+   "id": "OD-21D400CF",
+   "research_id": "obs-2026-12-b3-tpu-346",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 347,
+   "id": "OD-809A38F2",
+   "research_id": "obs-2026-12-b3-tpu-347",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 348,
+   "id": "OD-8B92367B",
+   "research_id": "obs-2026-12-b3-tpu-348",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 349,
+   "id": "OD-D85F94CB",
+   "research_id": "obs-2026-12-b3-tpu-349",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 350,
+   "id": "OD-89E4A8C7",
+   "research_id": "obs-2026-12-b3-tpu-350",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 351,
+   "id": "OD-484F52EC",
+   "research_id": "obs-2026-12-b3-tpu-351",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 352,
+   "id": "OD-07E8F52E",
+   "research_id": "obs-2026-12-b3-tpu-352",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 353,
+   "id": "OD-A6B5ECDE",
+   "research_id": "obs-2026-12-b3-tpu-353",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 354,
+   "id": "OD-1211E2DF",
+   "research_id": "obs-2026-12-b3-tpu-354",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 355,
+   "id": "OD-51204EE5",
+   "research_id": "obs-2026-12-b3-tpu-355",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 356,
+   "id": "OD-EFBE747F",
+   "research_id": "obs-2026-12-b3-tpu-356",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 357,
+   "id": "OD-993F97E0",
+   "research_id": "obs-2026-12-b3-tpu-357",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 358,
+   "id": "OD-A2721AAE",
+   "research_id": "obs-2026-12-b3-tpu-358",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 359,
+   "id": "OD-AFBD82E3",
+   "research_id": "obs-2026-12-b3-tpu-359",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 360,
+   "id": "OD-71C59A49",
+   "research_id": "obs-2026-12-b3-tpu-360",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 361,
+   "id": "OD-75E7B8C2",
+   "research_id": "obs-2026-12-b3-tpu-361",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 362,
+   "id": "OD-08569176",
+   "research_id": "obs-2026-12-b3-tpu-362",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 363,
+   "id": "OD-C8D982C7",
+   "research_id": "obs-2026-12-b3-tpu-363",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 364,
+   "id": "OD-B69EA068",
+   "research_id": "obs-2026-12-b3-tpu-364",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 365,
+   "id": "OD-A85D1424",
+   "research_id": "obs-2026-12-b3-tpu-365",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 366,
+   "id": "OD-B1605C5D",
+   "research_id": "obs-2026-12-b3-tpu-366",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 367,
+   "id": "OD-3BBF2707",
+   "research_id": "obs-2026-12-b3-tpu-367",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 368,
+   "id": "OD-9953B1EE",
+   "research_id": "obs-2026-12-b3-tpu-368",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 369,
+   "id": "OD-4DA93752",
+   "research_id": "obs-2026-12-b3-tpu-369",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 370,
+   "id": "OD-2BB7CF69",
+   "research_id": "obs-2026-12-b3-tpu-370",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 371,
+   "id": "OD-7CB561BE",
+   "research_id": "obs-2026-12-b3-tpu-371",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 372,
+   "id": "OD-4C6DCE25",
+   "research_id": "obs-2026-12-b3-tpu-372",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 373,
+   "id": "OD-F2BCAFF3",
+   "research_id": "obs-2026-12-b3-tpu-373",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 374,
+   "id": "OD-D29CC3B8",
+   "research_id": "obs-2026-12-b3-tpu-374",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 375,
+   "id": "OD-8EF2AD93",
+   "research_id": "obs-2026-12-b3-tpu-375",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 376,
+   "id": "OD-02ED30C6",
+   "research_id": "obs-2026-12-b3-tpu-376",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 377,
+   "id": "OD-05FB8776",
+   "research_id": "obs-2026-12-b3-tpu-377",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 378,
+   "id": "OD-5348DF12",
+   "research_id": "obs-2026-12-b3-tpu-378",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 379,
+   "id": "OD-B2160655",
+   "research_id": "obs-2026-12-b3-tpu-379",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 380,
+   "id": "OD-F334CDC9",
+   "research_id": "obs-2026-12-b3-tpu-380",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 381,
+   "id": "OD-0AEE2345",
+   "research_id": "obs-2026-12-b3-tpu-381",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 382,
+   "id": "OD-89BFB62F",
+   "research_id": "obs-2026-12-b3-tpu-382",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 383,
+   "id": "OD-2C9F6E39",
+   "research_id": "obs-2026-12-b3-tpu-383",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 384,
+   "id": "OD-CBA3500C",
+   "research_id": "obs-2026-12-b3-tpu-384",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 385,
+   "id": "OD-61EED77D",
+   "research_id": "obs-2026-12-b3-tpu-385",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 386,
+   "id": "OD-64B3E833",
+   "research_id": "obs-2026-12-b3-tpu-386",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 387,
+   "id": "OD-348D7EE3",
+   "research_id": "obs-2026-12-b3-tpu-387",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 388,
+   "id": "OD-AFE5EBD0",
+   "research_id": "obs-2026-12-b3-tpu-388",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 389,
+   "id": "OD-FE33D2BC",
+   "research_id": "obs-2026-12-b3-tpu-389",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 390,
+   "id": "OD-874DA8AA",
+   "research_id": "obs-2026-12-b3-tpu-390",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 391,
+   "id": "OD-4148BF42",
+   "research_id": "obs-2026-12-b3-tpu-391",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 392,
+   "id": "OD-911C25EB",
+   "research_id": "obs-2026-12-b3-tpu-392",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 393,
+   "id": "OD-7A5EBC33",
+   "research_id": "obs-2026-12-b3-tpu-393",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 394,
+   "id": "OD-74BB93D0",
+   "research_id": "obs-2026-12-b3-tpu-394",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 395,
+   "id": "OD-A9D95459",
+   "research_id": "obs-2026-12-b3-tpu-395",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 396,
+   "id": "OD-8EB41145",
+   "research_id": "obs-2026-12-b3-tpu-396",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 397,
+   "id": "OD-0CBC62DD",
+   "research_id": "obs-2026-12-b3-tpu-397",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 398,
+   "id": "OD-5547CBD0",
+   "research_id": "obs-2026-12-b3-tpu-398",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 399,
+   "id": "OD-9D4705EB",
+   "research_id": "obs-2026-12-b3-tpu-399",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 400,
+   "id": "OD-CC72EE18",
+   "research_id": "obs-2026-12-b3-tpu-400",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 401,
+   "id": "OD-B2A6CC80",
+   "research_id": "obs-2026-12-b3-tpu-401",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 402,
+   "id": "OD-8B745970",
+   "research_id": "obs-2026-12-b3-tpu-402",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 403,
+   "id": "OD-7A2EC7DD",
+   "research_id": "obs-2026-12-b3-tpu-403",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 404,
+   "id": "OD-70471CC5",
+   "research_id": "obs-2026-12-b3-tpu-404",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 405,
+   "id": "OD-8A0325C1",
+   "research_id": "obs-2026-12-b3-tpu-405",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 406,
+   "id": "OD-7D194CB6",
+   "research_id": "obs-2026-12-b3-tpu-406",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 407,
+   "id": "OD-FC7F9DC1",
+   "research_id": "obs-2026-12-b3-tpu-407",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 408,
+   "id": "OD-972AA4E1",
+   "research_id": "obs-2026-12-b3-tpu-408",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 409,
+   "id": "OD-C768A8DF",
+   "research_id": "obs-2026-12-b3-tpu-409",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 410,
+   "id": "OD-E02F60C0",
+   "research_id": "obs-2026-12-b3-tpu-410",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 411,
+   "id": "OD-637985F6",
+   "research_id": "obs-2026-12-b3-tpu-411",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 412,
+   "id": "OD-0E7AC7C5",
+   "research_id": "obs-2026-12-b3-tpu-412",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 413,
+   "id": "OD-DF1E0D8A",
+   "research_id": "obs-2026-12-b3-tpu-413",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 414,
+   "id": "OD-559E50B9",
+   "research_id": "obs-2026-12-b3-tpu-414",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 415,
+   "id": "OD-2A9EDA62",
+   "research_id": "obs-2026-12-b3-tpu-415",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 416,
+   "id": "OD-BCC05DCC",
+   "research_id": "obs-2026-12-b3-tpu-416",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 417,
+   "id": "OD-C3BD03E1",
+   "research_id": "obs-2026-12-b3-tpu-417",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 418,
+   "id": "OD-30554C74",
+   "research_id": "obs-2026-12-b3-tpu-418",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 419,
+   "id": "OD-5011EBBB",
+   "research_id": "obs-2026-12-b3-tpu-419",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 420,
+   "id": "OD-BB1586B0",
+   "research_id": "obs-2026-12-b3-tpu-420",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 421,
+   "id": "OD-6AEE3B77",
+   "research_id": "obs-2026-12-b3-tpu-421",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 422,
+   "id": "OD-E47DCD03",
+   "research_id": "obs-2026-12-b3-tpu-422",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 423,
+   "id": "OD-E06D36C9",
+   "research_id": "obs-2026-12-b3-tpu-423",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 424,
+   "id": "OD-D125EED0",
+   "research_id": "obs-2026-12-b3-tpu-424",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 425,
+   "id": "OD-8012BFAD",
+   "research_id": "obs-2026-12-b3-tpu-425",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 426,
+   "id": "OD-C03EBD4F",
+   "research_id": "obs-2026-12-b3-tpu-426",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 427,
+   "id": "OD-CC68AB37",
+   "research_id": "obs-2026-12-b3-tpu-427",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 428,
+   "id": "OD-C4770FB0",
+   "research_id": "obs-2026-12-b3-tpu-428",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 429,
+   "id": "OD-1CB4FF41",
+   "research_id": "obs-2026-12-b3-tpu-429",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 430,
+   "id": "OD-0E952DC4",
+   "research_id": "obs-2026-12-b3-tpu-430",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 431,
+   "id": "OD-EF3ABFCE",
+   "research_id": "obs-2026-12-b3-tpu-431",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 432,
+   "id": "OD-28C40C43",
+   "research_id": "obs-2026-12-b3-tpu-432",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 433,
+   "id": "OD-56D38FB4",
+   "research_id": "obs-2026-12-b3-tpu-433",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 434,
+   "id": "OD-15D0F6FB",
+   "research_id": "obs-2026-12-b3-tpu-434",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 435,
+   "id": "OD-5A6EF4CE",
+   "research_id": "obs-2026-12-b3-tpu-435",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 436,
+   "id": "OD-EFAEA98B",
+   "research_id": "obs-2026-12-b3-tpu-436",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 437,
+   "id": "OD-E684FE0A",
+   "research_id": "obs-2026-12-b3-tpu-437",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 438,
+   "id": "OD-8AB70FE7",
+   "research_id": "obs-2026-12-b3-tpu-438",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 439,
+   "id": "OD-DC225265",
+   "research_id": "obs-2026-12-b3-tpu-439",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 440,
+   "id": "OD-5DEFFF7C",
+   "research_id": "obs-2026-12-b3-tpu-440",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 441,
+   "id": "OD-81AB944F",
+   "research_id": "obs-2026-12-b3-tpu-441",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 442,
+   "id": "OD-D02808F6",
+   "research_id": "obs-2026-12-b3-tpu-442",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 443,
+   "id": "OD-DBDCCF9D",
+   "research_id": "obs-2026-12-b3-tpu-443",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 444,
+   "id": "OD-04356E57",
+   "research_id": "obs-2026-12-b3-tpu-444",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 445,
+   "id": "OD-FE18A2D2",
+   "research_id": "obs-2026-12-b3-tpu-445",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 446,
+   "id": "OD-B5602E19",
+   "research_id": "obs-2026-12-b3-tpu-446",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 447,
+   "id": "OD-6DF65308",
+   "research_id": "obs-2026-12-b3-tpu-447",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 448,
+   "id": "OD-44FD66E6",
+   "research_id": "obs-2026-12-b3-tpu-448",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 449,
+   "id": "OD-58DB3B0A",
+   "research_id": "obs-2026-12-b3-tpu-449",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 450,
+   "id": "OD-B38972A5",
+   "research_id": "obs-2026-12-b3-tpu-450",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 451,
+   "id": "OD-B224A751",
+   "research_id": "obs-2026-12-b3-tpu-451",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 452,
+   "id": "OD-3101E99E",
+   "research_id": "obs-2026-12-b3-tpu-452",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 453,
+   "id": "OD-7AF8AF98",
+   "research_id": "obs-2026-12-b3-tpu-453",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 454,
+   "id": "OD-DC00D9FD",
+   "research_id": "obs-2026-12-b3-tpu-454",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 455,
+   "id": "OD-8A1CD5DC",
+   "research_id": "obs-2026-12-b3-tpu-455",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 456,
+   "id": "OD-EC9C987B",
+   "research_id": "obs-2026-12-b3-tpu-456",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 457,
+   "id": "OD-54A4CB56",
+   "research_id": "obs-2026-12-b3-tpu-457",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 458,
+   "id": "OD-2E4126B7",
+   "research_id": "obs-2026-12-b3-tpu-458",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 459,
+   "id": "OD-4CD8D78E",
+   "research_id": "obs-2026-12-b3-tpu-459",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 460,
+   "id": "OD-F5BD5702",
+   "research_id": "obs-2026-12-b3-tpu-460",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 461,
+   "id": "OD-C7E2B69A",
+   "research_id": "obs-2026-12-b3-tpu-461",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 462,
+   "id": "OD-3748C460",
+   "research_id": "obs-2026-12-b3-tpu-462",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 463,
+   "id": "OD-D5E925EC",
+   "research_id": "obs-2026-12-b3-tpu-463",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 464,
+   "id": "OD-602032D7",
+   "research_id": "obs-2026-12-b3-tpu-464",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 465,
+   "id": "OD-44C05340",
+   "research_id": "obs-2026-12-b3-tpu-465",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 466,
+   "id": "OD-36E738B3",
+   "research_id": "obs-2026-12-b3-tpu-466",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 467,
+   "id": "OD-98AE642B",
+   "research_id": "obs-2026-12-b3-tpu-467",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 468,
+   "id": "OD-797602FD",
+   "research_id": "obs-2026-12-b3-tpu-468",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 469,
+   "id": "OD-BFC45817",
+   "research_id": "obs-2026-12-b3-tpu-469",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 470,
+   "id": "OD-4048DBF2",
+   "research_id": "obs-2026-12-b3-tpu-470",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 471,
+   "id": "OD-91BC34FA",
+   "research_id": "obs-2026-12-b3-tpu-471",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 472,
+   "id": "OD-1B60AB83",
+   "research_id": "obs-2026-12-b3-tpu-472",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 473,
+   "id": "OD-72596B8F",
+   "research_id": "obs-2026-12-b3-tpu-473",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 474,
+   "id": "OD-DB552CC0",
+   "research_id": "obs-2026-12-b3-tpu-474",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 475,
+   "id": "OD-0F303606",
+   "research_id": "obs-2026-12-b3-tpu-475",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 476,
+   "id": "OD-1B649635",
+   "research_id": "obs-2026-12-b3-tpu-476",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 477,
+   "id": "OD-DC13E823",
+   "research_id": "obs-2026-12-b3-tpu-477",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 478,
+   "id": "OD-2934DC6B",
+   "research_id": "obs-2026-12-b3-tpu-478",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 479,
+   "id": "OD-2857E15E",
+   "research_id": "obs-2026-12-b3-tpu-479",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 480,
+   "id": "OD-F9B5CEA6",
+   "research_id": "obs-2026-12-b3-tpu-480",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 481,
+   "id": "OD-4E024D58",
+   "research_id": "obs-2026-12-b3-tpu-481",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 482,
+   "id": "OD-DF017A29",
+   "research_id": "obs-2026-12-b3-tpu-482",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 483,
+   "id": "OD-459BC775",
+   "research_id": "obs-2026-12-b3-tpu-483",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 484,
+   "id": "OD-E1006031",
+   "research_id": "obs-2026-12-b3-tpu-484",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 485,
+   "id": "OD-BF4D83B7",
+   "research_id": "obs-2026-12-b3-tpu-485",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 486,
+   "id": "OD-D1F19EE3",
+   "research_id": "obs-2026-12-b3-tpu-486",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 487,
+   "id": "OD-87A72764",
+   "research_id": "obs-2026-12-b3-tpu-487",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 488,
+   "id": "OD-2BA391F7",
+   "research_id": "obs-2026-12-b3-tpu-488",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 489,
+   "id": "OD-7204828C",
+   "research_id": "obs-2026-12-b3-tpu-489",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 490,
+   "id": "OD-1D86622D",
+   "research_id": "obs-2026-12-b3-tpu-490",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 491,
+   "id": "OD-9F0EB326",
+   "research_id": "obs-2026-12-b3-tpu-491",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 492,
+   "id": "OD-81E215D6",
+   "research_id": "obs-2026-12-b3-tpu-492",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 493,
+   "id": "OD-70225718",
+   "research_id": "obs-2026-12-b3-tpu-493",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 494,
+   "id": "OD-F0574B7F",
+   "research_id": "obs-2026-12-b3-tpu-494",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 495,
+   "id": "OD-2FBE357E",
+   "research_id": "obs-2026-12-b3-tpu-495",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 496,
+   "id": "OD-A050B4A2",
+   "research_id": "obs-2026-12-b3-tpu-496",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 497,
+   "id": "OD-A6397353",
+   "research_id": "obs-2026-12-b3-tpu-497",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 498,
+   "id": "OD-F3CD449C",
+   "research_id": "obs-2026-12-b3-tpu-498",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 499,
+   "id": "OD-FD31CF6B",
+   "research_id": "obs-2026-12-b3-tpu-499",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 500,
+   "id": "OD-E51B6C29",
+   "research_id": "obs-2026-12-b3-tpu-500",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 501,
+   "id": "OD-DC2ADF33",
+   "research_id": "obs-2026-12-b3-tpu-501",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 502,
+   "id": "OD-CD920592",
+   "research_id": "obs-2026-12-b3-tpu-502",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 503,
+   "id": "OD-A7498BCD",
+   "research_id": "obs-2026-12-b3-tpu-503",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 504,
+   "id": "OD-7299B525",
+   "research_id": "obs-2026-12-b3-tpu-504",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  },
+  {
+   "line": 505,
+   "id": "OD-DF1DB822",
+   "research_id": "obs-2026-12-b3-tpu-505",
+   "target": "observatory-developments",
+   "outcome": "existing",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-pipeline-us-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "observatory-developments",
+    "proposed": 53,
+    "open": 53
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  }
+ },
+ "written": "2026-12-08T15:50:03.519Z",
+ "dropped_or_not_imported": [],
+ "decision_note": "Run 1 published 483 and run 2 (after shortening two summaries refused by obd_never_ranks) 2 with the importer default decision P reference; all 485 then had approval_decision/approved_by set to owner decision Q of 8 Dec 2026 (history action approval_reference_corrected). Label unchanged: \"not yet reviewed by a person\". 20 held (scope uncertain)."
+}
