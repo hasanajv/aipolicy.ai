@@ -97,5 +97,3 @@ export async function newsFetch(path) {
   const s = sampleAnswer(d, path);
   return s === undefined ? real : s;
 }
-/** The banner of a list page built from samples (null otherwise). */
-export const sampleBanner = (data) => (data?.designPreview ? data.banner : null);

@@ -176,4 +176,3 @@ export const INTEL_OBSERVATORIES: IntelObservatory[] = [
 ];
 
 export const intelObservatory = (slug: string) => INTEL_OBSERVATORIES.find((o) => o.slug === slug || o.id === slug) ?? null;
-export const INTEL_OBSERVATORY_IDS = INTEL_OBSERVATORIES.map((o) => o.id);

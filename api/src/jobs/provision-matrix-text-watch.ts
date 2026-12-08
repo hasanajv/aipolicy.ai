@@ -16,10 +16,6 @@ import type { Db } from '../db.js';
 import type { Fetcher } from '../core/http.js';
 import { queueTasks, registerTextWatches, signalsFromChanges, watchTexts } from '../modules/datasets/law-provisions/signals.js';
 
-export const TEXT_WATCH_STEP = 'provision-matrix-text-watch';
-export const TEXT_QUEUE_STEP = 'provision-matrix-text-queue';
-export const TEXT_WATCH_TARGET = 'law-text-versions';
-
 export interface TextWatchDeps { db: Db; /** the monthly run the signals are stamped with */ runId: number; fetcher?: Fetcher; now: Date }
 /** Same shape as StepResult of jobs/monthly-update.ts (kept apart so that this file does not import the cycle). */
 export interface TextWatchResult { summary: string; counts?: Record<string, number>; notes?: string[]; errors?: string[]; raw?: unknown }

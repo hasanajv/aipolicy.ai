@@ -4,7 +4,6 @@
 import T from '../../content/law-provisions.json';
 
 export const VALUE_KEYS = ['present', 'partial', 'absent', 'not_applicable', 'unclear'];
-export const VALUE_COLOR = { present: '#00707B', partial: '#B47A12', absent: '#8C8577', not_applicable: '#8C8577', unclear: '#4A4F5C' };
 /** The word for a value ("Present", "Partly", "Not found" …); no value → "No published answer". */
 export const valueLabel = (v) => (v ? T.legend[v] ?? v : T.design.legend.none);
 

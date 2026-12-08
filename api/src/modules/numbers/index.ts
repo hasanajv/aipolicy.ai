@@ -417,10 +417,6 @@ export async function headlinePoints(db: Db, key: string, now = new Date()) {
   if (!b) return [];
   return b.figures.filter((f) => f.headline && f.value != null && f.kind === 'count').map((f) => ({ measure: `n_${f.id}`, label: f.label, value: f.value!, unit: f.unit }));
 }
-export async function headlineLabel(key: string, measure: string): Promise<string | null> {
-  if (!measure.startsWith('n_')) return null;
-  return HEADLINE_LABELS[key]?.[measure.slice(2)] ?? null;
-}
 /** Labels of the headline figures (kept with the definitions; the series reads them for "Over time"). */
 export const HEADLINE_LABELS: Record<string, Record<string, string>> = {
   'law-and-standards': { records: 'Records in our database', jurisdictions: 'Jurisdictions with at least one record', laws_in_force: 'Laws in force', laws_adopted: 'Laws adopted, not yet in force', laws_proposed: 'Laws proposed (announced to under review)', bills_followed: 'Bills followed step by step' },

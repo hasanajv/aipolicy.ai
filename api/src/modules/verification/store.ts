@@ -59,13 +59,6 @@ export async function campaignMetrics(db: Pick<Db, 'query'>, campaignId: number)
     quote_found_rate: num(r.quote_found_rate), reachability: num(r.reachability), min_precision: num(r.min_precision) };
 }
 
-/** Every verdict of one item, newest last, with its campaign's check time. */
-export async function verdictsOf(db: Pick<Db, 'query'>, pid: string) {
-  return (await db.query<{ id: number; campaign_id: number; field: string; verdict: Verdict; rechecked: boolean; checked_at: string; target_id: string; kind: string; checker: string }>(
-    `SELECT v.id::int AS id, v.campaign_id::int AS campaign_id, v.field, v.verdict, v.rechecked, c.checked_at, c.target_id, c.kind, c.checker
-       FROM aip_verdicts v JOIN aip_verify_campaigns c ON c.id = v.campaign_id WHERE v.pid = $1 AND c.status = 'completed' ORDER BY c.checked_at, v.id`, [pid])).rows;
-}
-
 // ------------------------------------------------------------------ the importer for the files of 1 Dec 2026
 const OBS_TRACKER_TARGET: Record<string, string> = {
   'security-incidents': 'ai-security-incidents', 'official-indicators': 'socioeconomic-indicators', 'commitments-vs-delivery': 'safety-commitments', 'risk-register': 'ai-risk-register',

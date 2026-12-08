@@ -352,7 +352,6 @@ export const OBSERVATORY_PRODUCTS: Record<ObservatoryKey, ObservatoryProduct> = 
 };
 
 export const product = (key: string): ObservatoryProduct | null => (OBSERVATORY_PRODUCTS as Record<string, ObservatoryProduct>)[key] ?? null;
-export const trackerOf = (key: string, tracker: string): TrackerDef | null => product(key)?.trackers.find((t) => t.key === tracker) ?? null;
 /** Every tracker of every observatory (admin review lists, preview export). */
 export const ALL_TRACKERS = (): TrackerDef[] => Object.values(OBSERVATORY_PRODUCTS).flatMap((p) => p.trackers);
 /** The record datasets the trackers of an observatory read (its review list). */

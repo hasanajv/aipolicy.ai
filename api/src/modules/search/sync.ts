@@ -21,7 +21,6 @@ export type SearchType = (typeof SEARCH_TYPES)[number];
 export const TYPE_DATASET: Record<SearchType, string> = {
   record: 'law-and-standards', institution: 'law-and-standards', country: 'countries', news: 'news', newsletter: 'weekly', research: 'research', incident: 'incident-map', algorithm: 'algorithm-register',
 };
-export const SEARCH_DATASETS = [...new Set(Object.values(TYPE_DATASET))];
 
 /**
  * The search label of a dataset under the Phase 1 grouping (7 Dec 2026; modules/datasets/grouping.ts): the database

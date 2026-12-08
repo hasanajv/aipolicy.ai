@@ -4,7 +4,7 @@ import type { Db } from '../../../db.js';
 import { linkPublicationSources } from './sources.js';
 
 export { RESEARCH_PUBLICATIONS } from './definition.js';
-export { PUBLICATIONS_COLLECT, collectPublications, publicationSourcesToCollect, candidatesFromItems as publicationCandidatesFromItems } from './collect.js';
+export { PUBLICATIONS_COLLECT, collectPublications, publicationSourcesToCollect } from './collect.js';
 export { linkPublicationSources, PUBLICATION_SOURCES, OPENALEX_QUERIES } from './sources.js';
 export { fromOpenAlex, fromArxivFeed, abstractFromIndex } from './connectors.js';
 

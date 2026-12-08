@@ -113,7 +113,6 @@ function shape(r: any) {
     publication: { state: r.pub_state as string | null, public: !!r.is_public }, provenance: r.provenance as Record<string, unknown>, updated_at: iso(r.updated_at),
   };
 }
-export type CommonRecord = ReturnType<typeof shape>;
 
 /** The history of a record: stored versions (rec_versions; observatory history) — counts and the latest change, never a diff of an unpublished state. */
 export async function recordHistory(db: Db, type: string, id: string) {

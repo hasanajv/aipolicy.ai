@@ -21,11 +21,3 @@ export function obsHref(apiKey, tracker) {
   const best = ps.find((p) => p.index === 0) ?? ps[0];
   return best?.href ?? '/observatories/';
 }
-
-/** Whether some part shows this tracker of a view (a part with a `scope` shows only the trackers it names). */
-export const obsPartShows = (apiKey, tracker) => OBS_PARTS.some((p) => p.part.api === apiKey && (!p.part.scope || (p.part.scope.trackers ?? []).includes(tracker)));
-/** The observatory name under which a split view's tracker is shown (null for a view shown whole: its own name applies). */
-export function obsPartName(apiKey, tracker) {
-  const p = OBS_PARTS.find((x) => x.part.api === apiKey && x.part.scope && (x.part.scope.trackers ?? []).includes(tracker));
-  return p ? p.obs.name : null;
-}

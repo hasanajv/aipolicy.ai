@@ -8,8 +8,3 @@ export class NotBuiltError extends Error {
     super(`${fn} is not built yet (package ${pkg}).`);
   }
 }
-
-/** Throws NotBuiltError; typed `never` so a stub can stand in for any return type. */
-export function notBuilt(fn: string, pkg: string): never {
-  throw new NotBuiltError(fn, pkg);
-}

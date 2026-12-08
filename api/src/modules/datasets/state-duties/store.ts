@@ -30,8 +30,6 @@ export interface ImportReport {
   rejected_in_file?: string[];
 }
 
-/** The date bases of the record contract (aip_date_basis; migration 362 + 372). */
-export const DATE_BASES = ['stated_in_document', 'official_announcement', 'publication_metadata', 'page_modified', 'repository_created', 'file_name', 'registry_entry', 'person_entered', 'not_established'] as const;
 /** The notice every public answer carries. */
 export const NOTICE = 'Information, not legal advice. aipolicy records what the text of a law requires of a government and what official sources show; it does not judge.';
 

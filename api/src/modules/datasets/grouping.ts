@@ -152,7 +152,6 @@ const RECORD_DATASET_HOME: Record<string, string> = {
   'research-publications': 'research-library',
 };
 
-export const databaseByKey = (key: string) => DATABASES.find((d) => d.key === key) ?? null;
 /** The new database a dataset id (ds_datasets id) belongs to, or null. */
 export const databaseOf = (id: string) => DATABASES.find((d) => d.members.some((m) => m.id === id)) ?? null;
 export const memberOf = (id: string) => databaseOf(id)?.members.find((m) => m.id === id) ?? null;
@@ -168,12 +167,6 @@ export function observatoryOfSlug(slugOrRow: string): ObservatoryEntry | null {
 /** The research place an old dataset or observatory slug moved to, or null. */
 export const researchPlaceOf = (idOrSlug: string) =>
   RESEARCH_PLACES.find((p) => p.members.includes(idOrSlug) || (p.from ?? []).includes(idOrSlug.replace(/-observatory$/, ''))) ?? null;
-
-/** The display name of a dataset id under the new grouping: the database's name when the id is its only member, else its own. */
-export function displayName(id: string, own: string): string {
-  const d = databaseOf(id);
-  return d && d.members.length === 1 ? d.name : own;
-}
 
 /**
  * Where a dataset's records are shown under the new grouping: a database key, an observatory key, a research place key,

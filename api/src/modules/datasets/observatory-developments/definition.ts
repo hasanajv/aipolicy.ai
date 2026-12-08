@@ -15,7 +15,6 @@ import { defineObservatory } from '../../observatory/registry.js';
 import type { CheckItem, FieldDef, FullRecord, VocabMap } from '../../observatory/types.js';
 import { CHECKED_BEFORE_PUBLICATION } from '../review-basis.js';
 
-export const OBSERVATORY_KEYS = ['frontier-ai', 'ai-safety', 'ai-risk', 'ai-geopolitics', 'ai-socioeconomic', 'ai-research'] as const;
 export const OBSERVATORY_VOCAB: VocabMap = {
   'frontier-ai': { label: 'Frontier AI & Models' }, 'ai-safety': { label: 'AI Safety & Alignment' }, 'ai-risk': { label: 'AI Risk Intelligence' },
   'ai-geopolitics': { label: 'AI Geopolitics & Strategy' }, 'ai-socioeconomic': { label: 'AI Socioeconomic Impact' }, 'ai-research': { label: 'AI Research Intelligence' },

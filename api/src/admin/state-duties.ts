@@ -27,10 +27,6 @@ import { QUEUE_SQL, SdError, adminOverview, decideDuties, lawDuties, publishDuty
 import { decideDelivery, deliveryHistory, publishDeliveryVersion, rejectDeliveryVersions, setDelivery, type DeliveryInput } from '../modules/datasets/state-duties/delivery.js';
 import { readSearchPlaces } from '../jobs/state-duties-seed.js';
 
-export const STATE_DUTIES_ADMIN_ROUTES: readonly (readonly ['get' | 'post' | 'put', string])[] = [
-  ['get', '/'], ['get', '/laws/:id'], ['put', '/duties/:id'], ['post', '/duties/decide'], ['get', '/delivery/queue'], ['get', '/delivery/:id/diff'], ['put', '/delivery/:id'], ['post', '/delivery/decide'],
-  ['get', '/search-places'], ['post', '/search-places'], ['put', '/search-places/:id'], ['get', '/responses'], ['post', '/import'], ['put', '/public-api'],
-];
 const RELEASE_DIR = fileURLToPath(new URL('../../data/state-duties/release-1/', import.meta.url));
 
 export function stateDutiesAdmin(deps: Deps) {

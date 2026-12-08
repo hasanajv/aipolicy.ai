@@ -16,9 +16,6 @@ import { defineJob } from '../modules/jobs/registry.js';
 import { PermanentJobError } from '../modules/jobs/queue.js';
 import { checkUnit, unitsToCheck, type UnitOutcome } from '../modules/datasets/state-duties/check.js';
 
-export const STATE_DUTIES_STEP = 'state-duties-check';
-export const STATE_DUTIES_TARGET = 'state-duties';
-
 /** One unit of one duty. The job the Target Registry names for `state-duties` (collector.jobTypes). It works inside the
  *  monthly run that is running (its searches and candidates carry that run's stamp); outside a run it refuses. */
 export const STATE_DUTIES_CHECK_UNIT = defineJob<z.ZodObject<{ duty_id: z.ZodString; unit_code: z.ZodString; period: z.ZodOptional<z.ZodString> }>, { fetcher?: Fetcher }>({

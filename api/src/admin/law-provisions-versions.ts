@@ -28,11 +28,6 @@ import { citedSpans, norm, segment, type TextStyle } from '../modules/datasets/l
 import { CURRENT_CODEBOOK } from '../modules/datasets/law-provisions/codebook.js';
 import { importTextVersion, type TextVersionCoding } from '../jobs/law-text-version-import.js';
 
-export const VERSIONS_ADMIN_ROUTES: readonly (readonly ['get' | 'post' | 'put', string])[] = [
-  ['get', '/signals'], ['get', '/tasks'], ['post', '/tasks'], ['post', '/tasks/:id/decide'], ['get', '/text-versions'], ['post', '/text-versions'], ['post', '/text-versions/:id/files'],
-  ['get', '/queue'], ['get', '/diff'], ['post', '/decide'], ['post', '/import-text-version'], ['put', '/public-api-history'], ['get', '/timeline'],
-];
-
 /** A seeded random sample (the same sample for the same seed: a reviewer can say which five were read). */
 export function seededSample<T>(xs: T[], n: number, seed: string): T[] {
   let h = 2166136261;

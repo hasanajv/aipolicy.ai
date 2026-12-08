@@ -100,4 +100,3 @@ export function useWidth(ref, initial = 640) {
   }, []);
   return w;
 }
-export const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;

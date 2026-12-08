@@ -10,7 +10,7 @@ export { Sheet, Quote, KeyLabel, Tag } from './Sheet.jsx';
 export { PeelLayers, PeelPanels } from './PeelLayers.jsx';
 export { Stepper } from './Stepper.jsx';
 export { Figure, Headline, Legend, Chart, DataTable, MethodSheet } from './Figure.jsx';
-export { hbars, cols, dots, contrast, C as CHART_COLORS } from './charts.js';
+export { hbars, cols, dots, contrast } from './charts.js';
 export { Term, Defined } from './Term.jsx';
 export { PlainWords } from './PlainWords.jsx';
 export { GLOSSARY, GLOSSARY_HREF, TERMS, termHref, markTerms, appearsOn } from './glossary.js';

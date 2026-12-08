@@ -19,7 +19,6 @@ export function fmtDate(d) {
 
 export const cellClass = (v) => ({ Yes: 'yes', Partly: 'partly', No: 'no', 'Not addressed': 'not-addressed', not_researched: 'nr' }[v] ?? 'nr');
 export const billHref = (slug) => `${BILLS_BASE}${slug}/`;
-export const billBySlug = (slug) => LIVE.bills.find((b) => b.slug === slug) ?? null;
 export const stageLabel = (k) => LIVE.stages.find((s) => s.key === k)?.label ?? k;
 /** The key-text cards that name a bill, and the comparison rows that do. */
 export const keyTextsFor = (slug) => LIVE.keyTexts.filter((k) => (k.bills ?? []).includes(slug));

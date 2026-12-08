@@ -25,9 +25,6 @@ export class RunStampMissing extends Error {
   }
 }
 
-/** SQL: a run concerns `$1` (a run started for some databases only carries options.datasets; migration 264). */
-export const RUN_COVERS_SQL = `(r.options->'datasets' IS NULL OR jsonb_typeof(r.options->'datasets') <> 'array' OR (r.options->'datasets') @> to_jsonb($1::text))`;
-
 /** Where each gated target keeps its items: table, id column, and the columns the gate reads (migration 358). */
 export const GATE_TABLES: Record<string, { table: string; id: string; origin: string; dataset?: string }> = {
   'law-and-standards': { table: 'intel_proposals', id: 'id::text', origin: 'origin' },
