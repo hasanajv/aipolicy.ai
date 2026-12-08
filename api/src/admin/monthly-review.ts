@@ -20,7 +20,7 @@ import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
 import '../modules/datasets/index.js';
 import { observatory } from '../modules/observatory/registry.js';
-import { acceptOwnerDecisionRecord, moveRecord, updateRecord, ObservatoryError, type Actor } from '../modules/observatory/store.js';
+import { acceptOwnerDecisionRecord, moveRecord, updateRecord, NOT_DECIDED_BY_JUDGES, ObservatoryError, type Actor } from '../modules/observatory/store.js';
 import { DATABASES, OBSERVATORIES, placeOf } from '../modules/datasets/grouping.js';
 import { TARGETS } from '../modules/targets/registry.js';
 import { groupingCounts } from './grouping-counts.js';
@@ -92,10 +92,11 @@ export async function pendingReview(db: Db): Promise<PendingItem[]> {
     const vals = new Map((await db.query<{ id: string; v: string | null; c: string | null }>(`SELECT id, value_amount::text AS v, value_currency AS c FROM ppr_contracts`)).rows.map((r) => [r.id, r]));
     fromQueue('public-procurement', await pprQueue(db), (id) => ({ amount: vals.get(id)?.v != null ? Number(vals.get(id)!.v) : null, currency: vals.get(id)?.c ?? null }));
   }
-  // every other dataset on the shared record scaffold: published by decision P, not yet reviewed
+  // every other dataset on the shared record scaffold: published by decision P, not yet reviewed (a record decided by the
+  // independent judges under owner decision 17 is final and no longer waits for the owner)
   const rows = (await db.query<any>(`SELECT o.id, o.dataset, o.title, o.country, o.published_at, e.sanction_amount::text AS amount, e.sanction_currency AS currency, e.decided_on
       FROM obs_records o LEFT JOIN enf_actions e ON e.id = o.id
-      WHERE o.state = 'published' AND o.approval_basis = 'owner_decision' AND o.dataset NOT IN ('where-to-turn','commitments-tracker','public-procurement')`)).rows;
+      WHERE o.state = 'published' AND o.approval_basis = 'owner_decision' AND ${NOT_DECIDED_BY_JUDGES('o')} AND o.dataset NOT IN ('where-to-turn','commitments-tracker','public-procurement')`)).rows;
   for (const r of rows) {
     const amount = r.amount != null ? Number(r.amount) : null;
     const reasons = [...(amount ? [`fine of ${amount.toLocaleString('en')} ${r.currency ?? ''}`.trim()] : []), ...(r.dataset === 'enforcement' ? ['a legal outcome'] : [])];

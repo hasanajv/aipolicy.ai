@@ -904,6 +904,10 @@
   {
    "file": "394_wtt_ctr_judges_decision.sql",
    "sha256": "61bfc808994259ad73042f1a2f2b030540c45f5b461b19afbb970155d8a54af1"
+  },
+  {
+   "file": "395_rp_topics_basis_judges.sql",
+   "sha256": "3af1aa558a056c270df0b642f5b083a6039bb8a4255c24f4424535406e095898"
   }
  ]
 }

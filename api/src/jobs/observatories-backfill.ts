@@ -231,7 +231,7 @@ export async function reapplyRules(db: Db, staff: { id: string; name: string }) 
     }
     out.kept_publications++;
     const codes = topics.map((x) => x.code);
-    if (p.topics_basis !== 'person' && JSON.stringify(codes) !== JSON.stringify(p.topics ?? [])) {
+    if (p.topics_basis !== 'person' && p.topics_basis !== 'independent_judges' && JSON.stringify(codes) !== JSON.stringify(p.topics ?? [])) {
       await applyCheckCorrections(db, RESEARCH_PUBLICATIONS, p.id, { fields: { topics: codes, topics_basis: codes.length ? 'keyword_rule' : null } }, BY.name,
         `Topics re-assigned by the taxonomy v${TAXONOMY_VERSION} keyword rules (${verdict.reason}).`);
       out.publications_reclassified++;

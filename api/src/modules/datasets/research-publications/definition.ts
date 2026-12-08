@@ -24,6 +24,8 @@ export const PUBLICATION_TYPES: VocabMap = {
 };
 export const TOPICS_BASIS: VocabMap = {
   source_category: { label: 'The source\'s own category' }, keyword_rule: { label: 'Written keyword rule (no AI)' }, person: { label: 'A person' },
+  // owner decision 17 of 8 Dec 2026 (migration 395): topics corrected by the independent judges, not by a person
+  independent_judges: { label: 'Independent judges (not reviewed by a person)' },
 };
 export const OPEN_ACCESS: VocabMap = { yes: { label: 'Open access (as its index states)' }, no: { label: 'Not open access' }, not_stated: { label: 'Not stated' } };
 export const SOURCE_TYPES: VocabMap = {
