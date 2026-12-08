@@ -74,7 +74,8 @@ import { adminSearchApi } from './admin-search.js';
 import { groupingCountsAdmin } from './grouping-counts.js';
 import { whereToTurnAdmin } from './where-to-turn.js';
 import { accountabilityIndexAdmin } from './accountability-index.js';
-import { officeLookupAdmin } from './office-lookup.js';   // Phase 9: office lookup and chart embeds   // Phase 6: Research → Index
+import { officeLookupAdmin } from './office-lookup.js';
+import { numbersAdmin } from './numbers.js';   // Phase 8: In numbers and risk profiles (link review queue)   // Phase 9: office lookup and chart embeds   // Phase 6: Research → Index
 import { commitmentsTrackerAdmin } from './commitments-tracker.js';
 import { debatesAdmin } from './debates.js';
 import { publicProcurementAdmin } from './public-procurement.js';
@@ -266,6 +267,11 @@ export function adminApi(deps: Deps) {
   app.use('/accountability-index', requireArea('experiments'));   // Phase 6 (7 Dec 2026): Research → Index
   app.use('/accountability-index/*', requireArea('experiments'));
   app.route('/accountability-index', accountabilityIndexAdmin(deps));
+  app.use('/numbers', requireArea('observatories'));   // Phase 8 (Monday prompt, 7 Dec 2026)
+  app.use('/numbers/*', requireArea('observatories'));
+  app.use('/risk-profiles', requireArea('observatories'));
+  app.use('/risk-profiles/*', requireArea('observatories'));
+  app.route('/', numbersAdmin(deps));
   app.use('/office-lookup', requireArea('hub'));   // Phase 9 (7 Dec 2026): Global Algorithm Register → Office lookup
   app.use('/office-lookup/*', requireArea('hub'));
   app.route('/office-lookup', officeLookupAdmin(deps));

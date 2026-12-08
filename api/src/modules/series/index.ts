@@ -10,6 +10,8 @@
 // Counted from PUBLISHED records only. Nothing here changes a record.
 import type { Db } from '../../db.js';
 import { OBSERVATORIES, placeOf } from '../datasets/grouping.js';
+import { HEADLINE_LABELS, headlinePoints, numbersDef } from '../numbers/index.js';   // Phase 8 A4: headline figures of "In numbers"
+import { riskMeasureLabel, riskPoints } from '../numbers/risk-profiles.js';          // Phase 8 A2: risk profiles over time
 
 export type SeriesKind = 'a' | 'b';
 export const KIND_LABEL: Record<SeriesKind, string> = { a: 'When it happened', b: 'What our record shows each month' };
@@ -116,6 +118,9 @@ export const SERIES: readonly SeriesDef[] = [
   ] },
   // The observatories: their records, per tracker, recorded monthly (kind b only: the trackers state no common event date).
   ...OBSERVATORIES.map((o): SeriesDef => ({ key: o.key, name: o.name, type: 'observatory', members: [o.row], measures: [] })),
+  // Phase 8 A2 (Monday prompt, 7 Dec 2026): the risk profiles' records per chain step (kind b). Not public through
+  // /v1/series: each risk page shows its own lines only while the page is live (modules/numbers/risk-profiles.ts).
+  { key: 'risk-profiles', name: 'Risk profiles (AI Safety & Risk Observatory)', type: 'part', members: ['ai-safety-observatory'], measures: [] },
 ];
 export const seriesDef = (key: string) => SERIES.find((s) => s.key === key) ?? null;
 
@@ -179,6 +184,14 @@ export async function countSeries(db: Db, o: { runId?: number | null; now?: Date
         if (!ok) continue;
         await write(m, (await tx.query<any>(selectRows(m, `$1::date`), m.kind === 'b' ? [period] : [])).rows);
       }
+      // Phase 8 A4: every headline figure of the key's "In numbers" block (measure n_<figure>, kind b, this month only)
+      if (kinds.includes('b') && numbersDef(def.key)) {
+        const pts = await headlinePoints(tx, def.key, now);
+        for (const x of pts) await write({ measure: x.measure, kind: 'b' }, [{ period, bd: 'total', bv: '', value: x.value, unit: x.unit }]);
+      }
+      if (kinds.includes('b') && def.key === 'risk-profiles' && (await has(tx, 'rp_link_checks'))) {
+        for (const x of await riskPoints(tx)) await write({ measure: x.measure, kind: 'b' }, [{ period, bd: 'total', bv: '', value: x.value, unit: 'records' }]);
+      }
       if (def.type === 'observatory' && kinds.includes('b')) {
         // the observatory's own records, per tracker dataset (published only), placed as the public pages place them
         const rows = (await tx.query<{ dataset: string; n: number }>(`SELECT dataset, count(*)::int AS n FROM obs_records WHERE state = 'published' GROUP BY 1`)).rows
@@ -207,7 +220,7 @@ export async function readSeries(db: Db, key: string, o: { publicOnly?: boolean;
   const rows = (await db.query<{ measure: string; breakdown: string; breakdown_value: string; period: string; value: string; unit: string; kind: SeriesKind }>(
     `SELECT measure, breakdown, breakdown_value, period::text AS period, value::text AS value, unit, kind FROM ts_points WHERE dataset = $1 ${o.breakdowns ? '' : `AND (breakdown = 'total' OR breakdown = 'currency')`} ORDER BY measure, kind, breakdown, breakdown_value, period`, [key])).rows;
   const groups = new Map<string, SeriesOut>();
-  const label = (m: string) => def.measures.find((x) => x.measure === m)?.label ?? (m === 'records' ? 'Published records, per tracker' : m);
+  const label = (m: string) => def.measures.find((x) => x.measure === m)?.label ?? HEADLINE_LABELS[key]?.[m.slice(2)] ?? riskMeasureLabel(m) ?? (m === 'records' ? 'Published records, per tracker' : m);
   for (const r of rows) {
     const k = `${r.measure}|${r.kind}|${r.breakdown}|${r.breakdown_value}`;
     let g = groups.get(k);
@@ -233,6 +246,7 @@ export async function seriesPublic(db: Db, key: string): Promise<boolean> {
   const def = seriesDef(key);
   if (!def) return false;
   if (def.key === 'bias-registry') return false;
+  if (def.key === 'risk-profiles') return false;   // shown per live risk page only (Phase 8 A2)
   if (!def.hiddenUntilPublic) return true;
   return (await db.query(`SELECT 1 FROM ds_datasets WHERE id = ANY($1::text[]) AND public`, [def.members])).rows.length > 0;
 }
@@ -253,7 +267,7 @@ export async function seriesOverview(db: Db, now = new Date()) {
       const sum = (xs: typeof rows) => (xs.length ? xs.reduce((n, x) => n + Number(x.value), 0) : null);
       const c = pick(cur), p = pick(prev);
       const perUnit = c.some((x) => x.unit !== 'records') || p.some((x) => x.unit !== 'records');
-      return { measure, kind, kind_label: KIND_LABEL[kind], label: def.measures.find((m) => m.measure === measure)?.label ?? 'Published records, per tracker',
+      return { measure, kind, kind_label: KIND_LABEL[kind], label: def.measures.find((m) => m.measure === measure)?.label ?? HEADLINE_LABELS[def.key]?.[measure.slice(2)] ?? 'Published records, per tracker',
         this_month: perUnit ? null : sum(c), last_month: perUnit ? null : sum(p), per_currency: perUnit ? { this_month: Object.fromEntries(c.map((x) => [x.bv, Number(x.value)])), last_month: Object.fromEntries(p.map((x) => [x.bv, Number(x.value)])) } : null,
         months: months.find((x) => x.dataset === def.key && x.measure === measure && x.kind === kind)?.n ?? 0 };
     }),

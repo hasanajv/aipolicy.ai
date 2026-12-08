@@ -1,5 +1,6 @@
 ---
 import OverTime from '../../components/dbviz/OverTime.jsx';
+import InNumbers from '../../components/dbviz/InNumbers.jsx';   // Phase 8 A (Monday prompt, 7 Dec 2026): figures and charts from /v1/numbers
 // The AI Law & Standards Database: its dashboard, in the site's paper-and-ink design (moved here from
 // /intelligence-hub/, which is now the entrance to the Hub's two databases). Every figure is read from the public
 // API when the page opens (/v1/intel/stats and /v1/intel/dashboard).
@@ -26,5 +27,6 @@ const parts = dbParts('law-and-standards');
   <DsRuntime />
   <ExploreEntry client:load dataset="law-and-standards" />
   <HubDashboard client:load app={isApp} />
+  <InNumbers client:idle dataset="law-and-standards" />   {/* Phase 8 A: computed from published records */}
   <OverTime client:idle dataset="law-and-standards" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </HubShell>

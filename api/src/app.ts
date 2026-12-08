@@ -16,6 +16,7 @@ import { subscriptionRoutes } from './routes/subscriptions.js';
 import { contactRoutes } from './routes/contact.js';
 import { correctionRoutes } from './routes/corrections.js';
 import { seriesRoutes } from './routes/series.js';
+import { numbersRoutes, riskProfileRoutes } from './routes/numbers.js';   // Phase 8: In numbers, risk profiles
 import { accountabilityIndexRoutes } from './routes/accountability-index.js';
 import { officeLookupRoutes } from './routes/office-lookup.js';   // Phase 9 A: Look up a public office
 import { embedRoutes } from './routes/embeds.js';   // Phase 9 B: charts others can embed
@@ -204,6 +205,8 @@ export function createApp(deps: Deps) {
   app.route('/v1/debates', debatesRoutes(deps));   // Phase 10 B-E: published items only, labelled until the owner reviews them (docs/DEBATES.md)
   app.route('/v1/embeds', embedRoutes(deps));   // Phase 9 B: charts others can embed (Over time series; no cookie, loads counted per chart and domain)
   app.route('/v1/series', seriesRoutes(deps));   // Phase 4: monthly series ("Over time"), kinds a and b
+  app.route('/v1/numbers', numbersRoutes(deps));   // Phase 8 A: "In numbers" of every database and observatory (published records, computed live)
+  app.route('/v1/risk-profiles', riskProfileRoutes(deps));   // Phase 8 A2: risk profiles (live pages only)
   app.route('/v1/newsletter', newsletterRoutes(deps));
   app.route('/v1/collect', collectRoutes(deps));
   app.route('/v1/experiments', experimentRoutes(deps));

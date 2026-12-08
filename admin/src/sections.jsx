@@ -265,8 +265,9 @@ export const SECTIONS = {
     about: 'What the databases are built from and how healthy they are: all databases side by side, every source the platform reads, source health, the people, organisations and laws named across the databases, evidence, data quality, coverage per country, dataset snapshots and search synonyms.',
     tabs: [t('#/workspaces', 'All databases', 'datasets'), t('#/sources', 'All sources', 'sources'), t('#/source-health', 'Source health', 'sources'),
       t('#/entities', 'Entities', 'sources'), t('#/evidence', 'Evidence', 'sources'), t('#/data-quality', 'Data quality', 'datasets'), t('#/knowledge-engine', 'Knowledge Engine', 'sources'), t('#/analysis-engine', 'Analysis engine', 'sources'), t('#/coverage', 'Coverage', 'coverage'),
-      t('#/datasets', 'Datasets and snapshots', 'datasets'), t('#/search-synonyms', 'Search synonyms', 'datasets'), t('#/observatory', 'All observatories', 'observatories')],
-    prefixes: ['workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'knowledge-engine', 'analysis-engine', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
+      t('#/datasets', 'Datasets and snapshots', 'datasets'), t('#/search-synonyms', 'Search synonyms', 'datasets'), t('#/observatory', 'All observatories', 'observatories'),
+      t('#/in-numbers', 'In numbers (every database)', 'observatories'), t('#/risk-profiles', 'Risk profiles (link review)', 'observatories')],
+    prefixes: ['in-numbers', 'risk-profiles', 'workspaces', 'sources', 'source-health', 'entities', 'evidence', 'data-quality', 'knowledge-engine', 'analysis-engine', 'coverage', 'datasets', 'search-synonyms', 'observatory'],
   },
   health: {
     label: 'System health', icon: 'pulse', href: '#/system-health',

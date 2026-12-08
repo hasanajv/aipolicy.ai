@@ -21,7 +21,7 @@ function continuous(points) {
 }
 const monthName = (p) => { const [y, m] = String(p).split('-').map(Number); return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
 
-function MonthColumns({ points, unit, height = 200 }) {
+export function MonthColumns({ points, unit, height = 200 }) {
   const ref = useRef(null);
   const w = useWidth(ref, 560);
   const top = Math.max(1, ...points.map((p) => p.value));

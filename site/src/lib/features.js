@@ -19,10 +19,11 @@ import PPR_LIVE from '../content/public-procurement-live.json';
 import AAI_LIVE from '../content/accountability-index-live.json';
 import OFL_LIVE from '../content/office-lookup-live.json';
 import P10_SWITCH from '../content/debates-switch.json';   // Phase 10: a small index of debates-live.json (only the slugs), so the switch does not pull the records into the page scripts
+import RP_LIVE from '../content/risk-profiles-live.json';   // Phase 8 A2: risk profiles that passed their link check
 import { resolveProfile } from './feature-profile.mjs';
 
 // Data-driven features ("onWhenData": { file, list }): on exactly while that list of that content file has an entry.
-const DATA = { 'press-coverage.json': COVERAGE, 'state-duties-live.json': SD_LIVE, 'law-provisions-history-live.json': HISTORY_LIVE, 'where-to-turn-live.json': WTT_LIVE, 'commitments-tracker-live.json': CTR_LIVE, 'public-procurement-live.json': PPR_LIVE, 'accountability-index-live.json': AAI_LIVE, 'office-lookup-live.json': OFL_LIVE, 'debates-switch.json': P10_SWITCH };
+const DATA = { 'press-coverage.json': COVERAGE, 'state-duties-live.json': SD_LIVE, 'law-provisions-history-live.json': HISTORY_LIVE, 'where-to-turn-live.json': WTT_LIVE, 'commitments-tracker-live.json': CTR_LIVE, 'public-procurement-live.json': PPR_LIVE, 'accountability-index-live.json': AAI_LIVE, 'office-lookup-live.json': OFL_LIVE, 'debates-switch.json': P10_SWITCH, 'risk-profiles-live.json': RP_LIVE };
 const byData = (f) => (f?.onWhenData ? (DATA[f.onWhenData.file]?.[f.onWhenData.list]?.length ?? 0) > 0 : null);
 
 const env = (typeof import.meta !== 'undefined' && import.meta.env) || {};

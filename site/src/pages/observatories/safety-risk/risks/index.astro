@@ -1,0 +1,19 @@
+---
+// Risk profiles of the AI Safety & Risk Observatory (Monday prompt of 7 Dec 2026, Phase 8 A2). Built only while the feature
+// riskProfiles is on (content/risk-profiles-live.json lists a profile that passed its link check); the list itself is read
+// from /v1/risk-profiles (live profiles only).
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ArmHero from '../../../../components/arms/ArmHero.astro';
+import RiskProfiles from '../../../../components/dbviz/RiskProfiles.jsx';
+import O from '../../../../content/arms/observatories.json';
+import N from '../../../../content/in-numbers.json';
+import '../../../../styles/arms.css';
+import '../../../../styles/dbviz.css';
+---
+<BaseLayout title={`${N.risk.indexTitle} — ${N.risk.kicker}`} description={N.risk.indexLede} active="observatories">
+  <div class="arm-wrap">
+    <ArmHero kicker={N.risk.kicker} badge={O.badge} title={N.risk.indexTitle} lede={N.risk.indexLede} crumb={{ label: N.risk.kicker, href: '/observatories/safety-risk/' }} />
+    <RiskProfiles client:load />
+    <p class="dv-sub dv-sub--small">{N.risk.noRanking}</p>
+  </div>
+</BaseLayout>

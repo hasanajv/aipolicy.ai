@@ -13,6 +13,7 @@
 // address, no path, no person.
 import type { Db } from '../../db.js';
 import { readSeries, seriesPublic, MIN_POINTS } from '../series/index.js';
+import { profiles } from '../numbers/risk-profiles.js';   // Phase 8 A2: a risk profile's lines are embeddable while its page is live
 
 /** The licence named in the credit line. NULL until the owner approves the CC BY 4.0 credit for embeds (Waiting for owner,
  *  Monday prompt Phase 9 B): the credit line then reads "Source: aipolicy, [dataset], data as of [date], CC BY 4.0, …". */
@@ -33,13 +34,18 @@ export const chartIdOf = (key: string, s: { measure: string; kind: string; break
 export type EmbedResult =
   | { published: false; id: string; reason: 'not_published' | 'unknown_chart' }
   | { published: true; id: string; mode: 'latest' | 'fixed'; edition: string | null; title: string; dataset: string; counts: string; kind_label: string; unit: string;
-      data_date: string; points: { period: string; value: number }[]; fixed_available: boolean; notes: string[] };
+      data_date: string; points: { period: string; value: number }[]; fixed_available: boolean; notes: string[];
+      /** 'bars': an "In numbers" chart (Phase 8): `period` holds the category label, not a month; "always latest" only */
+      form?: 'months' | 'bars' };
+/** An "In numbers" chart (Phase 8 A7): in.<key>.<chart>. Computed live, so offered as "always latest" only. */
+export const IN_CHART_ID = /^in\.([a-z-]{3,40})\.([a-z_]{2,40})$/;
 
 export async function embedChart(db: Db, id: string, edition: string | null): Promise<EmbedResult | { error: 'fixed_not_available' | 'bad_edition' }> {
   const p = parseChartId(id);
   if (!p) return { published: false, id, reason: 'unknown_chart' };
   if (edition && !EDITION.test(edition)) return { error: 'bad_edition' };
-  if (!(await seriesPublic(db, p.key))) return { published: false, id, reason: 'not_published' };
+  const live = p.key === 'risk-profiles' ? await riskPageLive(db, p.measure) : await seriesPublic(db, p.key);
+  if (!live) return { published: false, id, reason: 'not_published' };
   const all = await readSeries(db, p.key, { publicOnly: true });
   const s = all?.series.find((x) => x.measure === p.measure && x.kind === p.kind && (p.currency ? x.breakdown === 'currency' && x.breakdown_value === p.currency : x.breakdown === 'total'));
   if (!all || !s || s.points.length < MIN_POINTS) return { published: false, id, reason: 'not_published' };
@@ -54,11 +60,19 @@ export async function embedChart(db: Db, id: string, edition: string | null): Pr
   };
 }
 
+async function riskPageLive(db: Db, measure: string) {
+  const m = /^rp_([a-z_]+)_(all|harm|thr|rules|appl|test|enf|rem)$/.exec(measure);
+  if (!m) return false;
+  const { statuses } = await profiles(db, m[1]!).catch(() => ({ statuses: [] as { live: boolean }[] }));
+  return !!statuses[0]?.live;
+}
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 const monthName = (p: string) => { const [y, m] = p.split('-').map(Number); return new Date(Date.UTC(y!, m! - 1, 1)).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
 
 /** A plain SVG of the chart (the image fallback when JavaScript is off, and the SVG download). Light colours. */
 export function embedSvg(e: Extract<EmbedResult, { published: true }>, credit: string, w = 640, h = 360): string {
+  if (e.form === 'bars') return barsSvg(e, credit, w);
   const padL = 48, padR = 12, padT = 56, padB = 64, iw = w - padL - padR, ih = h - padT - padB;
   const pts = e.points.slice(-36);
   const top = Math.max(1, ...pts.map((p) => p.value));
@@ -91,4 +105,23 @@ export async function countLoad(db: Db, chartId: string, host: string, now = new
 }
 export async function loadsReport(db: Db) {
   return (await db.query<{ chart_id: string; host: string; month: string; n: number }>(`SELECT chart_id, host, to_char(month, 'YYYY-MM') AS month, n FROM emb_loads ORDER BY month DESC, n DESC, chart_id, host LIMIT 2000`)).rows;
+}
+
+/** The SVG of an "In numbers" chart: horizontal bars, one hue, every value labelled. */
+function barsSvg(e: Extract<EmbedResult, { published: true }>, credit: string, w: number): string {
+  const rows = e.points.slice(0, 15);
+  const padL = 12, padT = 56, rowH = 26, labelW = Math.min(260, w * 0.42), valW = 70, iw = w - padL * 2 - labelW - valW;
+  const h = padT + rows.length * rowH + 40;
+  const top = Math.max(1, ...rows.map((p) => p.value));
+  const bars = rows.map((p, i) => {
+    const y = padT + i * rowH, bw = (p.value / top) * iw;
+    return `<text x="${padL}" y="${y + 17}" font-size="12" fill="#333">${esc(p.period.length > 40 ? `${p.period.slice(0, 38)}…` : p.period)}</text>`
+      + `<rect x="${padL + labelW}" y="${y + 6}" width="${Math.max(p.value ? 1.5 : 0, bw).toFixed(1)}" height="14" fill="#008C99"><title>${esc(p.period)}: ${p.value.toLocaleString('en')}</title></rect>`
+      + `<text x="${padL + labelW + bw + 6}" y="${y + 17}" font-size="12" fill="#1a1a1a">${p.value.toLocaleString('en')}</text>`;
+  }).join('');
+  const label = `${e.title}: ${rows.map((p) => `${p.period} ${p.value.toLocaleString('en')}`).join('; ')}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-family="system-ui, sans-serif">`
+    + `<rect width="${w}" height="${h}" fill="#ffffff"/><text x="${padL}" y="24" font-size="16" font-weight="600" fill="#1a1a1a">${esc(e.title)}</text>`
+    + `<text x="${padL}" y="44" font-size="12" fill="#555">${esc(e.dataset)} · ${esc(e.kind_label)} · data as of ${esc(e.data_date)}</text>${bars}`
+    + `<text x="${padL}" y="${h - 14}" font-size="11" fill="#333">${esc(credit)}</text></svg>`;
 }

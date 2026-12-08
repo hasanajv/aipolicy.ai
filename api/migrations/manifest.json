@@ -864,6 +864,10 @@
   {
    "file": "383_debates_bills_compare.sql",
    "sha256": "d1d0aeff4f93423c5ffdd9ee9c661cbd12453bf299efc1bbeb4834db241706ab"
+  },
+  {
+   "file": "384_risk_profile_link_checks.sql",
+   "sha256": "7f3e666514eb013e4b15d45d17966dfcb38f04d82b6518e630bfa89bc7387763"
   }
  ]
 }

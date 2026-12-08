@@ -1,5 +1,6 @@
 ---
 import OverTime from '../../../components/dbviz/OverTime.jsx';
+import InNumbers from '../../../components/dbviz/InNumbers.jsx';   // Phase 8 A (Monday prompt, 7 Dec 2026): figures and charts from /v1/numbers
 // Global Algorithm Register — the dashboard, read live from /v1/algorithms/dashboard.
 import ExploreEntry from '../../../components/explorer/ExploreEntry.jsx';   // "Explore all records →" and the full explorer (owner, 2 Dec 2026)
 import HubShell from '../../../components/hub/HubShell.astro';
@@ -29,5 +30,6 @@ const lookup = on('officeLookup');
   <DsRuntime />
   <ExploreEntry client:load dataset="algorithm-register" />
   <RegisterDashboard client:load />
+  <InNumbers client:idle dataset="algorithm-register" />   {/* Phase 8 A: computed from published records */}
   <OverTime client:idle dataset="algorithm-register" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </HubShell>

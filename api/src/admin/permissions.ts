@@ -177,6 +177,8 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/where-to-turn(\/|$)/, rw('observatories')],
   [/^\/public-procurement(\/|$)/, rw('observatories')],   // Public AI Procurement Database: the owner's review (admin/public-procurement.ts)
   [/^\/commitments-tracker(\/|$)/, rw('observatories')],   // Commitments Tracker: the owner's review (admin/commitments-tracker.ts)       // Where to turn (database 9): the owner's review of decision P (admin/where-to-turn.ts)
+  [/^\/numbers(\/|$)/, rw('observatories')],         // Phase 8 A: "In numbers" of every database and observatory (read only)
+  [/^\/risk-profiles(\/|$)/, rw('observatories')],   // Phase 8 A2: risk profiles and their link review queue (a verdict needs observatories:edit)
   [/^\/debates(\/|$)/, rw('observatories')],   // Phase 10 B-E: bills, compare proposals, debate pages, key texts (admin/debates.ts)
   [/^\/held(\/|$)/, rw('observatories')],                // records held by the independent source check (migration 257): approve and publish, edit, keep held, reject
   // M3.25–M3.27 AI Governance Implementation Observatory: the researchers' decisions, then the workspace

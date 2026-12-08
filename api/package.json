@@ -79,6 +79,7 @@
     "where-to-turn:import": "tsx src/jobs/where-to-turn-import.ts",
     "where-to-turn:live": "tsx src/jobs/where-to-turn-live.ts",
     "office-lookup": "tsx src/jobs/office-lookup.ts",
+    "risk-profiles": "tsx src/jobs/risk-profiles.ts",
     "office-lookup:live": "tsx src/jobs/office-lookup.ts live",
     "commitments-tracker:import": "tsx src/jobs/commitments-tracker-import.ts",
     "research:import": "tsx src/jobs/research-import.ts",

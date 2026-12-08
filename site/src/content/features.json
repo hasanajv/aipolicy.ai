@@ -348,6 +348,22 @@
         "/observatories/policy-pipeline/debates/"
       ],
       "fallback": "/observatories/policy-pipeline/"
+    },
+    "riskProfiles": {
+      "on": false,
+      "onWhenData": {
+        "file": "risk-profiles-live.json",
+        "list": "risks"
+      },
+      "label": "Risk profiles of the AI Safety & Risk Observatory (Monday prompt Phase 8 A2): the index and one page per risk. Shown by itself once a profile passes its gate (two chain steps with records, at least 20% of links checked, under 10% wrong; content/risk-profiles-live.json, written by npm run risk-profiles -- live).",
+      "needs": [],
+      "routes": [
+        "/observatories/safety-risk/risks/"
+      ],
+      "routePrefixes": [
+        "/observatories/safety-risk/risks/"
+      ],
+      "fallback": "/observatories/safety-risk/"
     }
   }
 }

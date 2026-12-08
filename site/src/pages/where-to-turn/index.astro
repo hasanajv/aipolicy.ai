@@ -1,5 +1,6 @@
 ---
 import OverTime from '../../components/dbviz/OverTime.jsx';
+import InNumbers from '../../components/dbviz/InNumbers.jsx';   // Phase 8 A (Monday prompt, 7 Dec 2026): figures and charts from /v1/numbers
 // Where to turn — the database page (database 9, "The consequences"). Hidden until the go-live threshold (site feature whereToTurn).
 import Shell from '../../components/observatory/WhereToTurnShell.astro';
 import Explorer from '../../components/observatory/WhereToTurnExplorer.jsx';
@@ -7,5 +8,6 @@ import T from '../../content/where-to-turn.json';
 ---
 <Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
   <Explorer client:load />
+  <InNumbers client:idle dataset="where-to-turn" />   {/* Phase 8 A: computed from published records */}
   <OverTime client:idle dataset="where-to-turn" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </Shell>

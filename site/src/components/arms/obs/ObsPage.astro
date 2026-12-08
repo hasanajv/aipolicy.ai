@@ -11,6 +11,8 @@ import { previewSnapshot } from '../../../lib/obs-review-preview.js';
 import { OBS_PARTS } from '../../../lib/obs-address.js';
 import MethodLayers from './MethodLayers.astro';
 import OverTime from '../../dbviz/OverTime.jsx';   // Phase 4 (7 Dec 2026): monthly series, shown only with 3+ monthly points
+import RiskProfilesLink from '../../dbviz/RiskProfilesLink.jsx';   // Phase 8 A2: shown only when a risk profile is live
+import InNumbers from '../../dbviz/InNumbers.jsx';   // Phase 8 A (Monday prompt, 7 Dec 2026): figures and charts from /v1/numbers
 import PartNav from '../../ds/PartNav.astro';
 import DsRuntime from '../../ds/DsRuntime.astro';
 import '@fontsource/source-serif-4/400-italic.css';
@@ -41,6 +43,8 @@ const multi = !tool && o.parts.length > 1 && part !== o.parts[0];
     <ObservatoryView client:load slug={part.api} num={tool ? undefined : o.num} preview={preview} scope={part.scope}>
       {method?.sections && <MethodLayers slot="method" m={method} />}
     </ObservatoryView>
+    {!tool && part === o.parts[0] && <InNumbers client:idle dataset={o.slug} />}
+    {!tool && part === o.parts[0] && o.slug === 'safety-risk' && <RiskProfilesLink client:idle />}
     {!tool && part === o.parts[0] && <OverTime client:idle dataset={o.slug} />}
   </div>
 </BaseLayout>

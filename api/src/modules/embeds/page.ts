@@ -25,7 +25,18 @@ details{margin:6px 0}summary{cursor:pointer;font-weight:600}summary:focus-visibl
 table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:left}td{text-align:right}
 .w{overflow-x:auto;max-height:220px}a{color:var(--fg)}footer{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}`;
 
+/** An "In numbers" chart: horizontal bars with the category and value written out. */
+function barsChart(e: Extract<EmbedResult, { published: true }>) {
+  const rows = e.points.slice(0, 15);
+  const W = 600, rowH = 24, labelW = 230, valW = 64, iw = W - labelW - valW - 8, H = rows.length * rowH + 8;
+  const top = Math.max(1, ...rows.map((p) => p.value));
+  const label = `${e.title}: ${rows.map((p) => `${p.period} ${p.value.toLocaleString('en')}`).join('; ')}`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${rows.map((p, i) => { const y = 4 + i * rowH, bw = (p.value / top) * iw;
+    return `<text class="t" x="0" y="${y + 15}">${esc(p.period.length > 36 ? `${p.period.slice(0, 34)}…` : p.period)}</text><rect class="b" x="${labelW}" y="${y + 5}" width="${Math.max(p.value ? 1.5 : 0, bw).toFixed(1)}" height="13"><title>${esc(p.period)}: ${p.value.toLocaleString('en')}</title></rect><text class="t" x="${(labelW + bw + 6).toFixed(1)}" y="${y + 15}">${p.value.toLocaleString('en')}</text>`; }).join('')}</svg>`;
+}
+
 function chart(e: Extract<EmbedResult, { published: true }>) {
+  if (e.form === 'bars') return barsChart(e);
   const pts = e.points.slice(-36);
   const W = 600, H = 220, padL = 40, padR = 8, padT = 8, padB = 24, iw = W - padL - padR, ih = H - padT - padB;
   const top = Math.max(1, ...pts.map((p) => p.value));
@@ -43,11 +54,12 @@ export function embedPage(e: EmbedResult, o: { credit?: string; back: string }):
   if (!e.published) {
     return `${head('This chart is no longer published — aipolicy')}<h1>This chart is no longer published.</h1><p><a href="${esc(o.back)}" target="_blank" rel="noopener">See the current figures on aipolicy</a></p></main></body></html>`;
   }
-  const rows = e.points.map((p) => `<tr><th scope="row">${esc(monthName(p.period, true))}</th><td>${p.value.toLocaleString('en')}</td></tr>`).join('');
+  const bars = e.form === 'bars';
+  const rows = e.points.map((p) => `<tr><th scope="row">${esc(bars ? p.period : monthName(p.period, true))}</th><td>${p.value.toLocaleString('en')}</td></tr>`).join('');
   return `${head(`${e.title} — aipolicy`)}<h1>${esc(e.title)}</h1>`
-    + `<p class="m">${esc(e.dataset)} · ${esc(e.kind_label)} · data as of ${esc(monthName(e.data_date, true))}${e.mode === 'fixed' ? ` · fixed at the ${esc(monthName(e.edition!, true))} edition` : ''}</p>`
+    + `<p class="m">${esc(e.dataset)} · ${esc(e.kind_label)} · data as of ${esc(bars ? e.data_date : monthName(e.data_date, true))}${e.mode === 'fixed' ? ` · fixed at the ${esc(monthName(e.edition!, true))} edition` : ''}</p>`
     + chart(e)
-    + `<details><summary>Table view</summary><div class="w"><table><caption class="m">${esc(e.title)} (${esc(e.unit)})</caption><thead><tr><th scope="col">Month</th><th scope="col">${esc(e.unit)}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`
+    + `<details><summary>Table view</summary><div class="w"><table><caption class="m">${esc(e.title)} (${esc(e.unit)})</caption><thead><tr><th scope="col">${bars ? 'Category' : 'Month'}</th><th scope="col">${esc(e.unit)}</th></tr></thead><tbody>${rows}</tbody></table></div></details>`
     + `<details><summary>What it counts</summary><p class="m">${esc(e.counts)}</p>${e.notes.map((n) => `<p class="m">${esc(n)}</p>`).join('')}</details>`
     + `<footer><p class="m">${esc(o.credit ?? '')}</p><p class="m"><a href="${esc(o.back)}" target="_blank" rel="noopener">Open on aipolicy</a></p></footer></main></body></html>`;
 }
