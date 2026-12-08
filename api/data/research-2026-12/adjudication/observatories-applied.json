@@ -1,0 +1,4369 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (adjudication 2026-12-08, owner decision 17: independent judges, not yet reviewed by a person)",
+ "publisher": "Adjudication 2026-12-08 publication",
+ "input": "data/research-2026-12/adjudication/observatories-final.jsonl",
+ "outcomes": [
+  {
+   "id": "RA-75332C1E",
+   "dataset": "ai-risk-assessments",
+   "line": 1,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-1554F17E",
+   "dataset": "ai-risk-register",
+   "line": 2,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-2A6C546B",
+   "dataset": "ai-risk-register",
+   "line": 3,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-33607BA4",
+   "dataset": "ai-risk-register",
+   "line": 4,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-437D3180",
+   "dataset": "ai-risk-register",
+   "line": 5,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-491DD4B1",
+   "dataset": "ai-risk-register",
+   "line": 6,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-53ED1CA1",
+   "dataset": "ai-risk-register",
+   "line": 7,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-86A20744",
+   "dataset": "ai-risk-register",
+   "line": 8,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-A222C1C8",
+   "dataset": "ai-risk-register",
+   "line": 9,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-B18DC26D",
+   "dataset": "ai-risk-register",
+   "line": 10,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "RR-E24122DE",
+   "dataset": "ai-risk-register",
+   "line": 11,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-023F3428",
+   "dataset": "observatory-developments",
+   "line": 12,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the NVIDIA blog post (16 Nov 2026). It is about the Slurm workload manager and NVIDIA's quantum platform being used to integrate quantum processors at supercomputing centres: a software/product post, not an announcement of AI compute capacity, chips or data centres. Out of the tracker's"
+  },
+  {
+   "id": "OD-035E9578",
+   "dataset": "observatory-developments",
+   "line": 13,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "summary",
+     "from": "B",
+     "disposition": "applied: summary written"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: the two companies' own pages added as supporting sources, each marked as the position of the subject (our role vocabulary has no \"subject_position\" code), with the quoted sentence"
+    },
+    {
+     "field": "event_date",
+     "from": "B",
+     "disposition": "already: event_date is 2026-07-28"
+    },
+    {
+     "field": "source_urls",
+     "from": "A+B",
+     "disposition": "applied: the stored sources are exactly this list (the internal research id was never stored as a source; the added pages are written as sources)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "OD-0F1011AB",
+   "dataset": "observatory-developments",
+   "line": 14,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the NVIDIA blog post (16 Nov 2026): it reports NVIDIA's own MLPerf Training v6.1 / Endpoints benchmark results for Vera Rubin. Self-reported benchmark marketing, not a capacity, chip-supply or data-centre announcement; the observatory's rules also forbid presenting or ranking benchmark "
+  },
+  {
+   "id": "OD-13374711",
+   "dataset": "observatory-developments",
+   "line": 15,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "title",
+    "source_quote",
+    "summary",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "title",
+     "from": "A",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "quotes[0].quote",
+     "from": "A",
+     "disposition": "applied: source_quote and the first source's stored quote replaced by the sentence on the page"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: summary written"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-159EC03D",
+   "dataset": "observatory-developments",
+   "line": 16,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the NVIDIA blog post (16 Nov 2026): a profile feature on NVIDIA's operations chief and the company's supply-chain culture. It announces no capacity, chips, data centre or agreement. Out of scope. (It also centres on a named employee; nothing of it should be published here.) | B: Re-open"
+  },
+  {
+   "id": "OD-23DD5C36",
+   "dataset": "observatory-developments",
+   "line": 17,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the NVIDIA blog post (16 Nov 2026): introduces the DGX Spark HPC Developer Kit, a four-node desk-side cluster for researchers. A product launch, not an AI compute capacity or infrastructure development of policy relevance. Out of scope. | B: Re-opened the NVIDIA blog 8 Dec 2026: the pos"
+  },
+  {
+   "id": "OD-303682D5",
+   "dataset": "observatory-developments",
+   "line": 18,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: NVIDIA blog post of 16 Nov 2026 ('Lambda Boosts AI Factory Resiliency and Efficiency With NVIDIA Photonics'): Lambda 'is using the switches to connect NVIDIA GB300 NVL72 racks with more than 10,000 GPUs'. It is the vendor's customer story for a networking product: "
+  },
+  {
+   "id": "OD-3710E9A5",
+   "dataset": "observatory-developments",
+   "line": 19,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-3D159EEF",
+   "dataset": "observatory-developments",
+   "line": 20,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-3D3CA147",
+   "dataset": "observatory-developments",
+   "line": 21,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "title",
+    "source_quote",
+    "actors",
+    "country",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "title",
+     "from": "A",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "quotes[0].quote",
+     "from": "A",
+     "disposition": "applied: source_quote and the first source's stored quote replaced by the sentence on the page"
+    },
+    {
+     "field": "actors",
+     "from": "A+B",
+     "disposition": "applied: actors written"
+    },
+    {
+     "field": "country",
+     "from": "A+B",
+     "disposition": "applied: country written"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-4F8998E2",
+   "dataset": "observatory-developments",
+   "line": 22,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the AWS Machine Learning blog post (20 Nov 2026): a software feature (managed cluster extensions for observability and user management in SageMaker HyperPod Slurm). Not a compute capacity, chip or data-centre announcement. Out of scope. | B: Re-opened the AWS Machine Learning blog 8 Dec"
+  },
+  {
+   "id": "OD-520E303A",
+   "dataset": "observatory-developments",
+   "line": 23,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-59241E16",
+   "dataset": "observatory-developments",
+   "line": 24,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary",
+    "actors",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "summary",
+     "from": "B",
+     "disposition": "applied: summary written"
+    },
+    {
+     "field": "sources",
+     "from": "B",
+     "disposition": "applied: the three disclosures added as supporting sources (OpenAI's incident page, OpenAI's findings, Hugging Face's own account marked as the affected party's position; our role vocabulary has no \"establishes_event\" or \"affected_party_position\" code)"
+    },
+    {
+     "field": "source_urls",
+     "from": "A+B",
+     "disposition": "applied: the stored sources are exactly this list (the internal research id was never stored as a source; the added pages are written as sources)"
+    },
+    {
+     "field": "actors",
+     "from": "A",
+     "disposition": "applied: actors written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "OD-6FB0728F",
+   "dataset": "observatory-developments",
+   "line": 25,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the AWS Machine Learning blog post (19 Nov 2026): a monitoring feature for SageMaker inference endpoints (latency drift, idle GPUs). Product feature, not compute infrastructure of policy relevance. Out of scope. | B: Re-opened the AWS blog 8 Dec 2026: a monitoring feature for SageMaker "
+  },
+  {
+   "id": "OD-72EDD170",
+   "dataset": "observatory-developments",
+   "line": 26,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "related_records",
+     "from": "A",
+     "disposition": "applied: a link to MD-21AEF80A (AI Models: Gemini 4 Argon) proposed both ways (RELATES_TO, basis shared entity and name; a system step proposes, never confirms, a link; our relation vocabulary has no \"concerns_model\")"
+    },
+    {
+     "field": "source_urls",
+     "from": "A",
+     "disposition": "already: the record's only source is the DeepMind page (the internal research id was never stored as a source)"
+    }
+   ],
+   "links": [
+    "OD-72EDD170 → MD-21AEF80A",
+    "MD-21AEF80A → OD-72EDD170"
+   ]
+  },
+  {
+   "id": "OD-761A4A45",
+   "dataset": "observatory-developments",
+   "line": 27,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "other_countries"
+   ],
+   "fixes": [
+    {
+     "field": "other_countries",
+     "from": "A+B",
+     "disposition": "applied: other_countries CN"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-868670C7",
+   "dataset": "observatory-developments",
+   "line": 28,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-8DA05162",
+   "dataset": "observatory-developments",
+   "line": 29,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened OpenAI's 'Control Room' post: it describes an internal system to track model workloads across OpenAI's research infrastructure and stop them on safety or security concerns. Accurate and safety-relevant, but it is not a compute or infrastructure announcement (capacity, chips, data centre"
+  },
+  {
+   "id": "OD-A3D6E351",
+   "dataset": "observatory-developments",
+   "line": 30,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened OpenAI's post of 18 Nov 2026 ('Advancing chip design with OpenAI models', a Research publication): it reports that OpenAI models optimised circuits for its Jalapeño inference chip and RISC-V cores. A research result on AI-assisted chip design, not an announcement of chips, capacity or d"
+  },
+  {
+   "id": "OD-A999CA5C",
+   "dataset": "observatory-developments",
+   "line": 31,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the AWS Machine Learning blog post (20 Nov 2026): an observability feature for diagnosing GPU training issues in SageMaker HyperPod. Product feature, not a compute infrastructure development. Out of scope. | B: Re-opened the AWS blog 8 Dec 2026: a software observability feature for Sage"
+  },
+  {
+   "id": "OD-CE34E593",
+   "dataset": "observatory-developments",
+   "line": 32,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-D584284C",
+   "dataset": "observatory-developments",
+   "line": 33,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "title",
+    "actors",
+    "source_quote",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "title",
+     "from": "A",
+     "disposition": "applied: title written"
+    },
+    {
+     "field": "actors",
+     "from": "A",
+     "disposition": "applied: actors written"
+    },
+    {
+     "field": "quotes[0].quote",
+     "from": "A",
+     "disposition": "applied: source_quote and the first source's stored quote replaced by the sentence on the page"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-E4C24FE2",
+   "dataset": "observatory-developments",
+   "line": 34,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "other_countries"
+   ],
+   "fixes": [
+    {
+     "field": "other_countries",
+     "from": "A",
+     "disposition": "applied: other_countries US, FR"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-FB27CCAC",
+   "dataset": "observatory-developments",
+   "line": 35,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "OD-FF6B73F5",
+   "dataset": "observatory-developments",
+   "line": 36,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the AWS Machine Learning blog post (20 Nov 2026): introduces the SageMaker HyperPod Global Inference Gateway, a routing endpoint across clusters and Regions. Product feature, not new compute capacity or infrastructure of policy relevance. Out of scope. | B: Re-opened the AWS blog 8 Dec "
+  },
+  {
+   "id": "RP-033E3A11",
+   "dataset": "research-publications",
+   "line": 37,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics alignment, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-03E1AC22",
+   "dataset": "research-publications",
+   "line": 38,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Software): 'Analytical dataset, codebook and methodological records' of a systematic review. A data/reproducibility deposit, not a publication; the library lists publications, and the review itself (if published) would be the record. Not shown. | B: Re-open"
+  },
+  {
+   "id": "RP-064173EC",
+   "dataset": "research-publications",
+   "line": 39,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: a single-author self-deposit (no affiliation, no venue, no review) framed around one company's products (Airtel Cloud, Nxtra, Xtelify, Airtel IQ). Recorded as a journal article, which it is not. Product-centred grey material does not meet the library's credibility bar fo"
+  },
+  {
+   "id": "RP-07454625",
+   "dataset": "research-publications",
+   "line": 40,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.38578: a theoretical result on posterior sampling in Bayesian neural networks (cs.LG). No AI policy, safety, risk or socioeconomic content; its topic 'inequality' was a keyword false positive. Out of scope. | B: Re-opened arXiv (API) 8 Dec 2026: a theoretical result on width "
+  },
+  {
+   "id": "RP-07A3CF67",
+   "dataset": "research-publications",
+   "line": 41,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics responsible_ai, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-08AE01AF",
+   "dataset": "research-publications",
+   "line": 42,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "more_authors",
+     "from": "B",
+     "disposition": "already: the author list holds all 41 names as the source lists them; the listing card shows the first 6 and derives \"35 more\" from the list (the judge's 37 counted 4 names shown)"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics frontier_models, alignment, evaluation_methods, agentic_risks; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-09042AE8",
+   "dataset": "research-publications",
+   "line": 43,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics control_oversight, cyber_risk, autonomous_systems_risk, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-0B560BA9",
+   "dataset": "research-publications",
+   "line": 44,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics responsible_ai, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "country",
+     "from": "B",
+     "disposition": "applied: country written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-0FA07C58",
+   "dataset": "research-publications",
+   "line": 45,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, affiliation 'Independent Researcher, Lake Stevens, WA, USA', publisher 'Expert Notes, Publishers', type Text; controls for configure-price-quote sales software. the library publishes Zenodo self-deposits only when an author gives an academi"
+  },
+  {
+   "id": "RP-1411E77B",
+   "dataset": "research-publications",
+   "line": 46,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "more_authors",
+     "from": "B",
+     "disposition": "already: the author list holds all 9 names as the source lists them; the listing card shows the first 6 and derives \"3 more\" from the list (the judge's 5 counted 4 names shown)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-14EC4E90",
+   "dataset": "research-publications",
+   "line": 47,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.40429: design principles for molecular string representations for LLM chemical reasoning (cs.LG). Its 'alignment' topic means representational alignment, not AI alignment. No policy, safety or societal content. Out of scope. | B: Re-opened arXiv (API) 8 Dec 2026: design princ"
+  },
+  {
+   "id": "RP-165DFAA9",
+   "dataset": "research-publications",
+   "line": 48,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Crossref record: a hospitality-management article on AI personalisation (no abstract in the record; no observatory topic matched at all). It is a business-practice piece, not research on AI policy, risk, safety or socioeconomic impact. Out of scope. | B: Re-opened the DOI (doi.org m"
+  },
+  {
+   "id": "RP-16831291",
+   "dataset": "research-publications",
+   "line": 49,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: Crossref (Bulletin of Electrical Engineering and Informatics, 1 Dec 2026): a ResNeXt50-LSTM deepfake video detector. An engineering detection method; it studies no policy, governance, safety or societal question. The library's relevance rule asks for AI-policy cont"
+  },
+  {
+   "id": "RP-1A5C9544",
+   "dataset": "research-publications",
+   "line": 50,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "more_authors",
+     "from": "B",
+     "disposition": "already: the author list holds all 5 names as the source lists them; the listing card shows the first 6 and derives \"0 more\" from the list (the judge's 1 counted 4 names shown)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-1A90DC59",
+   "dataset": "research-publications",
+   "line": 51,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-1B267559",
+   "dataset": "research-publications",
+   "line": 52,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.38070: a shortcut-learning audit of PTSD detection from interview videos (cs.CV). A clinical-ML validity study; it says nothing about AI policy, governance or general AI risk. Out of scope. | B: Re-opened arXiv (API) 8 Dec 2026: audits shortcut learning in video-based PTSD de"
+  },
+  {
+   "id": "RP-1D40BF79",
+   "dataset": "research-publications",
+   "line": 53,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics safety_research, agentic_risks, evaluations_and_audits; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-1DE3C0CD",
+   "dataset": "research-publications",
+   "line": 54,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "more_authors",
+     "from": "B",
+     "disposition": "already: the author list holds all 6 names as the source lists them; the listing card shows the first 6 and derives \"0 more\" from the list (the judge's 2 counted 4 names shown)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-1EA1F5CF",
+   "dataset": "research-publications",
+   "line": 55,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics frontier_models, benchmarks, evaluations_and_audits; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "more_authors",
+     "from": "B",
+     "disposition": "already: the author list holds all 5 names as the source lists them; the listing card shows the first 6 and derives \"0 more\" from the list (the judge's 1 counted 4 names shown)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-20B0147C",
+   "dataset": "research-publications",
+   "line": 56,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: Zenodo preprint by three authors of the Anaadi Center for Indic Leadership, a leadership centre, not a research institution; the abstract calls it 'a limited empirical instance' (one LoRA adapter). the library publishes Zenodo self-deposits only when an a"
+  },
+  {
+   "id": "RP-2498E85E",
+   "dataset": "research-publications",
+   "line": 57,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-252484A0",
+   "dataset": "research-publications",
+   "line": 58,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, no affiliation, imprint 'Recursive Inquirors®', self-typed JournalArticle with no journal; an essay on the vocabulary of AI control. the library publishes Zenodo self-deposits only when an author gives an academic or research-institution af"
+  },
+  {
+   "id": "RP-25632CAA",
+   "dataset": "research-publications",
+   "line": 59,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.38663: a table question-answering method for frozen LLMs (cs.CL). 'Alignment' here means table-structure alignment. No policy or safety content. Out of scope. | B: Re-opened arXiv (API) 8 Dec 2026: a table question-answering method for frozen LLMs. A narrow NLP methods paper "
+  },
+  {
+   "id": "RP-26D2A6FA",
+   "dataset": "research-publications",
+   "line": 60,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A",
+     "disposition": "applied: topics privacy_copyright, education, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "more_authors",
+     "from": "B",
+     "disposition": "already: the author list holds all 5 names as the source lists them; the listing card shows the first 6 and derives \"0 more\" from the list (the judge's 1 counted 4 names shown)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-284C4C32",
+   "dataset": "research-publications",
+   "line": 61,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.38770: a physics-constrained framework for learning tidal dissipation closures in global tide models. 'Auditing' refers to physical model skill. No AI policy or safety content. Out of scope. | B: Re-opened arXiv (API) 8 Dec 2026: learns tidal dissipation closures for ocean ti"
+  },
+  {
+   "id": "RP-287800C2",
+   "dataset": "research-publications",
+   "line": 62,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics cyber_risk, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-2B2501CC",
+   "dataset": "research-publications",
+   "line": 63,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "other_countries"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "other_countries",
+     "from": "B",
+     "disposition": "applied: other_countries KP, CN, KR"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-2CE339AA",
+   "dataset": "research-publications",
+   "line": 64,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Dataset): 'This reproducibility artifact accompanies Study 2 of Beyond Monitoring...'. A data deposit, not a publication; a second artifact of the same study is RP-6907C33D. Not shown. | B: Re-opened DataCite 8 Dec 2026: resource type Dataset, 'This reprodu"
+  },
+  {
+   "id": "RP-2D58683A",
+   "dataset": "research-publications",
+   "line": 65,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-2D815524",
+   "dataset": "research-publications",
+   "line": 66,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Crossref record (ACM Animal-Computer Interaction 2026): speculative design for AI-enabled animal-robot interaction. A design-research paper outside AI policy, safety and socioeconomic impact; 'welfare_state' was a keyword false positive. Out of scope. | B: Re-opened Crossref 8 Dec 2"
+  },
+  {
+   "id": "RP-2E4F3872",
+   "dataset": "research-publications",
+   "line": 67,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Crossref record (conference proceedings, 27 Nov 2026): a conceptual piece on post-quantum cryptography for AI systems and sustainable development. Its subject is cryptography; it offers no AI-policy evidence, and the record mislabels it 'other'/journal. Out of scope for the library."
+  },
+  {
+   "id": "RP-2E85F356",
+   "dataset": "research-publications",
+   "line": 68,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (BookChapter): 'Part III of Beyond Innovation ... a collection of essays originally published in the AI for Education Newsletter on LinkedIn'. Newsletter essays self-deposited as a chapter; not research and not peer reviewed. Below the library's bar (same series as RP-9E7"
+  },
+  {
+   "id": "RP-2F62EDDA",
+   "dataset": "research-publications",
+   "line": 69,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics responsible_ai; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-2F9A117C",
+   "dataset": "research-publications",
+   "line": 70,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: author given only as a pseudonym ('ShakaZulu333 aka M.K.E.'), no affiliation, self-described 'open research initiative' on rights for AI systems. Not attributable scholarship; recorded as a journal article, which it is not. Below the credibility bar. | B: Re-opened DataC"
+  },
+  {
+   "id": "RP-2FAA7293",
+   "dataset": "research-publications",
+   "line": 71,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics misinformation_manipulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-2FE4648E",
+   "dataset": "research-publications",
+   "line": 72,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics employment, labour_markets; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "country",
+     "from": "B",
+     "disposition": "applied: country written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-30A55D61",
+   "dataset": "research-publications",
+   "line": 73,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-35221413",
+   "dataset": "research-publications",
+   "line": 74,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "authors"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics algorithmic_discrimination, responsible_ai, public_services, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "authors",
+     "from": "B",
+     "disposition": "applied: authors written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-35976E94",
+   "dataset": "research-publications",
+   "line": 75,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics frontier_models, evaluations_and_audits, algorithmic_discrimination; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-38755905",
+   "dataset": "research-publications",
+   "line": 76,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: arXiv 2611.37981 (v1 21 Oct 2026, stat.AP/cs.CL): an audit of LLM forecasts of Phase 3 cancer-trial completion (registry leakage, memorisation). A methods paper on clinical forecasting; it does not address AI policy, safety or governance. Same line as the agreed re"
+  },
+  {
+   "id": "RP-39192488",
+   "dataset": "research-publications",
+   "line": 77,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-3AE6B4E8",
+   "dataset": "research-publications",
+   "line": 78,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "publication_type"
+   ],
+   "fixes": [
+    {
+     "field": "publication_type",
+     "from": "A",
+     "disposition": "applied: publication_type written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-3B41E3F8",
+   "dataset": "research-publications",
+   "line": 79,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.41822: an evaluation metric for text-to-audio generation quality. 'Alignment' is text-audio correspondence. No policy or safety content. Out of scope. | B: Re-opened arXiv (API) 8 Dec 2026: an evaluation metric for text-to-audio generation quality; 'alignment' means text-audi"
+  },
+  {
+   "id": "RP-3DF3012A",
+   "dataset": "research-publications",
+   "line": 80,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics frontier_models, benchmarks, evaluations_and_audits; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-3E7A6702",
+   "dataset": "research-publications",
+   "line": 81,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, affiliation 'Independent Research', Zenodo working paper mapping the debate on 'AI doomerism'. the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the agreed publishe"
+  },
+  {
+   "id": "RP-3EFF44BC",
+   "dataset": "research-publications",
+   "line": 82,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: arXiv 2611.40104 (v1 29 Nov 2026): compares an ECG foundation model with a supervised baseline for heart-failure risk prediction, with race and sex subgroup fairness. A clinical ML benchmarking study; the agreed rejects RP-6FA97A4F and RP-1B267559 set the line for "
+  },
+  {
+   "id": "RP-40EE2B24",
+   "dataset": "research-publications",
+   "line": 83,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: a single-author self-deposit ('Mathematical Sotāpanna Architecture', '10-Layer Structural Invariance Stack') presented as unifying 17 of the author's own papers. No affiliation, venue or review; not credible as AI-alignment research for this library. | B: Re-opened DataC"
+  },
+  {
+   "id": "RP-4178444C",
+   "dataset": "research-publications",
+   "line": 84,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics alignment; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-4309F4E1",
+   "dataset": "research-publications",
+   "line": 85,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-454A2B56",
+   "dataset": "research-publications",
+   "line": 86,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-48178F55",
+   "dataset": "research-publications",
+   "line": 87,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "other_countries"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics public_administration, public_services, ai_governance_regulation, responsible_ai; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "other_countries",
+     "from": "B",
+     "disposition": "applied: other_countries AR, BR, CL, CO"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-482483D7",
+   "dataset": "research-publications",
+   "line": 88,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics education, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-48480311",
+   "dataset": "research-publications",
+   "line": 89,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the DOI: an OSF Registries 'StudyRegistration', i.e. the protocol of a planned scoping review, not a publication with findings. Not listed until the review itself is published. | B: Re-opened DataCite 8 Dec 2026: the DOI is an OSF Registries entry, a retrospective registration of a scop"
+  },
+  {
+   "id": "RP-48E5D3F9",
+   "dataset": "research-publications",
+   "line": 90,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: arXiv 2611.38363 (v1 27 Nov 2026): VeriLoop, a pipeline of deterministic gates and cross-model auditing to catch numerical and method defects in reports written by autonomous research agents. Research-quality tooling, not oversight of AI risk or policy. A's view ta"
+  },
+  {
+   "id": "RP-4926759B",
+   "dataset": "research-publications",
+   "line": 91,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics safety_research, safety_frameworks, research_debates; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-498EDAFC",
+   "dataset": "research-publications",
+   "line": 92,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "authors",
+    "publication_type"
+   ],
+   "fixes": [
+    {
+     "field": "authors",
+     "from": "A+B",
+     "disposition": "applied: authors written"
+    },
+    {
+     "field": "publication_type",
+     "from": "A+B",
+     "disposition": "applied: publication_type written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-499EED59",
+   "dataset": "research-publications",
+   "line": 93,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the DOI (DataCite): publisher 'Unpublished', no abstract, single author, no affiliation or venue. Nothing a reader could verify or cite as research. | B: Re-opened the ResearchGate DOI via DataCite and OpenAlex 8 Dec 2026: publisher 'Unpublished', no abstract, no description; the record"
+  },
+  {
+   "id": "RP-4DCE3187",
+   "dataset": "research-publications",
+   "line": 94,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics public_administration, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-4DFFE101",
+   "dataset": "research-publications",
+   "line": 95,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-4EF489D4",
+   "dataset": "research-publications",
+   "line": 96,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "authors",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "authors",
+     "from": "A+B",
+     "disposition": "applied: authors written"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-4F132D7E",
+   "dataset": "research-publications",
+   "line": 97,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.39436: how code language models choose between writing a solution or a skeleton (cs.SE). 'Alignment' is distributional, not AI alignment. Out of scope. | B: Re-opened arXiv 2611.39436 (API) 8 Dec 2026: how code language models choose between writing code and emitting a stub ("
+  },
+  {
+   "id": "RP-51D6BBC4",
+   "dataset": "research-publications",
+   "line": 98,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "authors"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics national_strategies, responsible_ai; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "authors",
+     "from": "B",
+     "disposition": "applied: authors written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-55A6EB24",
+   "dataset": "research-publications",
+   "line": 99,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics ai_infrastructure, compute, control_oversight, agentic_risks; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-57601AC7",
+   "dataset": "research-publications",
+   "line": 100,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics political_societal, public_administration; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-58DCA894",
+   "dataset": "research-publications",
+   "line": 101,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "publication_type",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "publication_type",
+     "from": "A",
+     "disposition": "applied: publication_type written"
+    },
+    {
+     "field": "more_authors",
+     "from": "A",
+     "disposition": "already: the author list holds all 3 names as the source lists them; the listing card shows the first 6 and derives \"0 more\" from the list"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics employment, inequality; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-5AB55898",
+   "dataset": "research-publications",
+   "line": 102,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: a single-author self-deposit that opens with 'Patent filed: Indian Patent Application 202631141999 ... patent-pending concept' and is framed around named commercial products (Apple Siri, Private Cloud Compute). A patent disclosure, not research; below the credibility bar"
+  },
+  {
+   "id": "RP-5B96CDA1",
+   "dataset": "research-publications",
+   "line": 103,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.38337: a review of generative AI in financial modelling and valuation practice. A business-practice review without AI policy, risk or socioeconomic findings; most stored topics are false positives. Out of scope. | B: Re-opened arXiv 2611.38337 (API) 8 Dec 2026: a literature r"
+  },
+  {
+   "id": "RP-5C551D79",
+   "dataset": "research-publications",
+   "line": 104,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics alignment; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-5DB6A9A7",
+   "dataset": "research-publications",
+   "line": 105,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: a single-author self-deposit ('c.s wang', no affiliation) giving a 'CMSF-internal interpretation' of jailbreaks. Idiosyncratic framework, not peer reviewed; below the credibility bar. | B: Re-opened DataCite 8 Dec 2026: a Zenodo self-deposit by 'c.s wang' interpreting ja"
+  },
+  {
+   "id": "RP-5E9D95E7",
+   "dataset": "research-publications",
+   "line": 106,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, no affiliation, Zenodo working paper proposing an oversight index (AIOI v1.0) that calls itself preliminary. On topic, but the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation "
+  },
+  {
+   "id": "RP-6022DD2F",
+   "dataset": "research-publications",
+   "line": 107,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: a single-author self-deposited preprint on an 'ethical alignment architecture based on topological constraints and meta-axiom fusing', framed around 'the survival of human civilization'. No affiliation, venue or review; not credible as alignment research for this library"
+  },
+  {
+   "id": "RP-60BE2871",
+   "dataset": "research-publications",
+   "line": 108,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics productivity, inequality; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-6196B668",
+   "dataset": "research-publications",
+   "line": 109,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics robustness, cyber_risk; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-622E51A2",
+   "dataset": "research-publications",
+   "line": 110,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, no affiliation, Zenodo deposit typed 'Proposal', examining 'the possibility that an AI model may be deliberately designed to reduce its performance ... for particular categories of users' with Anthropic's Claude as the case. the library pub"
+  },
+  {
+   "id": "RP-642D632C",
+   "dataset": "research-publications",
+   "line": 111,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: the deposit is a presentation at an event ('Predstavitev na dogodku ... 17. 11. 2026', with a video link), not a written research publication; recorded as a journal article, which it is not. Not listed. | B: Re-opened DataCite 8 Dec 2026: the deposit is a presentation at"
+  },
+  {
+   "id": "RP-64EB1E06",
+   "dataset": "research-publications",
+   "line": 112,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: a 'working self-audit' by an independent author ('NDH-RESEARCH-PILOT') of one chatbot's outputs, archived with a disclaimer on its methodological scope. Not peer-reviewed research; below the credibility bar. | B: Re-opened DataCite 8 Dec 2026: the deposit describes itsel"
+  },
+  {
+   "id": "RP-65A15EAE",
+   "dataset": "research-publications",
+   "line": 113,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: Crossref: proceedings article in 'Zamonaviy dunyoda ijtimoiy fanlar' Vol. 5 No. 35 (28 Nov 2026), single author 'Student of Navoi State University'; a general normative overview of algorithmic transparency with no empirical or original analysis. Below the credibili"
+  },
+  {
+   "id": "RP-6815DE41",
+   "dataset": "research-publications",
+   "line": 114,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics safety_research, robustness; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-6907C33D",
+   "dataset": "research-publications",
+   "line": 115,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Dataset): 'This reproducibility artifact accompanies a technical study...'. A data deposit, not a publication (second artifact of the same study as RP-2CE339AA). Not shown. | B: Re-opened DataCite 8 Dec 2026: resource type Dataset; 'This reproducibility art"
+  },
+  {
+   "id": "RP-6F3CC0A1",
+   "dataset": "research-publications",
+   "line": 116,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "original_title",
+     "from": "A",
+     "disposition": "applied: the Korean original title written to the summary (the record type has no original-title field)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-6FA97A4F",
+   "dataset": "research-publications",
+   "line": 117,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.38046: an evaluation-design audit of liver fibrosis staging models under scanner shift (medical imaging). No AI policy or general AI-risk content. Out of scope. | B: Re-opened arXiv 2611.38046 (API) 8 Dec 2026: an audit of an MRI liver-fibrosis staging pipeline under scanner "
+  },
+  {
+   "id": "RP-6FDC7767",
+   "dataset": "research-publications",
+   "line": 118,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics education, research_debates; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-74BC680C",
+   "dataset": "research-publications",
+   "line": 119,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: Crossref: 'Introduction' by the guest editors to a Public Organization Review collection (27 Nov 2026); no abstract is deposited. An editorial introduction with no findings of its own and no abstract to show; the collection's articles are the citable research. A's "
+  },
+  {
+   "id": "RP-74CB6862",
+   "dataset": "research-publications",
+   "line": 120,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics frontier_models, safety_research; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-78AB2407",
+   "dataset": "research-publications",
+   "line": 121,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "authors",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "authors",
+     "from": "B",
+     "disposition": "applied: the spelling of the first six names corrected; the other 5 names of the full list kept"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics evaluations_and_audits, safety_research, incidents_failures; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-7B99F88A",
+   "dataset": "research-publications",
+   "line": 122,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "country",
+     "from": "B",
+     "disposition": "applied: country written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-7BF19DE7",
+   "dataset": "research-publications",
+   "line": 123,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Software): 'An opinionated baseline of 15 AI governance controls written by the author'. A personal checklist, not research. Not listed. | B: Re-opened DataCite 8 Dec 2026: resource type Software (ris COMP); 'A Python command-line tool and an in-browser eva"
+  },
+  {
+   "id": "RP-7D2C6410",
+   "dataset": "research-publications",
+   "line": 124,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "publication_type",
+    "authors",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "publication_type",
+     "from": "A",
+     "disposition": "applied: publication_type written"
+    },
+    {
+     "field": "authors",
+     "from": "A+B",
+     "disposition": "applied: authors written"
+    },
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics multimodal, robustness; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-81BB959D",
+   "dataset": "research-publications",
+   "line": 125,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.39522: a survey of semantic communications for 6G networks. Telecommunications engineering; 'agentic AI' is an architecture term here. Out of scope. | B: Re-opened arXiv 2611.39522 (API) 8 Dec 2026: a survey of semantic communication for 6G networks. A telecommunications engi"
+  },
+  {
+   "id": "RP-84748DAC",
+   "dataset": "research-publications",
+   "line": 126,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.38746: an optimisation-theory account of catastrophic forgetting in continual learning. 'Catastrophic' is a technical term; the 'systemic_risk' topic is a false positive. Out of scope. | B: Re-opened arXiv 2611.38746 (API) 8 Dec 2026: an optimisation-geometry account of catas"
+  },
+  {
+   "id": "RP-86475830",
+   "dataset": "research-publications",
+   "line": 127,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: Zenodo preprint by two authors of 'Unearth Heritage Foundry', which is also listed as an author; not a research institution. the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the "
+  },
+  {
+   "id": "RP-86F8A4AE",
+   "dataset": "research-publications",
+   "line": 128,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.38717: a spectral analysis of catastrophic forgetting in neural networks. Technical ML; the 'systemic_risk' topic is a false positive. Out of scope. | B: Re-opened arXiv 2611.38717 (API) 8 Dec 2026: locates catastrophic forgetting in weight matrices using random-matrix theory"
+  },
+  {
+   "id": "RP-885560ED",
+   "dataset": "research-publications",
+   "line": 129,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics public_administration, inequality, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-89167831",
+   "dataset": "research-publications",
+   "line": 130,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: Crossref (IAES IJ-AI, 1 Dec 2026): an EfficientNetB0/ViT detector for manipulated medical scans with adversarial defence. An engineering method paper, no policy or governance analysis; same rule as RP-16831291. A's view taken. || A: Re-opened the Crossref record (I"
+  },
+  {
+   "id": "RP-8B42E586",
+   "dataset": "research-publications",
+   "line": 131,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics responsible_ai, education, public_administration; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-962074A7",
+   "dataset": "research-publications",
+   "line": 132,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "country",
+     "from": "B",
+     "disposition": "applied: country written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics employment, productivity, inequality, labour_markets; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-9645BC56",
+   "dataset": "research-publications",
+   "line": 133,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics open_weight_models, interpretability, robustness; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-9AAE4BCA",
+   "dataset": "research-publications",
+   "line": 134,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: full title 'NIST AI Risk Management Framework Mapping for EvidenceFlow™'; a product's compliance mapping to the NIST AI RMF written for that product. Vendor documentation, not research. | B: Re-opened DataCite 8 Dec 2026: a Zenodo deposit mapping a trademarked commercial"
+  },
+  {
+   "id": "RP-9E7E7EFD",
+   "dataset": "research-publications",
+   "line": 135,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (BookChapter): Part V of a collection of essays 'originally published in the AI for Education Newsletter on LinkedIn'. Newsletter essays, not research (same series as RP-2E85F356 and RP-F48DE10E). | B: Re-opened DataCite 8 Dec 2026: 'This publication constitutes Part V of"
+  },
+  {
+   "id": "RP-9F1C49BE",
+   "dataset": "research-publications",
+   "line": 136,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics interpretability, evaluations_and_audits, responsible_ai, algorithmic_discrimination; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-9F62571B",
+   "dataset": "research-publications",
+   "line": 137,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: arXiv 2611.41691 (v1 30 Nov 2026): an evaluation harness for tool-using LLM agents in ultrasonic metal-welding monitoring. An industrial-application engineering study, not AI policy or general AI-risk research. A's view taken. || A: Re-opened arXiv 2611.41691: reli"
+  },
+  {
+   "id": "RP-9FEF853D",
+   "dataset": "research-publications",
+   "line": 138,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type ComputationalNotebook): 'Figure code for Anticipating AI risks in climate research agendas'. Plotting code, not a publication; the paper itself would be the record. | B: Re-opened DataCite 8 Dec 2026: resource type Software (ris COMP), 'Figure code for ...'"
+  },
+  {
+   "id": "RP-A0CA60C3",
+   "dataset": "research-publications",
+   "line": 139,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: arXiv 2611.39813 (v1 29 Nov 2026): routing among merged open-weight checkpoints; truthfulness, safety and calibration are benchmark metrics of a serving-optimisation method. No safety term in its title (the Safety research tracker's threshold) and no governance or "
+  },
+  {
+   "id": "RP-A1683CFF",
+   "dataset": "research-publications",
+   "line": 140,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-A207F4C4",
+   "dataset": "research-publications",
+   "line": 141,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics employment, labour_markets, research_debates; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-A22B31F6",
+   "dataset": "research-publications",
+   "line": 142,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.40534: a graph neural network for detecting hardware Trojans in integrated circuits. Chip-security engineering, not AI policy; the 'semiconductors_compute_policy' topic is a keyword false positive. Out of scope. | B: Re-opened arXiv 2611.40534 (API) 8 Dec 2026: a graph neural"
+  },
+  {
+   "id": "RP-A5FF0410",
+   "dataset": "research-publications",
+   "line": 143,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: Crossref (The Visual Computer, 28 Nov 2026): an audio-visual deepfake detector; Crossref holds no abstract. An engineering method paper with no policy content and nothing beyond the title to show otherwise; same rule as RP-16831291. A's view taken. || A: Re-opened "
+  },
+  {
+   "id": "RP-A8637CE9",
+   "dataset": "research-publications",
+   "line": 144,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics frontier_models, robustness; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-AF912C34",
+   "dataset": "research-publications",
+   "line": 145,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics misinformation_manipulation, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-B14F1CA3",
+   "dataset": "research-publications",
+   "line": 146,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "country",
+     "from": "B",
+     "disposition": "applied: country written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics labour_markets, employment; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-B54FD2F6",
+   "dataset": "research-publications",
+   "line": 147,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: a single-author 'whitepaper' from a company (i Origin (iO), Bangkok) proposing a benchmarking protocol. Not peer reviewed; recorded as a journal article, which it is not. Below the credibility bar. | B: Re-opened DataCite 8 Dec 2026: a single-author Zenodo 'whitepaper' g"
+  },
+  {
+   "id": "RP-B724F77E",
+   "dataset": "research-publications",
+   "line": 148,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type ComputationalNotebook): 'Final technical release' of a Kaggle notebook auditing response cues in a public dataset. A notebook, not a publication. | B: Re-opened DataCite 8 Dec 2026: resource type Software (ris COMP); 'This deposit includes the source notebo"
+  },
+  {
+   "id": "RP-B912A425",
+   "dataset": "research-publications",
+   "line": 149,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Dataset, 'Kwetchi Intelligence'): a registry of African data-protection laws and data-localisation rules. A dataset rather than a publication, and not specific to AI. Not listed in the research library. | B: Re-opened DataCite 8 Dec 2026: resource type Data"
+  },
+  {
+   "id": "RP-BC60F327",
+   "dataset": "research-publications",
+   "line": 150,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: Crossref record (IAES IJ-AI, 1 Dec 2026), as both judges read it: a consumer survey on how perceived AI transparency shapes perceived ethics of AI-generated sustainability marketing ('algorithmic greenwashing'). Marketing-communication research, outside AI policy a"
+  },
+  {
+   "id": "RP-BCE84840",
+   "dataset": "research-publications",
+   "line": 151,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-BCEB135D",
+   "dataset": "research-publications",
+   "line": 152,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "authors",
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "authors",
+     "from": "A+B",
+     "disposition": "applied: authors written"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics evaluations_and_audits, privacy_copyright, research_methods; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-C175CA94",
+   "dataset": "research-publications",
+   "line": 153,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, no affiliation, 'Position paper and research hypotheses', an addendum to the author's own framework. the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the agreed pu"
+  },
+  {
+   "id": "RP-C1DA9A81",
+   "dataset": "research-publications",
+   "line": 154,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Book): a self-published single-author book on the EU's 'structural crises' ('a profound strategic analysis'). No venue or review; broad geopolitics rather than AI research. Below the credibility bar. | B: Re-opened DataCite 8 Dec 2026: a self-deposited book"
+  },
+  {
+   "id": "RP-C1E44E46",
+   "dataset": "research-publications",
+   "line": 155,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.39674: a weight-space analysis of what separately fine-tuned small 'decision models' share. A technical model-analysis paper without policy, safety or societal content. Out of scope. | B: Re-opened arXiv 2611.39674 (API) 8 Dec 2026: a weight-space analysis of fine-tuned open "
+  },
+  {
+   "id": "RP-C55EF78A",
+   "dataset": "research-publications",
+   "line": 156,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics privacy_copyright, ai_governance_regulation, multimodal; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-C7A2E30B",
+   "dataset": "research-publications",
+   "line": 157,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: type Book, single author, no affiliation, self-described 'This groundbreaking treatise'. the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the agreed publishes RP-1D40BF79, RP-2FE"
+  },
+  {
+   "id": "RP-CA2765A1",
+   "dataset": "research-publications",
+   "line": 158,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "country",
+     "from": "B",
+     "disposition": "applied: country written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-CB61743C",
+   "dataset": "research-publications",
+   "line": 159,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.40569: multimodal output-space modelling for biological foundation models (q-bio.QM). 'Alignment' is a modelling term. Out of scope. | B: Re-opened arXiv 2611.40569 (API) 8 Dec 2026: a likelihood framework linking biological foundation models (q-bio). 'Alignment' means multim"
+  },
+  {
+   "id": "RP-CD17460F",
+   "dataset": "research-publications",
+   "line": 160,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, no affiliation, Zenodo preprint on semiconductor export controls. On topic, but the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the agreed publishes RP-1D40BF79, "
+  },
+  {
+   "id": "RP-CD3C6169",
+   "dataset": "research-publications",
+   "line": 161,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.39860: an AI risk-stratification system for population-scale cancer screening. Clinical AI application; 'trustworthy' is used in the medical sense. Out of scope. | B: Re-opened arXiv 2611.39860 (API) 8 Dec 2026: an AI cancer-screening funnel for hepato-pancreato-biliary cance"
+  },
+  {
+   "id": "RP-CEF0C708",
+   "dataset": "research-publications",
+   "line": 162,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics interpretability; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-D082A12C",
+   "dataset": "research-publications",
+   "line": 163,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: arXiv 2611.38245 (v1 27 Nov 2026): audits whether VLM personas faithfully stand in for human image raters (photographs, paintings). A design-evaluation methods paper outside AI policy and safety. A's view taken. || A: Re-opened arXiv 2611.38245: audits whether visi"
+  },
+  {
+   "id": "RP-D0A6C1E1",
+   "dataset": "research-publications",
+   "line": 164,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics education; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-D0B5DCE9",
+   "dataset": "research-publications",
+   "line": 165,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics evaluations_and_audits, human_supervision, control_oversight; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-D26A5489",
+   "dataset": "research-publications",
+   "line": 166,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: type Dissertation, single author, affiliation 'Independent researcher', no awarding institution named. the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the agreed publishes RP-1D"
+  },
+  {
+   "id": "RP-D4965C3A",
+   "dataset": "research-publications",
+   "line": 167,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.41071: statistical audits of performance updates after LLM checkpoint selection (stat.ME). An ML-operations methods paper; no policy or safety content. Out of scope. | B: Re-opened arXiv 2611.41071 (API) 8 Dec 2026: a statistical procedure for certifying checkpoint upgrades a"
+  },
+  {
+   "id": "RP-D56790E9",
+   "dataset": "research-publications",
+   "line": 168,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics robustness, interpretability; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-D864D025",
+   "dataset": "research-publications",
+   "line": 169,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: published by 'Unearth Heritage Foundry' (also an author), not a research institution; argues that employers' AI-attributed layoff statements are 'evidence of pretext'. the library publishes Zenodo self-deposits only when an author gives an academic or res"
+  },
+  {
+   "id": "RP-D9737596",
+   "dataset": "research-publications",
+   "line": 170,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics multimodal, robustness; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-DBAF8EB0",
+   "dataset": "research-publications",
+   "line": 171,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "venue",
+    "topics",
+    "topics_basis",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "venue",
+     "from": "A+B",
+     "disposition": "applied: venue written"
+    },
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics cyber_risk, national_strategies, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "country",
+     "from": "B",
+     "disposition": "applied: country written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-DC26E6AD",
+   "dataset": "research-publications",
+   "line": 172,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "authors",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "authors",
+     "from": "B",
+     "disposition": "applied: authors written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics responsible_ai, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-DC273F5E",
+   "dataset": "research-publications",
+   "line": 173,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, affiliation 'independent Researcher', Zenodo preprint on a governance framework for agentic AI. the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the agreed publish"
+  },
+  {
+   "id": "RP-DC46D815",
+   "dataset": "research-publications",
+   "line": 174,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, 'Independent researcher'; the abstract says 'This opinion essay argues ...'. the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the agreed publishes RP-1D40BF79, RP-"
+  },
+  {
+   "id": "RP-DE68DC64",
+   "dataset": "research-publications",
+   "line": 175,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics agentic_risks, responsible_ai, autonomous_systems_risk; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-DE7645E9",
+   "dataset": "research-publications",
+   "line": 176,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics agentic_risks, responsible_ai, research_methods; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-DF1E6BCE",
+   "dataset": "research-publications",
+   "line": 177,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Dataset; 'Independent Researcher'): a fourteen-day black-box audit deposit of a named company's deployed model. Unreviewed claims about a named product, deposited as a dataset; not publishable as research here. | B: Re-opened DataCite 8 Dec 2026: resource t"
+  },
+  {
+   "id": "RP-DF749576",
+   "dataset": "research-publications",
+   "line": 178,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on",
+    "authors"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics responsible_ai, european_strategy, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "authors",
+     "from": "B",
+     "disposition": "applied: the spelling of the first six names corrected; the other 2 names of the full list kept"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-E43644E5",
+   "dataset": "research-publications",
+   "line": 179,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Book): a self-published framework for economic management in the author's own 'Niyaee Planetary City' model. Not research on AI policy; below the credibility bar. | B: Re-opened DataCite 8 Dec 2026: a self-deposited book chapter by Reza Niyaee on the author"
+  },
+  {
+   "id": "RP-E69CA9E7",
+   "dataset": "research-publications",
+   "line": 180,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics export_controls, semiconductors_compute_policy; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-E8A7914B",
+   "dataset": "research-publications",
+   "line": 181,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on",
+    "country"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics political_societal, responsible_ai, research_methods; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "country",
+     "from": "B",
+     "disposition": "applied: country written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-E9994B29",
+   "dataset": "research-publications",
+   "line": 182,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "authors",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "authors",
+     "from": "B",
+     "disposition": "applied: authors written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics productivity, inequality; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-EB871FB8",
+   "dataset": "research-publications",
+   "line": 183,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI: a report by a company author (Elixir Global) on 'Physical AI' written for 'enterprise leaders'. Business commentary, not research. | B: Re-opened DataCite 8 Dec 2026: a report 'for enterprise leaders' on the business case for physical AI (robot foundation-model companies"
+  },
+  {
+   "id": "RP-EBD34CBC",
+   "dataset": "research-publications",
+   "line": 184,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "Tie-breaker, re-opened 8 Dec 2026: DataCite: single author, no affiliation, Zenodo conceptual working paper (same author as RP-CD17460F). the library publishes Zenodo self-deposits only when an author gives an academic or research-institution affiliation (as with the agreed publishes RP-1D40BF79, RP"
+  },
+  {
+   "id": "RP-EC1C0902",
+   "dataset": "research-publications",
+   "line": 185,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "other_countries"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "other_countries",
+     "from": "B",
+     "disposition": "applied: other_countries ID"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-EC8C1DC5",
+   "dataset": "research-publications",
+   "line": 186,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "A+B",
+     "disposition": "applied: topics public_administration, public_services, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-EF1EE2FD",
+   "dataset": "research-publications",
+   "line": 187,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened arXiv 2611.41556: a weights-only lineage distance between open LLMs. A technical provenance method; its abstract makes no policy or safety argument. Out of scope. | B: Re-opened arXiv 2611.41556 (API) 8 Dec 2026: a weights-only distance for tracing lineage between open LLMs (cs.LG). A m"
+  },
+  {
+   "id": "RP-F39BDB8F",
+   "dataset": "research-publications",
+   "line": 188,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "topics",
+    "topics_basis"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on written"
+    },
+    {
+     "field": "topics",
+     "from": "B",
+     "disposition": "applied: topics agentic_risks, control_oversight, evaluations_and_audits, cyber_risk; topics_basis \"independent_judges\" (migration 395)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-F3AC8DF3",
+   "dataset": "research-publications",
+   "line": 189,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (DataCite type Book): a self-published 'Comparative Criminal Encyclopedia' of seven legal systems. Not about AI; below the credibility bar. | B: Re-opened DataCite 8 Dec 2026: a self-deposited 'Comparative Criminal Encyclopedia' of major crimes across seven legal systems;"
+  },
+  {
+   "id": "RP-F48DE10E",
+   "dataset": "research-publications",
+   "line": 190,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the Zenodo DOI (BookChapter): Part I of a collection of essays 'originally published in the AI for Education Newsletter on LinkedIn'. Newsletter essays, not research. | B: Re-opened DataCite 8 Dec 2026: Part I of a collection of LinkedIn newsletter essays, which the deposit itself says "
+  },
+  {
+   "id": "RP-F4D08252",
+   "dataset": "research-publications",
+   "line": 191,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-F7976D7C",
+   "dataset": "research-publications",
+   "line": 192,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "RP-F8FD9890",
+   "dataset": "research-publications",
+   "line": 193,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "other_countries"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics national_strategies, ai_governance_regulation; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "other_countries",
+     "from": "B",
+     "disposition": "applied: other_countries AE"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-FB519FB7",
+   "dataset": "research-publications",
+   "line": 194,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "fixes": [],
+   "note": "A: Re-opened the DOI: an OSF Registries 'StudyRegistration', the pre-registration of a planned survey experiment, not a publication with results. To be listed when the results are published. | B: Re-opened DataCite 8 Dec 2026: the DOI is an OSF Registries entry, the preregistration of a survey exper"
+  },
+  {
+   "id": "RP-FECEF727",
+   "dataset": "research-publications",
+   "line": 195,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "topics",
+    "topics_basis",
+    "published_on"
+   ],
+   "fixes": [
+    {
+     "field": "topics",
+     "from": "tie-breaker (topics both judges support)",
+     "disposition": "applied: topics safety_frameworks; topics_basis \"independent_judges\" (migration 395)"
+    },
+    {
+     "field": "published_on",
+     "from": "B",
+     "disposition": "applied: published_on written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "RP-FF6551D3",
+   "dataset": "research-publications",
+   "line": 196,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "authors",
+    "publication_type"
+   ],
+   "fixes": [
+    {
+     "field": "authors",
+     "from": "A+B",
+     "disposition": "applied: authors written"
+    },
+    {
+     "field": "publication_type",
+     "from": "A+B",
+     "disposition": "applied: publication_type written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SC-0683E99B",
+   "dataset": "safety-commitments",
+   "line": 197,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "made_on_basis"
+   ],
+   "fixes": [
+    {
+     "field": "made_on_basis",
+     "from": "A",
+     "disposition": "applied: made_on_basis written"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "SC-2DE815FB",
+   "dataset": "safety-commitments",
+   "line": 198,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "SC-685D673C",
+   "dataset": "safety-commitments",
+   "line": 199,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [
+    {
+     "field": "related_records",
+     "from": "A",
+     "disposition": "applied: a link to CT-0AA9866B (Commitments Tracker, the same promise) proposed both ways (RELATES_TO, basis shared source document: both cite the GOV.UK commitments page)"
+    }
+   ],
+   "links": [
+    "SC-685D673C → CT-0AA9866B",
+    "CT-0AA9866B → SC-685D673C"
+   ],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "SC-6CC02D87",
+   "dataset": "safety-commitments",
+   "line": 200,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [],
+   "fixes": [],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "SC-96C10BC7",
+   "dataset": "safety-commitments",
+   "line": 201,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "delivery_status",
+    "delivery_basis"
+   ],
+   "fixes": [
+    {
+     "field": "delivery_status",
+     "from": "A",
+     "disposition": "applied: delivery_status written"
+    },
+    {
+     "field": "delivery_basis",
+     "from": "tie-breaker",
+     "disposition": "applied: delivery_basis written"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "SC-F1C25851",
+   "dataset": "safety-commitments",
+   "line": 202,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "delivery_quote",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[assets.claude.com].quote",
+     "from": "A",
+     "disposition": "applied: the RSP PDF source quote and delivery_quote replaced by the words on its title page"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "SF-727ADDAE",
+   "dataset": "safety-frameworks",
+   "line": 203,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "published_on",
+    "date_key",
+    "date_basis",
+    "date_evidence",
+    "risk_domains",
+    "domain_quotes",
+    "summary"
+   ],
+   "fixes": [
+    {
+     "field": "published_on",
+     "from": "A+B",
+     "disposition": "applied: published_on emptied (the document states no publication date; the main date is emptied with it, so no date is shown); the required date is waived for this record under the decision"
+    },
+    {
+     "field": "date_basis",
+     "from": "B",
+     "disposition": "applied: the judges' explanation written to date_evidence (date_basis is a coded field; emptied, as no date is shown)"
+    },
+    {
+     "field": "risk_domains",
+     "from": "B",
+     "disposition": "applied: \"other\" added, with the document's words on at-scale discrimination added to domain_quotes"
+    },
+    {
+     "field": "summary",
+     "from": "A",
+     "disposition": "applied: summary written"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "SF-819A5446",
+   "dataset": "safety-frameworks",
+   "line": 204,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "candidate",
+   "changed": [
+    "date_evidence"
+   ],
+   "fixes": [
+    {
+     "field": "date_basis",
+     "from": "A",
+     "disposition": "applied: the judges' explanation written to date_evidence (date_basis is a coded field and stays \"file_name\")"
+    }
+   ],
+   "links": [],
+   "note": "gate: collected outside a monthly update (no run stamp) after the first release of this database closed"
+  },
+  {
+   "id": "SE-07D9A953",
+   "dataset": "socioeconomic-evidence",
+   "line": 205,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1287/mnsc.2025.00535)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-1241929B",
+   "dataset": "socioeconomic-evidence",
+   "line": 206,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1093/epolic/eiae042)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-18958E89",
+   "dataset": "socioeconomic-evidence",
+   "line": 207,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "SE-2BDD258C",
+   "dataset": "socioeconomic-evidence",
+   "line": 208,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1287/orsc.2023.18441)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-37E142D3",
+   "dataset": "socioeconomic-evidence",
+   "line": 209,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "study_countries",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1038/s41598-025-97652-6)"
+    },
+    {
+     "field": "study_countries",
+     "from": "B",
+     "disposition": "applied: study_countries written"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-4F98A6BD",
+   "dataset": "socioeconomic-evidence",
+   "line": 210,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.3386/w32966)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-5061189B",
+   "dataset": "socioeconomic-evidence",
+   "line": 211,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1093/qje/qjae044)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-87A37F41",
+   "dataset": "socioeconomic-evidence",
+   "line": 212,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "SE-8DFBF733",
+   "dataset": "socioeconomic-evidence",
+   "line": 213,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "study_countries",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "study_countries",
+     "from": "A",
+     "disposition": "applied: study_countries written"
+    },
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1126/science.adj0998)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-94DC4B1E",
+   "dataset": "socioeconomic-evidence",
+   "line": 214,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.48550/arxiv.2302.06590)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-B3756B64",
+   "dataset": "socioeconomic-evidence",
+   "line": 215,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1126/science.adh2586)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-B731FF96",
+   "dataset": "socioeconomic-evidence",
+   "line": 216,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1073/pnas.2422633122)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-E060CE13",
+   "dataset": "socioeconomic-evidence",
+   "line": 217,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.3386/w33777)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-E341347F",
+   "dataset": "socioeconomic-evidence",
+   "line": 218,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.31219/osf.io/hdjpk_v2)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-E3C72CCA",
+   "dataset": "socioeconomic-evidence",
+   "line": 219,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[+]",
+     "from": "A",
+     "disposition": "applied: the quotation stored on the publication's source (https://doi.org/10.1287/orsc.2025.21838)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "SE-F4B31CB9",
+   "dataset": "socioeconomic-evidence",
+   "line": 220,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "GM-4CB2810C",
+   "dataset": "strategic-measures",
+   "line": 221,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [],
+   "fixes": [],
+   "links": []
+  },
+  {
+   "id": "GM-4DF938E6",
+   "dataset": "strategic-measures",
+   "line": 222,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "amount_text"
+   ],
+   "fixes": [
+    {
+     "field": "amount_note",
+     "from": "A",
+     "disposition": "applied: written to amount_text (the record type's field for the amount as stated)"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "GM-CE718989",
+   "dataset": "strategic-measures",
+   "line": 223,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "source_quote",
+    "sources"
+   ],
+   "fixes": [
+    {
+     "field": "quotes[0].quote",
+     "from": "A",
+     "disposition": "applied: source_quote and the first source's stored quote replaced by the sentence on the page"
+    }
+   ],
+   "links": []
+  }
+ ],
+ "pairs": [
+  {
+   "pair": 44,
+   "left": "OD-023F3428",
+   "right": "OD-0F1011AB",
+   "decision": "different"
+  },
+  {
+   "pair": 45,
+   "left": "OD-023F3428",
+   "right": "OD-159EC03D",
+   "decision": "different"
+  },
+  {
+   "pair": 46,
+   "left": "OD-023F3428",
+   "right": "OD-23DD5C36",
+   "decision": "different"
+  },
+  {
+   "pair": 47,
+   "left": "OD-023F3428",
+   "right": "OD-303682D5",
+   "decision": "different"
+  },
+  {
+   "pair": 48,
+   "left": "OD-023F3428",
+   "right": "OD-396BC2EA",
+   "decision": "different"
+  },
+  {
+   "pair": 49,
+   "left": "OD-023F3428",
+   "right": "OD-3D3CA147",
+   "decision": "different"
+  },
+  {
+   "pair": 50,
+   "left": "OD-023F3428",
+   "right": "OD-D584284C",
+   "decision": "different"
+  },
+  {
+   "pair": 51,
+   "left": "OD-0F1011AB",
+   "right": "OD-159EC03D",
+   "decision": "different"
+  },
+  {
+   "pair": 52,
+   "left": "OD-0F1011AB",
+   "right": "OD-23DD5C36",
+   "decision": "different"
+  },
+  {
+   "pair": 53,
+   "left": "OD-0F1011AB",
+   "right": "OD-303682D5",
+   "decision": "different"
+  },
+  {
+   "pair": 54,
+   "left": "OD-0F1011AB",
+   "right": "OD-396BC2EA",
+   "decision": "different"
+  },
+  {
+   "pair": 55,
+   "left": "OD-0F1011AB",
+   "right": "OD-3D3CA147",
+   "decision": "different"
+  },
+  {
+   "pair": 56,
+   "left": "OD-0F1011AB",
+   "right": "OD-D584284C",
+   "decision": "different"
+  },
+  {
+   "pair": 57,
+   "left": "OD-159EC03D",
+   "right": "OD-23DD5C36",
+   "decision": "different"
+  },
+  {
+   "pair": 58,
+   "left": "OD-159EC03D",
+   "right": "OD-303682D5",
+   "decision": "different"
+  },
+  {
+   "pair": 59,
+   "left": "OD-159EC03D",
+   "right": "OD-396BC2EA",
+   "decision": "different"
+  },
+  {
+   "pair": 60,
+   "left": "OD-159EC03D",
+   "right": "OD-3D3CA147",
+   "decision": "different"
+  },
+  {
+   "pair": 61,
+   "left": "OD-159EC03D",
+   "right": "OD-D584284C",
+   "decision": "different"
+  },
+  {
+   "pair": 62,
+   "left": "OD-23DD5C36",
+   "right": "OD-303682D5",
+   "decision": "different"
+  },
+  {
+   "pair": 63,
+   "left": "OD-23DD5C36",
+   "right": "OD-396BC2EA",
+   "decision": "different"
+  },
+  {
+   "pair": 64,
+   "left": "OD-23DD5C36",
+   "right": "OD-3D3CA147",
+   "decision": "different"
+  },
+  {
+   "pair": 65,
+   "left": "OD-23DD5C36",
+   "right": "OD-D584284C",
+   "decision": "different"
+  },
+  {
+   "pair": 66,
+   "left": "OD-303682D5",
+   "right": "OD-396BC2EA",
+   "decision": "different"
+  },
+  {
+   "pair": 67,
+   "left": "OD-303682D5",
+   "right": "OD-3D3CA147",
+   "decision": "different"
+  },
+  {
+   "pair": 68,
+   "left": "OD-303682D5",
+   "right": "OD-D584284C",
+   "decision": "different"
+  },
+  {
+   "pair": 69,
+   "left": "OD-396BC2EA",
+   "right": "OD-D584284C",
+   "decision": "different"
+  },
+  {
+   "pair": 70,
+   "left": "OD-3D3CA147",
+   "right": "OD-D584284C",
+   "decision": "different"
+  },
+  {
+   "pair": 71,
+   "left": "OD-13374711",
+   "right": "OD-8DA05162",
+   "decision": "different"
+  },
+  {
+   "pair": 72,
+   "left": "OD-13374711",
+   "right": "OD-A3D6E351",
+   "decision": "different"
+  },
+  {
+   "pair": 82,
+   "left": "OD-4F8998E2",
+   "right": "OD-6FB0728F",
+   "decision": "different"
+  },
+  {
+   "pair": 83,
+   "left": "OD-4F8998E2",
+   "right": "OD-A999CA5C",
+   "decision": "different"
+  },
+  {
+   "pair": 84,
+   "left": "OD-4F8998E2",
+   "right": "OD-FF6B73F5",
+   "decision": "different"
+  },
+  {
+   "pair": 86,
+   "left": "OD-6FB0728F",
+   "right": "OD-A999CA5C",
+   "decision": "different"
+  },
+  {
+   "pair": 87,
+   "left": "OD-6FB0728F",
+   "right": "OD-FF6B73F5",
+   "decision": "different"
+  },
+  {
+   "pair": 88,
+   "left": "OD-8A22D0A4",
+   "right": "OD-8DA05162",
+   "decision": "different"
+  },
+  {
+   "pair": 90,
+   "left": "OD-8DA05162",
+   "right": "OD-A3D6E351",
+   "decision": "different"
+  },
+  {
+   "pair": 92,
+   "left": "OD-A999CA5C",
+   "right": "OD-FF6B73F5",
+   "decision": "different"
+  }
+ ],
+ "pairs_open": [],
+ "after": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "counts_before": {
+  "by_dataset": [
+   {
+    "dataset": "ai-risk-assessments",
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "dataset": "ai-risk-assessments",
+    "state": "published",
+    "n": 9
+   },
+   {
+    "dataset": "ai-risk-register",
+    "state": "candidate",
+    "n": 10
+   },
+   {
+    "dataset": "ai-risk-register",
+    "state": "published",
+    "n": 34
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "candidate",
+    "n": 36
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "published",
+    "n": 191
+   },
+   {
+    "dataset": "research-publications",
+    "state": "candidate",
+    "n": 160
+   },
+   {
+    "dataset": "safety-commitments",
+    "state": "candidate",
+    "n": 6
+   },
+   {
+    "dataset": "safety-commitments",
+    "state": "published",
+    "n": 38
+   },
+   {
+    "dataset": "safety-frameworks",
+    "state": "candidate",
+    "n": 2
+   },
+   {
+    "dataset": "safety-frameworks",
+    "state": "published",
+    "n": 25
+   },
+   {
+    "dataset": "socioeconomic-evidence",
+    "state": "candidate",
+    "n": 16
+   },
+   {
+    "dataset": "strategic-measures",
+    "state": "candidate",
+    "n": 3
+   }
+  ],
+  "file_records": [
+   {
+    "state": "candidate",
+    "n": 223
+   }
+  ],
+  "holds_still_held": 3,
+  "open_review_tasks": [
+   {
+    "queue": "observatory_safety_commitments",
+    "n": 6
+   },
+   {
+    "queue": "observatory_socioeconomic_evidence",
+    "n": 16
+   },
+   {
+    "queue": "observatory_strategic_measures",
+    "n": 3
+   },
+   {
+    "queue": "observatory_safety_frameworks",
+    "n": 2
+   },
+   {
+    "queue": "publication_held",
+    "n": 3
+   },
+   {
+    "queue": "observatory_ai_risk_assessments",
+    "n": 1
+   },
+   {
+    "queue": "observatory_ai_risk_register",
+    "n": 10
+   },
+   {
+    "queue": "observatory_research_publications",
+    "n": 160
+   },
+   {
+    "queue": "record_duplicate",
+    "n": 35
+   },
+   {
+    "queue": "observatory_observatory_developments",
+    "n": 22
+   }
+  ]
+ },
+ "counts": {
+  "by_dataset": [
+   {
+    "dataset": "ai-risk-assessments",
+    "state": "candidate",
+    "n": 1
+   },
+   {
+    "dataset": "ai-risk-assessments",
+    "state": "published",
+    "n": 9
+   },
+   {
+    "dataset": "ai-risk-register",
+    "state": "candidate",
+    "n": 10
+   },
+   {
+    "dataset": "ai-risk-register",
+    "state": "published",
+    "n": 34
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "candidate",
+    "n": 22
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "published",
+    "n": 194
+   },
+   {
+    "dataset": "observatory-developments",
+    "state": "rejected",
+    "n": 11
+   },
+   {
+    "dataset": "research-publications",
+    "state": "published",
+    "n": 84
+   },
+   {
+    "dataset": "research-publications",
+    "state": "rejected",
+    "n": 76
+   },
+   {
+    "dataset": "safety-commitments",
+    "state": "candidate",
+    "n": 6
+   },
+   {
+    "dataset": "safety-commitments",
+    "state": "published",
+    "n": 38
+   },
+   {
+    "dataset": "safety-frameworks",
+    "state": "candidate",
+    "n": 2
+   },
+   {
+    "dataset": "safety-frameworks",
+    "state": "published",
+    "n": 25
+   },
+   {
+    "dataset": "socioeconomic-evidence",
+    "state": "published",
+    "n": 16
+   },
+   {
+    "dataset": "strategic-measures",
+    "state": "published",
+    "n": 3
+   }
+  ],
+  "file_records": [
+   {
+    "state": "candidate",
+    "n": 30
+   },
+   {
+    "state": "published",
+    "n": 106
+   },
+   {
+    "state": "rejected",
+    "n": 87
+   }
+  ],
+  "holds_still_held": 0,
+  "open_review_tasks": [
+   {
+    "queue": "observatory_safety_commitments",
+    "n": 6
+   },
+   {
+    "queue": "observatory_safety_frameworks",
+    "n": 2
+   },
+   {
+    "queue": "observatory_ai_risk_assessments",
+    "n": 1
+   },
+   {
+    "queue": "observatory_ai_risk_register",
+    "n": 10
+   },
+   {
+    "queue": "observatory_observatory_developments",
+    "n": 11
+   }
+  ]
+ },
+ "totals": {
+  "publish": 136,
+  "published": 106,
+  "decided_publish_not_published": [
+   "RA-75332C1E: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-1554F17E: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-2A6C546B: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-33607BA4: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-437D3180: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-491DD4B1: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-53ED1CA1: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-86A20744: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-A222C1C8: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-B18DC26D: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "RR-E24122DE: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-13374711: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-3710E9A5: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-3D159EEF: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-3D3CA147: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-520E303A: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-761A4A45: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-868670C7: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-CE34E593: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-D584284C: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-E4C24FE2: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "OD-FB27CCAC: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "SC-0683E99B: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "SC-2DE815FB: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "SC-685D673C: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "SC-6CC02D87: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "SC-96C10BC7: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "SC-F1C25851: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "SF-727ADDAE: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)",
+   "SF-819A5446: candidate (gate: collected outside a monthly update (no run stamp) after the first release of this database closed)"
+  ],
+  "reject": 87,
+  "rejected": 87,
+  "by_dataset": {
+   "ai-risk-assessments publish": 1,
+   "ai-risk-register publish": 10,
+   "observatory-developments reject": 11,
+   "observatory-developments publish": 14,
+   "research-publications publish": 84,
+   "research-publications reject": 76,
+   "safety-commitments publish": 6,
+   "safety-frameworks publish": 2,
+   "socioeconomic-evidence publish": 16,
+   "strategic-measures publish": 3
+  },
+  "fixes": 180,
+  "records_changed": 100,
+  "links": [
+   "OD-72EDD170 → MD-21AEF80A",
+   "MD-21AEF80A → OD-72EDD170",
+   "SC-685D673C → CT-0AA9866B",
+   "CT-0AA9866B → SC-685D673C"
+  ],
+  "by_disposition": {
+   "applied": 171,
+   "already": 9
+  }
+ }
+}

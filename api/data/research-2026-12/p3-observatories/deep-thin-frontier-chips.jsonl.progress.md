@@ -18,3 +18,6 @@ Dedupe: batch-1 already holds US 2026-23529 (remote access) and 2026-23999 (enti
 - 048 KR Semiconductor Special Act passed (MOTIR); 049 NL Nexperia Wbg order and its suspension; 050 EU Recommendation 2025/63 (Cellar, verified_via_proxy); 051 MY MITI STA permit for US AI chips; 052 US Proclamation 11002, s232 25% chip tariff; 053 JP Cabinet Order 102/2025 adding advanced IC chips; 054 JP FEFTA TPP IC wording revision, effective 2026-02-14.
 - Status: done. 54 records in total. Leads are in deep-thin-frontier-chips-leads.jsonl. The DB copy /dev/shm/fchips-pg has been deleted.
 - Next steps (unfinished): the US-Saudi/UAE chip deal fact sheets, the SAMR/CAC Nvidia notices, and the text of EU 2024/2547 (all in the leads file).
+
+## Independent check (8 Dec 2026), done
+- 54 checked: 32 pass, 6 verified_via_proxy, 16 hold, 0 fail. Gate PASSED. See deep-thin-frontier-chips-check.md. DB copy /dev/shm/chk-tfc-pg deleted.
