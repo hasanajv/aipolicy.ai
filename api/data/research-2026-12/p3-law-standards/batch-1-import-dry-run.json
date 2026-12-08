@@ -1,0 +1,399 @@
+{
+ "dataset": "law-standards",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 33,
+ "counts": {
+  "published": 12,
+  "held": 6,
+  "dropped": 0,
+  "duplicate": 15,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "held": 6,
+   "duplicate": 15,
+   "published": 12
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "clean step: applicable_on: \"Executive Order N-9-26 sets 1 May 2027 f\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+  },
+  {
+   "line": 2,
+   "id": "research:law-standards:batch-1.jsonl:1",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:1"
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "names a private individual: the title and the supporting quote name the person after whom the law is called (a child who died), who has no public role; held for the owner under decision P (added by the independent check)"
+  },
+  {
+   "line": 4,
+   "id": "research:law-standards:batch-1.jsonl:3",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3"
+  },
+  {
+   "line": 5,
+   "id": "research:law-standards:batch-1.jsonl:3",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3"
+  },
+  {
+   "line": 6,
+   "id": "research:law-standards:batch-1.jsonl:3",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3"
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 10,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 11,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 12,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 13,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 14,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 15,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 16,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 17,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 18,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 19,
+   "id": "research:law-standards:batch-1.jsonl:8",
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "clean step: applicable_on: \"Proposed legislative language due within\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+  },
+  {
+   "line": 24,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "clean step: ends_on: \"2027-01-08 (end of feedback period)\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+  },
+  {
+   "line": 28,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "clean step: applicable_on: \"Second reading (House of Commons) listed\" is not a date (YYYY, YYYY-MM or YYYY-MM-DD)"
+  },
+  {
+   "line": 30,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": null,
+   "research_id": null,
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "uncertain: the framework document itself and its issuing body's own notice were not opened; the only official page read is a television news item (dated 17 September 2026, credited to CCTV News) republished on cac.gov.cn; the independent check: uncertain (Re-opened the item on cac.gov.cn: it is a republished television news piece (source line: CCTV News client, 17 Sep 2026), not the issuing body's notice. The two quoted sentences are there. The framework text and the issuer's own notice were not found (tc260.org.cn opened, no notice located), so issu)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import-dry-run.json",
+ "written": "2026-12-08T00:28:08.929Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 2,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:1",
+   "repeats": "research:law-standards:batch-1.jsonl:1"
+  },
+  {
+   "line": 4,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3",
+   "repeats": "research:law-standards:batch-1.jsonl:3"
+  },
+  {
+   "line": 5,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3",
+   "repeats": "research:law-standards:batch-1.jsonl:3"
+  },
+  {
+   "line": 6,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:3",
+   "repeats": "research:law-standards:batch-1.jsonl:3"
+  },
+  {
+   "line": 9,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 10,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 11,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 12,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 13,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 14,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 15,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 16,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 17,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 18,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  },
+  {
+   "line": 19,
+   "research_id": null,
+   "outcome": "duplicate",
+   "reason": "the same record is already there: research:law-standards:batch-1.jsonl:8",
+   "repeats": "research:law-standards:batch-1.jsonl:8"
+  }
+ ]
+}

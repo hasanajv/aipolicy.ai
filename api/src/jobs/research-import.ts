@@ -238,6 +238,42 @@ export function aliased(t: Target, x: ResearchLine): ResearchLine {
     if (/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(c)) { out.country = c.slice(0, 2); if (t.kind === 'scaffold' && out.jurisdiction == null) out.jurisdiction = c; }
     else if (out.country == null && /^([A-Z]{2}|EU|INT)$/.test(c)) out.country = c;
   }
+  return t.kind === 'law' ? lawShape(out) : out;
+}
+
+const LAW_DATES = ['announced_on', 'introduced_on', 'adopted_on', 'published_on', 'in_force_on', 'applicable_on', 'enforcement_on', 'ends_on'];
+/** Law & Standards: the research field names and values the intel record does not take as they are (Phase 3, dataset 5).
+ *  - a date field holding words ("2027-01-08 (end of feedback period)", "Executive Order N-9-26 sets 1 May 2027 for ..."):
+ *    a leading YYYY-MM-DD is kept as the date; the words are never turned into a date (rule 7) but kept, as written, in
+ *    the record's detail text ("Dates: ...") and in the proposal's research notes;
+ *  - "not stated" values are left empty (as in the existing records), never stored as text;
+ *  - reference_number → gazette_ref, responsible_body → responsibilities (when those are empty);
+ *  - a policy "published" is the policy status "adopted" (its label: "Adopted or published");
+ *  - a state, province or canton gets the "subnational" tag the existing state-law records carry. */
+export function lawShape(x: ResearchLine): ResearchLine {
+  const out: ResearchLine = { ...x };
+  const notes: string[] = [];
+  for (const f of LAW_DATES) {
+    const v = out[f];
+    if (typeof v !== 'string' || !v.trim() || NOT_STATED.includes(v.trim().toLowerCase()) || cleanDate(v)) continue;
+    const m = v.trim().match(/^(\d{4}-\d{2}-\d{2})\b[\s,;:.-]*(.*)$/);
+    if (m && cleanDate(m[1])) { out[f] = m[1]; if (m[2]!.trim()) notes.push(`${f.replace(/_on$/, '').replace(/_/g, ' ')}: ${m[1]} ${m[2]!.trim()}`); }
+    else { out[f] = null; notes.push(`${f.replace(/_on$/, '').replace(/_/g, ' ')}: ${v.trim()}`); }
+  }
+  for (const [k, v] of Object.entries(out)) if (typeof v === 'string' && NOT_STATED.includes(v.trim().toLowerCase()) && !SKIP_CLEAN.has(k)) out[k] = null;
+  if (out.gazette_ref == null && str(out.reference_number)) out.gazette_ref = str(out.reference_number);
+  if (out.responsibilities == null && str(out.responsible_body)) out.responsibilities = str(out.responsible_body);
+  const kind = String(out.kind ?? '').trim().toLowerCase();
+  if ((kind === 'policy' || kind === 'research') && String(out.status ?? '').trim().toLowerCase() === 'published') out.status = 'adopted';
+  if (/\((state|province|territory|canton|land|region)\)/i.test(String(out.jurisdiction ?? ''))) {
+    const tags = Array.isArray(out.tags) ? (out.tags as unknown[]).map(String) : [];
+    if (!tags.includes('subnational')) out.tags = [...tags, 'subnational'];
+  }
+  if (notes.length) {
+    out.date_notes = notes;
+    const add = `Dates: ${notes.join('; ')}.`;
+    out.summary_detail = str(out.summary_detail) ? `${str(out.summary_detail)} ${add}` : add;
+  }
   return out;
 }
 
@@ -247,7 +283,11 @@ export const dupKey = (title: unknown, date: unknown, jurisdiction: unknown) => 
   const t = normTitle(title), d = cleanDate(date) ?? '', j = String(jurisdiction ?? '').trim().toUpperCase();
   return t && d ? `${t}|${d}|${j}` : null;
 };
-export interface DupIndex { urls: Map<string, string>; keys: Map<string, string> }
+export interface DupIndex { urls: Map<string, string>; keys: Map<string, string>; refs?: Map<string, string> }
+/** An official reference (bill or act number) for comparing two records: "SB 813" ≈ "SB 813; Chapter 12". */
+export const refKey = (v: unknown) => { const s = normTitle(String(v ?? '').split(';')[0]); return s && !['not stated', 'not recorded', 'unknown', 'n a'].includes(s) ? s : null; };
+/** Two references that both exist and differ: one official page (a Governor's release) can announce many laws. */
+const refsDiffer = (a: string | null | undefined, b: string | null | undefined) => !!a && !!b && !a.startsWith(b) && !b.startsWith(a);
 /** The primary source address of a line (the field the spec names for it, else its first source). */
 export function primaryUrl(x: ResearchLine): string | null {
   for (const f of ['official_decision_url', 'official_url', 'entry_url', 'report_url', 'document_url', 'source_url', 'official_reference_url', 'status_source_url', 'complaint_page_url'])
@@ -260,9 +300,10 @@ export const lineTitle = (x: ResearchLine) => x.title ?? x.name_original ?? null
 
 /** The existing records of a target, by source address and by title + date + jurisdiction. */
 export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
-  const idx: DupIndex = { urls: new Map(), keys: new Map() };
-  const put = (rows: { id: string; url?: string | null; title?: string | null; d?: string | null; j?: string | null }[]) => {
+  const idx: DupIndex = { urls: new Map(), keys: new Map(), refs: new Map() };
+  const put = (rows: { id: string; url?: string | null; title?: string | null; d?: string | null; j?: string | null; ref?: string | null }[]) => {
     for (const r of rows) {
+      const rk = refKey(r.ref); if (rk) idx.refs!.set(r.id, rk);
       const u = urlKey(r.url); if (u && !idx.urls.has(u)) idx.urls.set(u, r.id);
       const k = dupKey(r.title, r.d, r.j); if (k && !idx.keys.has(k)) idx.keys.set(k, r.id);
     }
@@ -282,8 +323,8 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
   } else if (t.kind === 'register' && await has('algo_systems')) {
     put((await db.query<any>(`SELECT id, entry_url AS url, name_original AS title, start_date AS d, jurisdiction AS j FROM algo_systems`)).rows);
   } else if (t.kind === 'law' && await has('intel_records')) {
-    put((await db.query<any>(`SELECT id::text AS id, official_url AS url, title, coalesce(adopted_on, introduced_on, published_on, announced_on)::text AS d, country AS j FROM intel_records WHERE deleted_at IS NULL`)).rows);
-    put((await db.query<any>(`SELECT 'proposal:' || id::text AS id, fields->>'official_url' AS url, title, NULL AS d, country AS j FROM intel_proposals WHERE action = 'create' AND status IN ('pending','needs_research')`)).rows);
+    put((await db.query<any>(`SELECT id::text AS id, official_url AS url, title, coalesce(adopted_on, introduced_on, published_on, announced_on)::text AS d, country AS j, gazette_ref AS ref FROM intel_records WHERE deleted_at IS NULL`)).rows);
+    put((await db.query<any>(`SELECT 'proposal:' || id::text AS id, fields->>'official_url' AS url, title, NULL AS d, country AS j, fields->>'gazette_ref' AS ref FROM intel_proposals WHERE action = 'create' AND status IN ('pending','needs_research')`)).rows);
   } else if (t.kind === 'governance' && await has('gov_observations')) {
     put((await db.query<any>(`SELECT 'gov:' || id AS id, source_url AS url, indicator_id AS title, period AS d, jurisdiction AS j FROM gov_observations WHERE review_state IN ('proposed','confirmed')`)).rows);
   }
@@ -292,12 +333,18 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
 /** The record a line repeats, or null. Same source address, or the same title + date + jurisdiction. */
 export function findDuplicate(idx: DupIndex, x: ResearchLine, t: Target): string | null {
   const u = urlKey(primaryUrl(x));
-  if (u && idx.urls.has(u)) return idx.urls.get(u)!;
+  if (u && idx.urls.has(u)) {
+    // Law & Standards: one official page (a Governor's release, a package of bills) can announce several laws; the same
+    // page with a different bill or act number is a different record (Phase 3, dataset 5)
+    const id = idx.urls.get(u)!;
+    if (!(t.kind === 'law' && refsDiffer(refKey(x.gazette_ref ?? x.reference_number), idx.refs?.get(id)))) return id;
+  }
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x));
   return k ? idx.keys.get(k) ?? null : null;
 }
 const remember = (idx: DupIndex, x: ResearchLine, t: Target, id: string) => {
-  const u = urlKey(primaryUrl(x)); if (u) idx.urls.set(u, id);
+  const u = urlKey(primaryUrl(x)); if (u && !idx.urls.has(u)) idx.urls.set(u, id);
+  const rk = refKey(x.gazette_ref ?? x.reference_number); if (rk) (idx.refs ??= new Map()).set(id, rk);
   const k = t.kind === 'governance' ? dupKey(x.indicator_id, x.period, x.jurisdiction) : dupKey(lineTitle(x), lineDate(x), lineJurisdiction(x)); if (k) idx.keys.set(k, id);
 };
 
@@ -408,7 +455,13 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
  * so they are imported UNPUBLISHED into the review list, with the outcome values kept in the hold reason, until the owner
  * decides the record shape (outcome columns on the mechanism record, or a separate outcome record). Then --recheck releases them.
  */
+/** Law & Standards: a line the researcher or the checker calls an update of an existing record is held (merging is the owner's call). */
+const UPDATE_OF_EXISTING = /\b(updates?|update of)\s+(the|an)\s+existing record|merged?\s+(into|there)\b|should be merged/i;
 export function outcomeIssues(t: Target, x: ResearchLine): string[] {
+  if (t.kind === 'law') {
+    const text = `${str(x.notes) ?? ''} ${str(x.check?.notes) ?? ''}`;
+    return UPDATE_OF_EXISTING.test(text) ? ['probably an update of an existing record (the research notes say so): held so the owner decides whether it is merged there, not shown twice'] : [];
+  }
   if (t.dataset !== 'accountability' || String(x.record_kind ?? '').trim().toLowerCase() !== 'remedy_outcome') return [];
   const v = (k: string) => { const s = x[k] == null ? null : Array.isArray(x[k]) ? (x[k] as unknown[]).join(', ') : typeof x[k] === 'object' ? JSON.stringify(x[k]) : String(x[k]); return s && s.trim() ? `${k}: ${s.trim()}` : null; };
   const kept = ['outcome_kind', 'outcome_date', 'outcome_status', 'amount', 'currency', 'people_covered', 'related_cases', 'practical_status', 'practical_text', 'practical_source'].map(v).filter(Boolean).join(' | ');
@@ -592,7 +645,7 @@ async function writeLaw(c: Ctx, x: ResearchLine, d: Decision, extraIssues: strin
   const p = (await c.db.query<{ id: string }>(`INSERT INTO intel_proposals (target_type, action, country, kind, title, fields, extras, evidence, checks, confidence, impact, review_reasons, status, origin)
     VALUES ('record','create',$1,$2,$3,$4::jsonb,$5::jsonb,$6::jsonb,$7::jsonb,$8,'normal',$9,'pending','import:research-2026-12') RETURNING id::text AS id`,
     [str(x.country)?.toUpperCase() ?? null, kind || 'legal', String(x.title).slice(0, 500), JSON.stringify(fields),
-      JSON.stringify({ research: { key: c.key, dataset: 'law-standards', file: path.basename(c.file), line: c.n, id: x.id ?? null, block: x.block ?? null, held_reason: x.held_reason ?? null } }),
+      JSON.stringify({ research: { key: c.key, dataset: 'law-standards', file: path.basename(c.file), line: c.n, id: x.id ?? null, block: x.block ?? null, held_reason: x.held_reason ?? null, date_notes: x.date_notes ?? null, notes: str(x.notes) } }),
       JSON.stringify(evidence), JSON.stringify({ independent_check: d.status ?? 'not_recorded', notes: x.check?.notes ?? null, checked_on: c.checkedOn }),
       d.status === 'passed' ? 'high' : 'medium', reasons.length ? reasons.map((r) => r.slice(0, 500)) : ['Phase 3 research (decision P)']])).rows[0]!.id;
   if (reasons.length) return { outcome: 'held' as const, id: `proposal:${p}`, reason: reasons.join('; ') };
@@ -713,7 +766,7 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10) };
     try {
       const r: any = t.kind === 'scaffold' ? await writeScaffold(c, t, asMechanism(t, x), d, extra) : t.kind === 'incident' ? await writeIncident(c, x, d, []) : t.kind === 'register' ? await writeRegister(c, x, d, [])
-        : t.kind === 'law' ? await writeLaw(c, x, d, []) : await writeGovernance(c, x, d, []);
+        : t.kind === 'law' ? await writeLaw(c, x, d, extra) : await writeGovernance(c, x, d, []);
       push({ id: r.id ?? null, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason ?? null });
       log(`${t.dataset} ${r.id} ${r.outcome}`);
     } catch (e) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: (e as Error).message.slice(0, 500) }); }
