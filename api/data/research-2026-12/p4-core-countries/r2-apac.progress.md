@@ -1,0 +1,13 @@
+# Progress: core-countries round 2, Asia-Pacific (CN, IN, JP, KR, SG, AU, ID, VN, TW)
+
+Started 8 Dec 2026. Definition: docs/coverage/CORE-COUNTRIES.md section 3 (C1-C7). Files in this folder:
+`r2-apac-law-standards.jsonl`, `r2-apac-enforcement.jsonl`, `r2-apac-coverage.jsonl` (one line per country per element),
+this log. Record shapes and ids follow round 1 (law-standards.jsonl, enforcement.jsonl); numbering continues per country.
+
+Resume rule: read the three .jsonl files; records and coverage lines already present are done; continue with the next
+country in the order CN, IN, JP, KR, SG, AU, ID, VN, TW.
+
+Git: inside the shared lock, `git pull -q --rebase --autostash` before `git push` (other helpers leave unstaged changes).
+
+## Log (append-only)
+- 8 Dec: started; helpers (fetch, text extraction, quote check) in the session scratchpad `r2apac/`.
