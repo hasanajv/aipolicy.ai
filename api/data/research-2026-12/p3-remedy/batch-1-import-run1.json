@@ -1,0 +1,141 @@
+{
+ "dataset": "remedy",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 8,
+ "counts": {
+  "published": 0,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 8,
+  "unsupported": 0
+ },
+ "per_target": {
+  "accountability": {
+   "invalid": 8
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_guidance_with_address\""
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_guidance_with_address\""
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import.json",
+ "after": {},
+ "written": "2026-12-08T00:15:42.011Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 1,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_guidance_with_address\""
+  },
+  {
+   "line": 2,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 3,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 4,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 5,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 6,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_guidance_with_address\""
+  },
+  {
+   "line": 7,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  },
+  {
+   "line": 8,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"acc_mechanisms\" violates check constraint \"acc_practice_separate_from_law\""
+  }
+ ]
+}

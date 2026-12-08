@@ -30,6 +30,18 @@ export const ACCOUNTABILITY_SOURCES: AccountabilitySource[] = [
   { id: 'nl-college-rechten-mens', role: 'official', collect: false, note: 'reporting form page read through the institution seed' },
   // read by a person / not collected
   { id: 'int-coe-treaty-office', role: 'official', collect: false, note: 'Council of Europe Framework Convention (CETS 225): automated requests refused (HTTP 403, 23 Nov 2026); read by a person' },
+  // Phase 3 research, AI Remedy Database batch 1 (7 Dec 2026): sources of remedy outcomes, read in the monthly research run
+  // (api/data/research-2026-12/p3-remedy/SEARCH-RULES.md, REM-1..REM-6); new ones are defined in code-sources.ts
+  { id: 'nl-officielebekendmakingen-kamerstukken', role: 'official', collect: false, note: 'letters to parliament on compensation schemes (REM-3)' },
+  { id: 'nl-rijksoverheid-news', role: 'discovery', collect: false, note: 'government news, to find the decision or letter (REM-3)' },
+  { id: 'nl-duo-news', role: 'official', collect: false, note: 'DUO compensation and repayment progress (REM-3)' },
+  { id: 'us-ftc-refunds', role: 'official', collect: false, note: 'FTC refund programmes (REM-1)' },
+  { id: 'au-fedcourt-judgments', role: 'official', collect: false, note: 'class action settlements and judgments; refused automated requests on 7 Dec 2026 (HTTP 403) (REM-2)' },
+  { id: 'us-ftc-press', role: 'official', collect: false, note: 'FTC orders with redress, refunds and deletion of data (REM-1)' },
+  { id: 'us-ftc-cases-proceedings', role: 'official', collect: false, note: 'whether a proposed FTC order was entered by the court (REM-1)' },
+  { id: 'us-eeoc-newsroom', role: 'official', collect: false, note: 'EEOC settlements and consent decrees (REM-2)' },
+  { id: 'uk-ico-enforcement', role: 'official', collect: false, note: 'ICO enforcement notices that order a practice to stop or data to be deleted (REM-4)' },
+  { id: 'im-se-imy', role: 'official', collect: false, note: 'IMY decisions recording a withdrawn system (REM-4)' },
   { id: 'int-commercial-legal-databases', role: 'secondary', collect: false, note: 'not collected: paid access' },
 ];
 

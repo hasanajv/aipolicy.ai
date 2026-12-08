@@ -324,6 +324,23 @@ CODE_SOURCES.push(
   { ...ACC, id: 'int-coe-treaty-office', official: false, name: 'Council of Europe Treaty Office: Framework Convention on Artificial Intelligence (CETS No. 225)', category: 'igo', tier: 2, basis: 'code:igo',
     website: 'https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=225', connector: 'manual', collection: 'none', access: 'not_collected_robots', licence: null,
     access_note: 'not collected automatically: the treaty page and the text answered HTTP 403 to automated requests (23 Nov 2026). A person may read the convention (remedies, procedural safeguards).', enabled: false, country: 'INT', languages: ['en', 'fr'] },
+  // Phase 3 research, AI Remedy Database batch 1 (7 Dec 2026): official sources of remedy OUTCOMES the research read that were not
+  // yet registered. Read by a person in the monthly research run (api/data/research-2026-12/p3-remedy/SEARCH-RULES.md, REM-1..REM-6).
+  { ...ACC, id: 'nl-officielebekendmakingen-kamerstukken', name: 'Officiële bekendmakingen (Netherlands): parliamentary papers (Kamerstukken)', category: 'gazette', basis: 'code:gazette',
+    website: 'https://zoek.officielebekendmakingen.nl/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-3): letters to parliament on compensation and recovery schemes; the full PDF answered on 7 Dec 2026.', enabled: false, country: 'NL', languages: ['nl'] },
+  { ...ACC, id: 'nl-rijksoverheid-news', name: 'Rijksoverheid (Netherlands): government news', category: 'government', basis: 'code:government',
+    website: 'https://www.rijksoverheid.nl/actueel/nieuws', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-3); used to find the decision or letter, which is the source.', enabled: false, country: 'NL', languages: ['nl'] },
+  { ...ACC, id: 'nl-duo-news', name: 'DUO (Netherlands): news on student finance', category: 'government', basis: 'code:government',
+    website: 'https://duo.nl/particulier/home/actueel/', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-3): DUO compensation and repayment progress (living-away grant checks).', enabled: false, country: 'NL', languages: ['nl'] },
+  { ...ACC, id: 'us-ftc-refunds', name: 'US Federal Trade Commission: refund programmes', category: 'regulator', basis: 'code:regulator',
+    website: 'https://www.ftc.gov/enforcement/refunds', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-1). ftc.gov refused direct automated requests on 7 Dec 2026; read through the page-reading tool.', enabled: false, country: 'US', languages: ['en'] },
+  { ...ACC, id: 'au-fedcourt-judgments', name: 'Federal Court of Australia: judgments and class action orders', category: 'court', basis: 'code:court',
+    website: 'https://www.judgments.fedcourt.gov.au/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule REM-2). Refused automated requests on 7 Dec 2026 (HTTP 403; research-2026-12/BLOCKED.md); not worked around. A person reads the judgment or order on the court\'s own site (search rule REM-2).', enabled: false, country: 'AU', languages: ['en'] },
 );
 
 // ------------------------------------------------------------------ The six intelligence observatories (aipolicy 2.0, WP3.2)

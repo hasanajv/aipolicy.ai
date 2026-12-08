@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadEnv } from 'vite';
 import { distOf, siteDir, resolveInBuild, parsePage } from './seo-lib.mjs';
-import { hiddenRoutes } from './features-lib.mjs';
+import { hiddenRoutes, on as featureOn } from './features-lib.mjs';
 
 const dist = distOf(process.argv[2]);
 if (!fs.existsSync(dist)) { console.error(`${dist} not found — run astro build first`); process.exit(1); }
@@ -84,6 +84,19 @@ for (const h of hiddenRoutes()) {
   if (resolveInBuild(dist, h.route)) { skipped.push(`${h.route}: a page exists at that address (feature ${h.key})`); continue; }
   if (!resolveInBuild(dist, h.fallback)) { skipped.push(`${h.route}: fallback ${h.fallback} is not a page of this build`); continue; }
   rule(h.prefix ? `${h.route}*` : h.route, h.fallback, '302');
+}
+
+// Phase 9 B (Monday prompt, 7 Dec 2026): charts others can embed. Every /embed/<chart-id>/ address is the embed page the
+// API renders (GET /v1/embeds/page/<chart-id>: chart, table and credit in plain HTML, no script, no cookie; the only
+// response that allows framing by other sites). A 200 rewrite (proxy), so the address stays on aipolicy.ai. Only while
+// the feature is on and the build knows the API's address.
+{
+  const env = loadEnv('production', siteDir, 'PUBLIC_');
+  const base = process.env.PUBLIC_API_BASE ?? env.PUBLIC_API_BASE;
+  if (featureOn('chartEmbeds') && base && /^https:\/\//.test(base)) {
+    lines.push('', '# Charts others can embed (Phase 9 B): the API renders each embed page');
+    rule('/embed/*', `${base.replace(/\/$/, '')}/v1/embeds/page/:splat`, '200!');
+  }
 }
 
 // Phase 1 regrouping (owner, 7 Dec 2026; content/redirects-2026-12.json = docs/REDIRECTS-2026-12.md): every old index

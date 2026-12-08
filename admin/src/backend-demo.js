@@ -29,6 +29,7 @@ import { intelObservatoriesDemo } from './demo-intel-observatories.js';
 import { jobsDemo, jobsAttention } from './demo-jobs.js';
 import { observatoryDemo } from './demo-observatory.js';
 import { whereToTurnDemo } from './demo-where-to-turn.js';
+import { officeLookupDemo } from './demo-office-lookup.js';   // Phase 9: public offices and chart embeds (sample data only)
 import { publicProcurementDemo } from './demo-public-procurement.js';
 import { commitmentsDemo } from './demo-commitments.js';   // Commitments Tracker review queue (sample promises only, marked demo)   // Where to turn review queue (sample routes only, marked demo)
 import { governanceDemo } from './demo-governance.js';
@@ -331,6 +332,8 @@ export async function request(method, path, body, { file = false, text = false, 
     }
     return bad(404, 'not_found');
   }
+  const ofl = officeLookupDemo({ method, seg, q, body, can, ok, bad, log });   // Look up a public office (sample offices only)
+  if (ofl) return ofl;
   const wtt = whereToTurnDemo({ method, seg, body, can, ok, bad, log, me });   // Where to turn (sample routes only)
   if (wtt) return wtt;
   const ppr = publicProcurementDemo({ method, seg, body, can, ok, bad, log, me });   // Public AI Procurement Database (sample contracts only)

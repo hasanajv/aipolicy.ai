@@ -71,6 +71,7 @@ export default function OverTime({ dataset }) {
           const title = s.breakdown === 'currency' ? fill(T.currencyTitle, { label: s.label, currency: s.breakdown_value }) : s.breakdown !== 'total' ? `${s.label}: ${s.breakdown_value}` : s.label;
           return (
             <Panel id={`ot-${dataset}-${i}`} title={title} tag={s.kind_label}
+              embed={{ id: `ot.${dataset}.${s.measure}.${s.kind}${s.breakdown === 'currency' ? `.${s.breakdown_value}` : ''}`, title, dataset: data.name, dataDate: all[all.length - 1].period, fixedAvailable: s.kind === 'b' }}
               table={{ head: [T.month, unitOf(s)], rows: all.map((p) => [monthName(p.period), p.value]) }}
               method={`${s.kind_note} ${T.method}`} foot={all.length > WINDOW ? <p class="dv-sub">{fill(T.window, { n: WINDOW, from: monthName(all[0].period) })}</p> : null}>
               <MonthColumns points={shown} unit={unitOf(s)} />

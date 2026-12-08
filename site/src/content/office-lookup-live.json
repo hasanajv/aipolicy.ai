@@ -1,0 +1,6 @@
+{
+ "_note": "Written by `npm run office-lookup:live` (api/src/modules/office-lookup/live.ts): the office index of \"Look up a public office\", listed only once 10 countries have both indexed offices and checked Where to turn routes and every automatic name merge has been checked (under 2% wrong); empty before. features.json \"officeLookup\" is on exactly while `countries` has an entry (onWhenData). Do not edit by hand.",
+ "data_date": null,
+ "countries": [],
+ "offices": []
+}

@@ -96,6 +96,7 @@ import { SECTIONS, NAV, SectionBar, sectionOf, sectionHref, sectionVisible, visi
 import { DATABASES_8, OBSERVATORIES_4, idsOf } from './grouping.js';
 import Readers from './pages/Readers.jsx';
 import { RegisterCodingReview } from './pages/intel/RegisterAdmin.jsx';
+import OfficeLookup from './pages/intel/OfficeLookup.jsx';   // Monday prompt 7 Dec 2026, Phase 9 (office lookup + chart embeds)
 
 // Hash routes work behind any static host and survive reloads: #/reports, #/reports/<id>, …
 function useRoute() {
@@ -395,6 +396,7 @@ function App() {
   else if (top === 'entities') page = !can('sources') ? <NotAllowed /> : id ? <EntityDetail key={id} id={decodeURIComponent(id)} /> : <Entities />;
   else if (top === 'entity-review') page = can('sources') ? <EntityReview /> : <NotAllowed />;
   else if (top === 'relationships') page = can('sources') ? <Relationships key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // M5.1
+  else if (top === 'office-lookup') page = can('hub') ? <OfficeLookup /> : <NotAllowed />;   // Phase 9
   else if (top === 'register-systems') page = can('hub') ? <RegisterSystems key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;   // M2.8
   else if (top === 'duplicates') page = can('sources') ? <Duplicates key={id ?? 'list'} id={id ? decodeURIComponent(id) : null} /> : <NotAllowed />;
   else if (top === 'evidence') page = !can('sources') ? <NotAllowed /> : id ? <EvidenceDocument key={id} id={decodeURIComponent(id)} /> : <Evidence />;

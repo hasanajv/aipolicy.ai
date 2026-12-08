@@ -568,3 +568,151 @@ publishes the first edition. Indicator names, questions and coding rules shown o
 - `method.columns.rule`: Coding rule
 - `method.columns.source`: Source database
 - `method.columns.missing`: When not recorded
+
+## Phase 9 — Look up a public office and charts others can embed (new, for review; 8 Dec 2026)
+
+Tool name (working name for "Was an algorithm used on me?"): **Look up a public office**. Both features are off (switches `officeLookup`, `chartEmbeds`); nothing below is public yet.
+
+### Look up a public office (`site/src/content/office-lookup.json`)
+- `common.name`: Look up a public office
+- `common.titleSuffix`: Look up a public office — aipolicy
+- `common.description`: Find a public office and see which automated systems it has published, your rights regarding decisions about you, where to complain, and a letter to ask the office for information.
+- `common.eyebrow`: Global Algorithm Register · Updated monthly
+- `common.standingNote`: Every statement on these pages comes from a published record with its source. It is not legal advice.
+- `common.offline`: The office could not be loaded. Please try again later.
+- `common.notFound`: This office is not in the published index.
+- `common.notStated`: not stated
+- `common.notRecorded`: not recorded
+- `search.label`: Look up a public office
+- `search.placeholder`: Office name, abbreviation or place (for example: tax office, BAZG, Utrecht)
+- `search.country`: Country
+- `search.anyCountry`: All countries
+- `search.hint`: Accents, letter case and small typos are ignored. You can type the name in any official language, an abbreviation or part of the name.
+- `search.privacy`: Your search runs in your own browser. It is never sent to us or stored. We do not use your location.
+- `search.results`: {n} offices
+- `search.none`: No office in the published index matches. Try part of the name, another language or the abbreviation.
+- `search.systems`: {n} published systems
+- `search.system`: 1 published system
+- `search.browse`: Browse by country
+- `search.browseIntro`: Choose a country, then the level of government and the region. Lists are alphabetical.
+- `search.levels.supranational`: Supranational
+- `search.levels.national`: National
+- `search.levels.regional`: Regional (state, province, canton, region)
+- `search.levels.local`: Local (city, municipality)
+- `search.levels.other_public`: Other public bodies
+- `search.noRegion`: Without a region
+- `office.published`: What this office has published
+- `office.publishedIntro`: Automated systems this office or its government has listed in an official register, with the register's own description.
+- `office.noneListed`: No system of this office is in the registers our sources cover.
+- `office.policyArea`: Policy area
+- `office.role`: Role in decisions
+- `office.status`: Status
+- `office.register`: Source register
+- `office.entry`: Official entry
+- `office.checked`: Last checked
+- `office.added`: Added in {month}
+- `office.withdrawn`: Withdrawn from its register on {date}
+- `office.englishName`: English name (aipolicy's summary)
+- `office.withheld`: Some codes are not shown: a code assigned only by our keyword rules is published only after a person has checked it.
+- `office.tellsTitle`: What this does and does not tell you
+- `office.tells.0`: This is what the office or its government has published.
+- `office.tells.1`: If a system is not listed, that does not mean it is not used.
+- `office.tells.2`: Publishing a list is itself a form of transparency: an office that lists systems is not shown as worse than one that lists none.
+- `office.coverage`: Our sources cover these levels of government in {country}: {levels}.
+- `office.coverageNone`: no list found in our sources
+- `office.coverageChecked`: no list on the official site, checked on {date}
+- `office.coverageSources`: Registers used
+- `office.rightsTitle`: Your rights here
+- `office.rightsIntro`: Taken from the checked routes of Where to turn for {country} and this level of government, with the law and its own words.
+- `office.rightsNone`: We have not yet checked the rights that apply here.
+- `office.rightsDpa`: The data protection authority listed in Where to turn: {authority}.
+- `office.rightsRegional`: This is a regional or local office: the rules of its region apply, which are separate from the national rules.
+- `office.law`: Law
+- `office.article`: Article
+- `office.quote`: The law's words
+- `office.complainTitle`: Where to complain
+- `office.channel`: How
+- `office.cost`: Cost
+- `office.deadline`: Deadline
+- `office.lawyer`: Lawyer needed
+- `office.complaintPage`: Official complaint page
+- `office.notReviewed`: Not yet reviewed by a person: published after an independent check against its sources.
+- `office.contactTitle`: Contacting the office
+- `office.contactPage`: Official contact page
+- `office.website`: Official website
+- `office.contactNone`: We have not recorded the office's official contact page. Use the official entry of a system above or the office's own website.
+- `office.parent`: Part of
+- `office.level`: Level of government
+- `office.region`: Region
+- `office.aka`: Also written as
+- `office.abbreviations`: Abbreviations
+- `office.howTitle`: How we know this
+- `office.howSystems`: Published systems: the Global Algorithm Register, built from official registers (index rebuilt on {date}).
+- `office.howRights`: Rights and where to complain: Where to turn (routes checked against the authorities' own pages and the law, latest {date}).
+- `office.howRightsNone`: Rights and where to complain: no checked route of Where to turn for this office yet.
+- `office.howLetter`: The letter: {law}, checked against the law's text on {date}.
+- `office.glossary`: Terms such as "automated decision" and "profiling" are explained in the glossary.
+- `letter.title`: Ask the office for information
+- `letter.intro`: A letter that asks the office for the information the law gives you a right to. It asks; it does not say that a system was used on you.
+- `letter.none`: A letter for this place has not been checked yet. The rights and routes above still apply.
+- `letter.privacy`: The letter is put together in your browser. Your name and address are never sent to us or stored. Print it or copy it.
+- `letter.name`: Your name
+- `letter.address`: Your address
+- `letter.officeAddress`: The office's postal address
+- `letter.reference`: A reference, if you have one (for example a case number)
+- `letter.language`: Language
+- `letter.official`: Official language: send this version
+- `letter.readingAid`: For your understanding; send the official-language version
+- `letter.basis`: Legal basis
+- `letter.copy`: Copy the letter
+- `letter.copied`: Copied
+- `letter.print`: Print
+- `letter.checked`: Checked against {law}, {articles}, version of {version}, on {date}.
+- `letter.notAdvice`: This is not legal advice.
+- `home.title`: Look up a public office
+- `home.text`: Find a public office and see which automated systems it has published, your rights and where to complain.
+- `home.cta`: Look up an office
+- `header.label`: Look up an office
+- `header.href`: /public-offices/
+- `registerBox.title`: Look up a public office
+- `registerBox.text`: Type the name of an office, city or agency to see its published systems, your rights and where to complain.
+
+### Charts others can embed (`site/src/content/embeds.json`)
+- `button`: Embed
+- `panelTitle`: Embed this chart
+- `fixed`: Fixed at this edition
+- `fixedNote`: Never changes: your page always shows what you saw today ({edition}).
+- `fixedNotAvailable`: This chart is recounted from the sources' dates each month, so it can only be embedded as "always latest".
+- `latest`: Always latest
+- `latestNote`: Updates with each monthly update.
+- `code`: Code to paste
+- `copy`: Copy the code
+- `copied`: Copied
+- `png`: Download PNG
+- `svg`: Download SVG
+- `credit`: Credit line
+- `creditTemplate`: Source: aipolicy, {dataset}, data as of {date}{licence}, aipolicy.ai
+- `help`: How embedding works
+- `unpublished`: This chart is no longer published.
+- `unpublishedLink`: See the current figures on aipolicy
+- `loading`: Loading the chart…
+- `counts`: What it counts
+- `dataDate`: Data as of
+- `table`: Table view
+- `month`: Month
+- `back`: Open on aipolicy
+- `noscript`: The chart as an image.
+- `page.title`: Use our charts
+- `page.lede`: You can put aipolicy's charts on your own site. Each one carries its source, the date of its data and a link back.
+- `page.sections.0.h`: Two choices
+- `page.sections.0.p`: "Fixed at this edition" never changes: an article published today keeps showing what its author saw. It is offered for charts whose past months are never recounted. "Always latest" updates with each monthly update; if the chart is no longer published (for example because too few records remain), it says so and links back, instead of showing old or partial numbers.
+- `page.sections.1.h`: The credit line
+- `page.sections.1.p`: Every embedded chart shows the credit line "Source: aipolicy, [database], data as of [date], aipolicy.ai". Please keep it, also under a downloaded image.
+- `page.sections.2.h`: Privacy
+- `page.sections.2.p`: Embedded charts set no cookies and track no one. We count how often each chart is loaded and on which website domain, nothing else.
+- `page.sections.3.h`: Accessibility
+- `page.sections.3.p`: Each embedded chart has a table view with every value, works from 300 pixels wide, in light and dark mode, and shows a plain image when JavaScript is off.
+
+### Embed page (`api/src/modules/embeds/page.ts`, fixed)
+- Credit line: Source: aipolicy, <dataset>, data as of <date>, aipolicy.ai (a licence is added only after the owner decides)
+- No longer published: This chart is no longer published.

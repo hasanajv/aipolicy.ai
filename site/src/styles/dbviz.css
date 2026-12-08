@@ -333,3 +333,13 @@ g.is-hot .dv-hit { fill: rgba(22,26,34,.05); }
 /* Phase 4 (7 Dec 2026): "Over time" — the monthly series (components/dbviz/OverTime.jsx); shown only with 3+ monthly points. */
 .dv-overtime { margin: 36px 0 0; display: grid; gap: 12px; }
 .dv-grid2 { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: stretch; }
+
+/* Phase 9 B: the Embed button and panel under a chart (feature chartEmbeds) */
+.dv-embed { margin-top: 8px; }
+.dv-embed__btn, .dv-embed__actions button { font: 700 13px 'Sora', sans-serif; padding: 7px 12px; min-height: 36px; border: 1px solid #8A8F99; border-radius: 2px; background: transparent; color: #161A22; cursor: pointer; }
+.dv-embed__btn:focus-visible, .dv-embed__actions button:focus-visible, .dv-embed textarea:focus-visible { outline: 3px solid #008C99; outline-offset: 1px; }
+.dv-embed__panel { margin-top: 8px; padding: 12px; border: 1px solid #DCD6C8; border-radius: 2px; display: grid; gap: 8px; min-width: 0; }
+.dv-embed fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+.dv-embed__code { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; }
+.dv-embed textarea { width: 100%; box-sizing: border-box; font: 12px ui-monospace, monospace; padding: 8px; border: 1px solid #8A8F99; border-radius: 2px; resize: vertical; }
+.dv-embed__actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px; }

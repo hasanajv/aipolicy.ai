@@ -98,6 +98,9 @@ export function createApp(deps: Deps) {
   // News photos are also shown inside the app build, whose pages may come from another address than the website:
   // allow them to be embedded cross-site. Registered first, so it runs after secureHeaders.
   app.use('/v1/news/images/*', async (c, next) => { await next(); c.res.headers.set('Cross-Origin-Resource-Policy', 'cross-origin'); });
+  // Phase 9 B: the embed page (aipolicy.ai/embed/<chart>/ → /v1/embeds/page/<chart>) is the only answer other sites may
+  // frame: no X-Frame-Options, its own CSP with frame-ancestors * (routes/embeds.ts). Registered first, so it runs after secureHeaders.
+  app.use('/v1/embeds/page/*', async (c, next) => { await next(); c.res.headers.delete('X-Frame-Options'); c.res.headers.set('Cross-Origin-Resource-Policy', 'cross-origin'); });
   app.use('*', secureHeaders({ crossOriginResourcePolicy: 'same-site' }));
   // M8.9 headers review: API answers are data, never pages to render. A response that sets no Content-Security-Policy
   // of its own (the admin panel, the Weekly's web edition and image routes do) gets one that allows nothing, so an

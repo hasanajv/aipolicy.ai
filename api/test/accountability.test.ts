@@ -31,7 +31,9 @@ const SYSTEM: Actor = { name: 'test collector', kind: 'system' };
 const FIX = (f: string) => fs.readFileSync(new URL(`./fixtures/accountability/${f}`, import.meta.url), 'utf8');
 const NOW = new Date('2026-11-23T12:00:00Z');
 /** Data protection authorities registered from the newsroom and Incident Map sources of the preview database (not in an empty test database). */
-const LEGACY = ['uk-ico', 'fr-cnil', 'it-garante', 'de-bfdi', 'ke-odpc', 'ca-opc', 'ie-dpc', 'edps'];
+const LEGACY = ['uk-ico', 'fr-cnil', 'it-garante', 'de-bfdi', 'ke-odpc', 'ca-opc', 'ie-dpc', 'edps',
+  // linked for the remedy outcomes (Phase 3, 7 Dec 2026); defined outside code-sources, so not in the test registry
+  'us-ftc-press', 'us-eeoc-newsroom', 'uk-ico-enforcement', 'im-se-imy'];
 
 /** A registered source for a host, with its licence as the registry records it. */
 async function registerSource(db: Db, id: string, website: string, licence: string | null) {

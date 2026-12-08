@@ -14,6 +14,7 @@ import nav from '../content/navigation.json';
 import H from '../content/home-design.json';
 import ARCH from '../content/architecture.json';
 import { on, hiddenHref } from '../lib/features.js';
+import OFL from '../content/office-lookup.json';   // Phase 9 A: Look up a public office (shown only while its feature is on)
 import '../styles/app-home.css';
 import '../styles/kinetic.css';
 import KineticWord from './home/KineticWord.jsx';
@@ -34,6 +35,7 @@ export default function AppHome({ film }) {
   const actions = [
     on('ask') && open(nav.cta) && { key: 'ask', ...nav.cta, icon: <path d="M3.5 5h13v8.5h-7L6 16.5v-3H3.5z" /> },
     on('biasReporting') && open(nav.report) && { key: 'report', ...nav.report, icon: <path d="M5 17.5V3.5M5 4h9l-2 3.5 2 3.5H5" /> },
+    on('officeLookup') && open(OFL.header) && { key: 'lookup', label: OFL.home.cta, href: OFL.header.href, icon: <><circle cx="8.5" cy="8.5" r="5.5" /><path d="M12.6 12.6 17 17" /></> },
   ].filter(Boolean);
   return (
     <>

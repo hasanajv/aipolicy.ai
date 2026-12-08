@@ -538,3 +538,31 @@ Approved by the owner: the name "Public AI Procurement Database" and the descrip
   computed when the owner approves a monthly update publishes itself (decision P, `aai_settings.auto_publish`); the owner
   can withhold any edition. The public pages switch on through `accountability-index-live.json` (features.json `onWhenData`).
 - **Firewall:** Advisory never advises a government on its own score.
+
+## 8 Dec 2026 — Look up a public office and charts others can embed (Monday prompt, Phase 9)
+- **Working name** "Look up a public office" (the prompt's "Was an algorithm used on me?"); final name under decision P,
+  listed in `docs/WORDING-PACK-MONDAY.md` "Phase 9". Route `/public-offices/`. No ratings, scores or judging words; a test
+  scans the wording, the letter templates and the API answers.
+- **Offices come only from the published Global Algorithm Register** (`algo_systems`, visible rows): one office per
+  (jurisdiction, level, region, normalised name). Forms that differ only in accents, case or spacing are joined
+  automatically and logged in `ofl_merges` as "not checked"; close forms are only proposed. Every automatic merge is
+  checked (by Fable, or a person) before the tool can go live; a "different" verdict splits the forms from the next rebuild.
+- **Rights routes come from Where to turn**, published records only. In federal countries (AT, BE, CH, DE, US, CA, AU, …)
+  a regional or local office gets its own region's routes only; otherwise national routes apply. No route means
+  "not yet checked", never a guess.
+- **"Does not publish" is never claimed without a dated check** with an official https source (`ofl_coverage.checks`);
+  the default is "no list found in our sources".
+- **Search runs in the browser** over a static index built at deploy time: what someone searches for is never sent or kept.
+  Letters are filled in the browser and never sent; a test checks that the letter code makes no network call.
+- **Letter templates** go live only when both Fable checks (law: 100% of sentences; translations) have passed; the
+  database refuses anything else (`ofl_template_live_rule`). A changed text or a law-page change takes one offline.
+- **Switch:** `officeLookup` turns on by itself only when `office-lookup-live.json` lists countries, which
+  `npm run office-lookup:live` writes when at least 10 countries have both offices and published routes and every
+  automatic merge is checked with an error rate under 2%.
+- **Embeds are served by the API** (`/v1/embeds/page/:id`, plain HTML, no script, inline SVG with a table view) behind a
+  Netlify 200 rewrite from `/embed/*`. Only that path may be framed (`frame-ancestors *`, no X-Frame-Options); the rest of
+  the site keeps DENY. No cookies. Loads are counted per chart, site and month (`emb_loads`), never per visitor.
+- **Fixed embeds only for series kind b** (frozen past months); kind a is recounted each month, so it is offered as
+  "latest" only. A chart no longer published shows "This chart is no longer published." with a link back.
+- **Licence:** the credit line carries no licence until the owner decides (CC BY waits for the owner; `EMBED_LICENCE`,
+  `site/src/content/embeds.json` → `licence`). `chartEmbeds` stays off until then.

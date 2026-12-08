@@ -1,0 +1,118 @@
+{
+ "dataset": "remedy",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 8,
+ "counts": {
+  "published": 0,
+  "held": 8,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "accountability": {
+   "held": 8
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "AM-5A168153",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: outcome_kind: compensation | outcome_date: 2026-04-02 | outcome_status: offer announced; start planned after summer 2026; payments made so far: not stated | amount: 2,000 or 500 per person; expected total cost 80 million including about half execution costs | currency: EUR | people_covered: about 22,000 (about 10,000 + about 12,000); up to 4,000 more from the 2009-2012 pilots | related_cases: IM-A8BB18, EN-58C4FD50 | practical_status: documented_procedure | practical_text: DUO begint na de zomer van 2026 met de schadeafhandeling en wil deze in 2030 afronden. | practical_source: https://duo.nl/particulier/home/actueel/schadeafhandeling-controle-uitwonendenbeurs.jsp)"
+  },
+  {
+   "line": 2,
+   "id": "AM-6E3EF2E8",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: outcome_kind: reversal; refund; apology | outcome_date: 2024-11-11 | outcome_status: repayments under way since September 2025; number completed: not stated | amount: 61 million reserved | currency: EUR | people_covered: more than 10,000 | related_cases: IM-A8BB18, EN-58C4FD50 | practical_status: observed_in_use | practical_text: DUO is na een periode van voorbereiding sinds september 2025 begonnen met het uitvoeren van de eerste herzieningen en de daarbij behorende terugbetalingen. | practical_source: https://zoek.officielebekendmakingen.nl/dossier/kst-24724-250.pdf)"
+  },
+  {
+   "line": 3,
+   "id": "AM-3FC049AE",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "uncertain: the court's own site (judgments.fedcourt.gov.au) answered HTTP 403, so the order and judgment were read only as copies on the site of the law firm that is the scheme administrator and acted for the applicants; that firm's page and the court's order disagree on the funder's commission (15% on the page, AUD 35 million in the order). Not to be auto-published.; the independent check: uncertain (Re-opened the Gordon Legal page on 7 Dec 2026 (read in full). The Federal Court's own address again answered HTTP 403. The order of 23 June 2026 (VID1252/2019) and the judgment [2026] FCA 1029 were read in full as PDF copies linked from that page. Confirmed there: settlement approved 23 June 2026; u); remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: outcome_kind: compensation | outcome_date: 2026-06-23 | outcome_status: approved by the court; fixed payments expected about October 2026 to February 2027; payments made so far: not stated | amount: 475 million compensation (548.5 million in all with costs); fixed payments of 1,000 or 1,750 per person | currency: AUD | people_covered: not stated (the administrator anticipates more than 20,000 individual assessment claims) | related_cases: IM-DD9A26 | practical_status: observed_in_use | practical_text: Gordon Legal was appointed as the Scheme Administrator of the Settlement Scheme. | practical_source: https://gordonlegal.com.au/robodebt-class-action/)"
+  },
+  {
+   "line": 4,
+   "id": "AM-7786B254",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: outcome_kind: withdrawal | outcome_date: 2025-11-18 | outcome_status: system taken out of use (about July-August 2025, as stated by the agency); inquiry closed without a finding | amount: not stated | people_covered: not stated | related_cases: IM-812AEE | practical_status: observed_in_use | practical_text: Den behandling som IMY haft för avsikt att granska har därmed upphört. | practical_source: https://www.imy.se/globalassets/dokument/beslut/2025/beslut-tillsyn-forsakringskassan.pdf)"
+  },
+  {
+   "line": 5,
+   "id": "AM-3D91E028",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: outcome_kind: policy change; notice to affected people; monetary relief (paid to the FTC, which may use it for consumer redress) | outcome_date: 2025-02-11 | outcome_status: final order | amount: 193,000 | currency: USD | people_covered: not stated | related_cases: IM-9305F1 | practical_status: observed_in_use | practical_text: the Commission voted 5-0 on January 16, 2025, to approve the final order | practical_source: https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-finalizes-order-donotpay-prohibits-deceptive-ai-lawyer-claims-imposes-monetary-relief-requires)"
+  },
+  {
+   "line": 6,
+   "id": "AM-B72EE208",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: outcome_kind: policy change; deletion of data; notice to affected people | outcome_date: 2023-12-19 | outcome_status: proposed order as announced; court approval not confirmed in this round | amount: not stated | people_covered: not stated | related_cases: IM-CD85B5 | practical_status: documented_procedure | practical_text: the order will go into effect after approval from the bankruptcy court and the federal district court | practical_source: https://www.ftc.gov/news-events/news/press-releases/2023/12/rite-aid-banned-using-ai-facial-recognition-after-ftc-says-retailer-deployed-technology-without)"
+  },
+  {
+   "line": 7,
+   "id": "AM-1B8D8771",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: outcome_kind: policy change; deletion of data | outcome_date: 2024-02-23 | outcome_status: enforcement notices issued; compliance not confirmed in this round | amount: not stated | people_covered: more than 2,000 employees at 38 leisure facilities | related_cases: IM-18C4CB | practical_status: observed_in_use | practical_text: within three months of the enforcement notices being issued | practical_source: https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2024/02/ico-orders-serco-leisure-to-stop-using-facial-recognition-technology/)"
+  },
+  {
+   "line": 8,
+   "id": "AM-5E1EF7FE",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: outcome_kind: compensation; policy change | outcome_date: 2023-09-11 | outcome_status: consent decree announced; distribution of the money not confirmed in this round | amount: 365,000 | currency: USD | people_covered: more than 200 applicants (as alleged) | related_cases: IM-02197F | practical_status: observed_in_use | practical_text: rejected more than 200 qualified applicants | practical_source: https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "accountability",
+    "proposed": 6,
+    "open": 6
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "accountability",
+    "version": "2026-12-08",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T00:17:11.476Z",
+ "dropped_or_not_imported": []
+}

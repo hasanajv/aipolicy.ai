@@ -13,6 +13,9 @@ One page, plain words (7 Dec 2026).
 - **After you approve a dataset**: a dated snapshot of every dataset is taken, the monthly series are recounted and, once
   every dataset is decided, a short "New in our records this month" article is written for AIPolicy News.
 - **"Over time" charts** appear on a database page by themselves once a series has 3 monthly points.
+- **Look up a public office** (step "office-lookup", after the register refresh): rebuilds the office index from the
+  published register, checks the offices' links, flags letter templates whose law page changed (they wait for a re-check)
+  and counts offices and systems per month. The public tool stays off until 10 countries qualify (docs/OFFICE-LOOKUP.md).
 
 ## What you do each month
 1. Approve or decline each dataset's changes (Monthly update page, "Your approval, database by database").

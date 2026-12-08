@@ -58,5 +58,10 @@ next-round scope.
    Every figure is checked against the facts, 120-250 words, links to aipolicy pages only, no "first/biggest" claims.
    Limits: one round-up a month, one per launch, other kinds at most 3 in 7 days. "Not kept", a named private individual
    or anything held waits for the owner (admin → AIPolicy News → aipolicy updates).
-3. Commit, push (only the working branch), update MONDAY-PROGRESS.md with counts and the owner's review estimate:
+3. **Look up a public office** (`docs/OFFICE-LOOKUP.md`, from `api/`): after the register refresh, `npm run office-lookup -- build`
+   and `check`; export the new automatic name merges (`merges-export`) for Fable to check and import the verdicts
+   (`merges-import`); research coverage notes and Where to turn routes for countries closest to the 10-country threshold;
+   template texts changed or flagged "being re-checked" go to Fable (law 100% of sentences, translations). Then
+   `npm run office-lookup:live` (writes the switch file; it stays empty until the threshold is met).
+4. Commit, push (only the working branch), update MONDAY-PROGRESS.md with counts and the owner's review estimate:
    (published awaiting review + held) / about 30 per hour.

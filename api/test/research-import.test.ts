@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { setup } from './helpers.js';
 import {
   RESEARCH_DATASETS, targetOf, aliased, cleanLine, cleanUrl, cleanDate, urlKey, decide, mapScaffold, blockStart, requiredOf, findDuplicate, dupKey,
-  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, type ResearchLine,
+  importResearchFile, runResearchImport, COMPLETE_BACK_TO_KEY, sanctionCode, inferEnforcementSources, outcomeIssues, asMechanism, type ResearchLine,
 } from '../src/jobs/research-import.js';
 import { readGate } from '../src/jobs/where-to-turn-import.js';
 
@@ -269,5 +269,21 @@ describe('research importer: enforcement batch as the checker writes it (Phase 3
       { url: 'https://dpa.example.org/decisions/9.pdf', source_type: 'other', role: 'supporting' }] as any[];
     inferEnforcementSources({ official_decision_url: 'https://dpa.example.org/decisions/9.pdf', action_type: 'regulatory' } as ResearchLine, src);
     expect(src.map((s) => `${s.source_type}/${s.role}`)).toEqual(['other/supporting', 'authority_announcement/supporting', 'official_decision/establishes_status']);
+  });
+});
+
+describe('research importer: remedy outcome lines (Phase 3, dataset 4)', () => {
+  it('holds remedy outcome lines with their outcome values in the reason; mechanism lines and other datasets are untouched', () => {
+    const t = targetOf('remedy', {} as ResearchLine);
+    const r = outcomeIssues(t, { record_kind: 'remedy_outcome', outcome_kind: 'compensation', amount: '365,000', currency: 'USD', related_cases: ['ENF-1'] } as ResearchLine);
+    expect(r).toHaveLength(1);
+    expect(r[0]).toMatch(/owner decides the record shape/);
+    expect(r[0]).toMatch(/amount: 365,000 \| currency: USD \| related_cases: ENF-1/);
+    expect(outcomeIssues(t, { mechanism_type: 'human_review' } as ResearchLine)).toEqual([]);
+    const o = { record_kind: 'remedy_outcome', practical_status: 'observed_in_use', practical_text: 'Paid.', practical_source: 'https://gov.example.org/a' } as ResearchLine;
+    expect(asMechanism(t, o)).toMatchObject({ practical_status: 'not_assessed', practical_text: null, practical_source: null });
+    expect(outcomeIssues(t, o)[0]).toMatch(/practical_status: observed_in_use \| practical_text: Paid\./);
+    expect(asMechanism(t, { practical_status: 'observed_in_use' } as ResearchLine).practical_status).toBe('observed_in_use');
+    expect(outcomeIssues(targetOf('enforcement', {} as ResearchLine), { record_kind: 'remedy_outcome' } as ResearchLine)).toEqual([]);
   });
 });

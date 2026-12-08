@@ -101,8 +101,8 @@ export const SECTIONS = {
   register: db('algorithm-register', {
     icon: 'list', label: 'Global Algorithm Register',
     about: 'Algorithmic and AI systems that public bodies have declared in official registers. An update downloads the official registers again and compares them; you apply the refresh. Codes our keyword rules assigned stay off the public site until a person checks them.',
-    tools: [t('#/hub/register-codes', 'Codes to check', 'hub'), t('#/register-systems', 'Canonical systems', 'hub'), t('#/databases', 'Apply the refresh', 'automation')],
-    prefixes: ['hub/register', 'hub/register-codes', 'register-systems'],
+    tools: [t('#/hub/register-codes', 'Codes to check', 'hub'), t('#/register-systems', 'Canonical systems', 'hub'), t('#/office-lookup', 'Public offices and chart embeds', 'hub'), t('#/databases', 'Apply the refresh', 'automation')],
+    prefixes: ['hub/register', 'hub/register-codes', 'register-systems', 'office-lookup'],
   }),
   impact: { ...obs('impact-assessments', 'Impact assessments', `Published algorithmic and AI impact assessments, part of the Global Algorithm Register since 7 Dec 2026. ${OBS_ABOUT}`), parent: 'register' },
   standards: { ...obs('standards-implementation', 'Standards implementation', `How AI standards are taken up in practice; part of the Rules in Practice Tracker. ${OBS_ABOUT}`), parent: 'rulesInPractice' },

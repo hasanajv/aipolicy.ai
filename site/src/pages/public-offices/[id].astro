@@ -1,0 +1,21 @@
+---
+// One public office (/public-offices/PO-…/): its own address, shareable and indexed, with structured data
+// (GovernmentOrganization). The page frame and the office's names come from the published index
+// (content/office-lookup-live.json); systems, rights, routes and the letter are read live from the API.
+import Shell from '../../components/office-lookup/OfficeShell.astro';
+import OfficePage from '../../components/office-lookup/OfficePage.jsx';
+import T from '../../content/office-lookup.json';
+import LIVE from '../../content/office-lookup-live.json';
+
+export function getStaticPaths() {
+  return (LIVE.offices as any[]).map((o) => ({ params: { id: o.id }, props: { o } }));
+}
+const { o } = Astro.props as { o: any };
+const levels = (T.search.levels as Record<string, string>);
+const lede = [o.country_name, levels[o.level] ?? o.level, o.region || null].filter(Boolean).join(' · ');
+const ld = { '@context': 'https://schema.org', '@type': 'GovernmentOrganization', name: o.name, alternateName: [...(o.names ?? []).filter((n: string) => n !== o.name), ...(o.abbreviations ?? [])],
+  areaServed: o.country_name, ...(o.parent ? { parentOrganization: { '@type': 'GovernmentOrganization', name: o.parent } } : {}) };
+---
+<Shell title={o.name} lede={lede} sub pageTitle={`${o.name} — ${T.common.titleSuffix}`} description={`${o.name}: ${T.common.description}`} jsonLd={[ld]}>
+  <OfficePage client:load id={o.id} />
+</Shell>

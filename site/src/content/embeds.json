@@ -1,0 +1,38 @@
+{
+ "_status": "NEW WORDING under decision P (Monday prompt of 7 Dec 2026, Phase 9 B; listed in docs/WORDING-PACK-MONDAY.md \"Phase 9\"). Hidden (site feature chartEmbeds) until the owner approves the licence named in the credit line. `licence` is empty until then: the credit line is then shown without a licence; with the owner's OK it becomes \"CC BY 4.0\" here and in api/src/modules/embeds/index.ts EMBED_LICENCE.",
+ "licence": "",
+ "button": "Embed",
+ "panelTitle": "Embed this chart",
+ "fixed": "Fixed at this edition",
+ "fixedNote": "Never changes: your page always shows what you saw today ({edition}).",
+ "fixedNotAvailable": "This chart is recounted from the sources' dates each month, so it can only be embedded as \"always latest\".",
+ "latest": "Always latest",
+ "latestNote": "Updates with each monthly update.",
+ "code": "Code to paste",
+ "copy": "Copy the code",
+ "copied": "Copied",
+ "png": "Download PNG",
+ "svg": "Download SVG",
+ "credit": "Credit line",
+ "creditTemplate": "Source: aipolicy, {dataset}, data as of {date}{licence}, aipolicy.ai",
+ "help": "How embedding works",
+ "unpublished": "This chart is no longer published.",
+ "unpublishedLink": "See the current figures on aipolicy",
+ "loading": "Loading the chart…",
+ "counts": "What it counts",
+ "dataDate": "Data as of",
+ "table": "Table view",
+ "month": "Month",
+ "back": "Open on aipolicy",
+ "noscript": "The chart as an image.",
+ "page": {
+  "title": "Use our charts",
+  "lede": "You can put aipolicy's charts on your own site. Each one carries its source, the date of its data and a link back.",
+  "sections": [
+   { "h": "Two choices", "p": "\"Fixed at this edition\" never changes: an article published today keeps showing what its author saw. It is offered for charts whose past months are never recounted. \"Always latest\" updates with each monthly update; if the chart is no longer published (for example because too few records remain), it says so and links back, instead of showing old or partial numbers." },
+   { "h": "The credit line", "p": "Every embedded chart shows the credit line \"Source: aipolicy, [database], data as of [date], aipolicy.ai\". Please keep it, also under a downloaded image." },
+   { "h": "Privacy", "p": "Embedded charts set no cookies and track no one. We count how often each chart is loaded and on which website domain, nothing else." },
+   { "h": "Accessibility", "p": "Each embedded chart has a table view with every value, works from 300 pixels wide, in light and dark mode, and shows a plain image when JavaScript is off." }
+  ]
+ }
+}

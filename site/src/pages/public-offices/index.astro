@@ -1,0 +1,13 @@
+---
+// "Look up a public office" (working name "Was an algorithm used on me?"; Monday prompt of 7 Dec 2026, Phase 9 A).
+// Search and browse in the reader's browser over the published index (content/office-lookup-live.json). Hidden until
+// the go-live threshold is met (site feature officeLookup, onWhenData).
+import Shell from '../../components/office-lookup/OfficeShell.astro';
+import OfficeSearch from '../../components/office-lookup/OfficeSearch.jsx';
+import T from '../../content/office-lookup.json';
+import LIVE from '../../content/office-lookup-live.json';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: T.common.name, description: T.common.description, applicationCategory: 'ReferenceApplication', isAccessibleForFree: true };
+---
+<Shell title={T.common.name} lede={T.common.description} jsonLd={[ld]}>
+  <OfficeSearch client:load offices={LIVE.offices} />
+</Shell>

@@ -401,6 +401,29 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
   return { fields, sources, claims, issues };
 }
 
+/**
+ * Remedy OUTCOME lines (record_kind "remedy_outcome": compensation paid, decisions reversed, systems withdrawn) are written in
+ * the field names of the mechanism table, which has no columns for the outcome itself (amount, currency, people covered,
+ * outcome kind/date/status, related cases). Published as they are they would read as routes to a remedy and lose the amounts,
+ * so they are imported UNPUBLISHED into the review list, with the outcome values kept in the hold reason, until the owner
+ * decides the record shape (outcome columns on the mechanism record, or a separate outcome record). Then --recheck releases them.
+ */
+export function outcomeIssues(t: Target, x: ResearchLine): string[] {
+  if (t.dataset !== 'accountability' || String(x.record_kind ?? '').trim().toLowerCase() !== 'remedy_outcome') return [];
+  const v = (k: string) => { const s = x[k] == null ? null : Array.isArray(x[k]) ? (x[k] as unknown[]).join(', ') : typeof x[k] === 'object' ? JSON.stringify(x[k]) : String(x[k]); return s && s.trim() ? `${k}: ${s.trim()}` : null; };
+  const kept = ['outcome_kind', 'outcome_date', 'outcome_status', 'amount', 'currency', 'people_covered', 'related_cases', 'practical_status', 'practical_text', 'practical_source'].map(v).filter(Boolean).join(' | ');
+  return [`remedy outcome record: the mechanism table has no outcome fields, so it is held until the owner decides the record shape (outcome values kept here: ${kept || 'none'})`];
+}
+/**
+ * The line as the mechanism table can hold it: the research's practical_* answer describes the OUTCOME (an offer announced,
+ * money paid), not how a route to a remedy works in practice, and the table's rules for practice (evidence of use, the
+ * guidance address) refuse it. It is therefore stored as "not assessed" (kept verbatim in the hold reason; never guessed).
+ */
+export function asMechanism(t: Target, x: ResearchLine): ResearchLine {
+  if (!outcomeIssues(t, x).length) return x;
+  return { ...x, practical_status: 'not_assessed', practical_text: null, practical_source: null };
+}
+
 // ------------------------------------------------------------------ outcome
 export interface LineResult { line: number; id: string | null; research_id: string | null; target: string; outcome: 'published' | 'held' | 'dropped' | 'duplicate' | 'existing' | 'invalid' | 'unsupported'; reason: string | null }
 export interface FileOutcome {
@@ -622,8 +645,8 @@ async function recheckHeld(db: Db, t: Target, x: ResearchLine, d: Decision, id: 
   const rec = (await db.query<{ state: string }>(`SELECT state FROM obs_records WHERE id = $1`, [id])).rows[0];
   const holds = (await db.query<{ id: number; checked_on: string }>(`SELECT id, checked_on::text AS checked_on FROM pub_holds WHERE subject_type = 'obs_records' AND subject_id = $1 AND state = 'held' AND check_name = $2`, [id, CHECK_NAME])).rows;
   if (!rec || rec.state !== 'candidate' || !holds.length) return null;
-  const m = mapScaffold(t.def!, x);
-  const reasons = [...d.holdReasons, ...m.issues.map((i) => `clean step: ${i}`)];
+  const m = mapScaffold(t.def!, asMechanism(t, x));
+  const reasons = [...d.holdReasons, ...m.issues.map((i) => `clean step: ${i}`), ...outcomeIssues(t, x)];
   if (dryRun) return { outcome: reasons.length ? 'held' as const : 'published' as const, reason: reasons.join('; ') || null };
   const { applyCheckCorrections } = await import('../modules/observatory/store.js');
   const { decideHold } = await import('../modules/publishing/holds.js');
@@ -684,11 +707,12 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     const dup = findDuplicate(idx, x, t);
     if (dup) { push({ id: dup, research_id: rid, target: t.dataset, outcome: 'duplicate', reason: `the same record is already there: ${dup}` }); continue; }
     remember(idx, x, t, rid ?? key);
-    if (o.dryRun) { push({ id: null, research_id: rid, target: t.dataset, outcome: d.publish ? 'published' : 'held', reason: d.publish ? null : d.holdReasons.join('; ') }); continue; }
+    const extra = outcomeIssues(t, x);
+    if (o.dryRun) { const r = [...d.holdReasons, ...extra]; push({ id: null, research_id: rid, target: t.dataset, outcome: d.publish && !extra.length ? 'published' : 'held', reason: r.join('; ') || null }); continue; }
     const checkedOn = cleanDate(x.check?.date) ?? cleanDate(x.date_retrieved) ?? x.sources?.find((s) => s.retrieved)?.retrieved ?? new Date().toISOString().slice(0, 10);
     const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10) };
     try {
-      const r: any = t.kind === 'scaffold' ? await writeScaffold(c, t, x, d, []) : t.kind === 'incident' ? await writeIncident(c, x, d, []) : t.kind === 'register' ? await writeRegister(c, x, d, [])
+      const r: any = t.kind === 'scaffold' ? await writeScaffold(c, t, asMechanism(t, x), d, extra) : t.kind === 'incident' ? await writeIncident(c, x, d, []) : t.kind === 'register' ? await writeRegister(c, x, d, [])
         : t.kind === 'law' ? await writeLaw(c, x, d, []) : await writeGovernance(c, x, d, []);
       push({ id: r.id ?? null, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason ?? null });
       log(`${t.dataset} ${r.id} ${r.outcome}`);

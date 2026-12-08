@@ -25,6 +25,7 @@ import ARCH from '../content/architecture.json';
 import { Brand } from './Brand.jsx';
 import { hiddenHref, on } from '../lib/features.js';
 import NAV from '../content/navigation.json';
+import OFL from '../content/office-lookup.json';   // Phase 9 A: the home block of Look up a public office (feature officeLookup)
 import { Blueprint } from './ds/blueprint/Blueprint.jsx';
 import { blueprintData } from './ds/blueprint/data.js';
 import { PeelLayers, PeelPanels } from './ds/PeelLayers.jsx';
@@ -116,6 +117,17 @@ export default function HomePage({ film, live, noHero }) {
           </ul>
         </div>
       </section>
+
+      {/* ---------------------------------------------------------------- Phase 9 A: Look up a public office (only while it operates) */}
+      {on('officeLookup') && open(OFL.header) && (
+        <section class="ds-band hm-lookup" aria-labelledby="lookup-h">
+          <div class="ds-wrap">
+            <div class="ds-sec-head"><h2 id="lookup-h">{OFL.home.title}</h2></div>
+            <p>{OFL.home.text}</p>
+            <p><a class="ds-btn" href={OFL.header.href}>{OFL.home.cta} <Arrow /></a></p>
+          </div>
+        </section>
+      )}
 
       {/* ---------------------------------------------------------------- how aipolicy is built: the expanded Blueprint (right after the four arms, owner 2 Dec 2026) */}
       <section class="ds-band hm-built" id="built" aria-labelledby="built-h">

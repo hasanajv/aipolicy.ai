@@ -6,11 +6,14 @@
 import '../../styles/dbviz.css';
 import { useMemo, useRef, useState, useEffect } from 'preact/hooks';
 import { W, CAT, NEUTRAL, RAMP, S0, num, compact, pct, pctText, fill, useWidth } from './lib.js';
+import EmbedButton from '../embeds/EmbedButton.jsx';   // Phase 9 B: charts others can embed (feature chartEmbeds)
+import { on as featureOn } from '../../lib/features.js';
 
 const C = W.chart;
 
 // ------------------------------------------------------------------ panel: title, chart, table view, method note
-export function Panel({ id, title, sub, method, table, children, wide = false, tag, foot }) {
+/** `embed` ({ id, title, dataset, dataDate, fixedAvailable }): an Embed button under the chart while chartEmbeds is on. */
+export function Panel({ id, title, sub, method, table, children, wide = false, tag, foot, embed }) {
   return (
     <section class={`dv-panel${wide ? ' dv-panel--wide' : ''}`} aria-labelledby={id} data-chart={id}>
       <header class="dv-panel__head">
@@ -26,6 +29,7 @@ export function Panel({ id, title, sub, method, table, children, wide = false, t
           {method && <details class="dv-more"><summary>{C.method}</summary><p>{method}</p></details>}
         </div>
       )}
+      {embed && featureOn('chartEmbeds') && <EmbedButton embed={embed} />}
     </section>
   );
 }

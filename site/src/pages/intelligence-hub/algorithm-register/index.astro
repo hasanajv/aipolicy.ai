@@ -14,9 +14,17 @@ import '../../../styles/ds-method.css';
 import PartNav from '../../../components/ds/PartNav.astro';   // Phase 1 regrouping (7 Dec 2026): Systems · Impact assessments
 import { dbParts } from '../../../lib/db-parts.js';
 const parts = dbParts('algorithm-register');
+// Phase 9 A: "Look up a public office" at the top of the page, only while the tool operates (feature officeLookup)
+import { on } from '../../../lib/features.js';
+import OfficeSearch from '../../../components/office-lookup/OfficeSearch.jsx';
+import OFL from '../../../content/office-lookup.json';
+import OFL_LIVE from '../../../content/office-lookup-live.json';
+import '../../../styles/office-lookup.css';
+const lookup = on('officeLookup');
 ---
 <HubShell database="register" title={U.dash.title} lede={U.dash.lede} section="" landing pageTitle={U.dash.pageTitle} description={U.dash.description} jsonLd={[datasetLd]}>
   <PartNav of={parts.of} items={parts.items} current="/intelligence-hub/algorithm-register/" />
+  {lookup && <section class="hb-section" aria-labelledby="ofl-box-h"><h2 id="ofl-box-h" class="hb-h2">{OFL.registerBox.title}</h2><p class="hb-sub">{OFL.registerBox.text}</p><OfficeSearch client:visible offices={OFL_LIVE.offices} compact /></section>}
   <div class="ds-plain-slot"><PlainWords page="algorithm-register" /></div>
   <DsRuntime />
   <ExploreEntry client:load dataset="algorithm-register" />

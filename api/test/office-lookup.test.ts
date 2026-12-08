@@ -175,7 +175,7 @@ describe('office pages and the go-live threshold', () => {
     expect(d.systems.filter((s) => s.policy_area).map((s) => s.policy_area!.code)).toEqual(['tax_and_revenue']);
     expect(d.rights.routes.map((r) => r.authority)).toEqual(['Federal data protection authority (test)']);
     expect(JSON.stringify(d)).not.toMatch(/Held route/);
-    expect(d.coverage!.not_covered.map((x) => x.text)).toEqual(['no_list_found_in_sources', 'no_list_found_in_sources']);
+    expect(d.coverage!.not_covered.map((x) => [x.level, x.text])).toEqual([['local', 'no_list_found_in_sources']]);   // national and regional lists are in our sources
     // a cantonal office of a federal country: the federal route does not apply; the plain answer with the national DPA
     const c = (await officeDetail(db, can))!;
     expect(c.rights.routes).toEqual([]);
@@ -327,13 +327,34 @@ describe('chart embeds', () => {
     expect(await svg.text()).toMatch(/^<svg[^>]+role="img"/);
     expect(embedSvg(latest, 'credit')).toMatch(/credit<\/text><\/svg>$/);
   });
-  it('counts loads per chart, domain and month only', async () => {
+  it('the embed page is the only framable answer, sets no cookie, counts loads per chart, domain and month only', async () => {
     const ctx = await setup();
     const { db, app } = ctx;
+    await series(db, 'b', ['2026-09', '2026-10', '2026-11']);
     expect(hostOf('https://news.example.com/2026/12/article?id=1')).toBe('news.example.com');
     expect(hostOf('javascript:alert(1)')).toBe('');
-    const r = await app.request('/v1/embeds/ot.enforcement.records.b/load', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ site: 'https://news.example.com/a/b?c=d' }) });
-    expect(r.status).toBe(204);
+    const r = await app.request('/v1/embeds/page/ot.enforcement.records.b/?edition=2026-10&back=/enforcement/', { headers: { referer: 'https://news.example.com/a/b?c=d' } });
+    expect(r.status).toBe(200);
+    expect(r.headers.get('x-frame-options')).toBeNull();
+    expect(r.headers.get('content-security-policy')).toMatch(/frame-ancestors \*/);
+    expect(r.headers.get('content-security-policy')).not.toMatch(/script-src/);
+    expect(r.headers.get('set-cookie')).toBeNull();
+    const html = await r.text();
+    expect(html).not.toMatch(/<script/i);
+    expect(html).toMatch(/<svg[^>]+role="img"/);
+    expect(html).toMatch(/<table>/);
+    expect(html).toMatch(/data as of October 2026/);
+    expect(html).toMatch(/href="https:\/\/aipolicy\.ai\/enforcement\/"/);
+    // an unpublished chart: the message and a link, no numbers
+    const gone = await (await app.request('/v1/embeds/page/ot.enforcement.nothing.b/')).text();
+    expect(gone).toMatch(/This chart is no longer published/);
+    expect(gone).not.toMatch(/<svg|<table/);
+    // every other answer keeps its frame protection
+    for (const path of ['/v1/embeds/ot.enforcement.records.b', '/v1/series/enforcement', '/v1/health']) {
+      const x = await app.request(path);
+      expect(x.headers.get('content-security-policy') ?? '', path).toMatch(/frame-ancestors 'none'/);
+      expect(x.headers.get('x-frame-options'), path).not.toBeNull();
+    }
     await countLoad(db, 'ot.enforcement.records.b', 'news.example.com');
     const rows = await loadsReport(db);
     expect(rows).toEqual([{ chart_id: 'ot.enforcement.records.b', host: 'news.example.com', month: new Date().toISOString().slice(0, 7), n: 2 }]);

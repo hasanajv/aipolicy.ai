@@ -1,0 +1,16 @@
+---
+// "Use our charts" (Monday prompt of 7 Dec 2026, Phase 9 B): the two choices, the credit line and what is counted.
+// Wording under decision P (content/embeds.json; docs/WORDING-PACK-MONDAY.md "Phase 9"). Hidden with the feature chartEmbeds.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import E from '../../content/embeds.json';
+import '../../styles/hub.css';
+const P = E.page;
+---
+<BaseLayout title={`${P.title} — aipolicy`} description={P.lede} active="services" breadcrumbs={[{ name: P.title }]}>
+  <div class="hb">
+    <header class="hb-head hb-head--sub"><div class="hb-wrap hb-head__top"><h1 class="hb-title">{P.title}</h1><p class="hb-lede is-open">{P.lede}</p></div></header>
+    <div class="hb-wrap hb-body">
+      {P.sections.map((s) => <section class="hb-section"><h2 class="hb-h2">{s.h}</h2><p class="hb-sub" style="text-align:justify">{s.p}</p></section>)}
+    </div>
+  </div>
+</BaseLayout>

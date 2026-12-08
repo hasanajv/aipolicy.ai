@@ -163,9 +163,14 @@
     },
     "provisionHistory": {
       "on": false,
-      "onWhenData": { "file": "law-provisions-history-live.json", "list": "laws" },
+      "onWhenData": {
+        "file": "law-provisions-history-live.json",
+        "list": "laws"
+      },
       "label": "AI Law Provision Matrix: changes over time (the history strip in the cell detail, \"What changed in the text\", the method section). On exactly while content/law-provisions-history-live.json lists a law: that file is written by the data-release step text-versions-import from the database (the laws with published answers of an earlier text while lpm_settings.public_api_history is on; empty while it is off).",
-      "routes": ["/ai-law-provisions/changes/"],
+      "routes": [
+        "/ai-law-provisions/changes/"
+      ],
       "fallback": "/ai-law-provisions/"
     },
     "pressCoverage": {
@@ -183,10 +188,118 @@
       ],
       "fallback": "/press/"
     },
-    "stateDuties": {"on": false, "onWhenData": {"file": "state-duties-live.json", "list": "laws"}, "label": "Duties on the state: Deadlines for governments, the per-law pages, the method page, the strips on the matrix and on Law & Standards record pages (shown by itself while the public API of the duties on the state is on: content/state-duties-live.json, written by the data release)", "needs": ["firstRelease"], "routes": ["/ai-law-provisions/state-duties/", "/ai-law-provisions/state-duties/law/", "/ai-law-provisions/state-duties/methodology/"], "fallback": "/ai-law-provisions/"},
-    "whereToTurn": {"on": false, "onWhenData": {"file": "where-to-turn-live.json", "list": "jurisdictions"}, "label": "Where to turn (database 9, The consequences): the database page, the route pages and the method page (shown by itself once the go-live threshold is met: 20 jurisdictions with at least 2 checked routes each; content/where-to-turn-live.json, written by the API job where-to-turn:live)", "needs": ["firstRelease"], "routes": ["/where-to-turn/", "/where-to-turn/record/", "/where-to-turn/methodology/"], "fallback": "/databases/"},
-    "commitmentsTracker": {"on": false, "onWhenData": {"file": "commitments-tracker-live.json", "list": "instruments"}, "label": "Commitments Tracker (inside the Frontier AI & Commitments Observatory): the tracker page, the promise pages and the method page (shown by itself once the go-live threshold is met: every promise of the 2023 and 2024 commitments recorded and checked; content/commitments-tracker-live.json, written by the API job commitments-tracker:live)", "needs": ["firstRelease"], "routes": ["/observatories/frontier-ai-commitments/commitments/", "/observatories/frontier-ai-commitments/commitments/record/", "/observatories/frontier-ai-commitments/commitments/methodology/"], "fallback": "/observatories/frontier-ai-commitments/"},
-    "publicProcurement": {"on": false, "onWhenData": {"file": "public-procurement-live.json", "list": "jurisdictions"}, "label": "Public AI Procurement Database (database 10, The systems): the database page, the record pages and the method page with the search rules (shown by itself once the go-live threshold is met: one jurisdiction complete for 2024-2026, with checked records and its search rules published; content/public-procurement-live.json, written by the API job public-procurement:live)", "needs": ["firstRelease"], "routes": ["/public-procurement/", "/public-procurement/record/", "/public-procurement/methodology/"], "fallback": "/databases/"},
-    "accountabilityIndex": {"on": false, "onWhenData": {"file": "accountability-index-live.json", "list": "editions"}, "label": "aipolicy AI Accountability Index (Research & Analysis; Monday prompt Phase 6): the featured index page, the jurisdiction pages, the method page and the \"Challenge a score\" contact category (shown by itself once the owner has published the first edition in Research → Index; content/accountability-index-live.json, written by the API job accountability-index:live)", "needs": ["firstRelease"], "routes": ["/research/index/", "/research/index/jurisdiction/", "/research/index/method/"], "fallback": "/research/"}
+    "stateDuties": {
+      "on": false,
+      "onWhenData": {
+        "file": "state-duties-live.json",
+        "list": "laws"
+      },
+      "label": "Duties on the state: Deadlines for governments, the per-law pages, the method page, the strips on the matrix and on Law & Standards record pages (shown by itself while the public API of the duties on the state is on: content/state-duties-live.json, written by the data release)",
+      "needs": [
+        "firstRelease"
+      ],
+      "routes": [
+        "/ai-law-provisions/state-duties/",
+        "/ai-law-provisions/state-duties/law/",
+        "/ai-law-provisions/state-duties/methodology/"
+      ],
+      "fallback": "/ai-law-provisions/"
+    },
+    "whereToTurn": {
+      "on": false,
+      "onWhenData": {
+        "file": "where-to-turn-live.json",
+        "list": "jurisdictions"
+      },
+      "label": "Where to turn (database 9, The consequences): the database page, the route pages and the method page (shown by itself once the go-live threshold is met: 20 jurisdictions with at least 2 checked routes each; content/where-to-turn-live.json, written by the API job where-to-turn:live)",
+      "needs": [
+        "firstRelease"
+      ],
+      "routes": [
+        "/where-to-turn/",
+        "/where-to-turn/record/",
+        "/where-to-turn/methodology/"
+      ],
+      "fallback": "/databases/"
+    },
+    "commitmentsTracker": {
+      "on": false,
+      "onWhenData": {
+        "file": "commitments-tracker-live.json",
+        "list": "instruments"
+      },
+      "label": "Commitments Tracker (inside the Frontier AI & Commitments Observatory): the tracker page, the promise pages and the method page (shown by itself once the go-live threshold is met: every promise of the 2023 and 2024 commitments recorded and checked; content/commitments-tracker-live.json, written by the API job commitments-tracker:live)",
+      "needs": [
+        "firstRelease"
+      ],
+      "routes": [
+        "/observatories/frontier-ai-commitments/commitments/",
+        "/observatories/frontier-ai-commitments/commitments/record/",
+        "/observatories/frontier-ai-commitments/commitments/methodology/"
+      ],
+      "fallback": "/observatories/frontier-ai-commitments/"
+    },
+    "publicProcurement": {
+      "on": false,
+      "onWhenData": {
+        "file": "public-procurement-live.json",
+        "list": "jurisdictions"
+      },
+      "label": "Public AI Procurement Database (database 10, The systems): the database page, the record pages and the method page with the search rules (shown by itself once the go-live threshold is met: one jurisdiction complete for 2024-2026, with checked records and its search rules published; content/public-procurement-live.json, written by the API job public-procurement:live)",
+      "needs": [
+        "firstRelease"
+      ],
+      "routes": [
+        "/public-procurement/",
+        "/public-procurement/record/",
+        "/public-procurement/methodology/"
+      ],
+      "fallback": "/databases/"
+    },
+    "accountabilityIndex": {
+      "on": false,
+      "onWhenData": {
+        "file": "accountability-index-live.json",
+        "list": "editions"
+      },
+      "label": "aipolicy AI Accountability Index (Research & Analysis; Monday prompt Phase 6): the featured index page, the jurisdiction pages, the method page and the \"Challenge a score\" contact category (shown by itself once the owner has published the first edition in Research → Index; content/accountability-index-live.json, written by the API job accountability-index:live)",
+      "needs": [
+        "firstRelease"
+      ],
+      "routes": [
+        "/research/index/",
+        "/research/index/jurisdiction/",
+        "/research/index/method/"
+      ],
+      "fallback": "/research/"
+    },
+    "officeLookup": {
+      "on": false,
+      "label": "Look up a public office (working name \"Was an algorithm used on me?\"; Monday prompt Phase 9 A): office search and browse, office pages, the letter, the header, phone-menu, home and Algorithm Register entries",
+      "needs": [],
+      "routes": [
+        "/public-offices/"
+      ],
+      "routePrefixes": [
+        "/public-offices/"
+      ],
+      "onWhenData": {
+        "file": "office-lookup-live.json",
+        "list": "countries"
+      },
+      "fallback": "/intelligence-hub/algorithm-register/"
+    },
+    "chartEmbeds": {
+      "on": false,
+      "label": "Charts others can embed (Monday prompt Phase 9 B): the Embed button under the Over time charts, the /embed/ pages and the \"Use our charts\" page. Off until the owner approves the licence named in the credit line (CC BY 4.0) and switches it on.",
+      "needs": [],
+      "routes": [
+        "/use-our-charts/"
+      ],
+      "routePrefixes": [
+        "/embed/"
+      ],
+      "fallback": "/databases/"
+    }
   }
 }
