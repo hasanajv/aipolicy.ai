@@ -1,0 +1,130 @@
+{
+ "records_before": 498,
+ "records_after": 571,
+ "snapshot": "2026-12-08",
+ "files": [
+  {
+   "file": "deep-r2-commitments.jsonl",
+   "gate": "passed",
+   "lines": 73,
+   "published": [
+    "CT-54C151F5",
+    "CT-0E9B8278",
+    "CT-2A637BC5",
+    "CT-B640E690",
+    "CT-87524C4F",
+    "CT-1B570624",
+    "CT-F1857AB4",
+    "CT-98686457",
+    "CT-93EDA131",
+    "CT-EA0B53E8",
+    "CT-83A7404A",
+    "CT-CD419B12",
+    "CT-6E72F23A",
+    "CT-9CD2BCC8",
+    "CT-11477C7D",
+    "CT-B350B8A7",
+    "CT-01D78E41",
+    "CT-AE74F685",
+    "CT-CF5AD04E",
+    "CT-E8D059A4",
+    "CT-B434A2F5",
+    "CT-93A45922",
+    "CT-0E7F3E25",
+    "CT-DACE411B",
+    "CT-A912512F",
+    "CT-1B42A1E2",
+    "CT-BE29F88A",
+    "CT-4FDD5C92",
+    "CT-09118931",
+    "CT-8324322F",
+    "CT-E51C82AB",
+    "CT-2FFD26A2",
+    "CT-7E6A895C",
+    "CT-7A7171F6",
+    "CT-BD2FB2CE",
+    "CT-288E868B",
+    "CT-B38781B9",
+    "CT-235E0818",
+    "CT-562CB31C",
+    "CT-3D6F0C5B",
+    "CT-31ADC38D",
+    "CT-8FBBF724",
+    "CT-458866D4",
+    "CT-FB638C74",
+    "CT-CA71AECA",
+    "CT-C2095D16",
+    "CT-AE567FDC",
+    "CT-0ED86E43",
+    "CT-413E455A",
+    "CT-0625CF0F",
+    "CT-9B7F158D",
+    "CT-86BD3A94",
+    "CT-1735BD8A",
+    "CT-787C365D",
+    "CT-9154BFB5",
+    "CT-6DB84C98",
+    "CT-237EF97D",
+    "CT-2FA97F81",
+    "CT-91F40EE6",
+    "CT-7E2356D7",
+    "CT-A156C39F",
+    "CT-73F0FBC2",
+    "CT-56EA07B0",
+    "CT-6E49192C",
+    "CT-3F18907A",
+    "CT-3497EF09",
+    "CT-A8714A88",
+    "CT-8EEE24D4"
+   ],
+   "held": [
+    {
+     "id": "CT-817799F2",
+     "reason": "duplicate (merge, do not add twice): status update of the published promise CT-6FA7F485 (cmt-2026-12-b2-115) per the independent check; apply the status and its evidence to CT-6FA7F485 in the review, do not publish a second promise"
+    },
+    {
+     "id": "CT-12CD73B0",
+     "reason": "duplicate (merge, do not add twice): status update of the published promise CT-56B14DC3 (cmt-2026-12-b2-066) per the independent check; apply the status and its evidence to CT-56B14DC3 in the review, do not publish a second promise"
+    },
+    {
+     "id": "CT-5B887B39",
+     "reason": "uncertain: the Version 2.1 change log lists what changed but gives reasons only in its preface; whether that is \"a justification for the modification\" is a judgement for a person | duplicate (merge, do not add twice): status update of the published promise CT-3992CEDF (cmt-2026-12-b2-082) per the independent check; apply the status and its evidence to CT-3992CEDF in the review, do not publish a second promise; the independent check: uncertain"
+    },
+    {
+     "id": "CT-EE0D32FB",
+     "reason": "uncertain: the draft states no date (only the file name on xAI's server reads \"2025.02.20\"), so whether the next version (dated 20 August 2025) came within three months cannot be shown from the documents themselves; a \"not kept\" status would need the owner's decision; the independent check: uncertain"
+    },
+    {
+     "id": "CT-29E40F4A",
+     "reason": "not in scope: the sentence names a \"next milestone\" and has no promise wording; whether it counts as a public promise is a judgement for a person; the independent check: uncertain"
+    }
+   ],
+   "not_kept_waiting": [],
+   "downgraded": [],
+   "existing": 0,
+   "invalid": []
+  }
+ ],
+ "states_before": [
+  {
+   "state": "candidate",
+   "n": 14
+  },
+  {
+   "state": "published",
+   "n": 484
+  }
+ ],
+ "states_after": [
+  {
+   "state": "candidate",
+   "n": 19
+  },
+  {
+   "state": "published",
+   "n": 552
+  }
+ ],
+ "dry_run": false,
+ "written": "2026-12-08T14:08:47.783Z"
+}

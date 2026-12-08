@@ -1,0 +1,130 @@
+{
+ "records_before": 498,
+ "records_after": 498,
+ "snapshot": null,
+ "files": [
+  {
+   "file": "deep-r2-commitments.jsonl",
+   "gate": "passed",
+   "lines": 73,
+   "published": [
+    "cmt-2026-12-r2-001",
+    "cmt-2026-12-r2-002",
+    "cmt-2026-12-r2-003",
+    "cmt-2026-12-r2-004",
+    "cmt-2026-12-r2-005",
+    "cmt-2026-12-r2-006",
+    "cmt-2026-12-r2-007",
+    "cmt-2026-12-r2-008",
+    "cmt-2026-12-r2-009",
+    "cmt-2026-12-r2-010",
+    "cmt-2026-12-r2-011",
+    "cmt-2026-12-r2-012",
+    "cmt-2026-12-r2-013",
+    "cmt-2026-12-r2-014",
+    "cmt-2026-12-r2-015",
+    "cmt-2026-12-r2-016",
+    "cmt-2026-12-r2-017",
+    "cmt-2026-12-r2-018",
+    "cmt-2026-12-r2-019",
+    "cmt-2026-12-r2-020",
+    "cmt-2026-12-r2-021",
+    "cmt-2026-12-r2-022",
+    "cmt-2026-12-r2-023",
+    "cmt-2026-12-r2-024",
+    "cmt-2026-12-r2-025",
+    "cmt-2026-12-r2-026",
+    "cmt-2026-12-r2-027",
+    "cmt-2026-12-r2-028",
+    "cmt-2026-12-r2-030",
+    "cmt-2026-12-r2-031",
+    "cmt-2026-12-r2-032",
+    "cmt-2026-12-r2-033",
+    "cmt-2026-12-r2-034",
+    "cmt-2026-12-r2-038",
+    "cmt-2026-12-r2-039",
+    "cmt-2026-12-r2-040",
+    "cmt-2026-12-r2-041",
+    "cmt-2026-12-r2-042",
+    "cmt-2026-12-r2-043",
+    "cmt-2026-12-r2-044",
+    "cmt-2026-12-r2-045",
+    "cmt-2026-12-r2-046",
+    "cmt-2026-12-r2-047",
+    "cmt-2026-12-r2-048",
+    "cmt-2026-12-r2-049",
+    "cmt-2026-12-r2-050",
+    "cmt-2026-12-r2-051",
+    "cmt-2026-12-r2-052",
+    "cmt-2026-12-r2-053",
+    "cmt-2026-12-r2-054",
+    "cmt-2026-12-r2-056",
+    "cmt-2026-12-r2-057",
+    "cmt-2026-12-r2-058",
+    "cmt-2026-12-r2-059",
+    "cmt-2026-12-r2-060",
+    "cmt-2026-12-r2-061",
+    "cmt-2026-12-r2-062",
+    "cmt-2026-12-r2-063",
+    "cmt-2026-12-r2-064",
+    "cmt-2026-12-r2-065",
+    "cmt-2026-12-r2-066",
+    "cmt-2026-12-r2-067",
+    "cmt-2026-12-r2-068",
+    "cmt-2026-12-r2-069",
+    "cmt-2026-12-r2-070",
+    "cmt-2026-12-r2-071",
+    "cmt-2026-12-r2-072",
+    "cmt-2026-12-r2-073"
+   ],
+   "held": [
+    {
+     "id": "cmt-2026-12-r2-029",
+     "reason": "duplicate (merge, do not add twice): status update of the published promise CT-6FA7F485 (cmt-2026-12-b2-115) per the independent check; apply the status and its evidence to CT-6FA7F485 in the review, do not publish a second promise"
+    },
+    {
+     "id": "cmt-2026-12-r2-035",
+     "reason": "duplicate (merge, do not add twice): status update of the published promise CT-56B14DC3 (cmt-2026-12-b2-066) per the independent check; apply the status and its evidence to CT-56B14DC3 in the review, do not publish a second promise"
+    },
+    {
+     "id": "cmt-2026-12-r2-036",
+     "reason": "uncertain: the Version 2.1 change log lists what changed but gives reasons only in its preface; whether that is \"a justification for the modification\" is a judgement for a person | duplicate (merge, do not add twice): status update of the published promise CT-3992CEDF (cmt-2026-12-b2-082) per the independent check; apply the status and its evidence to CT-3992CEDF in the review, do not publish a second promise; the independent check: uncertain"
+    },
+    {
+     "id": "cmt-2026-12-r2-037",
+     "reason": "uncertain: the draft states no date (only the file name on xAI's server reads \"2025.02.20\"), so whether the next version (dated 20 August 2025) came within three months cannot be shown from the documents themselves; a \"not kept\" status would need the owner's decision; the independent check: uncertain"
+    },
+    {
+     "id": "cmt-2026-12-r2-055",
+     "reason": "not in scope: the sentence names a \"next milestone\" and has no promise wording; whether it counts as a public promise is a judgement for a person; the independent check: uncertain"
+    }
+   ],
+   "not_kept_waiting": [],
+   "downgraded": [],
+   "existing": 0,
+   "invalid": []
+  }
+ ],
+ "states_before": [
+  {
+   "state": "candidate",
+   "n": 14
+  },
+  {
+   "state": "published",
+   "n": 484
+  }
+ ],
+ "states_after": [
+  {
+   "state": "candidate",
+   "n": 14
+  },
+  {
+   "state": "published",
+   "n": 484
+  }
+ ],
+ "dry_run": true,
+ "written": "2026-12-08T14:08:16.423Z"
+}

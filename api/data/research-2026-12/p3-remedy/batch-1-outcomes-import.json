@@ -1,0 +1,119 @@
+{
+ "dataset": "remedy",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 8,
+ "counts": {
+  "published": 7,
+  "held": 1,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "accountability": {
+   "published": 7,
+   "held": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "AM-5A168153",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "AM-6E3EF2E8",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "AM-3FC049AE",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "held",
+   "reason": "uncertain: the court's own site (judgments.fedcourt.gov.au) answered HTTP 403, so the order and judgment were read only as copies on the site of the law firm that is the scheme administrator and acted for the applicants; that firm's page and the court's order disagree on the funder's commission (15% on the page, AUD 35 million in the order). Not to be auto-published.; the independent check: uncertain (Re-opened the Gordon Legal page on 7 Dec 2026 (read in full). The Federal Court's own address again answered HTTP 403. The order of 23 June 2026 (VID1252/2019) and the judgment [2026] FCA 1029 were read in full as PDF copies linked from that page. Confirmed there: settlement approved 23 June 2026; u); remedy outcome left out of publication: no official source could be read: the Federal Court of Australia's own sites (judgments.fedcourt.gov.au, fedcourt.gov.au) answered HTTP 403 on 7 and 8 December 2026, so the order and judgment were read only as copies on the site of the law firm that is the scheme administrator, whose page and the order disagree on the funder's commission. Kept unpublished with its values; re-checked when the court's own site can be read."
+  },
+  {
+   "line": 4,
+   "id": "AM-7786B254",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "AM-3D91E028",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "AM-B72EE208",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "AM-1B8D8771",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "AM-5E1EF7FE",
+   "research_id": null,
+   "target": "accountability",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-outcomes-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "accountability",
+    "proposed": 8,
+    "open": 8
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "accountability",
+    "version": "2026-12-08.4",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T14:07:11.781Z",
+ "note": "Re-check of the 8 remedy outcome lines after migration 391 (owner decision 6 of 8 Dec 2026), with batch-1.outcomes.jsonl."
+}
