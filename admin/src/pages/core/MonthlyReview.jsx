@@ -1,7 +1,7 @@
 // Monday prompt of 7 Dec 2026, Phase 4 item 2: the Monthly update page covers all 14 datasets (8 databases, the 2 new
 // ones, the 4 observatories) with their sources, held and changed records, failed sources and the next round's scope;
-// "Published, awaiting your review" (sorted by risk: money and legal outcomes first) with Accept / Reject / Fix and a
-// counter; and each monthly series as "this month vs last month" (api/src/admin/monthly-review.ts).
+// "Published, not yet reviewed by a person" (sorted by risk: money and legal outcomes first; owner decision 17 of 8 Dec
+// 2026: information, nothing waits for the owner) with optional Accept / Reject / Fix and a count; and each monthly series as "this month vs last month" (api/src/admin/monthly-review.ts).
 import { useState } from 'preact/hooks';
 import { api, useLoad, Loading, Empty, Button, toast, errText, fmtDateTime } from '../../ui.jsx';
 import { newName } from '../../grouping.js';
@@ -17,7 +17,7 @@ export function DatasetsAndSources() {
     <section class="card"><div class="card__head"><h2>The {data.count} datasets and their sources</h2></div>
       <div class="card__pad"><p class="muted" style="margin:0; font-size:13px">How each database and observatory is updated: the collectors of the monthly update read what can be read automatically; the research run (docs/prompts/MONTHLY-RESEARCH.md) searches the rest with written rules, newest first. Changes over the last 31 days count records whose published version changed.</p></div>
       <div class="table-wrap"><table class="t"><thead><tr><th scope="col" style="min-width:240px">Dataset</th><th scope="col">How it is updated</th><th scope="col" style="text-align:right">Sources (automatic / research run)</th>
-        <th scope="col" style="text-align:right">New, waiting</th><th scope="col" style="text-align:right">Held</th><th scope="col" style="text-align:right">Changed (31 days)</th><th scope="col">Next round</th></tr></thead>
+        <th scope="col" style="text-align:right">New, not yet decided</th><th scope="col" style="text-align:right">Held</th><th scope="col" style="text-align:right">Changed (31 days)</th><th scope="col">Next round</th></tr></thead>
         <tbody>{data.items.map((d) => <tr>
           <td><div class="muted" style="font-size:12px">{d.type === 'observatory' ? 'Observatory' : 'Database'}</div><strong>{d.name}</strong>
             {d.sources.failing.length > 0 && <details style="font-size:12.5px"><summary class="is-red">{d.sources.failing.length} failing {d.sources.failing.length === 1 ? 'source' : 'sources'}</summary>
@@ -54,11 +54,11 @@ export function AwaitingYourReview() {
     reload();
   };
   return (
-    <section class="card" aria-live="polite"><div class="card__head"><h2>Published, awaiting your review</h2><span class="pill pill--info"><strong>{num(data.left)}</strong>&nbsp;left</span></div>
+    <section class="card" aria-live="polite"><div class="card__head"><h2>Published, not yet reviewed by a person</h2><span class="pill pill--info"><strong>{num(data.left)}</strong>&nbsp;{data.left === 1 ? 'record' : 'records'} · for information</span></div>
       <div class="card__pad"><ul class="muted" style="margin:0; font-size:13px">{data.rules.map((r) => <li>{r}</li>)}</ul>
-        {!data.can_decide && <p class="muted" style="margin:6px 0 0; font-size:13px">Only the owner (a Super Administrator) accepts or rejects here.</p>}
-        <p class="muted" style="margin:6px 0 0; font-size:13px">Reviewed on their own screens: {data.own_screens.map((s, i) => <>{i ? ' · ' : ''}<a href={s.href}>{s.label}</a> ({num(s.awaiting_review)})</>)}</p></div>
-      {data.items.length === 0 ? <div class="card__pad"><Empty title="Nothing published is waiting for your review" /></div> :
+        {!data.can_decide && <p class="muted" style="margin:6px 0 0; font-size:13px">Only the owner (a Super Administrator) can accept or reject here.</p>}
+        <p class="muted" style="margin:6px 0 0; font-size:13px">Shown on their own screens: {data.own_screens.map((s, i) => <>{i ? ' · ' : ''}<a href={s.href}>{s.label}</a> ({num(s.awaiting_review)})</>)}</p></div>
+      {data.items.length === 0 ? <div class="card__pad"><Empty title="Every published record has been reviewed by a person or decided by the independent judges" /></div> :
         <div class="table-wrap"><table class="t"><thead><tr><th scope="col">Risk</th><th scope="col" style="min-width:260px">Record</th><th scope="col">Dataset</th><th scope="col" style="text-align:right">Amount</th><th scope="col">Published</th><th scope="col"><span class="sr">Decide</span></th></tr></thead>
           <tbody>{data.items.slice(0, 200).map((it) => <tr>
             <td><span class={`pill pill--${RISK[it.risk][0]}`}>{RISK[it.risk][1]}</span></td>

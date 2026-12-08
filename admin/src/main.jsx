@@ -137,8 +137,9 @@ function entryCounts(key, byId) {
 }
 function NavCounts({ c }) {
   if (!c) return null;
-  const full = `${c.reviewed} reviewed, ${c.awaiting} published awaiting review, ${c.held} held for review`;
-  return <span class="nav__counts" title={full} aria-label={full}>{c.reviewed} reviewed · {c.awaiting} awaiting · {c.held} held</span>;
+  // owner decision 17 (8 Dec 2026): "not yet reviewed by a person" is information; held records go to the independent judges
+  const full = `${c.reviewed} reviewed by a person, ${c.awaiting} published and not yet reviewed by a person, ${c.held} held (the independent judges decide them)`;
+  return <span class="nav__counts" title={full} aria-label={full}>{c.reviewed} reviewed · {c.awaiting} not yet reviewed · {c.held} held</span>;
 }
 
 /** If one page fails, show a calm message for that page; the menu and the rest of the panel keep working. */

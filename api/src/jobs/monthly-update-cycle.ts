@@ -227,7 +227,7 @@ async function collection(db: Db, deps: MuDeps, c: CycleRow): Promise<{ status: 
     const lines = mine.map((s) => `${s.label.split(':')[0]}: ${s.status.replace(/_/g, ' ')}`);
     const waitingApproval = approvals.filter((a) => a.waiting > 0 && !a.decision);
     const summary = k === 'integration'
-      ? `${plural(waitingApproval.length, 'database')} with items waiting for the owner's approval (${approvals.reduce((n, a) => n + a.waiting, 0)} items). Nothing is published without a person.`
+      ? `${plural(waitingApproval.length, 'database')} with items not yet decided (${approvals.reduce((n, a) => n + a.waiting, 0)} items; the independent judges decide, owner decision 17).`
       : `${plural(mine.length, 'step')} of monthly update #${c.mu_run_id}: ${mine.length - bad.length} finished, ${bad.length} failed or stopped.`;
     const postponed = (k === 'processing' || k === 'verification') && c.ai_postponed;
     const status: StageStatus = run?.status === 'cancelled' ? 'cancelled' : bad.length && bad.length === mine.length && mine.length ? 'failed' : postponed ? 'postponed' : 'succeeded';

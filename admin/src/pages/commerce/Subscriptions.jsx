@@ -42,7 +42,7 @@ export default function Subscriptions({ id }) {
   const { data: rec, reload: reloadRec } = useLoad(id ? null : '/commerce/reconciliation');
   if (id) return <Detail id={id} />;
   return <>
-    <PageHeader title="Subscriptions" sub="Monthly and annual plans paid through Stripe (test mode until the owner decides). Access needs a paid current period; expired, unpaid, refunded and suspended subscriptions give nothing." />
+    <PageHeader title="Subscriptions" sub="Monthly and annual plans paid through Stripe. Payments are not set up yet (owner decision 13: at a later stage), so no plan can be bought. Access needs a paid current period; expired, unpaid, refunded and suspended subscriptions give nothing." />
     <DemoNote d={d} />
     <Chips label="Status" value={status} onChange={setStatus} items={STATUSES.map((s) => ({ id: s, label: s.replace('_', ' ') }))} />
     <div class="card" style="margin-top:10px">{loading && !d ? <Loading rows={5} /> : <Table empty="No subscriptions yet." rows={d?.subscriptions} onRow={(s) => { location.hash = `#/commerce/subscriptions/${s.id}`; }} cols={[

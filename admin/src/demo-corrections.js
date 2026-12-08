@@ -31,7 +31,7 @@ const updates = [
 // Phase 4 (7 Dec 2026): aipolicy updates, the template articles (admin/news-update-articles.ts). SAMPLE DATA ONLY.
 const updArticles = [
   { id: 1, kind: 'roundup', kind_label: 'Monthly round-up', state: 'published', headline: 'aipolicy update: what changed in the databases in November 2026 (sample)', dek: 'Sample round-up written from the approved monthly update.', body: 'Sample text.', created_at: ago(1), held_reason: null },
-  { id: 2, kind: 'promise_status', kind_label: 'Promise status', state: 'held', headline: 'aipolicy update: a sample promise is now recorded as not kept (sample)', dek: 'Held until the owner accepts the status.', body: 'Sample text.', created_at: ago(2), held_reason: 'a "not kept" status waits for the owner' },
+  { id: 2, kind: 'promise_status', kind_label: 'Promise status', state: 'held', headline: 'aipolicy update: a sample promise is now recorded as not kept (sample)', dek: 'Held until the "not kept" status is accepted (the independent judges decide).', body: 'Sample text.', created_at: ago(2), held_reason: 'a "not kept" status is not yet accepted' },
   { id: 3, kind: 'bill_stage', kind_label: 'Bill stage', state: 'accepted', headline: 'aipolicy update: a sample bill moved to its second reading (sample)', dek: null, body: 'Sample text.', created_at: ago(4), held_reason: null, decided_by: 'Sample Owner' },
 ];
 export function correctionsDemo({ method, seg, q, body, me, can, ok, bad, log }) {

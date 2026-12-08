@@ -127,7 +127,7 @@ async function monthly(db: Db, id: string) {
   return { gated, gate_on: await collectorsGated(db), can_run, open_run: open ? { id: open.id, status: open.status, datasets: open.options?.datasets ?? null, covers: !open.options?.datasets || open.options.datasets.includes(id), requested_by: open.requested_by, requested_at: iso(open.requested_at), progress, link: `#/monthly-update/${open.id}` } : null, last_run: lastOut, due_after: due,
     schedule: { enabled: s.enabled, next_scheduled: iso(nextScheduled(new Date(), s)) },
     explain: gated
-      ? 'New items a monthly update finds in this database can be published only after you approve this database for that update (Monthly updates tab).'
+      ? 'New items a monthly update finds in this database are published only once that update is approved for this database; the independent judges decide them (owner decision 17), so nothing waits for you (Monthly updates tab).'
       : id === 'algorithm-register' ? 'The update compares the official registers; you apply the refresh yourself (Settings → AI & automation → Database updates).'
         : id === 'incident-map' ? 'The update reads the official feeds; candidate cases become public only when a person publishes each one.'
           : id === 'bias-registry' ? 'The Bias Registry collects nothing: cases come from people who report them.'

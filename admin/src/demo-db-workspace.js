@@ -49,7 +49,7 @@ const texts = Object.fromEntries(DBS.map((d) => [d.id, {
 const history = Object.fromEntries(DBS.map((d) => [d.id, []]));
 let changeId = 1;
 const diff = (cur, patch) => Object.keys(patch).filter((k) => JSON.stringify(cur[k] ?? null) !== JSON.stringify(patch[k] ?? null)).map((k) => ({ field: k, label: LABEL[k], before: cur[k] ?? null, after: patch[k] ?? null }));
-const explain = (d) => (MONTHLY_GATED.includes(d.id) ? 'New items a monthly update finds in this database can be published only after you approve this database for that update (Monthly updates tab).'
+const explain = (d) => (MONTHLY_GATED.includes(d.id) ? 'New items a monthly update finds in this database are published only once that update is approved for this database; the independent judges decide them (owner decision 17), so nothing waits for you (Monthly updates tab).'
   : d.id === 'algorithm-register' ? 'The update compares the official registers; you apply the refresh yourself (Settings → AI & automation → Database updates).'
     : d.id === 'incident-map' ? 'The update reads the official feeds; candidate cases become public only when a person publishes each one.' : 'The Bias Registry collects nothing: cases come from people who report them.');
 const FIELDS = ['title', 'country', 'summary', 'sector', 'legal_framework', 'decided_on'];

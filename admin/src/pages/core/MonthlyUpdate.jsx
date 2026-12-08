@@ -141,7 +141,7 @@ function Approvals({ id, approvals, canApprove, finished, names, onDone }) {
           <td style="text-align:right">{num(a.waiting)}</td>
           <td style="font-size:13px">{a.decision ? <><span class={`pill pill--${a.decision.decision === 'approved' ? 'ok' : 'off'}`}>{a.decision.decision === 'approved' ? 'Approved' : 'Declined'}</span> by {a.decision.staff_name}, {fmtDateTime(a.decision.decided_at)}
             {a.decision.outcome?.published && <div class="muted">{a.decision.outcome.published.length} published{a.decision.outcome.left_in_review?.length ? `, ${a.decision.outcome.left_in_review.length} left in review` : ''}{a.decision.outcome.released ? `, ${a.decision.outcome.released} released to Verify` : ''}</div>}
-            {a.decision.note && <div class="muted">{a.decision.note}</div>}</> : <span class="muted">Waiting for your approval</span>}</td>
+            {a.decision.note && <div class="muted">{a.decision.note}</div>}</> : <span class="muted">Not yet decided</span>}</td>
           <td style="white-space:nowrap">{canApprove && finished && a.decision?.decision !== 'approved' && <div class="row" style="gap:4px">
             <Button size="sm" variant="primary" loading={busy === a.dataset} onClick={() => decide(a, 'approve')}>Approve</Button>
             {!a.decision && <Button size="sm" variant="ghost" onClick={() => decide(a, 'decline')}>Decline</Button>}</div>}</td>

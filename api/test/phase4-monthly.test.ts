@@ -130,7 +130,7 @@ describe('Phase 4: the Monthly update page', () => {
     expect(d.count).toBe(14);
     const ppr = d.items.find((i: any) => i.key === 'public-procurement');
     expect(ppr.method).toMatch(/search rules/);
-    expect(ppr.sources.research_run).toBe(5);
+    expect(ppr.sources.research_run).toBe(6);   // 5 portals + AusTender (migration 390)
     expect(d.items.every((i: any) => typeof i.next_round === 'string')).toBe(true);
     expect((await admin('GET', '/monthly-update/series')).status).toBe(200);
   });

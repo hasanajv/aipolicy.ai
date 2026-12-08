@@ -42,7 +42,7 @@ const STAGES = [['initiation', 1, 'Initiation: budget, AI provider, data sources
   ['knowledge-sync', 6, 'Knowledge Engine'], ['search-sync', 6, 'Search index'], ['analysis', 7, 'Analysis engine (recomputed only where the inputs changed)'], ['newsletter', 8, 'aipolicy Monthly: the draft', true],
   ['report', 9, 'Admin report'], ['shutdown', 10, 'Shutdown: close the AI window, release the reservation'], ['site-rebuild', 10, 'Static site rebuild hook']];
 const SUMMARY = { initiation: 'AI stages not run: AI is paused; they wait for the owner\'s "switch AI on". Nothing is spent. (sample)', collection: '18 steps of monthly update #12: 17 finished, 1 failed. (sample)',
-  processing: '9 steps: all finished; AI extraction waits for the AI switch. (sample)', verification: '5 steps: all finished. (sample)', integration: '3 databases with items waiting for the owner\'s approval (41 items). (sample)',
+  processing: '9 steps: all finished; AI extraction waits for the AI switch. (sample)', verification: '5 steps: all finished. (sample)', integration: '3 databases with items not yet decided; the independent judges decide (41 items). (sample)',
   'knowledge-sync': 'Knowledge graph: 1,204 current edges; 3 new cross-database duplicate candidates for review. (sample)', 'search-sync': 'Search index reconciled. (sample)',
   analysis: 'Analysis refreshed: 2 outputs recomputed, 9 unchanged. (sample)', newsletter: 'The draft waits until the owner has decided every database of the run. (sample)',
   report: 'Report written: 96 sources tried (7 failed), AI cost US$0.00. (sample)', shutdown: 'AI window closed; US$0.00 released; final AI cost US$0.00. (sample)', 'site-rebuild': 'No rebuild hook is configured: no call made.' };

@@ -33,6 +33,7 @@ import { prepareAssessments, scheduleAssessmentCollection } from '../modules/dat
 import { prepareEvaluations, scheduleEvaluationCollection } from '../modules/datasets/evaluations/index.js';
 import { prepareStandards, scheduleStandardsCollection } from '../modules/datasets/standards-implementation/index.js';
 import { prepareAccountability } from '../modules/datasets/accountability/index.js';
+import { publicFieldProvenance } from '../modules/research-data/field-provenance.js';
 
 const PREPARE: Record<string, (deps: Deps) => Promise<unknown>> = { enforcement: (deps) => prepareTracker(deps.db),
   'impact-assessments': (deps) => prepareAssessments(deps.db), evaluations: (deps) => prepareEvaluations(deps.db), 'standards-implementation': (deps) => prepareStandards(deps.db), accountability: (deps) => prepareAccountability(deps.db) };
@@ -156,7 +157,9 @@ export function observatoryAdmin(deps: Deps) {
     const items = checklist(d, r);
     return { ...r, checklist: items, checklist_blocking: items.filter((x) => !x.ok && !x.warn).length, checklist_warnings: items.filter((x) => !x.ok && x.warn).length,
       verification: await verificationOf(db, d, id), mentions: await mentionsOf(db, d, id), trail: await historyOf(db, id), versions: await recordHistory(db, d.recordType, id),
-      changes: (await db.query<any>(`SELECT change, date, note, created_by FROM obs_changes WHERE record_id = $1 ORDER BY id DESC`, [id])).rows };
+      changes: (await db.query<any>(`SELECT change, date, note, created_by FROM obs_changes WHERE record_id = $1 ORDER BY id DESC`, [id])).rows,
+      // values a backfill added from the record's own source, with quotation and check result (migration 388); the editor shows them
+      field_provenance: await publicFieldProvenance(db, d.recordType, id, { labels: Object.fromEntries(d.fields.map((f) => [f.name, f.label])) }) };
   };
   app.get('/:slug/records/:id', async (c) => {
     const d = defOf(c), id = c.req.param('id').toUpperCase();

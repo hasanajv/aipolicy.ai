@@ -39,7 +39,13 @@ const status = () => {
   const by = {};
   for (const r of WT_RECORDS) if (r.state === 'published') by[r.country] = (by[r.country] ?? 0) + 1;
   const qualifying = Object.entries(by).filter(([, n]) => n >= 2).map(([j]) => j);
-  return { met: qualifying.length >= 20, qualifying, jurisdictions_with_routes: Object.keys(by).length, published: Object.values(by).reduce((a, b) => a + b, 0), threshold: { jurisdictions: 20, routesEach: 2 } };
+  // The bar of owner decision 14 (as api/src/jobs/where-to-turn-live.ts). The sample records cannot meet it; `met` is the REAL
+  // on/off state of the public pages, read from the website's switch files when the demo was built, so the demo never
+  // says "off" for a feature that is on. sample: true makes the screen say the figures are samples.
+  const published = Object.values(by).reduce((a, b) => a + b, 0);
+  return { met: typeof __PUBLIC_SWITCHES__ !== 'undefined' && (__PUBLIC_SWITCHES__ ?? []).find((x) => x.key === 'whereToTurn')?.on === true, sample: true, qualifying: Object.entries(by).map(([jurisdiction, routes]) => ({ jurisdiction, routes })), jurisdictions_with_routes: Object.keys(by).length, published,
+    sources: new Set(WT_RECORDS.filter((r) => r.state === 'published').map((r) => r.complaint_page_url)).size, threshold: { records: 50, sources: 10, jurisdictions: 5 },
+    coverage_target: { jurisdictions: 20, routesEach: 2, met: qualifying.length >= 20, jurisdictions_with_enough_routes: qualifying.length } };
 };
 
 export function whereToTurnDemo({ method, seg, body, can, ok, bad, log, me }) {

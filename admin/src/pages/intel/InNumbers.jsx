@@ -1,6 +1,6 @@
 // "In numbers" of every database and observatory, and the risk profiles with their link review queue (Monday prompt of
 // 7 Dec 2026, Phase 8 A and A2; docs/IN-NUMBERS.md). The same figures as the public pages (computed by the API from the
-// published records), also for databases still hidden until they go live. A risk profile goes public by itself once two
+// published records), also for databases not public yet (only the Public AI Procurement Database since 8 Dec 2026). A risk profile goes public by itself once two
 // steps of its chain have records, at least 20% of its links are checked and fewer than 10% of the checked links are
 // wrong; then `npm run risk-profiles -- live` lists it for the website and app.
 import { useState } from 'preact/hooks';
@@ -20,7 +20,7 @@ export function InNumbersAdmin() {
       {loading && !d ? <Loading rows={6} /> : !items.length ? <Empty icon="chart" title="Nothing to show" /> : <>
         <Tabs tabs={items.map((x) => ({ id: x.key, label: x.name }))} value={b.key} onChange={setKey} label="Database or observatory" />
         <section class="card" style="margin-top:12px">
-          <div class="card__head"><h2>{b.name}</h2>{b.hidden_until_live && <span class="pill pill--off">Hidden until it goes live</span>}</div>
+          <div class="card__head"><h2>{b.name}</h2>{b.hidden_until_live && <span class="pill pill--off">Not public yet</span>}</div>
           <div class="card__pad">
             <p class="muted" style="margin:0 0 10px; font-size:13px">Records in the database, as of {b.as_of}: {num(b.base.records)} ({b.base.label}).{b.base.awaiting_review != null ? ` Published, awaiting your review: ${num(b.base.awaiting_review)}${b.base.awaiting_note ? ' (more than 10%: the page says so)' : ''}.` : ''}
               {b.complete_back_to ? ` Complete back to: ${b.complete_back_to.date ?? 'not recorded yet'}.` : ''}</p>

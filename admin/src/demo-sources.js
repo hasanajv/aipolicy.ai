@@ -12,7 +12,7 @@ const ACCESS = { public: 'Public', free_registration: 'Public, free registration
   not_collected_terms: 'Not collected: licence or terms of use', not_collected_robots: 'Not collected: refused automated access (robots.txt or access denied)', not_collected_login: 'Not collected: requires a login',
   not_collected_technical: 'Not collected: not available or not machine-readable', not_collected_scope: 'Not collected: out of scope or listed for reference only' };
 const TIERS = { 1: 'Official primary source', 2: 'Intergovernmental organisation or standards body', 3: 'Reputable secondary source', 4: 'Other' };
-const COLLECTION = { automatic: 'Collected automatically', manual: 'Carried forward or collected by hand', none: 'Not collected' };
+const COLLECTION = { automatic: 'Collected automatically', manual: 'Carried forward, collected by hand or read in a research run', none: 'Not collected' };
 const DATASETS = ['news', 'law-and-standards', 'algorithm-register', 'incident-map', 'bias-registry', 'impact-assessments', 'evaluations', 'enforcement', 'accountability', 'governance-implementation', 'standards-implementation'];
 const AREA_OF = { news: 'news', 'law-and-standards': 'hub', 'algorithm-register': 'hub', 'incident-map': 'reports', 'bias-registry': 'reports' };
 const EDITABLE = {
@@ -44,6 +44,10 @@ const sources = [
   row({ id: 'demo-sample-court-press', name: 'Sample court press releases (demo)', origin: 'im_feeds', country: 'EU', category: 'court', authority_basis: 'incident.feed:court', datasets: ['incident-map'], feed_url: 'https://court.example.org/press.rss', website: 'https://court.example.org', frequency_hours: 720 }),
   row({ id: 'demo-sample-regulator-html', name: 'Sample regulator decisions page (demo)', origin: 'im_feeds', country: 'IE', category: 'regulator', authority_basis: 'incident.feed:regulator', datasets: ['incident-map'], feed_url: 'https://regulator.example.org/decisions', connector: 'html_listing', enabled: false, frequency_hours: 720, connector_config: { disabled_reason: 'Sample: the page layout changed; check the listing before switching it on again.' } }),
   row({ id: 'demo-sample-tender-portal', name: 'Sample public tender portal (demo)', origin: 'registry', country: 'FR', category: 'procurement_portal', authority_basis: 'category:procurement_portal', datasets: [], website: 'https://tenders.example.org', api_url: 'https://tenders.example.org/api', connector: 'api_json', collection: 'none', enabled: false, access: 'free_registration', access_note: 'Sample: a free API key the owner creates.', auth_secret_name: 'SAMPLE_TENDERS_KEY', last_success_at: null, reliability: null, managed_in_registry: true }),
+  // Like the sources registered by research round 2 and the thin-sections round (8 Dec 2026, e.g. migration 390): read in the
+  // research run, registered switched off for automatic collection until a test collection succeeds.
+  row({ id: 'demo-sample-research-portal', name: 'Sample procurement portal added by a research round (demo)', origin: 'registry', country: 'AU', category: 'procurement_portal', authority_basis: 'category:procurement_portal', datasets: ['public-procurement'], website: 'https://portal.example.org', api_url: 'https://portal.example.org/api', connector: 'search_api', collection: 'manual', enabled: false, priority: 3, access: 'public',
+    access_note: 'Sample: read in the research run with the written search rules. Switched off for automatic collection until a test collection has succeeded.', notes: 'Sample: added by a research round (8 Dec 2026).', last_attempt_at: null, last_success_at: null, last_status: null, reliability: null, managed_in_registry: true }),
   row({ id: 'int-iso-standards-texts', name: 'ISO standards (full texts)', origin: 'code', country: 'INT', category: 'standards_body', authority_tier: 2, authority_basis: 'code:standards_body', datasets: ['standards-implementation'], website: 'https://www.iso.org/standards.html', connector: 'manual', collection: 'none', enabled: false, access: 'not_collected_paid', access_note: 'not collected: paid access. Standards texts are sold; only free catalogue metadata may be used.', last_success_at: null, reliability: null }),
 ];
 const changes = Object.fromEntries(sources.map((s) => [s.id, [{ id: 1, at: s.created_at, actor: 'sync', action: 'created', changes: {}, note: `registered from ${s.origin} (sample)` }]]));
@@ -61,15 +65,22 @@ const DS = [
   ['evaluations', 7, 'AI System Evaluation & Audit Observatory', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
   ['enforcement', 8, 'AI Regulatory Enforcement & Litigation Tracker', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
   ['accountability', 9, 'AI Accountability & Remedy Observatory', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
-  ['governance-implementation', 10, 'AI Governance Implementation Observatory', 'observatory', 'planned', false, null, null, null],
+  ['governance-implementation', 10, 'AI Governance Implementation Observatory', 'observatory', 'in_development', true, { values: 0, jurisdictions: 0 }, null, null],
   ['standards-implementation', 11, 'Standards Implementation Tracker', 'observatory', 'in_development', true, { records: 0, countries: 0 }, null, null],
-].map(([id, number, name, kind, status, pub, records, frequency, methodology_url]) => ({ id, number, name: newName(id, name), short_name: null, kind, status, public: pub, aggregate_only: id === 'bias-registry',
+  // Phase 2 databases (7 Dec 2026); Where to turn and the Commitments Tracker are public since 8 Dec 2026 (owner decisions 7, 8)
+  ['where-to-turn', 12, 'Where to turn', 'database', 'in_development', true, { routes: 0, jurisdictions: 0 }, 'monthly', '/where-to-turn/methodology/'],
+  ['commitments-tracker', 13, 'Commitments Tracker', 'observatory', 'in_development', true, { promises: 0, organisations: 0 }, 'monthly', null],
+  ['public-procurement', 14, 'Public AI Procurement Database', 'database', 'in_development', false, { records: 0, countries: 0 }, 'monthly', '/public-procurement/methodology/'],
+].map(([id, number, name, kind, status, pub, records, frequency, methodology_url]) => [id, number, name, kind, status, pub,
+  // sample figures only: each count is labelled "(sample)" so it is never read as the live figure
+  records && Object.fromEntries(Object.entries(records).map(([k, v]) => [`${k} (sample)`, v])), frequency, methodology_url])
+  .map(([id, number, name, kind, status, pub, records, frequency, methodology_url]) => ({ id, number, name: newName(id, name), short_name: null, kind, status, public: pub, aggregate_only: id === 'bias-registry',
   description: status === 'planned' ? 'Planned observatory (brief §4). Not listed publicly; no counts.' : 'Sample description for the demo build. The real panel shows the dataset’s published description.',
   coverage: null, update: { frequency, policy: null, next_update: frequency === 'monthly' ? new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1)).toISOString() : null },
   version: id === 'algorithm-register' ? '2026-11' : null, data_as_of: records ? ago(24 * 3) : null, records, record_unit: null, counted_at: new Date().toISOString(),
   ...(id === 'bias-registry' ? { records_withheld: { reason: 'below_publication_threshold', threshold: 50 } } : {}),
-  licence: ['incident-map', 'law-and-standards', 'algorithm-register'].includes(id) ? { id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/', scope: 'Sample scope note for the demo build.' } : null,
-  citation: ['incident-map', 'law-and-standards', 'algorithm-register'].includes(id) ? { text: `AIPolicy (2026). ${name}, data as of 2026-11-15. (sample citation for the demo build)`, version: null, data_as_of: null, accessed: null } : null,
+  licence: !['bias-registry', 'news', 'weekly'].includes(id) ? { id: 'CC-BY-4.0', name: 'Creative Commons Attribution 4.0 International', url: 'https://creativecommons.org/licenses/by/4.0/', scope: 'Sample scope note for the demo build.' } : null,
+  citation: !['bias-registry', 'news', 'weekly'].includes(id) ? { text: `AIPolicy (2026). ${name}, data as of 2026-11-15. (sample citation for the demo build)`, version: null, data_as_of: null, accessed: null } : null,
   limitations: status === 'planned' ? ['Sample rule for the demo build.'] : ['Sample limitation for the demo build (sample figures, not live data).'],
   methodology_url, page_url: null, api_url: null, version_source: null, updated_at: ago(24), updated_by: 'migration' }));
 

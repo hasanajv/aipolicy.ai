@@ -15,12 +15,16 @@ const NAMES = { 'incident-map': 'AI Incident Map', 'law-and-standards': 'Law & S
   // answered "could not load" in the demo)
   'observatory-developments': 'Field Developments', 'safety-commitments': 'Safety Commitments', 'safety-frameworks': 'Safety Frameworks', 'strategic-measures': 'Strategic Measures',
   'ai-risk-register': 'AI Risk Register', 'ai-security-incidents': 'AI Security Incidents', 'ai-risk-assessments': 'AI Risk Assessments', 'socioeconomic-evidence': 'Socioeconomic Evidence',
-  'socioeconomic-indicators': 'Socioeconomic Indicators', 'public-opinion-ai': 'Public Opinion on AI' };
+  'socioeconomic-indicators': 'Socioeconomic Indicators', 'public-opinion-ai': 'Public Opinion on AI',
+  // final review 8 Dec 2026: the three databases of Phase 2 had no Approvals or Rejected list in the demo ("could not load")
+  'where-to-turn': 'Where to turn', 'commitments-tracker': 'Commitments Tracker', 'public-procurement': 'Public AI Procurement Database' };
 // Phase 1 (7 Dec 2026): the names of the 8 databases and 4 observatories (grouping.js); ids unchanged.
 for (const k of Object.keys(NAMES)) NAMES[k] = newName(k, NAMES[k]);
 const AREA = { 'incident-map': 'incidents', 'law-and-standards': 'hub', 'algorithm-register': 'hub', 'bias-registry': 'reports' };
 const areaOf = (id) => AREA[id] ?? 'observatories';
 const OBS = ['enforcement', 'impact-assessments', 'evaluations', 'standards-implementation', 'accountability'];
+/** Owner decision 17 (8 Dec 2026): what the independent judges decide is information on Home, never "waiting for you". */
+const JUDGES = 'the independent judges decide these (owner decision 17); nothing waits for you';
 const CC = ['FR', 'DE', 'NL', 'GB', 'ES', 'IT', 'SE', 'CA', 'BR', 'AU'];
 
 // ---------------------------------------------------------------- the approvals and the rejected items of each database
@@ -73,7 +77,7 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
       const r = runProgress();
       const covers = !r || r.dataset === id;
       return ok({ dataset: id, gated: MONTHLY_GATED.includes(id), gate_on: true, can_run: id !== 'bias-registry', can_start: can('automation') && edit('automation'),
-        explain: MONTHLY_GATED.includes(id) ? 'New items an update finds in this database wait in Approvals until you approve them (sample, demo).' : 'Sample (demo).',
+        explain: MONTHLY_GATED.includes(id) ? 'New items an update finds in this database are listed in Approvals; the independent judges decide them (owner decision 17), so nothing waits for you (sample, demo).' : 'Sample (demo).',
         open_run: r && !r.finished_at ? { id: r.id, status: 'running', datasets: [r.dataset], covers, requested_by: r.by, requested_at: r.at, progress: { done: r.done, total: r.total, current: ['Collect the linked sources (sample)'] }, link: '#/monthly-update' } : null,
         last_run: { id: 2, status: 'partial', finished_at: ago(5), link: '#/monthly-update/2' },
         runs: [...(r && r.dataset === id && r.finished_at ? [{ id: r.id, status: 'completed', requested_by: r.by, requested_at: r.at, finished_at: r.finished_at, finished: true, only_this: true, datasets: [id], link: '#/monthly-update',
@@ -93,7 +97,7 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
     if (seg[2] === 'approvals' && !seg[3]) {
       const counts = {}; for (const x of st.items) counts[x.kind] = (counts[x.kind] ?? 0) + 1;
       return ok({ dataset: id, gated: MONTHLY_GATED.includes(id), items: st.items, counts, totals: {}, limit: 300, can: { decide: edit(areaOf(id)), approve_updates: owner, held: edit('observatories') },
-        explain: 'Sample items (demo). Items an update brought in wait for you; approving publishes each through the database’s checklist as your approval; rejecting needs a reason.' });
+        explain: 'Sample items (demo). What is not yet decided in this database. The independent judges decide them (owner decision 17 of 8 Dec 2026), so nothing here waits for you. You may still decide an item: approving publishes it through the database’s checklist as your approval; rejecting needs a reason.' });
     }
     if (seg[2] === 'approvals' && seg[3] === 'decide' && method === 'POST') {
       if (!edit(areaOf(id))) return bad(403, 'not_allowed');
@@ -128,12 +132,12 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
   if (seg[0] === 'dashboard' && seg[1] === 'today') {
     const needs = [];
     const add = (x) => needs.push(x);
-    if (can('datasets') && can('observatories')) for (const id of [...OBS, 'governance-implementation']) { const s = seed(id); const n = s.items.filter((x) => x.kind !== 'correction').length; if (n) add({ key: `db:${id}`, group: 'Databases', label: `${NAMES[id]}: waiting for approval`, n, link: `#/db/${id}/approvals`, hint: '1 held by the source check' }); }
-    if (can('datasets') && can('hub')) add({ key: 'db:law-and-standards', group: 'Databases', label: 'Law & Standards: proposals to verify', n: seed('law-and-standards').items.length, link: '#/db/law-and-standards/approvals' });
-    if (can('datasets') && can('incidents')) add({ key: 'db:incident-map', group: 'Databases', label: 'Incident Map: new candidates and cases in review', n: 2, link: '#/db/incident-map/approvals' });
+    if (can('datasets') && can('observatories')) for (const id of [...OBS, 'governance-implementation']) { const s = seed(id); const n = s.items.filter((x) => x.kind !== 'correction').length; if (n) add({ key: `db:${id}`, group: 'Databases', label: `${NAMES[id]}: not yet decided (sample)`, n, link: `#/db/${id}/approvals`, info: true, hint: `1 held by a check; ${JUDGES}` }); }
+    if (can('datasets') && can('hub')) add({ key: 'db:law-and-standards', group: 'Databases', label: 'AI Law & Standards Database: proposals not yet decided (sample)', n: seed('law-and-standards').items.length, link: '#/db/law-and-standards/approvals', info: true, hint: JUDGES });
+    if (can('datasets') && can('incidents')) add({ key: 'db:incident-map', group: 'Databases', label: 'AI Incident Map: candidates and cases not yet decided (sample)', n: 2, link: '#/db/incident-map/approvals', info: true, hint: JUDGES });
     if (can('reports')) { add({ key: 'registry:new', group: 'Databases', label: 'Bias Registry: new reports to look at', n: 3, link: '#/db/bias-registry/incoming', urgent: true }); add({ key: 'registry:messages', group: 'Databases', label: 'Bias Registry: unread messages from reporters', n: 1, link: '#/db/bias-registry/messages', urgent: true }); }
     if (can('news')) add({ key: 'news', group: 'News & Newsletter', label: 'aipolicy News: articles waiting for an editor', n: 2, link: '#/aipolicy-news/articles' });
-    if (can('automation') && owner) add({ key: 'monthly', group: 'Updates', label: 'Update #2: databases waiting for your decision', n: 7, link: '#/monthly-update/2', urgent: true });
+    if (can('automation') && owner) add({ key: 'monthly', group: 'Updates', label: 'Update #2: databases with items not yet decided (sample)', n: 7, link: '#/monthly-update/2', info: true, hint: JUDGES });
     // aipolicy Monthly: drafted by itself, published by the owner (25 Nov 2026). The sample draft waits for "read, edit and publish".
     const draft = can('newsletter') ? draftReady() : null;
     if (draft) add({ key: 'newsletter_draft', group: 'News & Newsletter', urgent: true, n: 1, link: draft.link,
@@ -150,9 +154,13 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
       scheduled });
   }
   if (seg[0] === 'dashboard' && seg[1] === 'platform') {
-    const F = (group, feature, pub, admin, monitor, unit, how = 'managed') => ({ group, feature, public: pub, how, unit, monitor, admin: admin.map(([href, label, area]) => ({ href, label, allowed: can(area) })) });
-    return ok({ note: 'Sample figures (demo). Website texts are kept in the website’s content files and change only with the owner’s approval; everything else has a page here.', features: [
-      F('Databases · The harms', 'aipolicy Bias Registry (report form, status page, public aggregates)', '/registry/, /report-bias/, POST /v2/reports, /v1/reports (status, messages, deletion)', [['#/db/bias-registry', 'Databases → aipolicy Bias Registry', 'reports']], 23, 'reports received'),
+    // the on/off state is the REAL one of the website's switch files, read when the demo was built (vite.config.js)
+    const switches = typeof __PUBLIC_SWITCHES__ !== 'undefined' ? __PUBLIC_SWITCHES__ : null;
+    const sw = new Map((switches ?? []).map((x) => [x.key, x]));
+    const F = (group, feature, pub, admin, monitor, unit, how = 'managed', key) => ({ group, feature, public: pub, how, unit, monitor, admin: admin.map(([href, label, area]) => ({ href, label, allowed: can(area) })),
+      ...(key ? { switch: key, on: switches ? sw.get(key)?.on ?? null : null, why_off: sw.get(key)?.why ?? null } : {}) });
+    return ok({ switches, note: 'Sample figures (demo); the on/off state of each public feature is the real one. Website texts are kept in the website’s content files and change only with the owner’s approval; everything else has a page here.', features: [
+      F('Databases · The harms', 'aipolicy Bias Registry (report form, status page, public aggregates)', '/registry/, /report-bias/, POST /v2/reports, /v1/reports (status, messages, deletion)', [['#/db/bias-registry', 'Databases → aipolicy Bias Registry', 'reports']], 23, 'reports received', 'managed', 'biasReporting'),
       F('Databases · The harms', 'AI Incident Map', '/registry/incident-map/, /v1/incidents', [['#/db/incident-map', 'Databases → AI Incident Map', 'incidents']], 36, 'cases published'),
       F('Databases · The systems', 'AI Evaluation & Audit Database', '/evaluations/, /v1/evaluations', [['#/db/evaluations', 'Databases → AI Evaluation & Audit Database', 'observatories']], 3, 'records published'),
       F('Databases · The consequences', 'AI Remedy Database', '/accountability/, /v1/accountability', [['#/db/accountability', 'Databases → AI Remedy Database', 'observatories']], 5, 'records published'),
@@ -162,15 +170,25 @@ export function ownerDemo({ method, seg, q, body, me, can, ok, bad, log }) {
       F('Databases · The systems', 'Global Algorithm Register: Impact assessments', '/impact-assessments/, /v1/impact-assessments', [['#/db/impact-assessments', 'Databases → Global Algorithm Register → Impact assessments', 'observatories']], 9, 'records published'),
       F('Databases · The rules', 'Rules in Practice Tracker: Standards implementation', '/standards-implementation/', [['#/db/standards-implementation', 'Databases → Rules in Practice Tracker → Standards implementation', 'observatories']], 2, 'records published'),
       F('Databases · The rules', 'Rules in Practice Tracker: Governance implementation', '/governance-implementation/', [['#/db/governance-implementation', 'Databases → Rules in Practice Tracker → Governance implementation', 'observatories']], 6, 'values public'),
-      F('News & Newsletter', 'aipolicy News', '/news/…, /v1/news', [['#/aipolicy-news/dashboard', 'News & Newsletter → aipolicy News', 'news']], 42, 'articles published'),
-      F('News & Newsletter', 'aipolicy Monthly (sign-up, preferences, archive)', '/newsletter/…, /v1/subscriptions, /v1/newsletter', [['#/newsletter/dashboard', 'News & Newsletter → aipolicy Monthly', 'newsletter']], 41, 'confirmed subscribers'),
-      F('Research', 'Research Lab studies', '/experiments/, /v1/experiments', [['#/experiments', 'Research → Research Lab studies', 'experiments']], 1, 'studies live'),
-      F('Research', 'Research library', '/research/library/, /v1/research', [['#/research-outputs', 'Research → Drafts & library', 'experiments']], 4, 'outputs in the library'),
-      F('Research', 'Ask aipolicy: research assistant (in build)', '/research-assistant/', [['#/research-assistant', 'Research → Research Assistant', 'automation']], 21, 'uses in 30 days', 'monitored'),
+      F('Databases · The rules', 'Bills step by step and Compare proposals', '/intelligence-hub/law-and-standards/bills/, /intelligence-hub/law-and-standards/compare-proposals/', [['#/debates', 'AI Law & Standards Database → Bills, compare proposals, debates', 'observatories']], null, '', 'managed', 'billsStepByStep'),
+      F('Databases · The rules', 'Rules in Practice Tracker: duties on the state', '/ai-law-provisions/state-duties/', [['#/state-duties', 'Databases → Rules in Practice Tracker → Duties on the state', 'hub']], null, '', 'managed', 'stateDuties'),
+      F('Databases · The consequences', 'Where to turn', '/where-to-turn/, /v1/where-to-turn', [['#/db/where-to-turn', 'Databases → Where to turn', 'observatories']], 6, 'routes published', 'managed', 'whereToTurn'),
+      F('Databases · The systems', 'Look up a public office', '/public-offices/', [['#/office-lookup', 'Global Algorithm Register → Public offices and chart embeds', 'hub']], null, '', 'managed', 'officeLookup'),
+      F('Databases · The systems', 'Public AI Procurement Database', '/public-procurement/, /v1/public-procurement', [['#/db/public-procurement', 'Databases → Public AI Procurement Database', 'observatories']], 4, 'records published', 'managed', 'publicProcurement'),
+      F('Observatories', 'Commitments Tracker (Frontier AI & Commitments Observatory)', '/observatories/frontier-ai-commitments/commitments/', [['#/db/commitments-tracker', 'Observatories → Frontier AI & Commitments → Commitments Tracker', 'observatories']], 5, 'promises published', 'managed', 'commitmentsTracker'),
+      F('Observatories', 'Where the debates stand (AI Policy Pipeline Observatory)', '/observatories/policy-pipeline/debates/', [['#/debates', 'AI Law & Standards Database → Bills, compare proposals, debates', 'observatories']], null, '', 'managed', 'debatePages'),
+      F('Observatories', 'Risk profiles (AI Safety & Risk Observatory)', '/observatories/safety-risk/risks/', [['#/risk-profiles', 'Sources & data quality → Risk profiles (link review)', 'observatories']], null, '', 'managed', 'riskProfiles'),
+      F('Research', 'AI Accountability Index', '/research/index/, /research/index/method/', [['#/accountability-index', 'Research → AI Accountability Index', 'experiments']], null, '', 'managed', 'accountabilityIndex'),
+      F('Readers & API', 'Charts others can embed (CC BY 4.0)', '/use-our-charts/, /embed/…', [['#/office-lookup', 'Global Algorithm Register → Public offices and chart embeds', 'hub']], null, '', 'managed', 'chartEmbeds'),
+      F('News & Newsletter', 'aipolicy News', '/news/…, /v1/news', [['#/aipolicy-news/dashboard', 'News & Newsletter → aipolicy News', 'news']], 42, 'articles published', 'managed', 'aiWriting'),
+      F('News & Newsletter', 'aipolicy Monthly (sign-up, preferences, archive)', '/newsletter/…, /v1/subscriptions, /v1/newsletter', [['#/newsletter/dashboard', 'News & Newsletter → aipolicy Monthly', 'newsletter']], 41, 'confirmed subscribers', 'managed', 'monthlySignup'),
+      F('Research', 'Research Lab studies', '/experiments/, /v1/experiments', [['#/experiments', 'Research → Research Lab studies', 'experiments']], 1, 'studies live', 'managed', 'researchLab'),
+      F('Research', 'Research library', '/research/library/, /v1/research', [['#/research-outputs', 'Research → Drafts & library', 'experiments']], 4, 'outputs in the library', 'managed', 'researchReports'),
+      F('Research', 'Ask aipolicy: research assistant (in build)', '/research-assistant/', [['#/research-assistant', 'Research → Research Assistant', 'automation']], 21, 'uses in 30 days', 'monitored', 'ask'),
       F('Advisory', 'Advisory (services, enquiries)', '/advisory/, /contact/', [['#/engagements', 'Advisory → Engagements', 'advisory'], ['#/enquiries', 'Advisory → Enquiries', 'enquiries']], 6, 'enquiries received'),
       F('Across the platform', 'Corrections', '/corrections/, /v1/corrections', [['#/corrections', 'Everything to review → Corrections', 'dashboard']], 2, 'open'),
       F('Across the platform', 'Data requests (GDPR / FADP) and report deletion', '/data-request/ (by e-mail), /registry/delete/', [['#/activity', 'Settings → Activity log', 'activity']], null, '', 'outside'),
-      F('Readers & API', 'Reader accounts', '/account/, /v1/account', [['#/readers', 'Readers & API → Reader accounts', 'audience']], 118, 'accounts', 'monitored'),
+      F('Readers & API', 'Reader accounts', '/account/, /v1/account', [['#/readers', 'Readers & API → Reader accounts', 'audience']], 118, 'accounts', 'monitored', 'accounts'),
       F('Readers & API', 'Downloads and dataset snapshots', 'every database page, /v1/datasets', [['#/datasets', 'Sources & data → Datasets and snapshots', 'datasets']], 64, 'downloads in 30 days', 'monitored'),
       F('Readers & API', 'Public API v1 and v2', '/api-docs/, /v1/openapi.json', [['#/api-access', 'Readers & API → Public API', 'config']], 3, 'active keys'),
       F('Readers & API', 'aipolicy app (download page, versions)', '/get-app/, /v1/app/latest', [['#/app', 'aipolicy App → App versions', 'config']], 22, 'downloads'),

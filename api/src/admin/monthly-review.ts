@@ -3,7 +3,8 @@
 //
 //   GET  /datasets               the 14 entries (8 databases, the 2 new ones, the 4 observatories): how each is updated,
 //                                its sources (automatic, research run, failing), new / held / changed records, next-round scope
-//   GET  /review                 "Published, awaiting your review": every record published under decision P and not yet
+//   GET  /review                 "Published, not yet reviewed by a person" (until 8 Dec 2026 "Published, awaiting your
+//                                review"; owner decision 17: information, not a request): every record published under decision P/Q and not yet
 //                                reviewed by a person, across the datasets, SORTED BY RISK (money and legal outcomes first),
 //                                with a counter of how many are left. Nothing expires: review across several months.
 //   POST /review/:id/accept      { note? }      marks it reviewed by a person (it may then show as Verified)
@@ -139,7 +140,7 @@ export function monthlyReviewRoutes(app: Hono<AdminEnv>, deps: Deps) {
       { dataset: 'algorithm-register', label: 'Algorithm Register', href: '#/hub/register' },
     ].map((x) => ({ ...x, awaiting_review: others[x.dataset]?.awaiting_review ?? 0 }));
     return c.json({ items, left: items.length, per_dataset: per, own_screens: ownScreens, can_decide: owner(c),
-      rules: ['Sorted by risk: money and legal outcomes first.', 'Accept marks a record reviewed by a person: it may then show as Verified.', 'Reject unpublishes a record and keeps it, with your reason. A public record\'s substantive change also gets a dated entry on the Corrections page.', 'Nothing expires: review across several months.'] });
+      rules: ['For information: these records are public under an owner decision (P or Q: the independent check passed) and carry the label "not yet reviewed by a person". Nothing here waits for you (owner decision 17 of 8 Dec 2026); records still undecided go to the independent judges.', 'Sorted by risk: money and legal outcomes first.', 'If you want to, Accept marks a record reviewed by a person (it may then show as Verified); Reject unpublishes it and keeps it, with your reason. A public record\'s substantive change also gets a dated entry on the Corrections page.'] });
   });
 
   app.post('/review/:id/:action', async (c) => {

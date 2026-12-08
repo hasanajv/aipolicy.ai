@@ -54,7 +54,7 @@ export const TIERS = {
   4: 'Other (specialist or discovery source, company, search index, non-official compilation)',
 } as const;
 
-export const COLLECTION = { automatic: 'Collected automatically', manual: 'Carried forward or collected by hand', none: 'Not collected' } as const;
+export const COLLECTION = { automatic: 'Collected automatically', manual: 'Carried forward, collected by hand or read in a research run', none: 'Not collected' } as const;
 
 /** Dataset ids (ds_datasets) a source can feed. */
 export const SOURCE_DATASETS = ['news', 'law-and-standards', 'algorithm-register', 'incident-map', 'bias-registry', 'impact-assessments',

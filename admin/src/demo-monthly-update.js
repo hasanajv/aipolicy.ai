@@ -138,7 +138,7 @@ export function monthlyUpdateDemo({ method, seg, me, can, ok, bad, log, body }) 
     new_awaiting_review: wait, held, changed_last_31_days: changed, next_round: next })), count: P4_ENTRIES.length });
   if (seg[1] === 'review' && !seg[2] && method === 'GET') return ok({ items: p4Pending, left: p4Pending.length, per_dataset: {}, can_decide: me.accountRole === 'super_admin',
     own_screens: [{ dataset: 'law-and-standards', label: 'Law & Standards', href: '#/hub/law-review', awaiting_review: 31 }, { dataset: 'incident-map', label: 'Incident Map', href: '#/incident-map/cases', awaiting_review: 9 }, { dataset: 'algorithm-register', label: 'Algorithm Register', href: '#/hub/register', awaiting_review: 0 }],
-    rules: ['Sorted by risk: money and legal outcomes first.', 'Accept marks a record reviewed by a person: it may then show as Verified.', 'Reject unpublishes a record and keeps it, with your reason.', 'Nothing expires: review across several months.', 'Demo: sample records, nothing is saved.'] });
+    rules: ['For information: these records are public under an owner decision (P or Q: the independent check passed) and carry the label "not yet reviewed by a person". Nothing here waits for you (owner decision 17 of 8 Dec 2026); records still undecided go to the independent judges.', 'Sorted by risk: money and legal outcomes first.', 'If you want to, Accept marks a record reviewed by a person (it may then show as Verified); Reject unpublishes it and keeps it, with your reason.', 'Demo: sample records, nothing is saved.'] });
   if (seg[1] === 'review' && seg[2] && seg[3] && method === 'POST') {
     if (me.accountRole !== 'super_admin') return bad(403, 'owner_only');
     const i = p4Pending.findIndex((x) => x.id === decodeURIComponent(seg[2]));

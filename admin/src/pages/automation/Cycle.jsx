@@ -35,7 +35,7 @@ function CycleDetail({ id }) {
       <thead><tr><th scope="col">Stage</th><th scope="col">Agent</th><th scope="col">Task</th><th scope="col" style="text-align:right">Requests</th><th scope="col" style="text-align:right">Cost</th></tr></thead>
       <tbody>{d.costs.map((x) => <tr><td>{x.stage}</td><td>{x.agent ?? '—'}</td><td>{x.task}</td><td style="text-align:right">{x.requests}</td><td style="text-align:right">{usd(x.usd)}</td></tr>)}</tbody></table></div></div></section>}
     {r.failed_source_connections?.length > 0 && <section class="card"><div class="card__head"><h2>Failed source connections</h2></div><div class="card__body"><ul>{r.failed_source_connections.slice(0, 50).map((f) => <li>{f.name}: {f.reason}</li>)}</ul></div></section>}
-    {r.approvals_pending?.length > 0 && <section class="card"><div class="card__head"><h2>Waiting for your approval</h2></div><div class="card__body"><ul>{r.approvals_pending.map((a) => <li>{a.dataset}: {a.waiting} item(s)</li>)}</ul></div></section>}
+    {r.approvals_pending?.length > 0 && <section class="card"><div class="card__head"><h2>Not yet decided</h2></div><div class="card__body"><ul>{r.approvals_pending.map((a) => <li>{a.dataset}: {a.waiting} item(s)</li>)}</ul></div></section>}
   </div>;
 }
 

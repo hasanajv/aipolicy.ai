@@ -6,7 +6,7 @@ import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Dialog, Field, fmtDateTime, toast, errText } from '../../ui.jsx';
 import { Pill } from './common.jsx';
 
-const STATE = { published: ['new', 'Published, not yet accepted'], scheduled: ['info', 'Scheduled'], held: ['info', 'Held for you'], accepted: ['ok', 'Accepted'], unpublished: ['off', 'Unpublished'] };
+const STATE = { published: ['new', 'Published, not yet accepted'], scheduled: ['info', 'Scheduled'], held: ['info', 'Held: for the independent judges'], accepted: ['ok', 'Accepted'], unpublished: ['off', 'Unpublished'] };
 
 export default function UpdateArticles() {
   const [state, setState] = useState('');
@@ -24,7 +24,7 @@ export default function UpdateArticles() {
   };
   return (
     <div class="stack">
-      <PageHeader title="aipolicy updates" sub="Short articles written from fixed templates when a database changes: a launch, an Index edition, the monthly round-up, a promise’s status, a bill’s stage, a correction. No AI writes them; every figure is checked against the records. A “not kept” promise or a named private individual is held for you. Nothing is deleted: an article is unpublished with a reason." />
+      <PageHeader title="aipolicy updates" sub="Short articles written from fixed templates when a database changes: a launch, an Index edition, the monthly round-up, a promise’s status, a bill’s stage, a correction. No AI writes them; every figure is checked against the records. A “not kept” promise or an article that would name a private individual is held and not published automatically; it is not a task for you (owner decision 17). Nothing is deleted: an article is unpublished with a reason." />
       {data && <p class="muted" style="margin:0; font-size:13px">Limits: one round-up a month, one article per launch, at most {data.limits.others_per_week} other updates in 7 days ({data.limits.others_this_week} so far). Public label: “{data.label}”.</p>}
       <nav class="sbar__tabs" aria-label="Show"><button type="button" aria-pressed={!state} onClick={() => setState('')}>All</button>
         {Object.entries(STATE).map(([k, [, l]]) => <button type="button" aria-pressed={state === k} onClick={() => setState(k)}>{l}{data?.counts?.[k] ? ` (${data.counts[k]})` : ''}</button>)}</nav>

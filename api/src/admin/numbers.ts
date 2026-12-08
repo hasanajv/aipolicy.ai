@@ -14,6 +14,7 @@ import { audit, type AdminEnv } from './auth.js';
 import { NUMBERS } from '../modules/numbers/index.js';
 import { LinkCheckError, profiles, profilePublic, recordCheck, STEPS } from '../modules/numbers/risk-profiles.js';
 import { numbersFor } from '../routes/numbers.js';
+import { seriesPublic } from '../modules/series/index.js';
 
 const Check = z.object({ record_key: z.string().min(3).max(200), verdict: z.enum(['ok', 'wrong', 'unclear']), note: z.string().max(2000).optional().nullable() });
 
@@ -22,7 +23,9 @@ export function numbersAdmin(deps: Deps) {
   const app = new Hono<AdminEnv>();
   app.get('/numbers', async (c) => {
     const items = [];
-    for (const d of NUMBERS) items.push({ ...(await numbersFor(db, d.key))!, hidden_until_live: !!d.hidden });
+    // hidden only while the database is not public (ds_datasets.public; Where to turn and the Commitments Tracker are public
+    // since 8 Dec 2026), the same rule as the public route GET /v1/numbers/:key
+    for (const d of NUMBERS) items.push({ ...(await numbersFor(db, d.key))!, hidden_until_live: !!d.hidden && !(await seriesPublic(db, d.key)) });
     return c.json({ items });
   });
   app.get('/numbers/:key', async (c) => {

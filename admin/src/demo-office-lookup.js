@@ -20,7 +20,8 @@ const TEMPLATES = [
   { id: 'eu-gdpr', jurisdictions: ['EU'], levels: [], regions: [], law: 'Sample regulation (sample)', articles: 'Art. 15 (sample)', law_url: 'https://law.example.org', version_date: null, check_law: null, check_translation: null, status: 'offline', status_reason: 'Waiting for Fable\'s checks (sample)', updated_at: day(1), sentences: 9, languages: 'en' },
 ];
 const LOADS = [{ chart_id: 'ot.algorithm-register.systems.b', host: 'news.example.org', month: new Date().toISOString().slice(0, 7), n: 42 }];
-const status = () => ({ met: false, countries: [{ code: 'FR', name: 'France (sample)', offices: 1, routes: 2 }], offices_countries: 3, route_countries: 1,
+// met: the REAL on/off state of the public tool (website switch files, read when the demo was built); the figures are samples
+const status = () => ({ met: typeof __PUBLIC_SWITCHES__ !== 'undefined' && (__PUBLIC_SWITCHES__ ?? []).find((x) => x.key === 'officeLookup')?.on === true, sample: true, countries: [{ code: 'FR', name: 'France (sample)', offices: 1, routes: 2 }], offices_countries: 3, route_countries: 1,
   merges: { automatic: 1, unchecked: MERGES.filter((m) => m.kind === 'auto_same_norm' && m.status === 'unchecked').length, checked: 0, wrong: 0, error_rate: null, ok: false }, threshold: { countries: 10, mergeErrorRate: 0.02 } });
 
 export function officeLookupDemo({ method, seg, q, body, can, ok, bad, log }) {

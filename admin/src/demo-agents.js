@@ -58,7 +58,7 @@ let items = [
   ['database', 'enforcement', 'update', 'enf-s2', 'Sample court ruling on an algorithmic welfare check (sample)', 'candidate', 3, 41, true, true, null],
   ['database', 'impact-assessments', 'update', 'ia-s1', 'Sample municipal algorithmic impact assessment (sample)', 'candidate', 3, 41, true, true, null],
   ['database', 'law-and-standards', 'update', '9001', 'Sample national AI act amendment (proposal, sample)', 'pending', 3, 41, false, true, 'A Law & Standards proposal is approved in “Proposals to verify”, one by one, against its official text (rejecting is possible here).'],
-  ['cycle', 'enforcement', 'cycle_database', 'enforcement', 'Monthly update #41: 2 item(s) of AI Enforcement & Litigation Tracker waiting for the owner\'s decision', 'waiting for the owner', 3, 41, true, true, null],
+  ['cycle', 'enforcement', 'cycle_database', 'enforcement', 'Monthly update #41: 2 item(s) of AI Enforcement & Litigation Tracker not yet decided (sample)', 'not yet decided', 3, 41, true, true, null],
   ['database', 'enforcement', 'review', 'enf-s3', 'Sample enforcement record sent to review by hand (sample)', 'in review', 19, null, true, true, null],
   ['held', 'impact-assessments', 'held', '12', 'Sample record held by the source check (sample)', 'source unreachable (sample)', 22, null, false, true, 'Approve a held record on its own screen, with the corrections the check proposes.'],
   ['database', 'ai-models', 'review', 'aim-s1', 'Sample model release record (sample)', 'candidate', 1, null, true, true, null],
@@ -69,7 +69,7 @@ let items = [
   created_at: daysAgo(age), age_days: age, run_id: run, link: source === 'cycle' ? `#/monthly-update/${run}` : database ? `#/db/${database}/approvals` : source === 'news' ? '#/aipolicy-news/articles' : source === 'newsletter' ? '#/newsletter/dashboard' : null,
   batch: { approve, reject }, why_not_batch: why, detail: null }));
 const batches = [];
-const SRC = { database: 'Database approvals', held: 'Held by the source check', cycle: 'Monthly update: the owner\'s decision per database', news: 'aipolicy News articles', newsletter: 'aipolicy Monthly drafts', knowledge: 'Knowledge Engine: possible duplicates across databases', ai_output: 'AI outputs waiting for a person' };
+const SRC = { database: 'Database approvals', held: 'Held by a check', cycle: 'Monthly update: items per database not yet decided', news: 'aipolicy News articles', newsletter: 'aipolicy Monthly drafts', knowledge: 'Knowledge Engine: possible duplicates across databases', ai_output: 'AI outputs waiting for a person' };
 
 function approvalsView(me) {
   const owner = me.accountRole === 'super_admin';
@@ -84,7 +84,7 @@ function approvalsView(me) {
     groups: { byCycle: group(cycleKey, cycleLabel), byDatabase: group((i) => i.database ?? `source:${i.source}`, (k) => (k.startsWith('source:') ? SRC[k.slice(7)] : DB[k] ?? k)) },
     totals: { waiting: its.length, batchable: its.filter((i) => i.batch.approve || i.batch.reject).length, oldest_days: Math.max(0, ...its.map((i) => i.age_days)), older_than_14_days: its.filter((i) => i.age_days > 14).length },
     can: { decide: me.accountRole !== 'reviewer' }, batch_max: 100,
-    rules: ['Sample data (demo). Nothing is published without a person\'s decision. A batch is the same per-item decision, repeated: each item goes through its own database\'s approval route, with its checks and your permissions.',
+    rules: ['Sample data (demo). Research records not yet decided go to the independent judges, who publish or reject each one with a reason (owner decision 17 of 8 Dec 2026); nothing here waits for you. If you decide items yourself, a batch is the same per-item decision, repeated: each item goes through its own database\'s approval route, with its checks and your permissions.',
       'A batch needs a reason; it is recorded with every item and in the activity log.', 'Newsletter editions, correction requests, held records (approval) and Law & Standards proposals (approval) are decided on their own screens.'] };
 }
 

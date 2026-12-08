@@ -20,10 +20,10 @@ export default function OfficeLookup() {
   const s = d?.status;
   return (
     <div class="stack">
-      <PageHeader eyebrow="Global Algorithm Register" title="Look up a public office" sub="The public offices behind the published systems, with their rights routes, coverage notes and letter templates. The public tool stays off until the threshold below is met and someone runs npm run office-lookup:live."
+      <PageHeader eyebrow="Global Algorithm Register" title="Look up a public office" sub="The public offices behind the published systems, with their rights routes, coverage notes and letter templates. The public tool is shown on the website once the threshold below is met; on since 8 Dec 2026."
         actions={<Button variant="primary" loading={busy} onClick={build}>Rebuild the index</Button>} />
       {loading && !d ? <Loading rows={3} /> : d && <section class="card"><div class="card__pad">
-        <p style="margin:0 0 6px"><strong>{s.met ? 'The threshold is met: the public tool can be switched on.' : 'The public tool stays off: the threshold is not met yet.'}</strong></p>
+        <p style="margin:0 0 6px"><strong>{s.met ? 'The threshold is met: the public tool is on.' : 'The threshold is not met: the public tool is off until it is.'}</strong>{s.sample && ' (Demo: the figures below are samples; on or off is the real state.)'}</p>
         <ul style="margin:0; padding-left:18px; font-size:14px">
           <li>Countries with offices and published Where to turn routes: <strong>{s.countries.length}</strong> of {s.threshold.countries} needed{s.countries.length ? ` (${s.countries.map((c) => c.name).join(', ')})` : ''}.</li>
           <li>Automatic name merges: {num(s.merges.automatic)}, of which {num(s.merges.unchecked)} not checked yet{s.merges.error_rate != null ? `; error rate among checked ${(s.merges.error_rate * 100).toFixed(1)}%` : ''} (all must be checked and the rate under {s.threshold.mergeErrorRate * 100}%).</li>

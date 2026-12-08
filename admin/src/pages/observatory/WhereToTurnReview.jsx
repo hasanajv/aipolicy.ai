@@ -9,8 +9,11 @@
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, toast, errText, fmtDate, saveBlob } from '../../ui.jsx';
 
-const QUEUE = { awaiting_review: 'Published, not yet reviewed', held: 'Held for you', waiting: 'Not yet published' };
+// Owner decision 17 (8 Dec 2026): held and unpublished routes go to the independent judges, not to the owner.
+const QUEUE = { awaiting_review: 'Published, not yet reviewed by a person', held: 'Held: for the independent judges', waiting: 'Not yet published: for the independent judges' };
 const RISK = { high: 'bad', medium: 'warn', low: 'ok' };
+const RISK_WORD = { high: 'High risk', medium: 'Medium risk', low: 'Low risk' };
+const CHECK_WORD = { passed: 'Passed', uncertain: 'Uncertain', failed: 'Failed' };
 const FIX_FIELDS = [['channel', 'How to complain'], ['complaint_page_url', 'Official complaint page'], ['languages_accepted', 'Languages accepted'], ['cost', 'Cost'],
   ['deadline_to_complain', 'Deadline to complain'], ['lawyer_needed', 'Lawyer needed'], ['possible_outcomes', 'Possible outcomes']];
 
@@ -34,20 +37,22 @@ export default function WhereToTurnReview() {
   const items = data?.items ?? [], st = data?.status, c = data?.counts ?? {};
   return (
     <>
-      <PageHeader eyebrow="Where to turn" title="Review queue" sub="Routes to review, sorted by risk (high first). Nothing is deleted: a rejected route is unpublished with its reason."
+      <PageHeader eyebrow="Where to turn" title="Routes not yet reviewed by a person" sub="Sorted by risk (high first). For information: records not yet decided go to the independent judges, who publish or reject each one with a reason (your decision 17 of 8 Dec 2026); nothing here waits for you, but you may still decide any of them. Nothing is deleted: a rejected route is unpublished with its reason."
         actions={<Button onClick={excel} loading={busy === 'xlsx'}><Icon name="download" size={15} />Excel for review</Button>} />
-      {st && <p class="muted" data-go-live>Go-live threshold: {st.qualifying?.length ?? 0} of {st.threshold?.jurisdictions} jurisdictions have at least {st.threshold?.routesEach} published, checked routes ({st.published} routes published). {st.met ? 'Met: the public pages can be listed.' : 'Not met: the public pages stay hidden.'}</p>}
+      {st && <p class="muted" data-go-live>{st.threshold?.records != null
+        ? <>Bar for showing the database (your decision 14): at least {st.threshold.records} checked published routes from at least {st.threshold.sources} independent sources in at least {st.threshold.jurisdictions} jurisdictions. Now: {st.published} routes, {st.sources} sources, {st.jurisdictions_with_routes} jurisdictions. {st.met ? 'Met: the public pages are shown.' : 'Not met yet: the public pages are off until it is.'}{st.coverage_target && <> Coverage target (not a switch): {st.coverage_target.jurisdictions_with_enough_routes} of {st.coverage_target.jurisdictions} jurisdictions have at least {st.coverage_target.routesEach} routes.</>}{st.sample && ' (Demo: the figures are samples; on or off is the real state.)'}</>
+        : <>Go-live threshold: {st.qualifying?.length ?? 0} of {st.threshold?.jurisdictions} jurisdictions have at least {st.threshold?.routesEach} published, checked routes ({st.published} routes published). {st.met ? 'Met: the public pages are shown.' : 'Not met yet: the public pages are off until it is.'}</>}</p>}
       <p class="muted">{Object.entries(QUEUE).map(([k, l]) => `${l}: ${c[k] ?? 0}`).join(' · ')}</p>
-      {!items.length ? <Empty title="Nothing to review" text="Routes appear here after a research file is imported (npm run where-to-turn:import)." /> : (
-        <table class="table">
+      {!items.length ? <Empty title="Nothing is undecided" text="Every route is either reviewed by a person or decided by the independent judges. New routes appear here after the next research round." /> : (
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table">
           <thead><tr><th>Risk</th><th>Route</th><th>Queue</th><th>Check</th><th>Retrieved</th><th>Decision</th></tr></thead>
           <tbody>
             {items.map((r) => (
               <tr key={r.id}>
-                <td><span class={`pill pill--${RISK[r.risk] ?? 'off'}`}>{r.risk}</span>{r.risk_reasons?.length ? <div class="muted small">{r.risk_reasons.join('; ')}</div> : null}</td>
-                <td><a href={`#/observatory/where-to-turn/record/${encodeURIComponent(r.id)}`}>{r.authority_name ?? r.title}</a><div class="muted small">{r.id} · {[r.country, r.subnational_unit].filter(Boolean).join(' · ')} · {r.authority_type_label ?? '—'} · {r.sources} sources</div></td>
+                <td><span class={`pill pill--${RISK[r.risk] ?? 'off'}`}>{RISK_WORD[r.risk] ?? r.risk}</span>{r.risk_reasons?.length ? <div class="muted small">{r.risk_reasons.join('; ')}</div> : null}</td>
+                <td><a href={`#/observatory/where-to-turn/record/${encodeURIComponent(r.id)}`}>{r.authority_name ?? r.title}</a><div class="muted small">{r.id} · {[r.country, r.subnational_unit].filter(Boolean).join(' · ')} · {r.authority_type_label ?? '—'} · {r.sources} {r.sources === 1 ? 'source' : 'sources'}</div></td>
                 <td>{QUEUE[r.queue]}{r.hold_reason && <div class="muted small">{r.hold_reason}</div>}</td>
-                <td>{r.check_status ?? 'not recorded'}</td>
+                <td>{CHECK_WORD[r.check_status] ?? r.check_status ?? 'Not recorded'}</td>
                 <td>{r.date_retrieved ? fmtDate(r.date_retrieved) : '—'}</td>
                 <td style="white-space:nowrap">
                   {r.queue === 'awaiting_review' ? <>
@@ -63,7 +68,7 @@ export default function WhereToTurnReview() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       <Dialog open={!!reason} title={reason?.action === 'reject' ? 'Reject and unpublish this route' : 'Decline this route'} onClose={() => setReason(null)}
         footer={<><Button onClick={() => setReason(null)}>Cancel</Button><Button variant="primary" disabled={(reason?.text ?? '').trim().length < 3} onClick={() => { const x = reason; setReason(null); act(x.id, x.action, { reason: x.text.trim() }); }}>Confirm</Button></>}>

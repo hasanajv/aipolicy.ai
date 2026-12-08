@@ -4,15 +4,16 @@
 // its own database), the owner's per-database decision of finished monthly update runs, news articles, aipolicy Monthly
 // drafts, Knowledge Engine cross-database duplicates and AI outputs — grouped by cycle or by database, with counts and
 // ages. A batch decision needs a reason and is the SAME per-item decision repeated, through each queue's own route and
-// checks (POST /update-approvals/batch); refused items are listed with the reason. Nothing is published without a person.
+// checks (POST /update-approvals/batch); refused items are listed with the reason. Owner decision 17 (8 Dec 2026): research
+// records not yet decided go to the independent judges, so this list is information, not a queue waiting for the owner.
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Pill, Chips, Confirm, HowTo, toast, errText, fmtDateTime } from '../../ui.jsx';
 // The items' states in plain words (admin UX review, 2 Dec 2026); an unknown state is shown as it comes.
-const STATE_WORDS = { candidate: 'new, not yet public', pending: 'waiting to be checked', in_review: 'being reviewed', awaiting_approval: 'ready for your approval', 'awaiting approval': 'ready for your approval',
-  'waiting for the owner': 'waiting for your decision', 'awaiting verification': 'facts being checked', held: 'held by the source check' };
+const STATE_WORDS = { candidate: 'new, not yet public', pending: 'waiting to be checked', in_review: 'being reviewed', awaiting_approval: 'ready to be decided', 'awaiting approval': 'ready to be decided',
+  'waiting for the owner': 'not yet decided (the independent judges decide)', 'awaiting verification': 'facts being checked', held: 'held by a check (the independent judges decide)' };
 
 const SRC_TONE = { database: 'info', held: 'bad', cycle: 'work', news: 'new', newsletter: 'info', knowledge: 'off', ai_output: 'work' };
-const SRC_SHORT = { database: 'Database', held: 'Held', cycle: 'Owner decision', news: 'News', newsletter: 'Newsletter', knowledge: 'Duplicates', ai_output: 'AI output' };
+const SRC_SHORT = { database: 'Database', held: 'Held', cycle: 'Monthly update', news: 'News', newsletter: 'Newsletter', knowledge: 'Duplicates', ai_output: 'AI output' };
 const ageText = (d) => (d == null ? '—' : d === 0 ? 'today' : d === 1 ? '1 day' : `${d} days`);
 const OUTCOME = { done: ['ok', 'Done'], refused: ['bad', 'Refused'], failed: ['bad', 'Failed'], not_batchable: ['off', 'Own screen'] };
 
@@ -52,10 +53,10 @@ export default function UpdateApprovals() {
 
   return (
     <div class="stack">
-      <PageHeader title="Update approvals" sub="Everything waiting for a person's decision, from the monthly cycle and every other pipeline, in one place. A batch decision goes through each database's own approval, with its checks and your permissions." />
+      <PageHeader title="Update approvals" sub="Everything not yet decided, from the monthly cycle and every other pipeline, in one place. Research records go to the independent judges, who publish or reject each one with a reason (your decision 17 of 8 Dec 2026), so nothing here waits for you. If you decide an item yourself, it goes through its database's own checks." />
       <HowTo id="update-approvals">
         <ul>
-          <li>Each row is something new or changed that waits for a person. <b>Open</b> shows it in full, where you can approve or reject it on its own.</li>
+          <li>Each row is something new or changed that is not yet decided. <b>Open</b> shows it in full, where you can approve or reject it on its own if you want to.</li>
           <li>To decide many at once, tick them (or "Select the … decidable"), then <b>Approve selected</b> or <b>Reject selected</b>. You give one reason; each item still goes through its own checks.</li>
           <li>Some items (newsletter editions, law proposals, held records) can only be decided on their own screen: their row says so.</li>
         </ul>

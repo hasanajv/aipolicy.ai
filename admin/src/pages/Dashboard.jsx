@@ -6,6 +6,8 @@
 // first questions in one look: approvals waiting, answers and duties to review, the news desk, new reports, AI cost this
 // month, whether AI is on, and Ask aipolicy's free questions today. Each tile links to its queue and reads the queue's own
 // existing endpoint (only those the person's role may open), so the tile and the queue always show the same number.
+// Owner decision 17 (8 Dec 2026, "no human review queue"): records not yet decided go to the independent judges. Items the
+// server marks info: true are listed apart, as information ("Decided without you"), and never counted as waiting for you.
 import { useState } from 'preact/hooks';
 import { useLoad, Loading, Icon, ago, fmtDate, fmtDateTime, Countdown, Pill, SheetBlock } from '../ui.jsx';
 
@@ -48,8 +50,8 @@ function TodayStrip({ me, data }) {
   const todo = (n) => (n > 0 ? 'todo' : 'ok');
   if (can('dashboard')) {
     const n = ap?.totals?.waiting;
-    tiles.push(<Glance href="#/update-approvals" label="Approvals" value={n} tone={todo(n)} cta="Decide"
-      text={n == null ? 'Loading…' : n ? `New and changed records from the monthly update and other pipelines wait for your yes or no${ap.totals.oldest_days ? ` (oldest ${plural(ap.totals.oldest_days, 'day')})` : ''}.` : 'Nothing from the updates waits for you.'} />);
+    tiles.push(<Glance href="#/update-approvals" label="Not yet decided" value={n} tone="off" cta="See the list"
+      text={n == null ? 'Loading…' : n ? `New and changed records from updates and research runs${ap.totals.oldest_days ? ` (oldest ${plural(ap.totals.oldest_days, 'day')})` : ''}. The independent judges decide them (your decision 17); nothing waits for you.` : 'Nothing from the updates is undecided.'} />);
   }
   if (can('hub')) {
     const n = pq ? (pq.total ?? (pq.groups ?? []).reduce((a, g) => a + g.items.length, 0)) : null;
@@ -107,7 +109,8 @@ export default function Dashboard({ me }) {
   const q = data.queues ?? {};
   const maxWeek = Math.max(1, ...(data.weekly ?? []).map((w) => w.n));
   const tasks = actions?.items ?? [];
-  const needs = today?.needs ?? [];
+  const needs = (today?.needs ?? []).filter((x) => !x.info);
+  const decidedWithoutYou = (today?.needs ?? []).filter((x) => x.info);
   const waiting = tasks.length > 0 || needs.length > 0;
   const groups = [...new Set(needs.map((x) => x.group))];
   const draft = today?.newsletter?.draft;
@@ -124,9 +127,13 @@ export default function Dashboard({ me }) {
 
       {!today ? <div class="card"><Loading rows={4} /></div> : <div class="today">
         <section class="card today__card" aria-labelledby="t-needs"><div class="card__head"><h2 id="t-needs"><Icon name="inbox" size={18} /> What needs you</h2></div>
-          {!needs.length ? <p class="muted card__pad" style="margin:0">Nothing waits for you. New records from updates, reports from the public and messages will appear here.</p> :
+          {!needs.length ? <p class="muted card__pad" style="margin:0">Nothing waits for you. Reports and messages from the public, correction requests and the newsletter draft appear here. New research records do not: the independent judges decide them.</p> :
             <div class="card__pad stack" style="gap:12px">{groups.map((g) => <div><div class="today__group">{g}</div>
               <ul class="today__list">{needs.filter((x) => x.group === g).map((x) => <li><a href={x.link}><b class={x.urgent ? 'is-urgent' : ''}>{x.n}</b><span>{x.label}{x.hint && <small class="muted"> · {x.hint}</small>}</span><Icon name="go" size={16} /></a></li>)}</ul></div>)}</div>}
+          {decidedWithoutYou.length > 0 && <div class="card__pad stack" style="gap:8px; border-top:1px solid var(--rule-2)">
+            <div class="today__group">Decided without you (information)</div>
+            <p class="muted" style="margin:0; font-size:12.5px">Records not yet decided go to the independent judges, who publish or reject each one with a reason (your decision 17 of 8 Dec 2026). You can still open any of them.</p>
+            <ul class="today__list">{decidedWithoutYou.map((x) => <li><a href={x.link}><b>{x.n}</b><span>{x.label}</span><Icon name="go" size={16} /></a></li>)}</ul></div>}
         </section>
         <section class="card today__card" aria-labelledby="t-next"><div class="card__head"><h2 id="t-next"><Icon name="calendar" size={18} /> Scheduled next</h2></div>
           <div class="card__pad stack" style="gap:12px">
@@ -171,8 +178,8 @@ export default function Dashboard({ me }) {
         {x && <Arm n="Counts" name="Research Lab" href="#/experiments" link="Studies">
           <Stats items={[[x.live, 'studies live'], [x.responses7, 'responses this week'], [x.review, 'in review'], [x.drafts, 'drafts'], ...(data.firewallOpen != null ? [[data.firewallOpen, 'on the independence register']] : [])]} />
         </Arm>}
-        {h && <Arm n="Counts" name="Intelligence Hub" href="#/db/law-and-standards" link="Law & Standards">
-          <Stats items={[[h.published, 'records published'], [q.policy ?? 0, 'proposals to verify'], [h.no_summary, 'documents being processed'], [h.last_crawl ? ago(h.last_crawl) : '—', 'last crawl']]} />
+        {h && <Arm n="Counts" name="AI Law & Standards Database" href="#/db/law-and-standards" link="Open the database">
+          <Stats items={[[h.published, 'records published'], [q.policy ?? 0, 'proposals not yet decided'], [h.no_summary, 'documents being processed'], [h.last_crawl ? ago(h.last_crawl) : '—', 'last crawl']]} />
         </Arm>}
         {a && <Arm n="Counts" name="Advisory" href="#/engagements" link="Engagements">
           <Stats items={[[a.pipeline, 'in the pipeline'], [a.active, 'in progress'], [a.due_soon, 'due in 14 days']]} />

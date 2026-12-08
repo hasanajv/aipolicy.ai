@@ -35,7 +35,7 @@ export const CT_RECORDS = [
   promise('CT-0000SA04', { title: 'Sample summit (sample) — Sample declaration: share incident information (sample)', state: 'published', approval_basis: 'person', published_at: day(30), organisation_name: 'Sample summit (sample)', organisation_type: 'international_group', country: 'INT',
     instrument_name: 'Sample summit declaration (sample)', topic: 'incident_reporting', assessed_status: 'not_yet_assessed', status: 'not_yet_assessed', check_by_date: inDays(-10) }),
 ];
-const RISK = { 'CT-0000SA02': ['high', 0, ['"not kept" waits for your decision (shown as "not yet assessed")']], 'CT-0000SA03': ['high', 0, ['held', 'independent check: uncertain']], 'CT-0000SA01': ['low', 2, []], 'CT-0000SA04': ['medium', 1, ['past its check-by date, not yet assessed']] };
+const RISK = { 'CT-0000SA02': ['high', 0, ['"not kept" not yet accepted: for the independent judges (shown as "not yet assessed")']], 'CT-0000SA03': ['high', 0, ['held', 'independent check: uncertain']], 'CT-0000SA01': ['low', 2, []], 'CT-0000SA04': ['medium', 1, ['past its check-by date, not yet assessed']] };
 const lbl = (vs, c) => vs.find((v) => v.code === c)?.label ?? null;
 const queueOf = (r) => (r.state === 'published' && r.assessed_status === 'not_kept' && !r.not_kept_accepted_at ? 'not_kept' : r.state === 'published' && r.approval_basis === 'owner_decision' ? 'awaiting_review'
   : ['candidate', 'in_review'].includes(r.state) ? (r.held_reason ? 'held' : 'waiting') : null);
@@ -43,7 +43,8 @@ const item = (r) => ({ id: r.id, title: r.title, organisation_name: r.organisati
   assessed_status: r.assessed_status, assessed_status_label: lbl(CT_STATUS, r.assessed_status), status: r.status, status_label: lbl(CT_STATUS, r.status), check_by_date: r.check_by_date, state: r.state, queue: queueOf(r),
   hold_reason: r.held_reason ?? null, check_status: r.check_status, risk: RISK[r.id]?.[0] ?? 'low', risk_rank: RISK[r.id]?.[1] ?? 2, risk_reasons: RISK[r.id]?.[2] ?? [], published_at: r.published_at ?? null,
   evidence_url: r.assessed_evidence_url ?? null, sources: r.sources.length });
-const status = () => ({ met: false, expected: 280, covered: CT_RECORDS.filter((r) => r.state === 'published').length, published: CT_RECORDS.filter((r) => r.state === 'published').length,
+// met: the REAL on/off state of the public pages (website switch files, read when the demo was built); the figures are samples
+const status = () => ({ met: typeof __PUBLIC_SWITCHES__ !== 'undefined' && (__PUBLIC_SWITCHES__ ?? []).find((x) => x.key === 'commitmentsTracker')?.on === true, sample: true, expected: 280, covered: CT_RECORDS.filter((r) => r.state === 'published').length, published: CT_RECORDS.filter((r) => r.state === 'published').length,
   instruments: [{ key: 'us_voluntary_2023', label: 'White House voluntary commitments (July and September 2023)', signatories: 15, items: 8, expected: 120, covered: 2, missing: [] },
     { key: 'seoul_frontier_2024', label: 'Frontier AI Safety Commitments (Seoul, May 2024)', signatories: 20, items: 8, expected: 160, covered: 0, missing: [] }] });
 const HISTORY = { 'CT-0000SA02': [{ id: 1, assessed_status: 'not_kept', status: 'not_yet_assessed', evidence_url: 'https://regulator.example.org/finding', evidence_quote: 'The company did not test before release (sample).', assessed_on: '2026-12-05', not_kept_accepted: false, changed_at: day(1) }],

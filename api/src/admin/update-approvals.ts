@@ -37,7 +37,7 @@ import { areaOfDataset } from '../modules/dedup/decide.js';
 type C = Context<AdminEnv>;
 export const UA_SOURCES = ['database', 'held', 'cycle', 'news', 'newsletter', 'knowledge', 'ai_output'] as const;
 export type UaSource = (typeof UA_SOURCES)[number];
-export const SOURCE_LABEL: Record<UaSource, string> = { database: 'Database approvals', held: 'Held by the source check', cycle: 'Monthly update: the owner\'s decision per database',
+export const SOURCE_LABEL: Record<UaSource, string> = { database: 'Database approvals', held: 'Held by a check', cycle: 'Monthly update: items per database not yet decided',
   news: 'aipolicy News articles', newsletter: 'aipolicy Monthly drafts', knowledge: 'Knowledge Engine: possible duplicates across databases', ai_output: 'AI outputs waiting for a person' };
 export const BATCH_MAX = 100;
 const RUN_DONE = ['completed', 'partial', 'failed', 'cancelled'];
@@ -122,7 +122,7 @@ export function updateApprovalsAdmin(deps: Deps, forward: Forward) {
         for (const a of (r.data.approvals ?? []) as any[]) {
           if (a.decision || !a.waiting) continue;
           n++;
-          push({ source: 'cycle', database: a.dataset, kind: 'cycle_database', id: a.dataset, title: `Monthly update #${run.id}: ${a.waiting} item(s) of ${label(a.dataset)} waiting for the owner's decision`, state: 'waiting for the owner',
+          push({ source: 'cycle', database: a.dataset, kind: 'cycle_database', id: a.dataset, title: `Monthly update #${run.id}: ${a.waiting} item(s) of ${label(a.dataset)} not yet decided`, state: 'waiting for the owner',
             created_at: runInfo.get(run.id)!.finished_at, run_id: run.id, link: `#/monthly-update/${run.id}`, batch: { approve: !!r.data.can_approve, reject: !!r.data.can_approve },
             why_not_batch: r.data.can_approve ? null : 'Only the owner (a Super Administrator) approves a monthly update per database.', detail: a.effect });
         }
@@ -209,7 +209,7 @@ export function updateApprovalsAdmin(deps: Deps, forward: Forward) {
     return c.json({ live: true, generated_at: new Date().toISOString(), items, sources, observatories, groups: { byCycle, byDatabase },
       totals: { waiting: items.length, batchable: items.filter((i) => i.batch.approve || i.batch.reject).length, oldest_days: ages.length ? Math.max(...ages) : null, older_than_14_days: ages.filter((a) => a > 14).length },
       can: { decide: can(role, 'dashboard:edit') }, batch_max: BATCH_MAX,
-      rules: ['Nothing is published without a person\'s decision. A batch is the same per-item decision, repeated: each item goes through its own database\'s approval route, with its checks and your permissions; refused items are listed with the reason.',
+      rules: ['Research records not yet decided go to the independent judges, who publish or reject each one with a reason (owner decision 17 of 8 Dec 2026); nothing here waits for you. If you decide items yourself, a batch is the same per-item decision, repeated: each item goes through its own database\'s approval route, with its checks and your permissions; refused items are listed with the reason.',
         'A batch needs a reason; it is recorded with every item and in the activity log.',
         'Newsletter editions, correction requests, held records (approval) and Law & Standards proposals (approval) are decided on their own screens.'] });
   });

@@ -11,9 +11,9 @@ import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, toast, errText,
 import Held from './Held.jsx';
 
 const KIND = {
-  update: { label: 'From an update', tone: 'new', help: 'Brought in by an update: waits for the owner’s approval.' },
-  held: { label: 'Held by the source check', tone: 'bad', help: 'The independent source check did not let it through.' },
-  review: { label: 'Waiting for review', tone: 'work', help: 'Added or sent to review by a person or a rule.' },
+  update: { label: 'From an update', tone: 'new', help: 'Brought in by an update: the independent judges decide it (owner decision 17).' },
+  held: { label: 'Held by a check', tone: 'bad', help: 'A check did not let it through; the independent judges decide it (owner decision 17).' },
+  review: { label: 'In review', tone: 'work', help: 'Added or sent to review by a person or a rule.' },
   correction: { label: 'Correction request', tone: 'off', help: 'From the public or an organisation.' },
 };
 const fold = (s) => (s ?? '').toLowerCase();
@@ -54,7 +54,7 @@ export function Approvals({ d, me }) {
     <div class="stack">
       <PageHeader title={`Approvals: ${d.label}`} sub={data.explain} actions={data.items.length > 0 && <a class="btn btn--secondary" href={`#/db/${d.id}/updates`}>Updates of this database</a>} />
       {data.items.length > 0 && <Chips label="Show" items={chips} value={kind} onChange={setKind} />}
-      {kind === 'held' ? <Held dataset={d.id} /> : !data.items.length ? <div class="card"><Empty icon="check" title="Nothing waits for you in this database" text="New records from updates, records held by a check, records sent to review and correction requests appear here." /></div> : <>
+      {kind === 'held' ? <Held dataset={d.id} /> : !data.items.length ? <div class="card"><Empty icon="check" title="Nothing is undecided in this database" text="New records from updates, records held by a check, records sent to review and correction requests appear here until they are decided." /></div> : <>
         <div class="toolbar">
           <label class="search"><span class="sr">Filter this list</span><Icon name="search" size={16} /><input class="input" type="search" placeholder="Filter by title, id or country" value={q} onInput={(e) => setQ(e.currentTarget.value)} /></label>
           {can.decide && all.length > 0 && <div class="bulk" role="group" aria-label="Selected items">
@@ -130,7 +130,7 @@ export function RunNow({ d, data, reload }) {
     </div> : <p style="margin:0; font-size:13.5px">{data.last_run ? <>Last update: <a href={data.last_run.link}>#{data.last_run.id}</a>, {data.last_run.status}, finished {fmtDateTime(data.last_run.finished_at)}.</> : 'No update has run yet.'}
       {!data.can_run && ' This database collects nothing by itself.'}{data.can_run && !data.can_start && ' Starting an update is for the owner and administrators.'}</p>}
     <Confirm open={ask} busy={busy} onClose={() => setAsk(false)} onConfirm={start} title={`Run an update of ${d.label} now?`} confirmLabel="Start the update">
-      <p style="margin:0">The worker starts it within a minute. Only this database’s sources are read; the shared checks run after. Nothing is published: new and changed records wait in Approvals for you.</p>
+      <p style="margin:0">The worker starts it within a minute. Only this database’s sources are read; the shared checks run after. Nothing is published by the update itself: new and changed records are listed in Approvals, where the independent judges decide them.</p>
     </Confirm>
   </div></section>;
 }

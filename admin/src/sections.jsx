@@ -37,7 +37,8 @@ const pure = (entry, icon) => ({ label: entry.name, icon, href: null, pure: true
 const entryOf = (key) => [...DATABASES_8, ...OBSERVATORIES_4].find((e) => e.key === key);
 /** One observatory database. */
 const obs = (slug, label, about, tools = []) => db(slug, { label, icon: 'shield', about, prefixes: [`observatory/${slug}`], tools });
-const OBS_ABOUT = 'A person completes each record from its official sources; new records from updates wait in Approvals until you approve them.';
+// Owner decision 17 (8 Dec 2026, "no human review queue"): records not yet decided go to the independent judges.
+const OBS_ABOUT = 'Each record is completed from its official sources. New records from updates and research runs are decided by the independent judges (your decision 17): published with the label “not yet reviewed by a person”, or rejected with a reason. Nothing waits for you; Approvals lists what is not yet decided.';
 
 export const SECTIONS = {
   // ------------------------------------------------------------------ top
@@ -48,7 +49,7 @@ export const SECTIONS = {
   },
   review: {
     label: 'Everything to review', icon: 'check', href: '#/review',
-    about: 'Everything waiting for a person’s decision, across all databases, in one list — plus the lists that run across databases: corrections and organisation responses, possible duplicates, proposed links between records, changed documents and suggested sources. Each database also has its own Approvals tab.',
+    about: 'Everything not yet decided, across all databases, in one list — plus the lists that run across databases: corrections and organisation responses, possible duplicates, proposed links between records, changed documents and suggested sources. Research records not yet decided go to the independent judges (your decision 17 of 8 Dec 2026), so nothing here waits for you; you may still decide any item. Each database also has its own Approvals tab.',
     tabs: [t('#/review', 'Review list', 'dashboard'), t('#/corrections', 'Corrections and responses', 'dashboard'), t('#/duplicates', 'Possible duplicates', 'sources'),
       t('#/entity-review', 'Duplicate names', 'sources'), t('#/relationships', 'Links between records', 'sources'), t('#/changes', 'Changed documents', 'sources'),
       t('#/source-suggestions', 'Suggested sources', 'sources')],
@@ -56,7 +57,7 @@ export const SECTIONS = {
   },
   approvals: {
     label: 'Update approvals', icon: 'check', href: '#/update-approvals',
-    about: 'Everything a monthly update and the other pipelines bring in that waits for a person — every database, the observatories (decided in the database each points to), the owner’s decision per database, news articles, aipolicy Monthly drafts, possible duplicates across databases and AI outputs — grouped by update and by database, with ages. A batch decision needs a reason and goes through each database’s own approval and checks. Nothing is published without a person.',
+    about: 'Everything a monthly update and the other pipelines bring in that is not yet decided — every database, the observatories (decided in the database each points to), news articles, aipolicy Monthly drafts, possible duplicates across databases and AI outputs — grouped by update and by database, with ages. Research records go to the independent judges, who publish or reject each one with a reason (your decision 17 of 8 Dec 2026); nothing waits for you. A decision you make here needs a reason and goes through each database’s own checks.',
     tabs: [t('#/update-approvals', 'Update approvals', 'dashboard')], prefixes: ['update-approvals'],
   },
   platform: {
@@ -74,22 +75,22 @@ export const SECTIONS = {
   }),
   incidents: db('incident-map', {
     icon: 'map', label: 'AI Incident Map',
-    about: 'Documented cases in which an automated or AI system harmed people, from court rulings, regulator decisions, official inquiries and the press. Cases name real organisations, so nothing is public until a person publishes it.',
+    about: 'Documented cases in which an automated or AI system harmed people, from court rulings, regulator decisions, official inquiries and the press. Cases name real organisations: a case is public only once it passed its checks and a person or the independent judges (your decision 17) published it; private individuals are never named.',
     tools: [t('#/incident-map', 'Map overview', 'incidents'), t('#/incident-map/candidates', 'Candidates from feeds', 'incidents'), t('#/incident-map/feeds', 'Feeds and settings', 'incidents')],
     prefixes: ['incident-map'],
   }),
   evaluations: obs('evaluations', 'AI Evaluation & Audit Database', `Published evaluations and audits of AI systems. ${OBS_ABOUT}`),
   accountability: obs('accountability', 'AI Remedy Database', `Whether the people affected got anything back (compensation, a decision reversed, a system withdrawn); until 7 Dec 2026 the AI Accountability & Remedy Database. Mechanisms through which people can complain about, appeal or obtain a remedy for AI decisions. ${OBS_ABOUT}`),
-  whereToTurn: db('where-to-turn', { label: 'Where to turn', icon: 'shield', prefixes: ['observatory/where-to-turn', 'where-to-turn'], about: `Who oversees AI where you live, and how to challenge a decision made about you by an automated system. One record is one route: one country, one kind of decision, one authority. Routes come from research runs; a route whose independent check passed is published under the owner's decision P and shows "not yet reviewed by a person" until you accept it; the others are held for you. The public pages stay hidden until 20 jurisdictions have at least 2 checked routes each.`,
-    tools: [t('#/where-to-turn', 'Review queue', 'observatories'), t('#/observatory/where-to-turn', 'All routes', 'observatories')] }),
+  whereToTurn: db('where-to-turn', { label: 'Where to turn', icon: 'shield', prefixes: ['observatory/where-to-turn', 'where-to-turn'], about: `Who oversees AI where you live, and how to challenge a decision made about you by an automated system. One record is one route: one country, one kind of decision, one authority. Routes come from research runs; a route whose independent check passed is published under the owner's decision P or Q with the label "not yet reviewed by a person"; the others are decided by the independent judges (your decision 17), so nothing waits for you. The public pages are on since 8 Dec 2026 (the database meets your bar of decision 14).`,
+    tools: [t('#/where-to-turn', 'Not yet reviewed by a person', 'observatories'), t('#/observatory/where-to-turn', 'All routes', 'observatories')] }),
 
-  publicProcurement: db('public-procurement', { label: 'Public AI Procurement Database', icon: 'shield', prefixes: ['observatory/public-procurement', 'public-procurement'], about: `What governments buy: public contracts and tenders for AI systems, linked to the official notice. One record is one contract award or tender, as one official notice states it; it counts only when the notice itself describes an AI or automated-decision system. Records come from research runs with the written search rules; a record whose independent check passed is published under decision P and waits for your review. "Bought but not registered" leads are shown here only, never publicly.`,
+  publicProcurement: db('public-procurement', { label: 'Public AI Procurement Database', icon: 'shield', prefixes: ['observatory/public-procurement', 'public-procurement'], about: `What governments buy: public contracts and tenders for AI systems, linked to the official notice. One record is one contract award or tender, as one official notice states it; it counts only when the notice itself describes an AI or automated-decision system. Records come from research runs with the written search rules; a record whose independent check passed is published under decision P or Q with the label "not yet reviewed by a person", and the independent judges decide the rest (your decision 17). The public pages are still off: no jurisdiction has a complete search of every portal yet. "Bought but not registered" leads are shown here only, never publicly.`,
     tools: [t('#/public-procurement', 'Review, leads, search rules, coverage', 'observatories'), t('#/observatory/public-procurement', 'All contracts', 'observatories')] }),
 
   // ------------------------------------------------------------------ Intelligence Hub
   law: db('law-and-standards', {
     icon: 'book', count: 'policy', label: 'AI Law & Standards Database',
-    about: 'The global database of AI laws, regulations, strategies, standards and institutions. Proposals from the crawler and the updates wait in Approvals and are checked one by one against the official text. Every change is versioned and logged.',
+    about: 'The global database of AI laws, regulations, strategies, standards and institutions. Proposals from the crawler, the updates and research runs are checked one by one against the official text and decided by the independent judges (your decision 17); Approvals lists what is not yet decided. Every change is versioned and logged.',
     tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/provision-matrix', 'Compare article by article (Provision Matrix)', 'hub'), t('#/debates', 'Bills, compare proposals, debates (review)', 'observatories'), t('#/hub/legal-status', 'Legal status', 'hub'),
       t('#/hub/verification', 'Verification centre', 'hub'), t('#/hub/documents', 'Documents', 'hub'), t('#/hub/countries', 'Countries', 'hub'),
       t('#/hub/directory', 'Institutions & more', 'hub'), t('#/hub/sources', 'Hub sources', 'hub'), t('#/hub/crawler', 'Crawler', 'hub'), t('#/hub/monthly', 'Country cycle', 'hub'),
@@ -114,7 +115,7 @@ export const SECTIONS = {
   // The duties public bodies have under AI laws (S3 screens, package P9); a part of the Rules in Practice Tracker since 7 Dec 2026.
   stateDuties: {
     label: 'Duties on the state', icon: 'calendar', href: '#/state-duties', parent: 'rulesInPractice', dataset: 'state-duties',
-    about: 'Duties AI laws place on public bodies, with their deadlines and whether they were delivered. Part of the Rules in Practice Tracker. Hidden on the public site until it operates.',
+    about: 'Duties AI laws place on public bodies, with their deadlines and whether they were delivered. Part of the Rules in Practice Tracker. Public on the website (Duties on the state) for the laws with a released first edition.',
     tabs: [t('#/state-duties', 'Duties on the state', 'hub')], prefixes: ['state-duties'],
   },
 
@@ -130,12 +131,12 @@ export const SECTIONS = {
     ['obsvGeo', 'ai-geopolitics-observatory', 'Geopolitics records (strategies, export controls)', 'obsvPipeline', 'National AI strategies, international cooperation, export controls, compute and industrial policy. Strategies and international agreements feed the AI Policy Pipeline Observatory, chips and export controls the Frontier AI & Commitments Observatory; investment measures stay stored and are not shown until their tracker passes its public rule.'],
     ['obsvSocio', 'ai-socioeconomic-observatory', 'AI & Society Observatory', null, 'AI in employment, welfare, public administration and services; socioeconomic research.'],
     ['obsvResearch', 'ai-research-observatory', 'AI Research Intelligence (tool)', null, 'Research publications with their bibliographic metadata, topics and institutions; a tool inside Research & Analysis since 7 Dec 2026.']]
-    .map(([k, id, label, parent, about]) => [k, { ...db(id, { label, icon: 'globe', about: `${about} A monitoring product with its own trackers (models, papers, developments): review what they collected under Approvals or Trackers — approve, or reject with a reason. Wording DRAFT.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] }), ...(parent ? { parent } : {}) }])),
+    .map(([k, id, label, parent, about]) => [k, { ...db(id, { label, icon: 'globe', about: `${about} A monitoring product with its own trackers (models, papers, developments). What they collect is decided by the independent judges (your decision 17): published with the label “not yet reviewed by a person”, or rejected with a reason; Approvals and Trackers list what is not yet decided.`, prefixes: [`intel-observatory/${databaseById(id).slug}`] }), ...(parent ? { parent } : {}) }])),
   aiModels: { ...obs('ai-models', 'AI models', `AI models as their developers and other sources state them (capabilities and benchmark results only with their source; never ranked). ${OBS_ABOUT}`), parent: 'obsvFrontier' },
   developments: { ...obs('observatory-developments', 'Developments (all four observatories)', `Dated developments the observatories follow (compute announcements, conferences …), each with its source and the source's own words. ${OBS_ABOUT}`), parent: 'obsvFrontier' },
   // step 2 (docs/OBSERVATORIES.md §25–§26): the AI Safety and AI Geopolitics trackers' own items (workspaces added 1 Dec 2026, review P2)
-  commitmentsTracker: { ...db('commitments-tracker', { label: 'Commitments Tracker', icon: 'shield', prefixes: ['observatory/commitments-tracker', 'commitments-tracker'], about: `Every public promise AI companies and governments made about AI safety, broken into single promises, with the evidence of whether it was kept. One record is one single promise. Promises come from research runs; a promise whose independent check passed is published under the owner's decision P and shows "not yet reviewed by a person" until you accept it. A status of "not kept" is shown as "not yet assessed" until you accept it. Every status change is kept, dated, with its evidence. The public pages stay hidden until every promise of the 2023 and 2024 commitments is recorded and checked.`,
-    tools: [t('#/commitments-tracker', 'Review queue and due soon', 'observatories'), t('#/observatory/commitments-tracker', 'All promises', 'observatories')] }), parent: 'obsvFrontier' },
+  commitmentsTracker: { ...db('commitments-tracker', { label: 'Commitments Tracker', icon: 'shield', prefixes: ['observatory/commitments-tracker', 'commitments-tracker'], about: `Every public promise AI companies and governments made about AI safety, broken into single promises, with the evidence of whether it was kept. One record is one single promise. Promises come from research runs; a promise whose independent check passed is published under the owner's decision P or Q with the label "not yet reviewed by a person", and the independent judges decide the rest (your decision 17). A status of "not kept" is shown as "not yet assessed" until it is accepted. Every status change is kept, dated, with its evidence. The public pages are on since 8 Dec 2026.`,
+    tools: [t('#/commitments-tracker', 'Not yet reviewed by a person, and due soon', 'observatories'), t('#/observatory/commitments-tracker', 'All promises', 'observatories')] }), parent: 'obsvFrontier' },
   safetyCommitments: { ...obs('safety-commitments', 'Safety commitments', `Public safety commitments by AI developers, each in the commitment's own words with its official source; delivery is read from the developers' own frameworks. ${OBS_ABOUT}`), parent: 'obsvSafetyRisk' },
   safetyFrameworks: { ...obs('safety-frameworks', 'Safety frameworks', `Developers' published safety frameworks, one record per version, with the document's own words and date. ${OBS_ABOUT}`), parent: 'obsvSafetyRisk' },
   strategicMeasures: { ...obs('strategic-measures', 'Strategic measures', `Public AI investments announced by governments (the observatory's own track; thresholds and export controls live in Law & Standards). ${OBS_ABOUT}`), parent: 'obsvPipeline' },
@@ -158,7 +159,7 @@ export const SECTIONS = {
   },
   newsletter: {
     label: 'aipolicy Monthly', icon: 'send', count: 'briefings', href: '#/newsletter/dashboard',
-    about: 'The monthly newsletter, drafted by itself and published by you: after each monthly update (once you have decided its databases) the edition is drafted from what was published — records and the month’s aipolicy News articles — and checked. You read it, edit it if needed and publish it; nothing is sent to subscribers until you do.',
+    about: 'The monthly newsletter, drafted by itself and published by you: after each monthly update the edition is drafted from what was published — records and the month’s aipolicy News articles — and checked. You read it, edit it if needed and publish it. E-mail sending is not set up yet, so nothing can be sent to subscribers, and the public sign-up is off.',
     tabs: [t('#/newsletter/dashboard', 'Editions and sending', 'newsletter'), t('#/newsletter/subscribers', 'Subscribers', 'subscribers'), t('#/newsletter/settings', 'Settings', 'newsletter'), t('#/newsletter/deliverability', 'E-mail delivery', 'newsletter')],
     prefixes: ['newsletter', 'briefings'],
   },
@@ -177,7 +178,7 @@ export const SECTIONS = {
   },
   index: {
     label: 'AI Accountability Index', icon: 'chart', href: '#/accountability-index',
-    about: 'The aipolicy AI Accountability Index: scores computed each month from the published records only, with their evidence. The first public edition waits for the owner’s OK; until then the index pages stay hidden on the website.',
+    about: 'The aipolicy AI Accountability Index: scores computed each month from the published records only, with their evidence. Public since 8 Dec 2026 (your decision 1); later editions are published by the monthly update unless you withhold one. A pillar without enough evidence shows “not enough evidence to score yet”, never 0.',
     tabs: [t('#/accountability-index', 'Index', 'experiments')], prefixes: ['accountability-index'],
   },
   assistant: {
@@ -250,14 +251,14 @@ export const SECTIONS = {
   },
   commerce: {
     label: 'Commerce', icon: 'chart', href: '#/commerce',
-    about: 'Plans and prices, subscriptions, customers and deals, institutional licences, invoices, customer API keys and revenue — actual, invoiced, contracted and projected kept apart. Prices, publishing and trials are the owner’s decisions; payments run in Stripe test mode until the owner decides otherwise. Finance Administrators and the Super Administrator.',
+    about: 'Plans and prices, subscriptions, customers and deals, institutional licences, invoices, customer API keys and revenue — actual, invoiced, contracted and projected kept apart. Prices, publishing and trials are the owner’s decisions. Payments are not set up yet (your decision 13 of 8 Dec 2026: at a later stage), so nothing can be charged and the public pricing and subscription pages are off. Finance Administrators and the Super Administrator.',
     tabs: [t('#/commerce', 'Revenue', 'commerce'), t('#/commerce/catalogue', 'Catalogue', 'commerce'), t('#/commerce/subscriptions', 'Subscriptions', 'commerce'), t('#/commerce/customers', 'Customers & deals', 'commerce'),
       t('#/commerce/licences', 'Licences', 'commerce'), t('#/commerce/invoices', 'Invoices', 'commerce'), t('#/commerce/api-keys', 'API keys', 'commerce')],
     prefixes: ['commerce'],
   },
   monthly: {
     label: 'Monthly update schedule', icon: 'calendar', href: '#/monthly-update',
-    about: 'The monthly update of all databases: one button that reads every source, checks for changes, duplicates and coverage, and puts what is new into each database’s Approvals. It publishes nothing by itself. Each database can also be updated on its own (its Updates tab).',
+    about: 'The monthly update of all databases: one button that reads every source, checks for changes, duplicates and coverage, and puts what is new into each database’s Approvals, where the independent judges decide it (your decision 17). It publishes nothing by itself. Each database can also be updated on its own (its Updates tab).',
     tabs: [t('#/monthly-update', 'Monthly update', 'automation')], prefixes: ['monthly-update'],
   },
   data: {

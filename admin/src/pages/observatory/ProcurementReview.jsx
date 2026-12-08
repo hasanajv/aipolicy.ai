@@ -9,8 +9,11 @@
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, Tabs, toast, errText, fmtDate, saveBlob } from '../../ui.jsx';
 
-const QUEUE = { awaiting_review: 'Published, not yet reviewed', held: 'Held for you', waiting: 'Not yet published' };
+// Owner decision 17 (8 Dec 2026): held and unpublished records go to the independent judges, not to the owner.
+const QUEUE = { awaiting_review: 'Published, not yet reviewed by a person', held: 'Held: for the independent judges', waiting: 'Not yet published: for the independent judges' };
 const RISK = { high: 'bad', medium: 'warn', low: 'ok' };
+const RISK_WORD = { high: 'High risk', medium: 'Medium risk', low: 'Low risk' };
+const CHECK_WORD = { passed: 'Passed', uncertain: 'Uncertain', failed: 'Failed' };
 const FIX_FIELDS = [['buyer_name', 'Buyer'], ['purpose_summary', 'Plain summary (ours)'], ['procedure_type', 'Procedure'], ['value_label', 'What the value is'], ['contract_period', 'Contract period'], ['why_ai_quote', 'Why it counts as AI (the notice\'s words)']];
 
 function Queue() {
@@ -37,16 +40,16 @@ function Queue() {
         <p class="muted">{Object.entries(QUEUE).map(([k, l]) => `${l}: ${c[k] ?? 0}`).join(' · ')} · Leads (admin only): {data?.leads ?? 0}</p>
         <Button onClick={excel} loading={busy === 'xlsx'}><Icon name="download" size={15} />Excel for review</Button>
       </div>
-      {!items.length ? <Empty title="Nothing to review" text="Records appear here after a research file is imported (npm run public-procurement:import)." /> : (
-        <table class="table">
+      {!items.length ? <Empty title="Nothing is undecided" text="Every record is either reviewed by a person or decided by the independent judges. New records appear here after the next research round." /> : (
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table">
           <thead><tr><th>Risk</th><th>Contract</th><th>Queue</th><th>Check</th><th>Notice date</th><th>Decision</th></tr></thead>
           <tbody>
             {items.map((r) => (
               <tr key={r.id}>
-                <td><span class={`pill pill--${RISK[r.risk] ?? 'off'}`}>{r.risk}</span>{r.risk_reasons?.length ? <div class="muted small">{r.risk_reasons.join('; ')}</div> : null}</td>
-                <td><a href={`#/observatory/public-procurement/record/${encodeURIComponent(r.id)}`}>{r.title}</a><div class="muted small">{r.id} · {r.country} · {r.buyer_name} · {r.notice_kind_label ?? '—'} · {r.portal_label ?? '—'} · {r.sources} sources</div></td>
+                <td><span class={`pill pill--${RISK[r.risk] ?? 'off'}`}>{RISK_WORD[r.risk] ?? r.risk}</span>{r.risk_reasons?.length ? <div class="muted small">{r.risk_reasons.join('; ')}</div> : null}</td>
+                <td><a href={`#/observatory/public-procurement/record/${encodeURIComponent(r.id)}`}>{r.title}</a><div class="muted small">{r.id} · {r.country} · {r.buyer_name} · {r.notice_kind_label ?? '—'} · {r.portal_label ?? '—'} · {r.sources} {r.sources === 1 ? 'source' : 'sources'}</div></td>
                 <td>{QUEUE[r.queue]}{r.hold_reason && <div class="muted small">{r.hold_reason}</div>}</td>
-                <td>{r.check_status ?? 'not recorded'}</td>
+                <td>{CHECK_WORD[r.check_status] ?? r.check_status ?? 'Not recorded'}</td>
                 <td>{r.notice_date ? fmtDate(r.notice_date) : '—'}</td>
                 <td style="white-space:nowrap">
                   {r.queue === 'awaiting_review' ? <>
@@ -62,7 +65,7 @@ function Queue() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       <Dialog open={!!reason} title={reason?.action === 'reject' ? 'Reject and unpublish this contract' : 'Decline this contract'} onClose={() => setReason(null)}
         footer={<><Button onClick={() => setReason(null)}>Cancel</Button><Button variant="primary" disabled={(reason?.text ?? '').trim().length < 3} onClick={() => { const x = reason; setReason(null); act(x.id, x.action, { reason: x.text.trim() }); }}>Confirm</Button></>}>
@@ -87,7 +90,7 @@ function Leads() {
     <>
       <p class="hb-devnote muted" role="note">Bought but not registered: contracts whose system was searched for in the Global Algorithm Register and not found. These are leads for your review only. They are never shown publicly and never published as a finding.</p>
       {!items.length ? <Empty title="No leads" text="A lead appears when a record's Register check is 'not found'." /> : (
-        <table class="table">
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table">
           <thead><tr><th>Contract</th><th>Buyer</th><th>Notice</th><th>How the Register was searched</th><th></th></tr></thead>
           <tbody>{items.map((r) => (
             <tr key={r.id}>
@@ -97,7 +100,7 @@ function Leads() {
               <td class="small">{r.register_note ?? '—'}</td>
               <td style="white-space:nowrap"><Button size="sm" onClick={() => setLink({ id: r.id, entry: '' })}>Link a Register entry</Button></td>
             </tr>))}</tbody>
-        </table>
+        </table></div>
       )}
       <Dialog open={!!link} title="Link to a Global Algorithm Register entry" onClose={() => setLink(null)}
         footer={<><Button onClick={() => setLink(null)}>Cancel</Button><Button variant="primary" disabled={!/^AR-[0-9a-fA-F]+$/.test(link?.entry ?? '')} onClick={() => { const x = link; setLink(null); save(x.id, { register_entry_id: x.entry.trim() }); }}>Link</Button></>}>
@@ -113,8 +116,8 @@ function Rules() {
   return (
     <>
       <p class="muted">The written search rules, one version per jurisdiction. They are published on the method page. A change is a new version with its date and reason (POST /admin/api/public-procurement/rules); a version is never edited. Full text: docs/PROCUREMENT.md §3.</p>
-      <table class="table"><thead><tr><th>Version</th><th>Jurisdiction</th><th>Written</th><th>Replaces</th><th>Why it changed</th><th>Where it is written</th></tr></thead>
-        <tbody>{(data?.items ?? []).map((r) => <tr key={r.version}><td>{r.version}</td><td>{r.jurisdiction}</td><td>{r.written_on}</td><td>{r.replaces ?? '—'}</td><td>{r.change_reason ?? '—'}</td><td class="small">{r.document}</td></tr>)}</tbody></table>
+      <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table"><thead><tr><th>Version</th><th>Jurisdiction</th><th>Written</th><th>Replaces</th><th>Why it changed</th><th>Where it is written</th></tr></thead>
+        <tbody>{(data?.items ?? []).map((r) => <tr key={r.version}><td>{r.version}</td><td>{r.jurisdiction}</td><td>{r.written_on}</td><td>{r.replaces ?? '—'}</td><td>{r.change_reason ?? '—'}</td><td class="small">{r.document}</td></tr>)}</tbody></table></div>
     </>
   );
 }
@@ -128,13 +131,13 @@ function Coverage() {
     <>
       {s && <div data-go-live>
         <p class="muted">Go-live threshold: one jurisdiction complete for 2024–2026 (every portal, awards and tenders), with checked records and its search rules published. {s.met ? `Met for ${s.qualifying.join(', ')}: run npm run public-procurement:live and rebuild.` : 'Not met: the public pages stay hidden.'}</p>
-        <table class="table"><thead><tr><th>Jurisdiction</th><th>Complete</th><th>Still to search</th><th>Rules published</th><th>Published</th><th>Without a check</th></tr></thead>
-          <tbody>{s.jurisdictions.map((j) => <tr key={j.jurisdiction}><td>{j.jurisdiction}</td><td>{j.complete ? 'yes' : 'no'}</td><td class="small">{j.missing_runs.join(', ') || '—'}</td><td>{j.rules_published ? `yes (${j.rules_version})` : 'no'}</td><td>{j.published}</td><td>{j.unchecked}</td></tr>)}</tbody></table>
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table"><thead><tr><th>Jurisdiction</th><th>Complete</th><th>Still to search</th><th>Rules published</th><th>Published</th><th>Without a check</th></tr></thead>
+          <tbody>{s.jurisdictions.map((j) => <tr key={j.jurisdiction}><td>{j.jurisdiction}</td><td>{j.complete ? 'yes' : 'no'}</td><td class="small">{j.missing_runs.join(', ') || '—'}</td><td>{j.rules_published ? `yes (${j.rules_version})` : 'no'}</td><td>{j.published}</td><td>{j.unchecked}</td></tr>)}</tbody></table></div>
       </div>}
       <h3>Recorded search runs</h3>
       {!(data?.items ?? []).length ? <Empty title="No search run recorded" text="A run is recorded by the importer (batch-N-coverage.json) or through POST /admin/api/public-procurement/coverage." /> : (
-        <table class="table"><thead><tr><th>Jurisdiction</th><th>Portal</th><th>Notices</th><th>Period</th><th>Rules</th><th>Searched</th><th>Complete</th><th>Candidates / records / excluded</th></tr></thead>
-          <tbody>{data.items.map((c) => <tr key={c.id}><td>{c.jurisdiction}</td><td>{c.portal}</td><td>{c.notice_kind}</td><td>{c.period_from} – {c.period_to}</td><td>{c.rules_version}</td><td>{c.searched_on}</td><td>{c.complete ? 'yes' : 'no'}</td><td>{[c.candidates, c.records, c.excluded].map((n) => n ?? '—').join(' / ')}</td></tr>)}</tbody></table>
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table"><thead><tr><th>Jurisdiction</th><th>Portal</th><th>Notices</th><th>Period</th><th>Rules</th><th>Searched</th><th>Complete</th><th>Candidates / records / excluded</th></tr></thead>
+          <tbody>{data.items.map((c) => <tr key={c.id}><td>{c.jurisdiction}</td><td>{c.portal}</td><td>{c.notice_kind}</td><td>{c.period_from} – {c.period_to}</td><td>{c.rules_version}</td><td>{c.searched_on}</td><td>{c.complete ? 'yes' : 'no'}</td><td>{[c.candidates, c.records, c.excluded].map((n) => n ?? '—').join(' / ')}</td></tr>)}</tbody></table></div>
       )}
     </>
   );
@@ -144,7 +147,7 @@ export default function ProcurementReview() {
   const [tab, setTab] = useState('queue');
   return (
     <>
-      <PageHeader eyebrow="Public AI Procurement Database" title="Review" sub="What governments buy: public contracts and tenders for AI systems. Nothing is deleted: a rejected record is unpublished with its reason." />
+      <PageHeader eyebrow="Public AI Procurement Database" title="Review" sub="What governments buy: public contracts and tenders for AI systems. For information: records not yet decided go to the independent judges, who publish or reject each one with a reason (your decision 17 of 8 Dec 2026); nothing here waits for you, but you may still decide any of them. Nothing is deleted: a rejected record is unpublished with its reason." />
       <Tabs label="Procurement review" value={tab} onChange={setTab} tabs={[{ id: 'queue', label: 'Review queue' }, { id: 'leads', label: 'Leads (admin only)' }, { id: 'rules', label: 'Search rules' }, { id: 'coverage', label: 'Coverage and go-live' }]} />
       {tab === 'queue' ? <Queue /> : tab === 'leads' ? <Leads /> : tab === 'rules' ? <Rules /> : <Coverage />}
     </>

@@ -21,7 +21,7 @@ function overview() {
   const by = (k) => ({ all: ITEMS.filter((i) => i.kind === k).length, published: ITEMS.filter((i) => i.kind === k && i.state === 'published').length, held: ITEMS.filter((i) => i.kind === k && i.state === 'held').length });
   const ready = ITEMS.filter((i) => i.kind === 'debate' && i.state === 'published' && i.complete && i.balance === 'passed').length;
   return { items: [...ITEMS].sort((a, b) => a.risk - b.risk), counts: { bill: by('bill'), compare_row: by('compare_row'), debate: by('debate'), key_text: by('key_text') },
-    awaiting: ITEMS.filter((i) => i.state === 'published' && i.label).length, debateSwitch: { ready, needed: 4, on: ready >= 4, total: ITEMS.filter((i) => i.kind === 'debate').length } };
+    awaiting: ITEMS.filter((i) => i.state === 'published' && i.label).length, debateSwitch: { ready, needed: 4, on: typeof __PUBLIC_SWITCHES__ !== 'undefined' && (__PUBLIC_SWITCHES__ ?? []).find((x) => x.key === 'debatePages')?.on === true, sample: true, total: ITEMS.filter((i) => i.kind === 'debate').length } };
 }
 
 export function debatesDemo({ method, seg, body, can, ok, bad, log }) {

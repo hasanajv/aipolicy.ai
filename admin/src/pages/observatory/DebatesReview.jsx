@@ -29,13 +29,13 @@ export default function DebatesReview() {
   const items = (data?.items ?? []).filter((i) => !kind || i.kind === kind), c = data?.counts ?? {}, sw = data?.debateSwitch;
   return (
     <>
-      <PageHeader eyebrow="AI Law & Standards · AI Policy Pipeline" title="Bills, proposals and debates" sub="Published under decision P after the independent check, labelled &quot;not yet reviewed by a person&quot; until you accept them. Held items wait for you. Nothing is deleted."
+      <PageHeader eyebrow="AI Law & Standards · AI Policy Pipeline" title="Bills, proposals and debates" sub="Published under decision P or Q after the independent check, labelled &quot;not yet reviewed by a person&quot; (information, not a request). Held items go to the independent judges (your decision 17), not to you. Nothing is deleted."
         actions={<Button onClick={recheck} loading={busy === 'recheck'}>Re-check bill stages now</Button>} />
-      <p class="muted">{[['bill', 'Bills'], ['compare_row', 'Compare rows'], ['key_text', 'Key text cards'], ['debate', 'Debate pages']].map(([k, l]) => `${l}: ${c[k]?.published ?? 0} published, ${c[k]?.held ?? 0} held`).join(' · ')} · Published, awaiting your review: {data?.awaiting ?? 0}</p>
-      {sw && <p class="muted" data-debate-switch>Debate pages: {sw.ready} of {sw.needed} needed are complete and passed the balance check ({sw.total} pages). {sw.on ? 'The public pages can be listed.' : 'The switch stays off; the public pages are hidden.'}</p>}
+      <p class="muted">{[['bill', 'Bills'], ['compare_row', 'Compare rows'], ['key_text', 'Key text cards'], ['debate', 'Debate pages']].map(([k, l]) => `${l}: ${c[k]?.published ?? 0} published, ${c[k]?.held ?? 0} held`).join(' · ')} · Published, not yet reviewed by a person: {data?.awaiting ?? 0}</p>
+      {sw && <p class="muted" data-debate-switch>Debate pages: {sw.ready} of {sw.needed} needed are complete and passed the balance check ({sw.total} pages). {sw.on ? 'The public debate pages are on; a page shows only once it is complete and balance-checked.' : 'Not enough complete pages yet: the public debate pages are off until there are.'}{sw.sample && ' (Demo: the figures are samples; on or off is the real state.)'}</p>}
       <p><label>Show <select value={kind} onChange={(e) => setKind(e.currentTarget.value)}><option value="">everything</option><option value="bill">bills</option><option value="compare_row">compare rows</option><option value="key_text">key text cards</option><option value="debate">debate pages</option></select></label></p>
-      {!items.length ? <Empty title="Nothing here yet" text="Items appear after the checked research is imported (npm run debates:import)." /> : (
-        <table class="table">
+      {!items.length ? <Empty title="Nothing here yet" text="Items appear after the next checked research round is imported." /> : (
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table">
           <thead><tr><th>Item</th><th>State</th><th>Check</th><th>Details</th><th>Decision</th></tr></thead>
           <tbody>{items.map((i) => (
             <tr key={i.key}>
@@ -51,7 +51,7 @@ export default function DebatesReview() {
               </td>
             </tr>))}
           </tbody>
-        </table>
+        </table></div>
       )}
       <Dialog open={!!reason} title={{ unpublish: 'Unpublish (kept, never deleted)', publish: 'Publish after your review', balance: 'Record the balance check' }[reason?.action] ?? ''} onClose={() => setReason(null)}
         footer={<><Button onClick={() => setReason(null)}>Cancel</Button>
@@ -64,9 +64,9 @@ export default function DebatesReview() {
       </Dialog>
       <Dialog open={!!hist} wide title={`History ${hist?.key ?? ''}`} onClose={() => setHist(null)} footer={<Button onClick={() => setHist(null)}>Close</Button>}>
         {!hist?.items?.length ? <p class="muted">Nothing recorded yet.</p> : (
-          <table class="table"><thead><tr><th>Recorded</th><th>Change</th><th>From → to</th><th>Date</th><th>By</th></tr></thead>
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table"><thead><tr><th>Recorded</th><th>Change</th><th>From → to</th><th>Date</th><th>By</th></tr></thead>
             <tbody>{hist.items.map((h) => <tr key={h.id}><td>{fmtDate(h.recorded_at)}</td><td>{h.change}{h.note && <div class="muted small">{h.note}</div>}</td><td>{h.from_value ?? '—'} → {h.to_value ?? '—'}</td>
-              <td>{h.change_date ?? '—'}{h.source_url && <div class="small"><a href={h.source_url} rel="noopener noreferrer" target="_blank">official link</a></div>}</td><td>{h.recorded_by}</td></tr>)}</tbody></table>
+              <td>{h.change_date ?? '—'}{h.source_url && <div class="small"><a href={h.source_url} rel="noopener noreferrer" target="_blank">official link</a></div>}</td><td>{h.recorded_by}</td></tr>)}</tbody></table></div>
         )}
       </Dialog>
     </>

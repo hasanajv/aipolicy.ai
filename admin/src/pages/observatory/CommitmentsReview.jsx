@@ -1,15 +1,18 @@
 // Commitments Tracker — the owner's review queue (#/commitments-tracker; Monday prompt of 7 Dec 2026, Phase 2 B + Phase 10 A).
 // One list sorted by risk (high first):
-//   "Not kept" waiting for you — shown publicly as "not yet assessed" until you accept it (Accept "not kept" / Do not accept)
+//   "Not kept", not yet accepted — shown publicly as "not yet assessed" until accepted (Accept "not kept" / Do not accept)
 //   Published, not yet reviewed — published under decision P (Accept / Fix / Reject)
-//   Held for you, not yet published — the independent check or a held category (Approve / Fix / Decline)
+//   Held, not yet published — for the independent judges (owner decision 17); a person may still Approve / Fix / Decline
 // Plus "Due soon" (check-by date in the next 60 days, and overdue promises not yet assessed), the status history of a
 // promise, the go-live line (every promise of the 2023 and 2024 commitments recorded and checked) and the Excel export.
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, toast, errText, fmtDate, saveBlob } from '../../ui.jsx';
 
-const QUEUE = { not_kept: '"Not kept" waiting for you', awaiting_review: 'Published, not yet reviewed', held: 'Held for you', waiting: 'Not yet published' };
+// Owner decision 17 (8 Dec 2026): held and unpublished promises go to the independent judges, not to the owner.
+const QUEUE = { not_kept: '"Not kept", not yet accepted (shown as "not yet assessed")', awaiting_review: 'Published, not yet reviewed by a person', held: 'Held: for the independent judges', waiting: 'Not yet published: for the independent judges' };
 const RISK = { high: 'bad', medium: 'warn', low: 'ok' };
+const RISK_WORD = { high: 'High risk', medium: 'Medium risk', low: 'Low risk' };
+const CHECK_WORD = { passed: 'Passed', uncertain: 'Uncertain', failed: 'Failed' };
 const FIX_FIELDS = [['promise_summary', 'In one line (our words)'], ['what_would_show_kept', 'What would show it was kept'], ['check_by_date', 'Check-by date (YYYY-MM-DD)'], ['due_date', 'Due date (or "none stated")'],
   ['organisation_position', 'The organisation\'s position']];
 
@@ -37,18 +40,18 @@ export default function CommitmentsReview() {
   const dueItems = due?.items ?? [];
   return (
     <>
-      <PageHeader eyebrow="Commitments Tracker" title="Review queue" sub="Promises to review, sorted by risk (high first). Nothing is deleted. A &quot;not kept&quot; status is shown publicly only after you accept it."
+      <PageHeader eyebrow="Commitments Tracker" title="Promises not yet reviewed by a person" sub="Sorted by risk (high first). For information: records not yet decided go to the independent judges, who publish or reject each one with a reason (your decision 17 of 8 Dec 2026); nothing here waits for you, but you may still decide any of them. Nothing is deleted. A &quot;not kept&quot; status is shown publicly only once it is accepted; until then the public page says &quot;not yet assessed&quot;."
         actions={<Button onClick={excel} loading={busy === 'xlsx'}><Icon name="download" size={15} />Excel for review</Button>} />
-      {st && <p class="muted" data-go-live>Go-live threshold: {st.covered} of {st.expected} promises of the 2023 and 2024 commitments recorded and checked ({st.published} promises published). {st.met ? 'Met: the public pages can be listed.' : 'Not met: the public pages stay hidden.'}</p>}
+      {st && <p class="muted" data-go-live>Go-live threshold: {st.covered} of {st.expected} promises of the 2023 and 2024 commitments recorded and checked ({st.published} promises published). {st.met ? 'Met: the public pages are shown.' : 'Not met yet: the public pages are off until it is.'}{st.sample && ' (Demo: the figures are samples; on or off is the real state.)'}</p>}
       <p class="muted">{Object.entries(QUEUE).map(([k, l]) => `${l}: ${c[k] ?? 0}`).join(' · ')}</p>
-      {!items.length ? <Empty title="Nothing to review" text="Promises appear here after a research file is imported (npm run commitments-tracker:import)." /> : (
-        <table class="table">
+      {!items.length ? <Empty title="Nothing is undecided" text="Every promise is either reviewed by a person or decided by the independent judges. New promises appear here after the next research round." /> : (
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table">
           <thead><tr><th>Risk</th><th>Promise</th><th>Queue</th><th>Status</th><th>Check by</th><th>Decision</th></tr></thead>
           <tbody>
             {items.map((r) => (
               <tr key={r.id}>
-                <td><span class={`pill pill--${RISK[r.risk] ?? 'off'}`}>{r.risk}</span>{r.risk_reasons?.length ? <div class="muted small">{r.risk_reasons.join('; ')}</div> : null}</td>
-                <td><a href={`#/observatory/commitments-tracker/record/${encodeURIComponent(r.id)}`}>{r.organisation_name ?? r.title}</a><div class="muted small">{r.id} · {r.instrument_name ?? '—'}{r.instrument_item ? ` (${r.instrument_item})` : ''} · {r.sources} sources</div></td>
+                <td><span class={`pill pill--${RISK[r.risk] ?? 'off'}`}>{RISK_WORD[r.risk] ?? r.risk}</span>{r.risk_reasons?.length ? <div class="muted small">{r.risk_reasons.join('; ')}</div> : null}</td>
+                <td><a href={`#/observatory/commitments-tracker/record/${encodeURIComponent(r.id)}`}>{r.organisation_name ?? r.title}</a><div class="muted small">{r.id} · {r.instrument_name ?? '—'}{r.instrument_item ? ` (${r.instrument_item})` : ''} · {r.sources} {r.sources === 1 ? 'source' : 'sources'}</div></td>
                 <td>{QUEUE[r.queue]}{r.hold_reason && <div class="muted small">{r.hold_reason}</div>}</td>
                 <td>{r.assessed_status_label}{r.status !== r.assessed_status && <div class="muted small">shown as: {r.status_label}</div>}{' '}<Button size="sm" variant="ghost" onClick={() => openHist(r.id)}>History</Button></td>
                 <td>{r.check_by_date ? fmtDate(r.check_by_date) : 'none stated'}</td>
@@ -69,16 +72,16 @@ export default function CommitmentsReview() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       <h2 class="h3" style="margin-top:24px">Due soon</h2>
       <p class="muted small">Promises whose check-by date falls in the next 60 days, and promises past their check-by date that are not yet assessed. The monthly research run checks these first.</p>
       {!dueItems.length ? <p class="muted">Nothing due in the next 60 days.</p> : (
-        <table class="table" data-due-soon>
+        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table" data-due-soon>
           <thead><tr><th>Check by</th><th>Promise</th><th>Status</th><th></th></tr></thead>
           <tbody>{dueItems.map((r) => <tr key={r.id}><td>{fmtDate(r.check_by_date)}</td><td><a href={`#/observatory/commitments-tracker/record/${encodeURIComponent(r.id)}`}>{r.organisation_name ?? r.title}</a><div class="muted small">{r.instrument_name}</div></td>
             <td>{r.assessed_status_label}</td><td><span class={`pill pill--${r.due === 'overdue' ? 'warn' : 'off'}`}>{r.due === 'overdue' ? 'overdue' : 'due soon'}</span></td></tr>)}</tbody>
-        </table>
+        </table></div>
       )}
       <Dialog open={!!reason} title={{ reject: 'Reject and unpublish this promise', decline: 'Decline this promise', 'reject-not-kept': 'Do not accept "not kept"' }[reason?.action] ?? ''} onClose={() => setReason(null)}
         footer={<><Button onClick={() => setReason(null)}>Cancel</Button><Button variant="primary" disabled={(reason?.text ?? '').trim().length < 3} onClick={() => { const x = reason; setReason(null); act(x.id, x.action, { reason: x.text.trim() }); }}>Confirm</Button></>}>
@@ -92,9 +95,9 @@ export default function CommitmentsReview() {
       </Dialog>
       <Dialog open={!!hist} wide title={`Status history ${hist?.id ?? ''}`} onClose={() => setHist(null)} footer={<Button onClick={() => setHist(null)}>Close</Button>}>
         {!hist?.items?.length ? <p class="muted">No status change recorded yet.</p> : (
-          <table class="table"><thead><tr><th>When</th><th>As assessed</th><th>Shown as</th><th>Evidence</th><th>Assessed</th></tr></thead>
+          <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table"><thead><tr><th>When</th><th>As assessed</th><th>Shown as</th><th>Evidence</th><th>Assessed</th></tr></thead>
             <tbody>{hist.items.map((h) => <tr key={h.id}><td>{fmtDate(h.changed_at)}</td><td>{h.assessed_status}{h.not_kept_accepted ? ' (accepted)' : ''}</td><td>{h.status}</td>
-              <td>{h.evidence_url ? <a href={h.evidence_url} rel="noopener noreferrer" target="_blank">{h.evidence_url}</a> : '—'}{h.evidence_quote && <div class="muted small">{h.evidence_quote}</div>}</td><td>{h.assessed_on ?? '—'}</td></tr>)}</tbody></table>
+              <td>{h.evidence_url ? <a href={h.evidence_url} rel="noopener noreferrer" target="_blank">{h.evidence_url}</a> : '—'}{h.evidence_quote && <div class="muted small">{h.evidence_quote}</div>}</td><td>{h.assessed_on ?? '—'}</td></tr>)}</tbody></table></div>
         )}
       </Dialog>
     </>

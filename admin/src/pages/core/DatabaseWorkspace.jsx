@@ -98,7 +98,7 @@ function Overview({ d, me }) {
           <p style="margin:0">{m.explain}</p>
           <dl class="kv">
             <div><dt>Now</dt><dd>{m.open_run ? <a href={m.open_run.link}>Update #{m.open_run.id} is {m.open_run.status}</a> : 'No update is running.'}</dd></div>
-            <div><dt>Last update</dt><dd>{m.last_run ? <><a href={m.last_run.link}>#{m.last_run.id}</a> · {m.last_run.status} · finished {fmtDateTime(m.last_run.finished_at)}{m.gated && <> · {m.last_run.decision ? `your decision: ${m.last_run.decision.decision}` : `${num(m.last_run.waiting)} items wait for your approval`}</>}</> : 'None yet.'}</dd></div>
+            <div><dt>Last update</dt><dd>{m.last_run ? <><a href={m.last_run.link}>#{m.last_run.id}</a> · {m.last_run.status} · finished {fmtDateTime(m.last_run.finished_at)}{m.gated && <> · {m.last_run.decision ? `your decision: ${m.last_run.decision.decision}` : `${num(m.last_run.waiting)} items not yet decided`}</>}</> : 'None yet.'}</dd></div>
             <div><dt>Next update</dt><dd>{m.gate_on ? `Whenever you start it: “Run an update now” on the Updates tab (this database), or Settings → Monthly update schedule (all databases)${m.due_after ? `; a month after the last one is ${fmtDate(m.due_after)}` : ''}. The collectors do not start on their own.` : m.schedule.enabled && m.schedule.next_scheduled ? `Scheduled ${fmtDateTime(m.schedule.next_scheduled)}` : 'Not scheduled: start it on the Updates tab.'}</dd></div>
           </dl>
         </div></section>
@@ -149,7 +149,7 @@ function Monthly({ d }) {
             {data.gated && r.finished && <div style="border-top:1px solid var(--rule); padding-top:8px">
               <strong>Your approval</strong>
               {r.approval?.decision ? <p style="margin:4px 0 0">{r.approval.decision.decision === 'approved' ? 'Approved' : 'Declined'} by {r.approval.decision.staff_name} {fmtDateTime(r.approval.decision.decided_at)}{r.approval.decision.note ? ` — ${r.approval.decision.note}` : ''}.</p>
-                : <p style="margin:4px 0 0">{num(r.approval?.waiting ?? 0)} items of this update wait for your decision. {r.approval?.effect}</p>}
+                : <p style="margin:4px 0 0">{num(r.approval?.waiting ?? 0)} items of this update are not yet decided (the independent judges decide, owner decision 17). {r.approval?.effect}</p>}
               {r.waiting_ids.length > 0 && <details style="margin-top:6px"><summary>The items ({r.waiting_ids.length}{r.waiting_ids.length >= 50 ? '+' : ''})</summary>
                 <ul style="margin:6px 0 0; font-size:13px">{r.waiting_ids.map((x) => <li><a href={recordLink(d, x)}>{x}</a></li>)}</ul></details>}
               {data.can_approve && r.approval?.decision?.decision !== 'approved' && <div class="row" style="gap:6px; margin-top:8px; flex-wrap:wrap">

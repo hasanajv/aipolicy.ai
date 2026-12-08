@@ -120,7 +120,7 @@ export function shownStatus(r: Record<string, any>): Record<string, unknown> {
  *  or disputed; medium = a status without a date assessed, or a promise past its check-by date still not assessed; low otherwise. */
 export function reviewRisk(r: Record<string, any>, today = new Date().toISOString().slice(0, 10)): { level: 'high' | 'medium' | 'low'; rank: number; reasons: string[] } {
   const high: string[] = [], medium: string[] = [];
-  if (r.assessed_status === 'not_kept' && !r.not_kept_accepted_at) high.push('"not kept" waits for your decision (shown as "not yet assessed")');
+  if (r.assessed_status === 'not_kept' && !r.not_kept_accepted_at) high.push('"not kept" not yet accepted: for the independent judges (shown as "not yet assessed")');
   if (r.held_reason) high.push(`held: ${String(r.held_reason).slice(0, 200)}`);
   if (r.check_status && r.check_status !== 'passed') high.push(`independent check: ${r.check_status}`);
   if (!r.check_status) high.push('independent check not recorded');
@@ -141,7 +141,7 @@ function checklist(r: FullRecord): CheckItem[] {
   const ev = !EVIDENCED.includes(r.assessed_status) || (filled(r.assessed_evidence_url) && filled(r.assessed_evidence_quote));
   items.push({ id: 'evidence', ok: ev, blocking: true, text: ev ? 'The status has its evidence (or none is needed)' : 'This status needs the evidence\'s address and words; with no evidence the status is "not yet assessed"' });
   if (r.assessed_status === 'extended') items.push({ id: 'extended', ok: !!r.extended_to && filled(r.extension_url), blocking: true, text: '"Extended" needs the later date and the organisation\'s own announcement' });
-  if (r.assessed_status === 'not_kept') items.push({ id: 'not_kept', ok: !!r.not_kept_accepted_at, warn: true, text: r.not_kept_accepted_at ? '"Not kept" was accepted by the owner' : '"Not kept" waits for the owner: shown as "not yet assessed" until accepted' });
+  if (r.assessed_status === 'not_kept') items.push({ id: 'not_kept', ok: !!r.not_kept_accepted_at, warn: true, text: r.not_kept_accepted_at ? '"Not kept" was accepted by the owner' : '"Not kept" not yet accepted (the independent judges decide, owner decision 17): shown as "not yet assessed" until then' });
   if (r.disputed === 'yes') items.push({ id: 'disputed', ok: filled(r.organisation_position), warn: true, text: 'A disputed status shows the organisation\'s own position' });
   if (r.check_status && r.check_status !== 'passed') items.push({ id: 'check', ok: false, warn: true, text: `The independent check was not passed (${r.check_status}): the promise is held for the owner` });
   if (r.held_reason) items.push({ id: 'held', ok: false, warn: true, text: `Held for the owner: ${String(r.held_reason).slice(0, 300)}` });

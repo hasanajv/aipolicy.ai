@@ -10,7 +10,34 @@ import { StatePill } from './index.jsx';
 const INTERNAL = [['reviewer', 'Reviewer'], ['next_review_at', 'Next review (YYYY-MM-DD)'], ['review_note', 'Note for the reviewer (internal)'], ['editor_notes', 'Editors’ notes (internal)']];
 const blankSource = { url: '', title: '', publisher: '', source_type: 'official_decision', role: 'establishes_status', date: '', quote: '', supports: '' };
 const show = (v) => (v == null || v === '' ? '(empty)' : Array.isArray(v) ? (v.length ? v.join('; ') : '(empty)') : typeof v === 'object' ? JSON.stringify(v) : String(v));
-const ACTION = { created: 'Created', seeded: 'Created from our data', collected: 'Collected', edited: 'Edited', submitted: 'Sent to review', approved_published: 'Approved and published', unpublished: 'Unpublished', rejected: 'Rejected', reopened: 'Reopened' };
+const ACTION = { created: 'Created', seeded: 'Created from our data', collected: 'Collected', edited: 'Edited', submitted: 'Sent to review', approved_published: 'Approved and published', unpublished: 'Unpublished', rejected: 'Rejected', reopened: 'Reopened',
+  published_by_owner_decision: 'Published by an owner decision (not yet reviewed by a person)', decided_by_owner_decision: 'Decided by an owner decision (the independent judges)', accepted: 'Accepted: reviewed by a person',
+  corrected_by_check: 'Corrected by the independent check', archived: 'Archived' };
+/** How a record became public, in plain words (owner decisions P, Q and 17 of 7–8 Dec 2026). */
+function PublicationBasis({ r }) {
+  if (!r || r.state !== 'published' && !['rejected', 'unpublished'].includes(r.state)) return null;
+  if (r.state === 'rejected' || r.state === 'unpublished') {
+    if (!r.state_reason) return null;
+    return <div class="notice notice--info"><Icon name="info" size={18} /><span><strong>{r.state === 'rejected' ? 'Rejected' : 'Taken off the public site'}, kept with its reason:</strong> {r.state_reason}</span></div>;
+  }
+  if (r.approval_basis !== 'owner_decision') return <div class="notice notice--info"><Icon name="check" size={18} /><span><strong>Published after a person’s review</strong>{r.approved_at ? ` on ${fmtDateTime(r.approved_at)}` : ''}.</span></div>;
+  const judges = /owner decision 17/i.test(r.approval_decision ?? '');
+  return <div class="notice notice--info"><Icon name="info" size={18} /><span>
+    <strong>{judges ? 'Published by the decision of the independent judges' : 'Published by an owner decision'}</strong>, not yet reviewed by a person (the public page says so). This is information, not a request: nothing waits for you{r.reviewed_at ? '' : <>; you may still accept it as reviewed under <a href="#/monthly-update">Monthly update → Published, not yet reviewed by a person</a></>}.
+    {r.approval_decision && <span class="muted" style="display:block; font-size:12.5px">Decision and reference: {r.approval_decision}</span>}</span></div>;
+}
+/** Values a backfill added from the record's own source (migration 388): field, value, quotation, source, check. */
+function FieldProvenance({ list }) {
+  if (!list?.length) return null;
+  const CHECK = { pass: 'Checked against the source', verified_via_proxy: 'Checked through another copy (the official site could not be opened automatically)' };
+  return <section class="card"><div class="card__head"><h2>Values added from the source</h2><span class="muted">{list.length} {list.length === 1 ? 'value' : 'values'}</span></div>
+    <div class="card__pad"><p class="muted" style="margin:0; font-size:12.5px">Empty fields filled later from the record’s own source, each with the source’s words. Never overwritten; each fill made a new record version.</p></div>
+    <div class="table-wrap" tabIndex={0} role="region" aria-label="Values added from the source"><table class="t"><thead><tr><th>Field</th><th>Value</th><th>The source’s words</th><th>Check</th></tr></thead>
+      <tbody>{list.map((p) => <tr><td>{p.label ?? p.field}</td><td>{p.value}</td>
+        <td style="font-size:12.5px">“{p.quote}”{p.translation && <div class="muted">Translation: {p.translation}</div>}<div><a href={p.source_url} target="_blank" rel="noopener noreferrer">Source</a>{p.archive_url && <> · <a href={p.archive_url} target="_blank" rel="noopener noreferrer">archived copy</a></>}</div>
+          {p.proxy_note && <div class="muted">{p.proxy_note}</div>}</td>
+        <td style="font-size:12.5px">{CHECK[p.check_result] ?? p.check_result}{p.checked_on && <div class="muted">{p.checked_on}</div>}<div class="muted">{p.reviewed ? 'Reviewed by a person' : 'Not yet reviewed by a person'}</div></td></tr>)}</tbody></table></div></section>;
+}
 
 function formOf(r, fields) {
   const f = {};
@@ -113,6 +140,7 @@ export default function RecordEditor({ slug, id }) {
         </>} />
 
       {meta.rules?.[0] && <div class="notice notice--info"><Icon name="info" size={18} /><span>{meta.rules[0].text}</span></div>}
+      {!isNew && <PublicationBasis r={r} />}
       {r?.review_note && <div class="notice notice--warn"><Icon name="alert" size={18} /><span><strong>For the reviewer:</strong> {r.review_note}</span></div>}
 
       {!isNew && <section class="card"><div class="card__head"><h2>Checklist (computed by the server)</h2><span class="muted">{blocking.length} blocking · {warnings.length} warnings</span></div>
@@ -172,6 +200,8 @@ export default function RecordEditor({ slug, id }) {
         <section class="card"><div class="card__head"><h2>Verification dimensions</h2></div><div class="table-wrap"><table class="t"><tbody>{r.verification.map((v) => <tr><td>{v.dimension.replace(/_/g, ' ')}</td><td><strong>{v.value.replace(/_/g, ' ')}</strong><div class="muted" style="font-size:12px">{v.basis}</div></td></tr>)}</tbody></table></div></section>
         <section class="card"><div class="card__head"><h2>Entities named</h2></div><div class="table-wrap"><table class="t"><tbody>{r.mentions.length ? r.mentions.map((m) => <tr><td>{m.role}</td><td><a href={`#/entities/${m.entity_id}`}>{m.entity_name ?? m.name}</a><div class="muted" style="font-size:12px">{m.entity_type} · {m.entity_status} · matched: {m.match}</div></td></tr>) : <tr><td class="muted">No entity chosen yet.</td></tr>}</tbody></table></div></section>
       </div>}
+
+      {!isNew && <FieldProvenance list={r.field_provenance} />}
 
       {!isNew && <section class="card"><div class="card__head"><h2>History</h2><span class="muted">version {r.record_version}</span></div>
         <div class="table-wrap"><table class="t"><tbody>{r.trail.map((h) => <tr><td style="width:12em">{fmtDateTime(h.at)}</td><td><strong>{ACTION[h.action] ?? h.action}</strong> · {h.actor}{h.actor_kind === 'system' ? ' (system)' : ''}{h.note && <div class="muted" style="font-size:12.5px">{h.note}</div>}

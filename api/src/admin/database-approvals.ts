@@ -141,8 +141,8 @@ export function databaseApprovalsAdmin(deps: Deps) {
     const editCap = `${d.area}:edit` as Capability;
     return c.json({ dataset: d.id, gated, items, counts, totals, limit: LIMIT,
       can: { decide: can(role, editCap), approve_updates: role === 'super_admin', held: can(role, 'observatories:edit') },
-      explain: gated ? 'Items an update brought in wait for you (the owner). Approving publishes each item through the database’s own checklist, as your approval; rejecting needs a reason. Records held by the source check and records sent to review by hand are listed too.'
-        : d.id === 'incident-map' ? 'New candidates from the feeds and cases in review. Open each one to decide: a case names real organisations, so it is published only by a person, case by case.'
+      explain: gated ? 'What is not yet decided in this database: items an update brought in, records held by a check and records sent to review by hand. The independent judges decide them (owner decision 17 of 8 Dec 2026), so nothing here waits for you. You may still decide an item: approving publishes it through the database’s own checklist, as your approval; rejecting needs a reason.'
+        : d.id === 'incident-map' ? 'New candidates from the feeds and cases in review. The independent judges decide them case by case (owner decision 17 of 8 Dec 2026), so nothing here waits for you; a case names real organisations and never a private individual. You may still open one and decide it.'
           : d.id === 'algorithm-register' ? 'The Register is updated by applying the refresh of the official registers, and its codes are checked one by one.'
             : d.kind === 'lens' ? 'What this observatory\'s trackers collected and what waits for a person, per tracker. Approve or reject here (a rejection needs a reason): each item goes through its record type\'s own checklist and, for items of a monthly update, your approval of that update.' : 'What waits for a person in this database.' });
   });

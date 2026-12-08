@@ -33,14 +33,15 @@ const robustness = { country: {
   consistency: Object.fromEntries(PILLARS.map((p, i) => [p.id, { alpha: i === 3 ? null : 0.6 + i * 0.05, units: scored.length, items: OF[p.id], note: i === 3 ? 'too few scored units (sample)' : 'sample value' }])),
 }, us_state: null };
 
-let editions = [{ id: 1, edition: `${month}-01`, version: 1, method_version: '1.0 (pilot, sample)', status: 'draft', label: 'Pilot edition', computed_at: day(0), computed_by: 'monthly update (demo)', summary: null, published_at: null, published_by: null, withheld_at: null, withheld_by: null, withheld_reason: null }];
-const settings = { first_edition_ok: false, first_edition_id: null, ok_by: null, ok_at: null, auto_publish: true };
+// Like the live platform since 8 Dec 2026 (owner decision 1): the first edition is public; later editions follow the monthly update.
+let editions = [{ id: 1, edition: `${month}-01`, version: 1, method_version: '1.1 (sample)', status: 'published', label: 'First edition (sample)', computed_at: day(0), computed_by: 'monthly update (demo)', summary: null, published_at: day(0), published_by: 'owner decision 1 of 8 Dec 2026 (demo)', withheld_at: null, withheld_by: null, withheld_reason: null }];
+const settings = { first_edition_ok: true, first_edition_id: 1, ok_by: 'the owner (decision 1 of 8 Dec 2026; demo)', ok_at: day(0), auto_publish: true };
 const challenges = [{ id: 1, enquiry_id: 1, unit: 'XC', indicator_id: null, message: 'The register of Country C (sample) lists more systems than the score assumes. (demo message)', received_at: day(3), status: 'received', decision_note: null, decided_by: null, decided_at: null }];
 const corrections = [];
 
 const current = () => editions.filter((e) => e.status !== 'superseded').sort((a, b) => b.id - a.id)[0] ?? null;
 const view = (e) => e && ({ ...e, edition: e.edition.slice(0, 7), coverage, changes: [{ unit: 'XB', indicator: 'V2', from: 0.5, to: 1, added: [], removed: [], why: 'A new published register record (sample).' }],
-  robustness, sources_not_used: [{ indicator: 'D1', source: 'where-to-turn', reason: 'the database is not public yet (sample)' }], top5: scored.slice(0, 5).map(wrap), bottom5: scored.slice(-5).reverse().map(wrap) });
+  robustness, sources_not_used: [{ indicator: 'P5', source: 'public-procurement', reason: 'the database is not public yet (sample)' }], top5: scored.slice(0, 5).map(wrap), bottom5: scored.slice(-5).reverse().map(wrap) });
 
 export function accountabilityIndexDemo({ method, seg, body, me, can, ok, bad, log }) {
   if (seg[0] !== 'accountability-index') return null;

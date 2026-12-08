@@ -53,6 +53,16 @@ const records = [
     summary: 'Sample: the sample court ruled that the risk-scoring system used by the sample agency breached the right to private life, and ordered it to stop using the system.', alleged_violation: 'Sample: breach of the right to private life.',
     origin: 'manual', created_by_kind: 'person', published_at: day(10),
     sources: [{ url: 'https://court.example.org/judgments/3', title: 'Judgment (sample)', publisher: 'Sample court', source_type: 'court_judgment', role: 'official_decision', ok: true }] }),
+  // Owner decision 17 (8 Dec 2026): a record the independent judges decided — published, not yet reviewed by a person,
+  // with the decision and its reference, and one value a backfill added from the source (migration 388).
+  rec('EN-0000SA04', { title: 'Sample data protection authority fines Sample company C (sample)', state: 'published', procedural_status: 'final_decision', finding: 'violation', final_status: 'final', action_type: 'regulatory', country: 'FR',
+    authority_name: 'Sample data protection authority', respondent_name: 'Sample company C', status_as_of: '2026-10-02', decided_on: '2026-10-02', outcome: 'Sample: a fine and an order to stop the automated scoring.',
+    summary: 'Sample: the sample authority fined the sample company for scoring customers with an automated system without a legal basis.', alleged_violation: 'Sample: automated scoring without a legal basis.',
+    origin: 'research:deep-r2', created_by_kind: 'system', published_at: day(0), approval_basis: 'owner_decision', approval_decision: 'Owner decision 17 of 8 Dec 2026 (independent judges: publish, 2 of 2; sample reference)',
+    sources: [{ url: 'https://dpa.example.org/decisions/4', title: 'Decision 4 (sample)', publisher: 'Sample data protection authority', source_type: 'official_decision', role: 'official_decision', ok: true, quote: 'Sample quotation.' }],
+    field_provenance: [{ field: 'decided_on', label: 'Decided on', value: '2026-10-02', quote: 'Sample: decision of 2 October 2026', translation: null, source_url: 'https://dpa.example.org/decisions/4', archive_url: null,
+      check_result: 'pass', checked_on: day(0).slice(0, 10), retrieved: day(1).slice(0, 10), version: 2, reviewed: false, review_label: 'not yet reviewed by a person', proxy_note: null, official_url: null }],
+    extra_trail: [{ id: 2, at: day(0), actor: 'research import (sample)', actor_kind: 'system', action: 'published_by_owner_decision', fields: [{ field: 'state', from: 'candidate', to: 'published' }], note: 'Owner decision 17: the independent judges decided to publish (sample).' }] }),
 ];
 const check = (r) => {
   const req = FIELDS.filter((f) => f.required === true && (r[f.name] == null || r[f.name] === '' || (Array.isArray(r[f.name]) && !r[f.name].length))).map((f) => f.label);
@@ -62,13 +72,13 @@ const check = (r) => {
     { id: 'official_source', ok: official, text: official ? 'Official source present' : 'No official source' },
     { id: 'status_source', ok: r.sources.some((s) => ['establishes_status', 'official_decision'].includes(s.role)), text: 'The procedural status has its source' },
     { id: 'reachable', ok: r.sources.some((s) => s.ok === true), warn: true, text: r.sources.some((s) => s.ok === true) ? 'A source is known to open' : 'No source is known to open (not checked yet)' },
-    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    r.approval_basis === 'owner_decision' ? { id: 'person', ok: true, text: 'Published by an owner decision, recorded with its reference (not yet reviewed by a person)' } : { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
   ];
   if (['investigation', 'complaint'].includes(r.procedural_status)) items.push({ id: 'not_a_finding', ok: true, text: 'Shown publicly with the note: "Not decided. An investigation or a complaint is not a finding of wrongdoing."' });
   return items;
 };
-const full = (r) => ({ ...r, checklist: check(r), verification: [{ dimension: 'human_review', value: r.state === 'published' ? 'individually_reviewed' : 'not_reviewed', basis: 'approval by a person (sample)' }],
-  mentions: [], trail: [{ id: 1, at: r.created_at, actor: r.created_by_kind === 'system' ? 'enforcement seed (sample)' : 'Demo analyst A', actor_kind: r.created_by_kind, action: r.created_by_kind === 'system' ? 'seeded' : 'created', fields: [], note: 'Sample' }],
+const full = (r) => ({ ...r, field_provenance: r.field_provenance ?? [], checklist: check(r), verification: [{ dimension: 'human_review', value: r.state === 'published' && r.approval_basis !== 'owner_decision' ? 'individually_reviewed' : 'not_reviewed', basis: r.approval_basis === 'owner_decision' ? 'owner decision, not yet reviewed by a person (sample)' : 'approval by a person (sample)' }],
+  mentions: [], trail: [{ id: 1, at: r.created_at, actor: r.created_by_kind === 'system' ? 'enforcement seed (sample)' : 'Demo analyst A', actor_kind: r.created_by_kind, action: r.created_by_kind === 'system' ? 'seeded' : 'created', fields: [], note: 'Sample' }, ...(r.extra_trail ?? [])],
   versions: { versions: [] }, changes: [] });
 
 // ------------------------------------------------------------------ AI Impact Assessment Registry (sample records only)
@@ -115,7 +125,7 @@ const iaCheck = (r) => {
     { id: 'not_certification', ok: true, text: 'The title and summary do not present the assessment as proof that the system is lawful, safe or fair' },
     { id: 'risk_level', ok: level, text: !r.risk_level_stated ? 'No level recorded (none is ever inferred)' : level ? 'The level is as stated in the document, with its source' : 'The level was copied from the Algorithm Register’s extraction: check it in the document' },
     { id: 'reachable', ok: r.sources.some((s) => s.ok === true), warn: true, text: r.sources.some((s) => s.ok === true) ? 'A source is known to open' : 'No source is known to open (not checked yet)' },
-    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    r.approval_basis === 'owner_decision' ? { id: 'person', ok: true, text: 'Published by an owner decision, recorded with its reference (not yet reviewed by a person)' } : { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
     { id: 'notes', ok: true, text: `Shown publicly with the notes: "An assessment documents what an organisation examined; it does not show that the system is lawful, safe or fair."${r.completion_status === 'completed' ? '' : ' "Not stated as completed."'}` },
   ];
 };
@@ -162,7 +172,7 @@ const evCheck = (r) => {
     { id: 'scope_answered', ok: scope, text: scope ? 'The version, configuration and date tested are recorded (stated or not stated)' : 'A result applies only to the version, configuration and date tested: say whether the report states each' },
     { id: 'evaluator_source', ok: !r.evaluator_name || !!r.evaluator_source, text: !r.evaluator_name ? 'Evaluator not yet recorded (never assumed)' : r.evaluator_source ? 'The evaluator has its source' : 'Who performed the evaluation needs a source' },
     { id: 'self_report', ok: true, text: self ? 'Self-reported by the developer (labelled as such)' : 'Not an evaluation by the developer' },
-    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    r.approval_basis === 'owner_decision' ? { id: 'person', ok: true, text: 'Published by an owner decision, recorded with its reference (not yet reviewed by a person)' } : { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
     { id: 'notes', ok: true, text: `Shown publicly with the notes: "This result applies only to the version, configuration and date tested. It does not show that the system is safe, fair or compliant."${self ? ' "Self-reported by the developer."' : r.independence === 'not_stated' ? ' "Independence not stated."' : ''}` },
   ];
 };
@@ -209,7 +219,7 @@ const stCheck = (r) => {
     { id: 'claim_recorded', ok: !!claim, text: claim ? 'What the source states is recorded, with the body it names' : 'No claim recorded yet: record what the source states, with the body it names, or reject the candidate' },
     { id: 'adopter_source', ok: !r.adopting_body_name || !!r.adopter_source, text: !r.adopting_body_name ? 'No adopting body recorded (never assumed)' : r.adopter_source ? 'The body has the source that names it' : 'The adopting body needs a source' },
     { id: 'official_reference', ok: r.adoption_status !== 'stated_referenced' || !!r.official_reference, text: r.adoption_status === 'stated_referenced' ? 'The recognition in law has its official reference' : 'No recognition in law recorded' },
-    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    r.approval_basis === 'owner_decision' ? { id: 'person', ok: true, text: 'Published by an owner decision, recorded with its reference (not yet reviewed by a person)' } : { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
     { id: 'notes', ok: true, text: `Shown publicly with the note: "A standard’s publication is not its adoption, and this record does not show that anyone complies with the standard."` },
   ];
 };
@@ -254,25 +264,25 @@ const amCheck = (r) => {
     { id: 'not_advice', ok: true, text: 'The title and summary describe the mechanism; they do not address the reader or advise' },
     { id: 'legal_basis_checked', ok: r.legal_basis_status !== 'not_checked', text: r.legal_basis_status !== 'not_checked' ? 'The legal basis is recorded' : 'The legal basis has not been checked: quote the provision from the official text' },
     { id: 'practice_source', ok: !practiced || (!!r.practical_source && r.practical_source !== r.legal_basis_source), text: !practiced ? 'Practical availability not assessed (never assumed from the law)' : 'The practical availability has its own source' },
-    { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
+    r.approval_basis === 'owner_decision' ? { id: 'person', ok: true, text: 'Published by an owner decision, recorded with its reference (not yet reviewed by a person)' } : { id: 'person', ok: true, text: 'Publication is by a person: the approval records your name' },
     { id: 'notes', ok: true, text: 'Shown publicly with the note: "A right in law is not evidence that it is available or effective in practice. This is not legal advice; for a specific situation, the official body concerned is the place to ask."' },
   ];
 };
 const wtCheck = (r) => [
   { id: 'way_to_complain', ok: !!(r.complaint_page_url || (r.channel && r.channel !== 'not stated')), text: 'A way to complain is recorded (the complaint page or the channel)' },
   { id: 'legal_basis', ok: !!(r.legal_basis_law && r.legal_basis_quote), text: 'The law and its quoted words are recorded' },
-  { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held for the owner)` },
+  { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held: for the independent judges)` },
 ];
 const ppCheck = (r) => [
   { id: 'notice', ok: !!(r.notice_id && r.notice_url), text: 'The official notice is linked, with its id' },
   { id: 'why_ai', ok: !!r.why_ai_quote, text: 'The notice\'s own words show it is an AI or automated-decision system' },
-  { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held for the owner)` },
+  { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held: for the independent judges)` },
 ];
 const ctCheck = (r) => [
   { id: 'promise', ok: !!(r.promise_quote && r.instrument_url), text: 'The promise is quoted, with its instrument and official link' },
   { id: 'evidence', ok: ['not_yet_assessed', 'not_yet_due'].includes(r.assessed_status) || !!r.assessed_evidence_url, text: 'The status has its evidence (or none is needed)' },
-  ...(r.assessed_status === 'not_kept' ? [{ id: 'not_kept', ok: !!r.not_kept_accepted_at, warn: true, text: r.not_kept_accepted_at ? '"Not kept" was accepted by the owner' : '"Not kept" waits for the owner: shown as "not yet assessed" until accepted' }] : []),
-  { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held for the owner)` },
+  ...(r.assessed_status === 'not_kept' ? [{ id: 'not_kept', ok: !!r.not_kept_accepted_at, warn: true, text: r.not_kept_accepted_at ? '"Not kept" was accepted by the owner' : '"Not kept" not yet accepted (the independent judges decide, owner decision 17): shown as "not yet assessed" until then' }] : []),
+  { id: 'check', ok: r.check_status === 'passed', text: r.check_status === 'passed' ? 'The independent check passed' : `The independent check: ${r.check_status ?? 'not recorded'} (held: for the independent judges)` },
 ];
 const DATASETS = {
   'commitments-tracker': { records: CT_RECORDS, fields: CT_FIELDS, check: ctCheck, label: 'Promise', plural: 'Commitments Tracker', prefix: 'CT', name: 'Commitments Tracker (sample data)', enums: { status: CT_STATUS, assessed_status: CT_STATUS, topic: CT_TOPIC },
