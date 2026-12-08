@@ -1,0 +1,983 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "system: private-names correction 2026-12-08 (owner rule: private individuals are never named)",
+ "reason": "private individual's name removed, owner rule",
+ "rule": "Private individuals are never named in a public field (title, case name, summary, parties, quotes shown publicly, source link text). Public officials acting in office, companies, courts, regulators and authors of published research stay named.",
+ "totals": {
+  "records": 52,
+  "fields": 127,
+  "by_dataset": {
+   "enforcement": {
+    "records": 20,
+    "fields": 55
+   },
+   "incident-map": {
+    "records": 32,
+    "fields": 72
+   }
+  },
+  "addresses_replaced": 9
+ },
+ "changes": [
+  {
+   "record_id": "EN-1C2F156B",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. OpenAI, L.L.C. (Superior Court of Gwinnett County, Georgia), summary judgment of 19 May 2025",
+   "after": "Plaintiff v. OpenAI, L.L.C. (Superior Court of Gwinnett County, Georgia), summary judgment of 19 May 2025"
+  },
+  {
+   "record_id": "EN-2CCD9AFF",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Avianca, Inc., No. 22-cv-1461 (PKC) (S.D.N.Y.), Opinion and Order on Sanctions, 22 June 2023",
+   "after": "Plaintiff v. Avianca, Inc., No. 22-cv-1461 (PKC) (S.D.N.Y.), Opinion and Order on Sanctions, 22 June 2023"
+  },
+  {
+   "record_id": "EN-2CCD9AFF",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "Opinion and Order on Sanctions, [name] v. Avianca, Inc., 22-cv-1461 (PKC)",
+   "after": "Opinion and Order on Sanctions, Plaintiff v. Avianca, Inc., 22-cv-1461 (PKC)"
+  },
+  {
+   "record_id": "EN-3C1A5B8D",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "Estate of [name] et al. v. UnitedHealth Group, Inc. et al., No. 23-cv-3514 (D. Minn.)",
+   "after": "Plaintiffs (a patient's estate and others) v. UnitedHealth Group, Inc. et al., No. 23-cv-3514 (D. Minn.)"
+  },
+  {
+   "record_id": "EN-3C1A5B8D",
+   "dataset": "enforcement",
+   "field": "official_decision_url",
+   "before": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/[name]_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+   "after": "https://www.govinfo.gov/app/details/USCOURTS-mnd-0_23-cv-03514"
+  },
+  {
+   "record_id": "EN-3C1A5B8D",
+   "dataset": "enforcement",
+   "field": "sources[0].url",
+   "before": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/[name]_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+   "after": "https://www.govinfo.gov/app/details/USCOURTS-mnd-0_23-cv-03514"
+  },
+  {
+   "record_id": "EN-3C1A5B8D",
+   "dataset": "enforcement",
+   "field": "obs_changes#3320.note",
+   "before": "Backfill B1 (data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl), independent check passed, not yet reviewed by a person. legal_frameworks = Breach of contract (state common law); Breach of the implied covenant of good faith and fair dealing; Medicare Act (pre… [line enbf-2026-12-b1-123; pass; source https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/[name]_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf; archive https://web.archive.org/web/20261116040150/https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/[name]_2025.02.13_MEMORANDUM-OPINION-A",
+   "after": "Backfill B1 (data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl), independent check passed, not yet reviewed by a person. legal_frameworks = Breach of contract (state common law); Breach of the implied covenant of good faith and fair dealing; Medicare Act (pre… [line enbf-2026-12-b1-123; pass; source https://www.govinfo.gov/app/details/USCOURTS-mnd-0_23-cv-03514; archive https://web.archive.org/web/20260706184729/https://www.govinfo.gov/app/details/USCOURTS-mnd-0_23-cv-03514"
+  },
+  {
+   "record_id": "EN-3C1A5B8D",
+   "dataset": "enforcement",
+   "field": "provenance#2656.legal_frameworks.source_url",
+   "before": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/[name]_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+   "after": "https://www.govinfo.gov/app/details/USCOURTS-mnd-0_23-cv-03514"
+  },
+  {
+   "record_id": "EN-479B78F5",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Workday, Inc., No. 3:23-cv-00770-RFL (N.D. Cal.)",
+   "after": "Plaintiff v. Workday, Inc., No. 3:23-cv-00770-RFL (N.D. Cal.)"
+  },
+  {
+   "record_id": "EN-479B78F5",
+   "dataset": "enforcement",
+   "field": "sources[2].title",
+   "before": "Plaintiffs' Motion for Class Certification (Doc. 418), [name] v. Workday, Inc.",
+   "after": "Plaintiffs' Motion for Class Certification (Doc. 418), Plaintiff v. Workday, Inc."
+  },
+  {
+   "record_id": "EN-479B78F5",
+   "dataset": "enforcement",
+   "field": "obs_changes#3363.note",
+   "before": "Backfill B1 (data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl), independent check passed, not yet reviewed by a person. opened_on = 2023 [line enbf-2026-12-b1-288; pass; source https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/176633.pdf; quote \"In 2023, [name] brought this action for employment discrimination against Workday\"]",
+   "after": "Backfill B1 (data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl), independent check passed, not yet reviewed by a person. opened_on = 2023 [line enbf-2026-12-b1-288; pass; source https://clearinghouse-umich-production.s3.amazonaws.com/media/doc/176633.pdf; quote \"In 2023, [the plaintiff] brought this action for employment discrimination against Workday\"]"
+  },
+  {
+   "record_id": "EN-479B78F5",
+   "dataset": "enforcement",
+   "field": "provenance#2743.opened_on.quote",
+   "before": "In 2023, [name] brought this action for employment discrimination against Workday",
+   "after": "In 2023, [the plaintiff] brought this action for employment discrimination against Workday"
+  },
+  {
+   "record_id": "EN-4986C513",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] et al. v. SafeRent Solutions, LLC et al., No. 1:22-cv-10800 (D. Mass.)",
+   "after": "Plaintiffs v. SafeRent Solutions, LLC et al., No. 1:22-cv-10800 (D. Mass.)"
+  },
+  {
+   "record_id": "EN-520A2908",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Character Technologies, Inc., et al., No. 6:24-cv-1903-ACC-UAM (M.D. Fla.)",
+   "after": "Plaintiff v. Character Technologies, Inc., et al., No. 6:24-cv-1903-ACC-UAM (M.D. Fla.)"
+  },
+  {
+   "record_id": "EN-53E516EA",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Cigna Corp., No. 2:23-cv-01477 (E.D. Cal.)",
+   "after": "Plaintiffs v. Cigna Corp., No. 2:23-cv-01477 (E.D. Cal.)"
+  },
+  {
+   "record_id": "EN-53E516EA",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "[name] v. Cigna Corp., Order granting in part and denying in part motion to dismiss (Doc. 55)",
+   "after": "Plaintiffs v. Cigna Corp., Order granting in part and denying in part motion to dismiss (Doc. 55)"
+  },
+  {
+   "record_id": "EN-590C2E7B",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "In the Matter of [name], Forfeiture Order, FCC 24-104 (File No. EB-TCD-24-00036094), adopted 26 September 2024",
+   "after": "In the Matter of a political consultant, Forfeiture Order, FCC 24-104 (File No. EB-TCD-24-00036094), adopted 26 September 2024"
+  },
+  {
+   "record_id": "EN-590C2E7B",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "Forfeiture Order, In the Matter of [name] (FCC 24-104)",
+   "after": "Forfeiture Order, In the Matter of a political consultant (FCC 24-104)"
+  },
+  {
+   "record_id": "EN-590C2E7B",
+   "dataset": "enforcement",
+   "field": "sources[0].quote",
+   "before": "In the Matter of [name], Forfeiture Order, File No.: EB-TCD-24-00036094 (September 26,",
+   "after": "In the Matter of [the consultant], Forfeiture Order, File No.: EB-TCD-24-00036094 (September 26,"
+  },
+  {
+   "record_id": "EN-590C2E7B",
+   "dataset": "enforcement",
+   "field": "provenance#2642.opened_on.quote",
+   "before": "On May 23, 2024, the Commission adopted a Notice of Apparent Liability for Forfeiture (NAL) proposing a $6,000,000 forfeiture against [name] for the violations of its rules.",
+   "after": "On May 23, 2024, the Commission adopted a Notice of Apparent Liability for Forfeiture (NAL) proposing a $6,000,000 forfeiture against [the consultant] for the violations of its rules."
+  },
+  {
+   "record_id": "EN-601259E2",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. City of Detroit, No. 5:23-cv-11886 (E.D. Mich.)",
+   "after": "Plaintiff v. City of Detroit, No. 5:23-cv-11886 (E.D. Mich.)"
+  },
+  {
+   "record_id": "EN-601259E2",
+   "dataset": "enforcement",
+   "field": "sources[1].title",
+   "before": "[name] v. City of Detroit, MI, No. 25-1788 (6th Cir.), docket",
+   "after": "Plaintiff v. City of Detroit, MI, No. 25-1788 (6th Cir.), docket"
+  },
+  {
+   "record_id": "EN-686C2143",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Cleveland State University, No. 1:21-cv-00500 (N.D. Ohio)",
+   "after": "Plaintiff v. Cleveland State University, No. 1:21-cv-00500 (N.D. Ohio)"
+  },
+  {
+   "record_id": "EN-697B8246",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. State Farm Fire & Casualty Co., No. 22 C 7014 (N.D. Ill.)",
+   "after": "Plaintiffs v. State Farm Fire & Casualty Co., No. 22 C 7014 (N.D. Ill.)"
+  },
+  {
+   "record_id": "EN-697B8246",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "[name] v. State Farm Fire & Casualty Co., Memorandum Opinion and Order (Dkt. 52)",
+   "after": "Plaintiffs v. State Farm Fire & Casualty Co., Memorandum Opinion and Order (Dkt. 52)"
+  },
+  {
+   "record_id": "EN-730D02DF",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] & Others v Post Office Ltd [2021] EWCA Crim 577; Post Office Horizon IT Inquiry",
+   "after": "Appellants v Post Office Ltd [2021] EWCA Crim 577; Post Office Horizon IT Inquiry"
+  },
+  {
+   "record_id": "EN-730D02DF",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "[name] & Ors v Post Office Ltd [2021] EWCA Crim 577",
+   "after": "Appellants v Post Office Ltd [2021] EWCA Crim 577"
+  },
+  {
+   "record_id": "EN-79B20D75",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "R ([name] and [name]) v Commissioner of Police of the Metropolis [2026] EWHC 915 (Admin)",
+   "after": "R (Claimants) v Commissioner of Police of the Metropolis [2026] EWHC 915 (Admin)"
+  },
+  {
+   "record_id": "EN-7C8FD4D9",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Arkansas Department of Human Services (Pulaski County Circuit Court)",
+   "after": "Plaintiffs v. Arkansas Department of Human Services (Pulaski County Circuit Court)"
+  },
+  {
+   "record_id": "EN-7E004A4B",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Humana, Inc., No. 3:23-cv-00654 (W.D. Ky.)",
+   "after": "Plaintiffs v. Humana, Inc., No. 3:23-cv-00654 (W.D. Ky.)"
+  },
+  {
+   "record_id": "EN-7E004A4B",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "[name] v. Humana, Inc., Memorandum Opinion & Order",
+   "after": "Plaintiffs v. Humana, Inc., Memorandum Opinion & Order"
+  },
+  {
+   "record_id": "EN-9B4AFD71",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. OpenAI, Inc., et al. (San Francisco Superior Court, Case No. CGC-25-628528); ChatGPT Product Liability Cases, JCCP No. 5431",
+   "after": "Plaintiffs v. OpenAI, Inc., et al. (San Francisco Superior Court, Case No. CGC-25-628528); ChatGPT Product Liability Cases, JCCP No. 5431"
+  },
+  {
+   "record_id": "EN-9B4AFD71",
+   "dataset": "enforcement",
+   "field": "obs_changes#430.note",
+   "before": "Accuracy audit 26 Nov 2026: the case number of [name] v. OpenAI is CGC-25-628528 (CGC-25-630811 is another included action); the sentence on the answer is in the plaintiffs' memorandum, not in the order",
+   "after": "Accuracy audit 26 Nov 2026: the case number of Plaintiffs v. OpenAI is CGC-25-628528 (CGC-25-630811 is another included action); the sentence on the answer is in the plaintiffs' memorandum, not in the order"
+  },
+  {
+   "record_id": "EN-9B4AFD71",
+   "dataset": "enforcement",
+   "field": "provenance#2725.opened_on.quote",
+   "before": "[name] v. OpenAl, Inc., et al., Superior Court of ... California, County of San Francisco, Case No. CGC-25-628528",
+   "after": "[Plaintiffs] v. OpenAl, Inc., et al., Superior Court of ... California, County of San Francisco, Case No. CGC-25-628528"
+  },
+  {
+   "record_id": "EN-9D5B7186",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Air Canada (British Columbia Civil Resolution Tribunal, decision reported 15 February 2024)",
+   "after": "Claimant v. Air Canada (British Columbia Civil Resolution Tribunal, decision reported 15 February 2024)"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "R ([name]) v London Borough of Haringey; [name] v Qatar National Bank QPSC [2025] EWHC 1383 (Admin), Divisional Court, 6 June 2025",
+   "after": "R (Claimant) v London Borough of Haringey; Claimant v Qatar National Bank QPSC [2025] EWHC 1383 (Admin), Divisional Court, 6 June 2025"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "legal_frameworks[0]",
+   "before": "The court's [name] jurisdiction (inherent power of the court to regulate its own procedures and enforce duties lawyers owe to the court): R ([name]) v Secretary of State for the Home Department [2012] EWHC 3070 (Admin)",
+   "after": "The court's inherent power to regulate its own procedures and enforce duties lawyers owe to the court (the jurisdiction named after R (Claimant) v Secretary of State for the Home Department [2012] EWHC 3070 (Admin))"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "outcome",
+   "before": "No contempt proceedings initiated; referrals to the Bar Standards Board and Solicitors Regulation Authority; earlier wasted-costs order in the [name] case.",
+   "after": "No contempt proceedings initiated; referrals to the Bar Standards Board and Solicitors Regulation Authority; earlier wasted-costs order in the Haringey case."
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "official_decision_url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2025/06/[name]-v-London-Borough-of-Haringey-and-[name]-v-Qatar-National-Bank.pdf",
+   "after": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "[name] v London Borough of Haringey and [name] v Qatar National Bank – Approved Judgment",
+   "after": "Claimant v London Borough of Haringey and Claimant v Qatar National Bank [2025] EWHC 1383 (Admin) – Approved Judgment"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "sources[0].url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2025/06/[name]-v-London-Borough-of-Haringey-and-[name]-v-Qatar-National-Bank.pdf",
+   "after": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "obs_changes#3303.note",
+   "before": "Backfill B1 (data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl), independent check passed, not yet reviewed by a person. legal_frameworks = The court's [name] jurisdiction (inherent power of the court to regulate its own procedures and enforce duties lawyers o… [line enbf-2026-12-b1-056; pass; source https://www.judiciary.uk/wp-content/uploads/2025/06/[name]-v-London-Borough-of-Haringey-and-[name]-v-Qatar-National-Bank.pdf; archive https://web.archive.org/web/20261203184013/https://www.judiciary.uk/wp-content/uploads/2025/06/[name]-v-London-Borough-of-Haringey-and-[name]-v-Q",
+   "after": "Backfill B1 (data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl), independent check passed, not yet reviewed by a person. legal_frameworks = The court's inherent-power jurisdiction (inherent power of the court to regulate its own procedures and enforce duties lawyers o… [line enbf-2026-12-b1-056; pass; source https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383; archive https://web.archive.org/web/20261124085138/https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "provenance#2624.legal_frameworks.quote",
+   "before": "These two cases have been referred to a Divisional Court and listed together under the court’s [name] jurisdiction. That jurisdiction relates to the court’s inherent power to regulate its own procedures and to enforce duties that lawyers owe to the court",
+   "after": "These two cases have been referred to a Divisional Court and listed together under the court’s [named] jurisdiction. That jurisdiction relates to the court’s inherent power to regulate its own procedures and to enforce duties that lawyers owe to the court"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "provenance#2624.legal_frameworks.source_url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2025/06/[name]-v-London-Borough-of-Haringey-and-[name]-v-Qatar-National-Bank.pdf",
+   "after": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383"
+  },
+  {
+   "record_id": "EN-A279A683",
+   "dataset": "enforcement",
+   "field": "provenance#2624.legal_frameworks.value",
+   "before": "The court's [name] jurisdiction (inherent power of the court to regulate its own procedures and enforce duties lawyers owe to the court): R ([name]) v Secretary of State for the Home Department [2012] EWHC 3070 (Admin)",
+   "after": "The court's inherent power to regulate its own procedures and enforce duties lawyers owe to the court (the jurisdiction named after R (Claimant) v Secretary of State for the Home Department [2012] EWHC 3070 (Admin))"
+  },
+  {
+   "record_id": "EN-B9C506D7",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "R ([name]) v Chief Constable of South Wales Police [2020] EWCA Civ 1058",
+   "after": "R (Claimant) v Chief Constable of South Wales Police [2020] EWCA Civ 1058"
+  },
+  {
+   "record_id": "EN-B9C506D7",
+   "dataset": "enforcement",
+   "field": "official_decision_url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2020/08/R-[name]-v-CC-South-Wales-ors-Judgment.pdf",
+   "after": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058"
+  },
+  {
+   "record_id": "EN-B9C506D7",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "R ([name]) v Chief Constable of South Wales Police [2020] EWCA Civ 1058",
+   "after": "R (Claimant) v Chief Constable of South Wales Police [2020] EWCA Civ 1058"
+  },
+  {
+   "record_id": "EN-B9C506D7",
+   "dataset": "enforcement",
+   "field": "sources[1].title",
+   "before": "R ([name]) v CC South Wales Police - judgment (PDF)",
+   "after": "R (Claimant) v CC South Wales Police - judgment (Find Case Law, The National Archives)"
+  },
+  {
+   "record_id": "EN-B9C506D7",
+   "dataset": "enforcement",
+   "field": "sources[1].url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2020/08/R-[name]-v-CC-South-Wales-ors-Judgment.pdf",
+   "after": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058"
+  },
+  {
+   "record_id": "EN-B9C506D7",
+   "dataset": "enforcement",
+   "field": "obs_changes#3348.note",
+   "before": "Backfill B1 (data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl), independent check passed, not yet reviewed by a person. legal_frameworks = European Convention on Human Rights, Article 8 (Human Rights Act 1998); Data Protection Act 2018, section 64 (data prot… [line enbf-2026-12-b1-222; pass; source https://www.judiciary.uk/wp-content/uploads/2020/08/R-[name]-v-CC-South-Wales-ors-Judgment.pdf; archive https://web.archive.org/web/20261206071916/https://www.judiciary.uk/wp-content/uploads/2020/08/R-[name]-v-CC-South-Wales-ors-Judgment.pdf; quote \"the Public Sector Equality Duty (",
+   "after": "Backfill B1 (data/research-2026-12/enforcement/backfill-r1-enforcement.jsonl), independent check passed, not yet reviewed by a person. legal_frameworks = European Convention on Human Rights, Article 8 (Human Rights Act 1998); Data Protection Act 2018, section 64 (data prot… [line enbf-2026-12-b1-222; pass; source https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058; archive https://web.archive.org/web/20260806010306/https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058; quote \"the Public Sector Equality Duty ("
+  },
+  {
+   "record_id": "EN-B9C506D7",
+   "dataset": "enforcement",
+   "field": "provenance#2706.legal_frameworks.source_url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2020/08/R-[name]-v-CC-South-Wales-ors-Judgment.pdf",
+   "after": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2020/1058"
+  },
+  {
+   "record_id": "EN-CDB22D29",
+   "dataset": "enforcement",
+   "field": "title",
+   "before": "[name] v. Russia, application no. 11519/20, ECtHR judgment of 4 July 2023",
+   "after": "Applicant v. Russia, application no. 11519/20, ECtHR judgment of 4 July 2023"
+  },
+  {
+   "record_id": "EN-CDB22D29",
+   "dataset": "enforcement",
+   "field": "sources[0].title",
+   "before": "Case of [name] v. Russia (application no. 11519/20), judgment",
+   "after": "Case of Applicant v. Russia (application no. 11519/20), judgment"
+  },
+  {
+   "record_id": "EN-CDB22D29",
+   "dataset": "enforcement",
+   "field": "sources[1].url",
+   "before": "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20[name]%20v.%20Russia.pdf",
+   "after": "https://hudoc.echr.coe.int/eng-press?i=003-7694109-10618091"
+  },
+  {
+   "record_id": "IM-0900EF",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Workday, Inc., No. 3:23-cv-00770-RFL (N.D. Cal.)",
+   "after": "Plaintiff v. Workday, Inc., No. 3:23-cv-00770-RFL (N.D. Cal.)"
+  },
+  {
+   "record_id": "IM-0900EF",
+   "dataset": "incident-map",
+   "field": "sources[2].title",
+   "before": "Case: [name] v. Workday, Inc.",
+   "after": "Case: Plaintiff v. Workday, Inc."
+  },
+  {
+   "record_id": "IM-0900EF",
+   "dataset": "incident-map",
+   "field": "sources[4].title",
+   "before": "Plaintiffs' Motion for Class Certification (Doc. 418), [name] v. Workday, Inc.",
+   "after": "Plaintiffs' Motion for Class Certification (Doc. 418), Plaintiff v. Workday, Inc."
+  },
+  {
+   "record_id": "IM-0900EF",
+   "dataset": "incident-map",
+   "field": "provenance#3006.region.quote",
+   "before": "Case: [name] v. Workday, Inc. 3:23-cv-00770",
+   "after": "Case: [Plaintiff] v. Workday, Inc. 3:23-cv-00770"
+  },
+  {
+   "record_id": "IM-0900EF",
+   "dataset": "incident-map",
+   "field": "provenance#3007.investigation_date.quote",
+   "before": "Case: [name] v. Workday, Inc. 3:23-cv-00770",
+   "after": "Case: [Plaintiff] v. Workday, Inc. 3:23-cv-00770"
+  },
+  {
+   "record_id": "IM-0C5030",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. State of Telangana (public interest litigation, Telangana High Court)",
+   "after": "Petitioner v. State of Telangana (public interest litigation, Telangana High Court)"
+  },
+  {
+   "record_id": "IM-10DADC",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "State v. [name], 2016 WI 68 (Wisconsin Supreme Court, 13 July 2016)",
+   "after": "State v. Defendant, 2016 WI 68 (Wisconsin Supreme Court, 13 July 2016)"
+  },
+  {
+   "record_id": "IM-10DADC",
+   "dataset": "incident-map",
+   "field": "sources[1].title",
+   "before": "State v. [name], 2016 WI 68",
+   "after": "State v. Defendant, 2016 WI 68"
+  },
+  {
+   "record_id": "IM-10DADC",
+   "dataset": "incident-map",
+   "field": "timeline[1].event",
+   "before": "Wisconsin Supreme Court decides State v. [name], upholding use of COMPAS at sentencing subject to limitations and cautions.",
+   "after": "Wisconsin Supreme Court decides State v. Defendant, upholding use of COMPAS at sentencing subject to limitations and cautions."
+  },
+  {
+   "record_id": "IM-18C926",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "Estate of [name] et al. v. UnitedHealth Group, Inc. et al., No. 23-cv-3514 (D. Minn.)",
+   "after": "Plaintiffs (a patient's estate and others) v. UnitedHealth Group, Inc. et al., No. 23-cv-3514 (D. Minn.)"
+  },
+  {
+   "record_id": "IM-18C926",
+   "dataset": "incident-map",
+   "field": "status_source_url",
+   "before": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/[name]_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+   "after": "https://www.govinfo.gov/app/details/USCOURTS-mnd-0_23-cv-03514"
+  },
+  {
+   "record_id": "IM-18C926",
+   "dataset": "incident-map",
+   "field": "sources[0].url",
+   "before": "https://litigationtracker.law.georgetown.edu/wp-content/uploads/2023/11/[name]_2025.02.13_MEMORANDUM-OPINION-AND-ORDER.pdf",
+   "after": "https://www.govinfo.gov/app/details/USCOURTS-mnd-0_23-cv-03514"
+  },
+  {
+   "record_id": "IM-18C926",
+   "dataset": "incident-map",
+   "field": "sources[3].title",
+   "before": "AI in Insurance Coverage Decisions: Three Practical Lessons from Estate of [name] v. UnitedHealth Group",
+   "after": "AI in Insurance Coverage Decisions: Three Practical Lessons from Patient's Estate v. UnitedHealth Group"
+  },
+  {
+   "record_id": "IM-19F8B9",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Cigna Corp., No. 2:23-cv-01477 (E.D. Cal.)",
+   "after": "Plaintiffs v. Cigna Corp., No. 2:23-cv-01477 (E.D. Cal.)"
+  },
+  {
+   "record_id": "IM-19F8B9",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "[name] v. Cigna Corp., Order granting in part and denying in part motion to dismiss (Doc. 55)",
+   "after": "Plaintiffs v. Cigna Corp., Order granting in part and denying in part motion to dismiss (Doc. 55)"
+  },
+  {
+   "record_id": "IM-256228",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Nocco (M.D. Fla.), Settlement Agreement and Release (December 2024)",
+   "after": "Plaintiff v. Nocco (M.D. Fla.), Settlement Agreement and Release (December 2024)"
+  },
+  {
+   "record_id": "IM-308154",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Russia, application no. 11519/20, ECtHR judgment of 4 July 2023",
+   "after": "Applicant v. Russia, application no. 11519/20, ECtHR judgment of 4 July 2023"
+  },
+  {
+   "record_id": "IM-308154",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "Case of [name] v. Russia (application no. 11519/20), judgment",
+   "after": "Case of Applicant v. Russia (application no. 11519/20), judgment"
+  },
+  {
+   "record_id": "IM-308154",
+   "dataset": "incident-map",
+   "field": "sources[1].url",
+   "before": "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20[name]%20v.%20Russia.pdf",
+   "after": "https://hudoc.echr.coe.int/eng-press?i=003-7694109-10618091"
+  },
+  {
+   "record_id": "IM-308154",
+   "dataset": "incident-map",
+   "field": "provenance#3070.investigation_date.source_url",
+   "before": "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20[name]%20v.%20Russia.pdf",
+   "after": "https://hudoc.echr.coe.int/eng-press?i=003-7694109-10618091"
+  },
+  {
+   "record_id": "IM-440B04",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "R ([name]) v London Borough of Haringey; [name] v Qatar National Bank QPSC [2025] EWHC 1383 (Admin), Divisional Court, 6 June 2025",
+   "after": "R (Claimant) v London Borough of Haringey; Claimant v Qatar National Bank QPSC [2025] EWHC 1383 (Admin), Divisional Court, 6 June 2025"
+  },
+  {
+   "record_id": "IM-440B04",
+   "dataset": "incident-map",
+   "field": "outcome",
+   "before": "No contempt proceedings initiated; referrals to the Bar Standards Board and Solicitors Regulation Authority; earlier wasted-costs order in the [name] case.",
+   "after": "No contempt proceedings initiated; referrals to the Bar Standards Board and Solicitors Regulation Authority; earlier wasted-costs order in the Haringey case."
+  },
+  {
+   "record_id": "IM-440B04",
+   "dataset": "incident-map",
+   "field": "status_source_url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2025/06/[name]-v-London-Borough-of-Haringey-and-[name]-v-Qatar-National-Bank.pdf",
+   "after": "https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383"
+  },
+  {
+   "record_id": "IM-440B04",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "[name] v London Borough of Haringey and [name] v Qatar National Bank – Approved Judgment",
+   "after": "Claimant v London Borough of Haringey and Claimant v Qatar National Bank [2025] EWHC 1383 (Admin) – Approved Judgment"
+  },
+  {
+   "record_id": "IM-440B04",
+   "dataset": "incident-map",
+   "field": "sources[0].url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2025/06/[name]-v-London-Borough-of-Haringey-and-[name]-v-Qatar-National-Bank.pdf",
+   "after": "https://www.bailii.org/ew/cases/EWHC/Admin/2025/1383.html"
+  },
+  {
+   "record_id": "IM-46A274",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Humana, Inc., No. 3:23-cv-00654 (W.D. Ky.)",
+   "after": "Plaintiffs v. Humana, Inc., No. 3:23-cv-00654 (W.D. Ky.)"
+  },
+  {
+   "record_id": "IM-46A274",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "[name] v. Humana, Inc., Memorandum Opinion & Order",
+   "after": "Plaintiffs v. Humana, Inc., Memorandum Opinion & Order"
+  },
+  {
+   "record_id": "IM-49A0D8",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Unemployment Insurance Agency (Mich. Ct. Claims); [name] v. SAS Institute Inc. (6th Cir.)",
+   "after": "Plaintiffs v. Unemployment Insurance Agency (Mich. Ct. Claims); Plaintiffs v. SAS Institute Inc. (6th Cir.)"
+  },
+  {
+   "record_id": "IM-49A0D8",
+   "dataset": "incident-map",
+   "field": "developer",
+   "before": "FAST Enterprises LLC (with CSG Government Solutions and SAS, named as defendants in [name])",
+   "after": "FAST Enterprises LLC (with CSG Government Solutions and SAS, named as defendants in the federal class action)"
+  },
+  {
+   "record_id": "IM-49A0D8",
+   "dataset": "incident-map",
+   "field": "sources[2].title",
+   "before": "[name] v. SAS Institute Inc., Nos. 21-1407/2672",
+   "after": "Plaintiffs v. SAS Institute Inc., Nos. 21-1407/2672"
+  },
+  {
+   "record_id": "IM-49A0D8",
+   "dataset": "incident-map",
+   "field": "sources[3].title",
+   "before": "[name] v. SAS Analytics Inc., No. 17-10657, opinion denying motions to dismiss for want of jurisdiction",
+   "after": "Plaintiffs v. SAS Analytics Inc., No. 17-10657, opinion denying motions to dismiss for want of jurisdiction"
+  },
+  {
+   "record_id": "IM-49A0D8",
+   "dataset": "incident-map",
+   "field": "sources[3].url",
+   "before": "https://www.mied.uscourts.gov/PDFFIles/17-10657[name]OpnDenyMTD.pdf",
+   "after": "https://www.govinfo.gov/app/details/USCOURTS-mied-2_17-cv-10657"
+  },
+  {
+   "record_id": "IM-49A0D8",
+   "dataset": "incident-map",
+   "field": "provenance#3062.region.source_url",
+   "before": "https://www.mied.uscourts.gov/PDFFIles/17-10657[name]OpnDenyMTD.pdf",
+   "after": "https://www.govinfo.gov/app/details/USCOURTS-mied-2_17-cv-10657"
+  },
+  {
+   "record_id": "IM-49A0D8",
+   "dataset": "incident-map",
+   "field": "provenance#3063.investigation_date.quote",
+   "before": "In 2015, the Plaintiffs in the case, titled [name] v. Unemployment Insurance Agency , sued the State of Michigan Unemployment Insurance Agency",
+   "after": "In 2015, the Plaintiffs in the case, titled [Plaintiffs] v. Unemployment Insurance Agency , sued the State of Michigan Unemployment Insurance Agency"
+  },
+  {
+   "record_id": "IM-4B2CA5",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "R ([name]) v Chief Constable of South Wales Police [2020] EWCA Civ 1058",
+   "after": "R (Claimant) v Chief Constable of South Wales Police [2020] EWCA Civ 1058"
+  },
+  {
+   "record_id": "IM-4B2CA5",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "R ([name]) v Chief Constable of South Wales Police [2020] EWCA Civ 1058",
+   "after": "R (Claimant) v Chief Constable of South Wales Police [2020] EWCA Civ 1058"
+  },
+  {
+   "record_id": "IM-4B2CA5",
+   "dataset": "incident-map",
+   "field": "sources[1].title",
+   "before": "R ([name]) v CC South Wales Police - judgment (PDF)",
+   "after": "R (Claimant) v Chief Constable of South Wales Police [2020] EWCA Civ 1058 (BAILII)"
+  },
+  {
+   "record_id": "IM-4B2CA5",
+   "dataset": "incident-map",
+   "field": "sources[1].url",
+   "before": "https://www.judiciary.uk/wp-content/uploads/2020/08/R-[name]-v-CC-South-Wales-ors-Judgment.pdf",
+   "after": "https://www.bailii.org/ew/cases/EWCA/Civ/2020/1058.html"
+  },
+  {
+   "record_id": "IM-65E0D0",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] et al. v. SafeRent Solutions, LLC et al., No. 1:22-cv-10800 (D. Mass.)",
+   "after": "Plaintiffs v. SafeRent Solutions, LLC et al., No. 1:22-cv-10800 (D. Mass.)"
+  },
+  {
+   "record_id": "IM-65E0D0",
+   "dataset": "incident-map",
+   "field": "sources[2].title",
+   "before": "Case: [name] v. SafeRent Solutions, LLC",
+   "after": "Case: Plaintiffs v. SafeRent Solutions, LLC"
+  },
+  {
+   "record_id": "IM-65E0D0",
+   "dataset": "incident-map",
+   "field": "sources[4].title",
+   "before": "[name], et al. v. SafeRent Solutions, et al.",
+   "after": "Plaintiffs v. SafeRent Solutions, et al."
+  },
+  {
+   "record_id": "IM-65E0D0",
+   "dataset": "incident-map",
+   "field": "provenance#3028.investigation_date.quote",
+   "before": "[name] v. SafeRent Solutions, LLC 1:22-cv-10800",
+   "after": "[Plaintiffs] v. SafeRent Solutions, LLC 1:22-cv-10800"
+  },
+  {
+   "record_id": "IM-6A31B5",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Character Technologies, Inc., et al., No. 6:24-cv-1903-ACC-UAM (M.D. Fla.)",
+   "after": "Plaintiff v. Character Technologies, Inc., et al., No. 6:24-cv-1903-ACC-UAM (M.D. Fla.)"
+  },
+  {
+   "record_id": "IM-6C3E1E",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. [name] (Supreme Court of British Columbia)",
+   "after": "Plaintiff v. Defendant (Supreme Court of British Columbia)"
+  },
+  {
+   "record_id": "IM-6E9086",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. City of Chicago, No. 1:22-cv-03773 (N.D. Ill.)",
+   "after": "Plaintiff v. City of Chicago, No. 1:22-cv-03773 (N.D. Ill.)"
+  },
+  {
+   "record_id": "IM-735DB6",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Tesla, Inc. (S.D. Fla.); appeal No. 26-10858 (11th Cir.)",
+   "after": "Plaintiffs v. Tesla, Inc. (S.D. Fla.); appeal No. 26-10858 (11th Cir.)"
+  },
+  {
+   "record_id": "IM-7435FE",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Avianca, Inc., No. 22-cv-1461 (PKC) (S.D.N.Y.), Opinion and Order on Sanctions, 22 June 2023",
+   "after": "Plaintiff v. Avianca, Inc., No. 22-cv-1461 (PKC) (S.D.N.Y.), Opinion and Order on Sanctions, 22 June 2023"
+  },
+  {
+   "record_id": "IM-7435FE",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "Opinion and Order on Sanctions, [name] v. Avianca, Inc., 22-cv-1461 (PKC)",
+   "after": "Opinion and Order on Sanctions, Plaintiff v. Avianca, Inc., 22-cv-1461 (PKC)"
+  },
+  {
+   "record_id": "IM-81A119",
+   "dataset": "incident-map",
+   "field": "provenance#2948.place.quote",
+   "before": "[name], who was reinstated and continues to work for Uber Eats, in Oxfordshire",
+   "after": "[the claimant], who was reinstated and continues to work for Uber Eats, in Oxfordshire"
+  },
+  {
+   "record_id": "IM-8F7589",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. City of Detroit (E.D. Mich.)",
+   "after": "Plaintiff v. City of Detroit (E.D. Mich.)"
+  },
+  {
+   "record_id": "IM-8F7589",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "Summary of Detroit Facial Recognition Settlement Agreement ([name] v. City of Detroit)",
+   "after": "Summary of Detroit Facial Recognition Settlement Agreement (Plaintiff v. City of Detroit)"
+  },
+  {
+   "record_id": "IM-8F7589",
+   "dataset": "incident-map",
+   "field": "sources[1].title",
+   "before": "[name] v. City of Detroit",
+   "after": "Plaintiff v. City of Detroit"
+  },
+  {
+   "record_id": "IM-91078E",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Air Canada, 2024 BCCRT 149 (British Columbia Civil Resolution Tribunal)",
+   "after": "Claimant v. Air Canada, 2024 BCCRT 149 (British Columbia Civil Resolution Tribunal)"
+  },
+  {
+   "record_id": "IM-91078E",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "[name] v. Air Canada, 2024 BCCRT 149",
+   "after": "Claimant v. Air Canada, 2024 BCCRT 149"
+  },
+  {
+   "record_id": "IM-95F080",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "Matter of [name] v. Adelphi University, 2026 NY Slip Op 26021 (New York Supreme Court, January 2026)",
+   "after": "Matter of Petitioner v. Adelphi University, 2026 NY Slip Op 26021 (New York Supreme Court, January 2026)"
+  },
+  {
+   "record_id": "IM-AA113A",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. McCormac (D.N.J.)",
+   "after": "Plaintiff v. McCormac (D.N.J.)"
+  },
+  {
+   "record_id": "IM-AC9C23",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. State Farm Fire & Casualty Co., No. 22 C 7014 (N.D. Ill.)",
+   "after": "Plaintiffs v. State Farm Fire & Casualty Co., No. 22 C 7014 (N.D. Ill.)"
+  },
+  {
+   "record_id": "IM-AC9C23",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "[name] v. State Farm Fire & Casualty Co., Memorandum Opinion and Order (Dkt. 52)",
+   "after": "Plaintiffs v. State Farm Fire & Casualty Co., Memorandum Opinion and Order (Dkt. 52)"
+  },
+  {
+   "record_id": "IM-BD870E",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Arkansas Department of Human Services (Pulaski County Circuit Court)",
+   "after": "Plaintiffs v. Arkansas Department of Human Services (Pulaski County Circuit Court)"
+  },
+  {
+   "record_id": "IM-BDF619",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. City of Detroit, No. 5:23-cv-11886 (E.D. Mich.)",
+   "after": "Plaintiff v. City of Detroit, No. 5:23-cv-11886 (E.D. Mich.)"
+  },
+  {
+   "record_id": "IM-BDF619",
+   "dataset": "incident-map",
+   "field": "sources[2].title",
+   "before": "[name] v. City of Detroit, MI, No. 25-1788 (6th Cir.), docket",
+   "after": "Plaintiff v. City of Detroit, MI, No. 25-1788 (6th Cir.), docket"
+  },
+  {
+   "record_id": "IM-C28765",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "In the Matter of [name], Forfeiture Order, FCC 24-104 (File No. EB-TCD-24-00036094), adopted 26 September 2024",
+   "after": "In the Matter of a political consultant, Forfeiture Order, FCC 24-104 (File No. EB-TCD-24-00036094), adopted 26 September 2024"
+  },
+  {
+   "record_id": "IM-C28765",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "Forfeiture Order, In the Matter of [name] (FCC 24-104)",
+   "after": "Forfeiture Order, In the Matter of a political consultant (FCC 24-104)"
+  },
+  {
+   "record_id": "IM-C54BEC",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] & Others v Post Office Ltd [2021] EWCA Crim 577; Post Office Horizon IT Inquiry",
+   "after": "Appellants v Post Office Ltd [2021] EWCA Crim 577; Post Office Horizon IT Inquiry"
+  },
+  {
+   "record_id": "IM-C54BEC",
+   "dataset": "incident-map",
+   "field": "sources[0].title",
+   "before": "[name] & Ors v Post Office Ltd [2021] EWCA Crim 577",
+   "after": "Appellants v Post Office Ltd [2021] EWCA Crim 577"
+  },
+  {
+   "record_id": "IM-DA17A4",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. OpenAI, L.L.C. (Superior Court of Gwinnett County, Georgia)",
+   "after": "Plaintiff v. OpenAI, L.L.C. (Superior Court of Gwinnett County, Georgia)"
+  },
+  {
+   "record_id": "IM-DD9A26",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "Royal Commission into the Robodebt Scheme; [name] v Commonwealth of Australia",
+   "after": "Royal Commission into the Robodebt Scheme; Applicant v Commonwealth of Australia"
+  },
+  {
+   "record_id": "IM-F53D4E",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Bartholomew (N.D. Ga.)",
+   "after": "Plaintiff v. Bartholomew (N.D. Ga.)"
+  },
+  {
+   "record_id": "IM-F5457B",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "[name] v. Hangzhou Safari Park Co., Ltd., (2019) Zhe 0111 Min Chu No. 6971; (2020) Zhe 01 Min Zhong No. 10940",
+   "after": "Plaintiff v. Hangzhou Safari Park Co., Ltd., (2019) Zhe 0111 Min Chu No. 6971; (2020) Zhe 01 Min Zhong No. 10940"
+  },
+  {
+   "record_id": "IM-F732D2",
+   "dataset": "incident-map",
+   "field": "case_name",
+   "before": "R ([name] and [name]) v Commissioner of Police of the Metropolis [2026] EWHC 915 (Admin)",
+   "after": "R (Claimants) v Commissioner of Police of the Metropolis [2026] EWHC 915 (Admin)"
+  },
+  {
+   "record_id": "IM-F732D2",
+   "dataset": "incident-map",
+   "field": "provenance#2965.region.quote",
+   "before": "On 23 February 2024 near London Bridge station [name] was stopped, detained and questioned by police officers after having been matched by LFR",
+   "after": "On 23 February 2024 near London Bridge station [the claimant] was stopped, detained and questioned by police officers after having been matched by LFR"
+  },
+  {
+   "record_id": "IM-F732D2",
+   "dataset": "incident-map",
+   "field": "provenance#2966.city.quote",
+   "before": "On 23 February 2024 near London Bridge station [name] was stopped, detained and questioned by police officers after having been matched by LFR",
+   "after": "On 23 February 2024 near London Bridge station [the claimant] was stopped, detained and questioned by police officers after having been matched by LFR"
+  }
+ ],
+ "already_applied": [],
+ "urls_kept": {
+  "EN-1C2F156B": {
+   "fields": [
+    "official_decision_url",
+    "sources[1].url"
+   ],
+   "why": "no official alternative address found; the address stays as the source link, its link text (title) names no one"
+  },
+  "EN-3C1A5B8D": {
+   "fields": [
+    "sources[1].url"
+   ],
+   "why": "no official alternative address found; the address stays as the source link, its link text (title) names no one"
+  },
+  "EN-601259E2": {
+   "fields": [
+    "sources[1].url",
+    "provenance[0].source_url"
+   ],
+   "why": "no official alternative address found; the address stays as the source link, its link text (title) names no one"
+  },
+  "IM-18C926": {
+   "fields": [
+    "sources[3].url",
+    "sources[4].url"
+   ],
+   "why": "no official alternative address found; the address stays as the source link, its link text (title) names no one"
+  },
+  "IM-65E0D0": {
+   "fields": [
+    "sources[4].url"
+   ],
+   "why": "no official alternative address found; the address stays as the source link, its link text (title) names no one"
+  },
+  "IM-8F7589": {
+   "fields": [
+    "status_source_url",
+    "sources[0].url",
+    "sources[1].url",
+    "provenance[0].source_url",
+    "provenance[1].source_url",
+    "provenance[1].archive_url",
+    "provenance[2].source_url"
+   ],
+   "why": "no official alternative address found; the address stays as the source link, its link text (title) names no one"
+  },
+  "IM-BDF619": {
+   "fields": [
+    "sources[2].url"
+   ],
+   "why": "no official alternative address found; the address stays as the source link, its link text (title) names no one"
+  }
+ },
+ "names_left_in_text": {},
+ "evidence_file": {
+  "file": "api/data/research-2026-12/adjudication/incidents-final.jsonl",
+  "change": "surnames of two private individuals inside \"quote\" values masked as [name]",
+  "occurrences": 3,
+  "records": [
+   "IM-2B81E7 (fixes: summary quote)",
+   "IM-88DC4F (fixes: summary quote, people_affected quote)"
+  ]
+ },
+ "open": [
+  "Other adjudication files in the repository still carry the same two surnames: incidents-judge-A.jsonl (2), incidents-judge-B.jsonl (2), incidents-items.jsonl (1); not changed (only the final file was in scope).",
+  "urls_kept: 7 records keep a source address that contains a surname (no official alternative found); the link text names no one.",
+  "Frozen Accountability Index editions (aai_editions) and cached analysis results (an_computations) still hold earlier enforcement titles; not rewritten here.",
+  "Algorithm Register: one official register description quotes a private claimant by name (system AR-21C8BF4F55); not changed here (register text is imported verbatim)."
+ ]
+}
