@@ -91,3 +91,11 @@ address in the registry; `access_note` records what one request on 8 Dec 2026 re
 ## 5. Research round (Law & Standards and Enforcement)
 
 Filled in at the end of the round: see section 6 and `api/data/research-2026-12/p4-core-countries/IMPORT-REPORT.md`.
+
+## 6. Result of the first research round (8 Dec 2026)
+
+16 records from official sources in the local language: 11 Law & Standards (CO, PE, MX, JP, BR, VN x2, SG, AR, AU, KE) and
+5 Enforcement (CN, KR, TR x2, CO). Check pass: every source re-opened, 0 failed; 11 pass, 5 held for a person (4 possible
+duplicates of records awaiting verification, 1 check not independent). Not imported yet. No core jurisdiction meets the
+"covered" definition yet (C3, C6 and C7 are open everywhere). Details, searches with no result and blocked sources:
+`api/data/research-2026-12/p4-core-countries/IMPORT-REPORT.md`.
