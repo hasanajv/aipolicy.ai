@@ -1,0 +1,700 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-safety-incidents.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 84,
+ "counts": {
+  "published": 71,
+  "held": 13,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "ai-security-incidents": {
+   "published": 71,
+   "held": 13
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "SI-058BAAD6",
+   "research_id": "obs-2026-12-b3-tsi-001",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "SI-46647F4C",
+   "research_id": "obs-2026-12-b3-tsi-002",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "SI-574ED0B9",
+   "research_id": "obs-2026-12-b3-tsi-003",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "SI-72E8132C",
+   "research_id": "obs-2026-12-b3-tsi-004",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "SI-7747C579",
+   "research_id": "obs-2026-12-b3-tsi-005",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "SI-B2E4B68A",
+   "research_id": "obs-2026-12-b3-tsi-006",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "SI-81C6B892",
+   "research_id": "obs-2026-12-b3-tsi-007",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "SI-6160FDB6",
+   "research_id": "obs-2026-12-b3-tsi-008",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "SI-B0ED4C2D",
+   "research_id": "obs-2026-12-b3-tsi-009",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "SI-3224AEF3",
+   "research_id": "obs-2026-12-b3-tsi-010",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "SI-C0A64098",
+   "research_id": "obs-2026-12-b3-tsi-011",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "SI-07D0D0B0",
+   "research_id": "obs-2026-12-b3-tsi-012",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "SI-FA077AED",
+   "research_id": "obs-2026-12-b3-tsi-013",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "SI-F5ADAD48",
+   "research_id": "obs-2026-12-b3-tsi-014",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "SI-B0454C79",
+   "research_id": "obs-2026-12-b3-tsi-015",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "SI-BAA9F3D1",
+   "research_id": "obs-2026-12-b3-tsi-016",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "SI-3E51DFF3",
+   "research_id": "obs-2026-12-b3-tsi-017",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "SI-30833B12",
+   "research_id": "obs-2026-12-b3-tsi-018",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "SI-4C644D7E",
+   "research_id": "obs-2026-12-b3-tsi-019",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "SI-74233E82",
+   "research_id": "obs-2026-12-b3-tsi-020",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "SI-A8BAF751",
+   "research_id": "obs-2026-12-b3-tsi-021",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "SI-DD3F1450",
+   "research_id": "obs-2026-12-b3-tsi-022",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "SI-8554EEB1",
+   "research_id": "obs-2026-12-b3-tsi-023",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "SI-BD3DB078",
+   "research_id": "obs-2026-12-b3-tsi-024",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "primary source not readable: the Cato CTRL report (catonetworks.com) returns a script shell to a plain request; only a vendor-marketing secondary (idscan.net) was readable; no result of the independent check is recorded; re-check decision: keep_held"
+  },
+  {
+   "line": 25,
+   "id": "SI-E4435B71",
+   "research_id": "obs-2026-12-b3-tsi-025",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "the primary source is an academic paper (arXiv 2212.14315) in two-column PDF; the passage on the incident could not be quoted reliably from the extracted text; no result of the independent check is recorded; re-check decision: keep_held"
+  },
+  {
+   "line": 26,
+   "id": "SI-0382F49F",
+   "research_id": "obs-2026-12-b3-tsi-026",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "official DOJ press releases (justice.gov, US Attorney E.D. Cal.) returned an automated-access page; the case concerns a named private individual (convicted); the remaining sources are a blog and vendor help pages; no result of the independent check is recorded; re-check decision: keep_held"
+  },
+  {
+   "line": 27,
+   "id": "SI-D2D234FE",
+   "research_id": "obs-2026-12-b3-tsi-027",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "ATLAS lists no reference for this case; no primary McAfee report was found; no result of the independent check is recorded; re-check decision: keep_held"
+  },
+  {
+   "line": 28,
+   "id": "SI-97DF408D",
+   "research_id": "obs-2026-12-b3-tsi-028",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "the only reference (Wall Street Journal) is paywalled (HTTP 401); no official Chinese source found; no result of the independent check is recorded; re-check decision: keep_held"
+  },
+  {
+   "line": 29,
+   "id": "SI-099868B6",
+   "research_id": "obs-2026-12-b3-tsi-029",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "only secondary press sources (TechCrunch readable; Gizmodo and NYT blocked); no statement by Clearview AI confirming the exposure; no result of the independent check is recorded; re-check decision: keep_held"
+  },
+  {
+   "line": 30,
+   "id": "SI-DC259C11",
+   "research_id": "obs-2026-12-b3-tsi-030",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "SI-FFE00C8B",
+   "research_id": "obs-2026-12-b3-tsi-031",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "Duplicate under the codebook rule (\"a report already used by an ATLAS case study ... is not created again\"): this GTIG report is a reference of AML.CS0075 (tsi-005, DB SI-7747C579). Facts and quotes are correct; owner may release it as a separate aggregate report.; no result of the independent check is recorded"
+  },
+  {
+   "line": 32,
+   "id": "SI-D25F57BF",
+   "research_id": "obs-2026-12-b3-tsi-032",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": "SI-9C9906D3",
+   "research_id": "obs-2026-12-b3-tsi-033",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "SI-BE96C32C",
+   "research_id": "obs-2026-12-b3-tsi-034",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "SI-B9FE66D0",
+   "research_id": "obs-2026-12-b3-tsi-035",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "SI-9BE0401C",
+   "research_id": "obs-2026-12-b3-tsi-036",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": "SI-7C913364",
+   "research_id": "obs-2026-12-b3-tsi-037",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": "SI-9C9628CE",
+   "research_id": "obs-2026-12-b3-tsi-038",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "SI-618E8029",
+   "research_id": "obs-2026-12-b3-tsi-039",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "SI-3452A183",
+   "research_id": "obs-2026-12-b3-tsi-040",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "SI-DF729DCD",
+   "research_id": "obs-2026-12-b3-tsi-041",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": "SI-3B286541",
+   "research_id": "obs-2026-12-b3-tsi-042",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "SI-F88386EA",
+   "research_id": "obs-2026-12-b3-tsi-043",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "SI-7AC9D62D",
+   "research_id": "obs-2026-12-b3-tsi-044",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": "SI-53E9DBB8",
+   "research_id": "obs-2026-12-b3-tsi-045",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 46,
+   "id": "SI-18C4BB1C",
+   "research_id": "obs-2026-12-b3-tsi-046",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": "SI-624EBE0B",
+   "research_id": "obs-2026-12-b3-tsi-047",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "SI-A26DDE41",
+   "research_id": "obs-2026-12-b3-tsi-048",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 49,
+   "id": "SI-8DC305F9",
+   "research_id": "obs-2026-12-b3-tsi-049",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 50,
+   "id": "SI-E97340E6",
+   "research_id": "obs-2026-12-b3-tsi-050",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 51,
+   "id": "SI-A2D0BE20",
+   "research_id": "obs-2026-12-b3-tsi-051",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 52,
+   "id": "SI-0265D047",
+   "research_id": "obs-2026-12-b3-tsi-052",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 53,
+   "id": "SI-6CE8C80B",
+   "research_id": "obs-2026-12-b3-tsi-053",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 54,
+   "id": "SI-950D1772",
+   "research_id": "obs-2026-12-b3-tsi-054",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 55,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-055",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 56,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-056",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 57,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-057",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 58,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-058",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 59,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-059",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 60,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-060",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 61,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-061",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 62,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-062",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 63,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-063",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "Duplicate under the codebook rule: the moda ACS release is a reference of ATLAS AML.CS0071 (tsi-009, DB SI-B0ED4C2D). Facts, quote and translation are correct; owner may keep it as the government's own record.; no result of the independent check is recorded"
+  },
+  {
+   "line": 64,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-064",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "Duplicate under the codebook rule: CERT-UA#16039 is a reference of ATLAS AML.CS0044 (tsi-016, DB SI-BAA9F3D1). Facts, quotes and translation correct (read via the site's article API).; no result of the independent check is recorded"
+  },
+  {
+   "line": 65,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-065",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 66,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-066",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 67,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-067",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 68,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-068",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 69,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-069",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 70,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-070",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 71,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-071",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 72,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-072",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 73,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-073",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 74,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-074",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 75,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-075",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 76,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-076",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 77,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-077",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 78,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-078",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 79,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-079",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 80,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-080",
+   "target": "ai-security-incidents",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 81,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-081",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "Out of scope (uncertain): a vendor vulnerability disclosure (CVE via NVD API; msrc is a script app), not a documented attack or misuse; not in KEV and no exploitation stated; Microsoft as CNA is not a government advisory and the codebook has no fitting source_kind; actor_type researcher is not stated by the source. Quote verified.; no result of the independent check is recorded"
+  },
+  {
+   "line": 82,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-082",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "Out of scope (uncertain): a vendor vulnerability disclosure (CVE via NVD API; msrc is a script app), not a documented attack or misuse; not in KEV and no exploitation stated; Microsoft as CNA is not a government advisory and the codebook has no fitting source_kind; actor_type researcher is not stated by the source. Quote verified.; no result of the independent check is recorded"
+  },
+  {
+   "line": 83,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-083",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "Out of scope (uncertain): a vendor vulnerability disclosure (CVE via NVD API; msrc is a script app), not a documented attack or misuse; not in KEV and no exploitation stated; Microsoft as CNA is not a government advisory and the codebook has no fitting source_kind; actor_type researcher is not stated by the source. Quote verified.; no result of the independent check is recorded"
+  },
+  {
+   "line": 84,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tsi-084",
+   "target": "ai-security-incidents",
+   "outcome": "held",
+   "reason": "Out of scope (uncertain): a vendor vulnerability disclosure (CVE via NVD API; msrc is a script app), not a documented attack or misuse; not in KEV and no exploitation stated; Microsoft as CNA is not a government advisory and the codebook has no fitting source_kind; actor_type researcher is not stated by the source. Quote verified.; no result of the independent check is recorded"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-safety-incidents-import-dry-run.json",
+ "written": "2026-12-08T17:00:25.092Z",
+ "dropped_or_not_imported": []
+}
