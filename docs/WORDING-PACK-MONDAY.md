@@ -716,3 +716,33 @@ Tool name (working name for "Was an algorithm used on me?"): **Look up a public 
 ### Embed page (`api/src/modules/embeds/page.ts`, fixed)
 - Credit line: Source: aipolicy, <dataset>, data as of <date>, aipolicy.ai (a licence is added only after the owner decides)
 - No longer published: This chart is no longer published.
+
+## Phase 10 — Follow the big debates (bills step by step, compare proposals, debates, key texts)
+
+All new wording is in `site/src/content/debates.json` (one file, sections `common`, `bills`, `compare`, `keyText`,
+`debates`, `commitments`). Nothing in approved page copy was changed. Please approve or edit:
+
+- **Review label** (`common.reviewNote`): Published after an independent check against the official sources. Not yet
+  reviewed by a person.
+- **Neutrality line** (`common.noSide`): aipolicy takes no side in this debate.
+- **Bills step by step** (`bills.*`): title, lede, the seven stage names (introduced, in committee, passed first
+  chamber, passed second chamber, final text agreed, signed or enacted, in force), the two side states (attached to
+  another bill, dropped), "Every step on the record", "Changes to this record", the unconfirmed-attachment note, and
+  the method line.
+- **Compare proposals** (`compare.*`): title, lede, "How to read this table" text, the cell values Yes / Partly / No /
+  Not addressed / Not yet researched, "The text was read; it does not address this.", the CSV and embed labels, the
+  held-rows note ("Rows whose sources we could not yet read are not shown until they can be checked.").
+- **Disclosure** (`compare.disclosure`, also on key-text cards that name Anthropic): the same disclosure line already
+  approved for the Commitments methodology in Phase 2 B (our research tools include Claude, made by Anthropic).
+- **Key text cards** (`keyText.*`): What it proposes / What is new / What has actually been done / Figures to get
+  right; footer "Summary by aipolicy. The original text is the authority."
+- **Debate pages** (`debates.*`, hidden until 4 pages are complete and pass the balance check): The question / What
+  has actually happened / Positions on record (named organisations and office-holders only, ordered by date) / No
+  statement on record found / What's next / No scheduled event found in official calendars.
+- **Commitments "Due soon"** (`commitments.*`, on the Commitments Tracker, which stays hidden): Due soon / Recently
+  checked / check-by date passed, not yet assessed / extended to / None at the moment.
+- **Parts labels** (`site/src/content/arms/databases.json`, `observatories.json`): "Bills step by step", "Compare
+  proposals" (AI Law & Standards Database and Frontier AI & Commitments Observatory), "Where the debates stand" (AI
+  Policy Pipeline Observatory; shown only when the debate pages are on).
+- **Compare embed:** the credit line follows the Phase 9 embed page; no licence until the owner decides (the embed code
+  box appears only when `chartEmbeds` is on).

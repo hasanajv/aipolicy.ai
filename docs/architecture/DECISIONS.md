@@ -566,3 +566,25 @@ Approved by the owner: the name "Public AI Procurement Database" and the descrip
   "latest" only. A chart no longer published shows "This chart is no longer published." with a link back.
 - **Licence:** the credit line carries no licence until the owner decides (CC BY waits for the owner; `EMBED_LICENCE`,
   `site/src/content/embeds.json` → `licence`). `chartEmbeds` stays off until then.
+
+## 8 Dec 2026 — Follow the big debates (Monday prompt, Phase 10)
+
+- **One versioned store** `p10_items` (migration 383) for bills, comparison rows, debates and key-text cards; every
+  change is a new version, history in `p10_history` (stage changed, deadline moved, position added, published, held,
+  unpublished, reviewed). Nothing is deleted or edited in place (triggers). Hash of canonical JSON so re-imports of the
+  same record add no version.
+- **Publication = decision P:** only records whose check passed or was not sampled, in a file that passed the gate
+  (`phase10/CHECK.md`), are published, labelled "Not yet reviewed by a person". Everything else is held for review in
+  admin (Bills, compare proposals, debates). A database CHECK enforces it unless a person reviewed the record.
+- **Bills:** seven fixed stages plus two side states; the stage reached is the highest main step on the official record.
+  The monthly update (step `bill-stages`) re-reads govinfo BILLSTATUS files; EU and UK bills are re-checked by the
+  research run. Series `bills_by_stage` (monthly) and `bill_stage_dates` (by event date).
+- **Compare proposals:** 11 fixed questions; cells Yes / Partly / No / Not addressed with quote and link; a cell not read
+  is "Not yet researched", never "Not addressed". Rows by date; no score or rank. CSV and embed (embed behind
+  `chartEmbeds`).
+- **Debates:** positions only from named organisations and office-holders, own words, dated and linked, ordered by date.
+  The pages (`debatePages`) switch on only when 4 debates are complete and passed a balance check recorded in admin.
+- **Switches:** `billsStepByStep`, `compareProposals`, `debatePages` are on-when-data from
+  `site/src/content/debates-switch.json` (written by `npm run debates:live`).
+- **A0 corrections** that would change approved copy are proposals for the owner (MONDAY-PROGRESS "Waiting for owner");
+  no approved copy changed tonight.
