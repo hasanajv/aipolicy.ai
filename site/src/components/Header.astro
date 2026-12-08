@@ -85,26 +85,61 @@ const activeStyle = 'font-weight:600; border-bottom:2px solid #B23B2E; padding-b
 const inactiveStyle = 'font-weight:500;';
 ---
 <header class="site-header" data-variant={variant} style={`position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px);${isHome ? '' : ' border-bottom:1px solid #DCD6C8;'}`}>
+  {/* Desktop header (owner, 8 Dec 2026, design "L"): the logo in the very middle with "The open record ◆ {n} jurisdictions"
+      under it; Databases and Observatories to its left, Research & Analysis and News & Publications to its right; Search in
+      the left corner; the account and a round menu button (About, How we verify, Advisory, Contact) in the right corner.
+      Report AI bias, Look up an office and the red button keep their place in a slim row above (not on Home, where they sit
+      in the hero). Same links and wording as before; only the layout changed. Below 1240 px the phone menu is used. */}
+  {!isHome && (showLookup || showReport || !hideCta) && (
+    <div class="hx-util"><div class="hx-util__in">
+      {showLookup && !path.startsWith(OFL.header.href) && <a href={OFL.header.href} class="hdr-lookup">{OFL.header.label}</a>}
+      {showReport && path !== nav.report.href && <a href={nav.report.href} class="hdr-report">{nav.report.label}</a>}
+      {!showAsk && !hideCta && <a href={nav.start.href} class="btn-primary hx-cta">{nav.start.label}</a>}
+      {showAsk && !hideCta && <a href={nav.cta.href} class="btn-primary hx-cta">{nav.cta.label}</a>}
+    </div></div>
+  )}
+  <nav class="hx" aria-label="Main">
+    <div class="hx__side hx__side--l">
+      <a href={nav.search.href} class="hx-search" aria-current={path === nav.search.href ? 'page' : undefined}>
+        <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
+        <span>{nav.search.label}</span>
+      </a>
+      <div class="hx-links">
+        {nav.main.slice(0, 2).map((item) => <a href={item.href} class="hx-link" aria-current={active === item.id ? 'page' : undefined}>{item.label}</a>)}
+      </div>
+    </div>
+    <div class="hx__mark">
+      <Logo size={isHome ? 50 : 44} />
+      <p class="hx-orn" aria-hidden="true"><span>{nav.ornament.record}</span><i></i><span data-hx-cov={nav.ornament.jurisdictions}></span></p>
+    </div>
+    <div class="hx__side hx__side--r">
+      <div class="hx-links">
+        {nav.main.slice(2).filter((item) => item.id !== 'services').map((item) => <a href={item.href} class="hx-link" aria-current={active === item.id ? 'page' : undefined}>{item.label}</a>)}
+      </div>
+      <div class="hx-tools">
+        {showAccount && <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="hx-acct">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
+        </a>}
+        {nav.main.filter((item) => item.id === 'services').map((item) => (
+          <div class="hx-more">
+            <button type="button" class="hx-more__btn" aria-expanded="false" aria-controls="hx-panel" aria-label={item.label} title={item.label} data-on={active === item.id ? '' : undefined}>
+              <span aria-hidden="true"><i></i></span>
+            </button>
+            <div id="hx-panel" class="hx-panel" hidden>
+              <p class="hx-panel__k">{item.label}</p>
+              {nav.servicesMenu.filter(shownMenu).map((l, i, all) => (
+                <a href={l.href} class={i === all.length - 1 && all.length > 1 ? 'hx-panel__last' : undefined} aria-current={path === l.href ? 'page' : undefined}>{l.label}<span aria-hidden="true">→</span></a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </nav>
   <div class="site-header__bar" style={`max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:${isHome ? '22px 32px 16px' : '16px 32px'}; display:flex; align-items:center; justify-content:space-between; gap:24px;`}>
     {backHref && <a href={backHref} class="app-back" data-back aria-label={app.back}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"></path></svg></a>}
     <div class="site-header__logo"><Logo size={isHome ? 52 : 40} /></div>
 
-    <nav class="site-nav" aria-label="Main" style={`display:flex; align-items:center; gap:18px; flex-wrap:nowrap;${isHome ? ' margin-left:auto;' : ''}`}>
-      {nav.main.map((item) =>
-        item.id === 'services' ? (
-          <div class="services-menu" style="position:relative;">
-            <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle} display:flex; align-items:center; gap:5px;`}>{item.label} <span aria-hidden="true" style="font-size:0.5625rem; color:#4A4F5C;">▾</span></a>
-            <div class="services-menu__panel" style="position:absolute; top:26px; left:0; background:#F6F3EC; border:1px solid #DCD6C8; box-shadow:0 12px 28px rgba(22,26,34,0.12); min-width:200px; z-index:60;">
-              {nav.servicesMenu.filter(shownMenu).map((l) => (
-                <a href={l.href} aria-current={path === l.href ? 'page' : undefined} style="display:block; text-decoration:none; color:#161A22; font-size:0.84375rem; padding:11px 16px; border-bottom:1px solid #DCD6C8;">{l.label}</a>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <a href={item.href} class="nav-link" aria-current={active === item.id ? 'page' : undefined} style={`${linkBase} ${active === item.id ? activeStyle : inactiveStyle}${item.dot || item.status ? ' display:flex; align-items:center; gap:7px;' : ''}`}>{item.dot && <span class="nav-dot" aria-hidden="true"></span>}{item.label}{item.status && <span class="nav-status">{item.status}</span>}</a>
-        )
-      )}
-    </nav>
 
     <div class="site-header__actions" style="display:flex; align-items:center; gap:14px;">
       {/* Owner, 2 Dec 2026: no search icon in the header of the home page. */}
@@ -119,12 +154,6 @@ const inactiveStyle = 'font-weight:500;';
       {isApp && <a href={app.more.href} aria-label={app.more.title} title={app.more.title} class="icon-btn app-more-btn" aria-current={path === app.more.href ? 'page' : undefined}>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.6"></circle><circle cx="10" cy="10" r="1.6"></circle><circle cx="15.5" cy="10" r="1.6"></circle></svg>
       </a>}
-      {/* Owner, 2 Dec 2026: on the home page Report AI bias and Ask aipolicy sit in the hero, not in the header. */}
-      {showLookup && !isHome && !path.startsWith(OFL.header.href) && <a href={OFL.header.href} class="hdr-lookup">{OFL.header.label}</a>}
-      {showReport && !isHome && path !== nav.report.href && <a href={nav.report.href} class="hdr-report">{nav.report.label}</a>}
-      {/* Design pass (1 Dec 2026, DRAFT label): while Ask aipolicy is hidden the red button leads to the six audience doors on Home. */}
-      {!showAsk && !hideCta && !isApp && !isHome && <a href={nav.start.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:0.875rem; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.start.label}</a>}
-      {showAsk && !hideCta && !isHome && <a href={nav.cta.href} class="btn-primary" style="text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:0.875rem; font-weight:700; padding:11px 20px; border-radius:2px; transition:background 0.15s ease;">{nav.cta.label}</a>}
     </div>
 
     <div class="hdr-phone">
@@ -176,21 +205,10 @@ const inactiveStyle = 'font-weight:500;';
 <style>
   .site-header { transition: box-shadow 0.25s ease, background-color 0.25s ease; }
   .site-header[data-scrolled] { box-shadow: 0 1px 0 #DCD6C8, 0 8px 24px rgba(22,26,34,0.06); background: rgba(246,243,236,0.96) !important; }
-  .nav-link { position: relative; white-space: nowrap; }
   .btn-primary { white-space: nowrap; }
   .nav-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#B23B2E; margin-right:8px; vertical-align:middle; box-shadow:0 0 0 0 rgba(178,59,46,.5); animation:navPulse 2.2s infinite; }
-  .site-nav .nav-dot { margin-right:0; }
   @keyframes navPulse { 0% { box-shadow:0 0 0 0 rgba(178,59,46,.5); } 70% { box-shadow:0 0 0 7px rgba(178,59,46,0); } 100% { box-shadow:0 0 0 0 rgba(178,59,46,0); } }
   @media (prefers-reduced-motion: reduce) { .nav-dot { animation:none; } }
-  .nav-link:not([aria-current])::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #B23B2E; transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease; }
-  .nav-link:not([aria-current]):hover { color: #161A22 !important; }
-  .nav-link:not([aria-current]):hover::after, .services-menu:focus-within > .nav-link:not([aria-current])::after { transform: scaleX(1); }
-  .services-menu__panel a:hover { background: #EFEAE0; color: #161A22 !important; }
-  .services-menu__panel a:last-child { border-bottom: none !important; }
-  .services-menu__panel { display:none; }
-  .services-menu:hover .services-menu__panel,
-  .services-menu:focus-within .services-menu__panel { display:block; animation: menuIn 0.16s ease; }
-  .services-menu::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; } /* hover bridge to the panel */
   @keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   .icon-btn:hover { border-color:#B23B2E !important; color:#B23B2E !important; }
   .btn-primary:hover { background:#8E2E24 !important; color:#F6F3EC !important; }
@@ -230,9 +248,6 @@ const inactiveStyle = 'font-weight:500;';
   /* Phase 5 check (8 Dec 2026): with the red button beside it the row needs about 1330px, so below 1340px it is left to the Databases pages and, under 1241px, the phone menu */
   @media (max-width: 1339px) { .hdr-lookup { display:none; } }
   .mobile-menu__lookup { display:block; text-align:center; text-decoration:none; color:#161A22; border:1px solid #161A22; font-size:0.9375rem; font-weight:700; padding:13px 20px; border-radius:2px; margin-bottom:8px; }
-  .nav-status { font-size:0.625rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#8A5A12; border:1px dashed #B98A3E; border-radius:999px; padding:1px 6px; line-height:1.3; }
-  .site-nav .nav-status { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  .site-nav .nav-status::before { content:" ("; } .site-nav .nav-status::after { content:")"; }
   .mobile-menu__status { margin-left:10px; vertical-align:2px; font-size:0.65625rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#8A5A12; border:1px dashed #B98A3E; border-radius:999px; padding:2px 7px; }
   .mobile-menu__report { display:block; text-align:center; text-decoration:none; color:#B23B2E; border:1px solid #B23B2E; font-size:0.9375rem; font-weight:700; padding:13px 20px; border-radius:2px; }
   .hdr-phone { display:none; align-items:center; gap:10px; margin-left:auto; }
@@ -242,29 +257,68 @@ const inactiveStyle = 'font-weight:500;';
   /* The app keeps its own header (back, logo, search, account); reporting is on its AI Bias tab. */
   :global(.is-app) .hdr-report, :global(.is-app) .hdr-phone { display:none !important; }
 
-  /* Screen size and zoom (8 Dec 2026, docs/architecture/DECISIONS.md): the full row (logo, five links, search, red
-     button) needs about 1010 px, so it stays down to 1100 px: a 1440 laptop at 125 % zoom (1152 px) keeps the desktop
-     header instead of the phone menu. With the "Report AI bias" button in the row it needs more, and switches at 1240. */
-  @media (max-width:1099.98px) {
-    .site-nav, .site-header__actions { display:none !important; }
-    .menu-toggle { display:flex; }
-    .hdr-phone { display:flex; }
-    .site-header__bar { padding:14px 20px !important; gap:10px !important; }
+  /* Desktop header "L" (owner, 8 Dec 2026). From 1240 px: the slim row of buttons, then the symmetric row (two equal
+     sides around the logo, so the logo sits in the very middle). Below 1240 px, and always in the app: the bar with the
+     logo and the phone menu. Type tightens between 1240 and 1439 px so both sides keep one line. */
+  .hx, .hx-util { display:none; }
+  .menu-toggle { display:flex; }
+  .hdr-phone { display:flex; }
+  :global(html:not(.is-app)) .site-header__actions { display:none !important; }
+  .site-header__bar { padding:14px 20px !important; gap:10px !important; }
+  @media (min-width:1240px) {
+    :global(html:not(.is-app)) .site-header__bar, :global(html:not(.is-app)) .mobile-menu { display:none !important; }
+    :global(html:not(.is-app)) .hx { display:grid; }
+    :global(html:not(.is-app)) .hx-util { display:block; }
   }
-  @media (min-width:1100px) and (max-width:1240px) {
-    .site-header:has(.hdr-report) :is(.site-nav, .site-header__actions) { display:none !important; }
-    .site-header:has(.hdr-report) .menu-toggle { display:flex; }
-    .site-header:has(.hdr-report) .hdr-phone { display:flex; }
-    .site-header:has(.hdr-report) .site-header__bar { padding:14px 20px !important; gap:10px !important; }
-    .site-header:not(:has(.hdr-report)) .mobile-menu { display:none !important; }
+  .hx-util { border-bottom:1px solid #DCD6C8; }
+  .hx-util__in { max-width:var(--page-max); margin:0 auto; box-sizing:border-box; padding:6px 32px; display:flex; justify-content:flex-end; align-items:center; gap:14px; }
+  .hx-util .hdr-report { padding:6px 12px; font-size:0.8125rem; }
+  .hx-util .hdr-lookup { padding:6px 4px; font-size:0.8125rem; }
+  .hx-cta { text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:0.8125rem; font-weight:700; padding:7px 14px; border-radius:2px; transition:background 0.15s ease; }
+  .hx { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; max-width:var(--page-max); margin:0 auto; box-sizing:border-box; padding:16px 32px 12px; }
+  .site-header[data-variant="home"] .hx { padding-top:22px; }
+  .hx__side { display:flex; align-items:center; min-width:0; }
+  .hx__side--l { justify-content:space-between; padding-right:34px; }
+  .hx__side--r { justify-content:space-between; padding-left:34px; }
+  .hx-links { display:flex; align-items:center; gap:28px; }
+  .hx-link { position:relative; white-space:nowrap; text-decoration:none; color:#161A22; font-size:0.78125rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:6px 0; }
+  .hx-link::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:#B23B2E; transform:scaleX(0); transform-origin:left; transition:transform 0.2s ease; }
+  .hx-link:hover::after, .hx-link:focus-visible::after { transform:scaleX(1); }
+  .hx-link[aria-current="page"] { color:#B23B2E; }
+  .hx-search { display:flex; align-items:center; gap:9px; text-decoration:none; color:#4A4F5C; font-size:0.875rem; font-weight:600; padding:8px 0; white-space:nowrap; }
+  .hx-search:hover, .hx-search[aria-current="page"] { color:#B23B2E; }
+  .hx__mark { display:flex; flex-direction:column; align-items:center; }
+  .hx-orn { display:flex; align-items:center; gap:10px; margin:10px 0 0; width:340px; font-family:'SF Mono','Roboto Mono',ui-monospace,monospace; font-size:0.625rem; letter-spacing:0.2em; text-transform:uppercase; color:#4A4F5C; white-space:nowrap; text-align:center; }
+  .hx-orn::before, .hx-orn::after { content:""; flex:1; height:1px; background:#161A22; }
+  .hx-orn i { width:7px; height:7px; background:#B23B2E; transform:rotate(45deg); flex:none; }
+  .hx-orn:not(:has([data-hx-cov]:not(:empty))) i { display:none; }
+  .hx-tools { display:flex; align-items:center; gap:12px; }
+  .hx-acct { display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:1px solid #DCD6C8; border-radius:50%; color:#161A22; text-decoration:none; }
+  .hx-acct:hover { border-color:#B23B2E; color:#B23B2E; }
+  .hx-more { position:relative; }
+  .hx-more__btn { width:42px; height:42px; border-radius:50%; border:0; background:#161A22; color:#F6F3EC; display:grid; place-items:center; cursor:pointer; padding:0; }
+  .hx-more__btn:hover, .hx-more__btn[aria-expanded="true"] { background:#B23B2E; }
+  .hx-more__btn[data-on] { box-shadow:0 0 0 2px #F6F3EC, 0 0 0 4px #B23B2E; }
+  .hx-more__btn:focus-visible { outline:3px solid #B23B2E; outline-offset:2px; }
+  .hx-more__btn span { display:block; width:16px; height:12px; position:relative; }
+  .hx-more__btn i, .hx-more__btn span::before, .hx-more__btn span::after { content:""; position:absolute; left:0; width:16px; height:1.7px; background:currentColor; border-radius:1px; }
+  .hx-more__btn span::before { top:0; } .hx-more__btn i { top:5.2px; } .hx-more__btn span::after { top:10.4px; }
+  .hx-panel { position:absolute; right:0; top:calc(100% + 10px); width:270px; background:#FDFBF7; border:1px solid #DCD6C8; box-shadow:0 18px 30px -18px rgba(22,26,34,0.35); padding:8px 0; z-index:60; animation:menuIn 0.16s ease; }
+  .hx-panel__k { margin:0; padding:8px 20px 6px; font-family:'SF Mono','Roboto Mono',ui-monospace,monospace; font-size:0.625rem; letter-spacing:0.16em; text-transform:uppercase; color:#B23B2E; }
+  .hx-panel a { display:flex; justify-content:space-between; padding:10px 20px; font-size:0.90625rem; font-weight:600; color:#161A22; text-decoration:none; }
+  .hx-panel a span { color:#4A4F5C; font-weight:400; }
+  .hx-panel a:hover, .hx-panel a[aria-current="page"] { background:#EFEAE0; color:#B23B2E; }
+  .hx-panel a.hx-panel__last { border-top:1px solid #DCD6C8; margin-top:6px; padding-top:14px; }
+  @media (min-width:1240px) and (max-width:1439.98px) {
+    .hx-links { gap:20px; } .hx-link { font-size:0.71875rem; letter-spacing:0.06em; }
+    .hx__side--l { padding-right:24px; } .hx__side--r { padding-left:24px; }
+    .hx-orn { width:290px; }
   }
   @media (max-width:379px) { .hdr-phone__search { display:none; } }
-  @media (min-width:1241px) {
-    .mobile-menu { display:none !important; }
-  }
 </style>
 
 <script>
+  import { API_BASE, apiEnabled } from '../lib/api.js';
   // App back button. Every app page notes how deep it is in this session's history (0 = the page the app opened on).
   // Deeper than 0, the button goes one step back, like a phone's back button; on the first page, or if going back does
   // nothing, its own link (the page one level up) is followed.
@@ -316,8 +370,8 @@ const inactiveStyle = 'font-weight:500;';
     });
     menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
     // Close if the viewport grows past the breakpoint while open.
-    // The breakpoint is 1100 px, or 1241 px when the Report button is in the row (see the styles above).
-    matchMedia(header.querySelector('.hdr-report') ? '(min-width: 1241px)' : '(min-width: 1100px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    // From 1240 px the desktop header replaces the phone menu (see the styles above).
+    matchMedia('(min-width: 1240px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 
   // Home (owner, 2 Dec 2026): the header lies transparent over the hero until the page scrolls (styles/home-bg.css).
@@ -328,6 +382,33 @@ const inactiveStyle = 'font-weight:500;';
       const mark = () => hdr.classList.toggle('is-scrolled', scrollY > 8);
       hdr.classList.add('is-merged'); size(); mark();
       addEventListener('scroll', mark, { passive: true }); addEventListener('resize', size);
+    }
+  }
+
+  // Desktop header "L": the round menu button opens About, How we verify, Advisory, Contact (Escape or a click outside closes it)
+  {
+    const btn = document.querySelector<HTMLButtonElement>('.hx-more__btn');
+    const panel = document.getElementById('hx-panel');
+    if (btn && panel) {
+      const set = (open: boolean, focusBack = false) => { btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; if (!open && focusBack) btn.focus(); };
+      btn.addEventListener('click', () => set(panel.hidden));
+      document.addEventListener('click', (e) => { if (!panel.hidden && !(e.target as HTMLElement).closest('.hx-more')) set(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false, true); });
+    }
+  }
+  // "{n} jurisdictions" under the logo: jurisdictions in scope with at least one published record (/v1/coverage), read
+  // live; no figure is typed in, and without the API only "The open record" shows.
+  {
+    const cov = document.querySelector<HTMLElement>('[data-hx-cov]');
+    if (cov && apiEnabled) {
+      fetch(`${API_BASE}/v1/coverage`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const rows = Array.isArray(d?.rows) ? d.rows : [];
+          const n = rows.filter((r: any) => Object.values(r?.cells || {}).some((c: any) => (c?.published ?? 0) > 0)).length;
+          if (n) cov.textContent = (cov.dataset.hxCov || '').replace('{n}', n.toLocaleString('en-GB'));
+        })
+        .catch(() => {});
     }
   }
 </script>
