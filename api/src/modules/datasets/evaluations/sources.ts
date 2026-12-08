@@ -31,6 +31,11 @@ export const EVALUATION_SOURCES: EvaluationSource[] = [
   { id: 'int-arxiv-api', role: 'discovery', collect: false, note: 'research papers (descriptive metadata CC0 1.0): a person may cite an evaluation found here; not collected (official publishers first)' },
   { id: 'int-openalex-api', role: 'discovery', collect: false, note: 'research works (CC0); answered without a key on 30 Nov 2026; collected monthly by Research Publications, not by this observatory' },
   { id: 'int-commercial-ai-evaluation-services', role: 'secondary', collect: false, note: 'not collected: paid access' },
+  // Phase 3 research, batch 1 (7 Dec 2026): evaluators' own publication lists, read by a person in the monthly research run
+  // (api/data/research-2026-12/p3-evaluation-audit/SEARCH-RULES.md, EVA-1..EVA-6)
+  { id: 'gb-aisi-research', role: 'official', collect: false, note: 'UK AISI research and blog lists, all kinds of evaluations of named models (EVA-1); read by a person' },
+  { id: 'us-metr-updates', role: 'official', collect: false, note: 'METR evaluation reports on its own site: the evaluator’s own publication; independence only as stated (EVA-3); read by a person' },
+  { id: 'us-apollo-research', role: 'official', collect: false, note: 'Apollo Research reports on its own site: the evaluator’s own publication (EVA-3); read by a person' },
 ];
 
 /** Link the observatory's sources that exist in the registry (idempotent; a person's later change of `collect` or `keywords` is kept). */

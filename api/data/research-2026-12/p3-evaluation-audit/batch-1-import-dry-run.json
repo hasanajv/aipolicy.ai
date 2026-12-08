@@ -1,0 +1,156 @@
+{
+ "dataset": "evaluation-audit",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 16,
+ "counts": {
+  "published": 14,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "evaluations": {
+   "published": 14,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "uncertain (confirmed by the checker): every field matches the source, but the public post publishes no results, figures, sample or stated scope, only that vulnerabilities were found; the dataset's brief asks for results bound to their stated scope. Held for the owner to decide whether it belongs.; the independent check: uncertain (Source re-opened 7 Dec 2026; all quotes found word for word and the source is the evaluator's own page. Held, not published: the post gives no results or scope that could be quoted, so it does not clearly meet the dataset's bar; the owner decides.)"
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "uncertain (confirmed by the checker): the facts match the source, but this is an incident report, not a planned evaluation with a stated result; the same event is a candidate for the Incident Map and the same address appears in the Observatories research batch. Held for the owner to decide where it belongs, so it is not published twice.; the independent check: uncertain (Source re-opened 7 Dec 2026; all quotes found word for word; 122 runs, 10 runs, 19 actions (17 and 2), dates and 'no resulting real-world harm' confirmed; no person is named in the source or the record. Added methodology quote (seven models, two ranges). Held, not published: whether an incident repo)"
+  }
+ ],
+ "complete_back_to": "2026-10-01",
+ "report": "batch-1-import-dry-run.json",
+ "written": "2026-12-08T00:52:43.726Z",
+ "dropped_or_not_imported": []
+}

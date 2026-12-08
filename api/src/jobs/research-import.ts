@@ -428,6 +428,23 @@ export function inferEnforcementSources(x: ResearchLine, sources: ObsSource[]) {
     if (first) first.role = 'establishes_status';
   }
 }
+/**
+ * Evaluation sources the research left untyped: the page at the report address is the evaluation report; another page on an
+ * official host (a safety institute or public body) is that body's publication; anything else stays "other" (never counted
+ * as official). The report page establishes the record when no source does. Typed sources are kept as the research gave them.
+ */
+export function inferEvaluationSources(x: ResearchLine, sources: ObsSource[]) {
+  const rep = urlKey(x.report_url);
+  for (const s of sources) {
+    if (s.source_type && s.source_type !== 'other') continue;
+    const h = hostOf(s.url);
+    s.source_type = rep && urlKey(s.url) === rep ? 'evaluation_report' : h && OFFICIAL_HOST.test(`.${h}`) ? 'authority_publication' : 'other';
+  }
+  if (!sources.some((s) => s.role === 'establishes_status' || s.role === 'official_decision')) {
+    const first = sources.find((s) => s.source_type === 'evaluation_report');
+    if (first) first.role = 'establishes_status';
+  }
+}
 /** Per record definition: research values that name a code in other words (applied before the vocabulary check). */
 const VALUE_SYNONYMS: Record<string, Record<string, (v: string) => string | null>> = {
   enforcement: {
@@ -435,6 +452,8 @@ const VALUE_SYNONYMS: Record<string, Record<string, (v: string) => string | null
     // "not stated" for a decided matter: no appeal is known from the sources read ("No appeal known"); "pending": an appeal is lodged
     appeal_status: (v) => ({ 'not stated': 'none_known', 'not recorded': 'none_known', pending: 'lodged', 'appeal pending': 'lodged', 'court challenge pending': 'lodged' } as Record<string, string>)[v.trim().toLowerCase()] ?? null,
   },
+  // the sector list has no life-sciences code: such evaluations (e.g. biological protein models) are "other", never a guessed sector
+  evaluations: { sector: (v) => (/^(life[_ -]?sciences?|biology|biosciences?|biotech(nology)?)$/i.test(v.trim()) ? 'other' : null) },
 };
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : typeof v === 'number' ? String(v) : null);
 /** One line → the scaffold record input: known fields only (an unusable value is left out and reported), sources, claims. */
@@ -459,12 +478,19 @@ export function mapScaffold(def: ObservatoryDef, x: ResearchLine) {
     role: ['official_decision', 'establishes_status', 'supporting', 'background'].includes(String(s.role)) ? s.role : 'supporting', quote: str(s.quote), date: s.date ?? null, language: str(s.language),
     ok: true, last_checked: s.retrieved ? `${s.retrieved}T00:00:00Z` : null, origin: 'research' } as unknown as ObsSource));
   if (def.dataset === 'enforcement') inferEnforcementSources(x, sources);
+  if (def.dataset === 'evaluations') {
+    inferEvaluationSources(x, sources);
+    // "independence not stated" carries no statement (database rule evo_independence_has_its_source): a passage the research
+    // quoted about the evaluator's relationship stays in the research line, it is not stored as an independence statement
+    if (fields.independence === 'not_stated') { delete fields.independence_text; delete fields.independence_source; }
+  }
   const known = new Set(def.fields.map((f) => f.name));
   const a = ALIASES[def.dataset] ?? {};
   const claims: ObsClaim[] = [];
   for (const [k, q] of Object.entries(x.quotes ?? {})) {
     const field = a[k] ?? k;
     if (!known.has(field) || !str(q)) continue;
+    if (def.dataset === 'evaluations' && fields.independence === 'not_stated' && (field === 'independence_text' || field === 'independence_source')) continue;
     const head = String(q).replace(/\s+/g, ' ').trim().slice(0, 60);
     const i = sources.findIndex((s) => (s.quote ?? '').replace(/\s+/g, ' ').includes(head));
     claims.push({ field, quote: String(q).trim(), source_index: i >= 0 ? i : sources.length ? 0 : null } as ObsClaim);

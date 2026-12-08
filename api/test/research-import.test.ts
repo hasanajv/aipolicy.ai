@@ -91,6 +91,21 @@ describe('research importer: mapping of each dataset into its existing tables', 
     }
   });
 
+  it('evaluations: types untyped sources, maps life sciences to "other", and stores no statement for independence "not stated"', () => {
+    const t = targetOf('evaluation-audit', {});
+    const y = cleanLine(aliased(t, { title: 'Sample', country: 'GB', evaluator_name: 'Sample institute', system_name: 'Sample model', sector: 'life_sciences',
+      independence: 'not_stated', independence_text: 'We worked with the developer.', independence_source: 'https://metr.example.org/r', report_url: 'https://metr.example.org/r',
+      quotes: { independence_text: 'We worked with the developer.' },
+      sources: [{ url: 'https://metr.example.org/r', quote: 'We worked with the developer.' }, { url: 'https://www.nist.gov/x' }, { url: 'https://blog.example.com/y' }] } as any), requiredOf(t)).line;
+    const m = mapScaffold(t.def!, y);
+    expect(m.fields).toMatchObject({ sector: 'other', independence: 'not_stated' });
+    expect(m.fields.independence_text).toBeUndefined();
+    expect(m.fields.independence_source).toBeUndefined();
+    expect(m.claims.some((c) => c.field === 'independence_text')).toBe(false);
+    expect(m.sources.map((s) => [s.source_type, s.role])).toEqual([['evaluation_report', 'establishes_status'], ['authority_publication', 'supporting'], ['other', 'supporting']]);
+    expect(m.issues).toEqual([]);
+  });
+
   it('cleans links and dates, and refuses lines without required fields or a usable source', () => {
     expect(cleanUrl('https://user:pw@example.org/x')).toBeNull();
     expect(cleanUrl('ftp://example.org/x')).toBeNull();

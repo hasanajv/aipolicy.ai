@@ -1,0 +1,196 @@
+{
+ "dataset": "evaluation-audit",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 16,
+ "counts": {
+  "published": 0,
+  "held": 14,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 2,
+  "unsupported": 0
+ },
+ "per_target": {
+  "evaluations": {
+   "held": 14,
+   "invalid": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "EV-D1E2A037",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 2,
+   "id": "EV-BF041019",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 3,
+   "id": "EV-18491F7A",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 4,
+   "id": "EV-15451C9A",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 5,
+   "id": "EV-F7E4C822",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: sector: invalid"
+  },
+  {
+   "line": 6,
+   "id": "EV-273623C4",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "clean step: sector: invalid"
+  },
+  {
+   "line": 7,
+   "id": "EV-717705FB",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "invalid",
+   "reason": "new row for relation \"evo_evaluations\" violates check constraint \"evo_independence_has_its_source\""
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "invalid",
+   "reason": "new row for relation \"evo_evaluations\" violates check constraint \"evo_independence_has_its_source\""
+  },
+  {
+   "line": 10,
+   "id": "EV-7574EADC",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 11,
+   "id": "EV-CB3FA37B",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 12,
+   "id": "EV-1F7702E9",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | The title or summary reports a pass/fail, a score or a rating, but no outcome stated by the report is recorded | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 13,
+   "id": "EV-33484E70",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 14,
+   "id": "EV-ABF99320",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 15,
+   "id": "EV-BC9C4C24",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication) | No report, register entry or publication is marked as establishing the evaluation"
+  },
+  {
+   "line": 16,
+   "id": "EV-6DB321A2",
+   "research_id": null,
+   "target": "evaluations",
+   "outcome": "held",
+   "reason": "uncertain (confirmed by the checker): the facts match the source, but this is an incident report, not a planned evaluation with a stated result; the same event is a candidate for the Incident Map and the same address appears in the Observatories research batch. Held for the owner to decide where it belongs, so it is not published twice.; the independent check: uncertain (Source re-opened 7 Dec 2026; all quotes found word for word; 122 runs, 10 runs, 19 actions (17 and 2), dates and 'no resulting real-world harm' confirmed; no person is named in the source or the record. Added methodology quote (seven models, two ranges). Held, not published: whether an incident repo)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "evaluations",
+    "proposed": 3,
+    "open": 3
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "evaluations",
+    "version": "2026-12-08",
+    "created": true
+   }
+  ]
+ },
+ "written": "2026-12-08T00:54:12.439Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 8,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"evo_evaluations\" violates check constraint \"evo_independence_has_its_source\""
+  },
+  {
+   "line": 9,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "new row for relation \"evo_evaluations\" violates check constraint \"evo_independence_has_its_source\""
+  }
+ ]
+}

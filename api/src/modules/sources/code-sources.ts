@@ -214,6 +214,26 @@ CODE_SOURCES.push(
     website: null, datasets: ['evaluations'], connector: 'manual', collection: 'none', access: 'not_collected_paid',
     access_note: 'not collected: paid access. Subscription evaluation and audit databases are never bought or used; only free public publications are collected.', enabled: false, ref: 'owner data-access rule, 18 Nov 2026', country: 'INT' },
 );
+// Phase 3 research, AI Evaluation & Audit Database batch 1 (7 Dec 2026): evaluators' own publication lists the research read that
+// were not yet registered. Read by a person in the monthly research run (api/data/research-2026-12/p3-evaluation-audit/SEARCH-RULES.md,
+// EVA-1..EVA-6); switched off until a connector is tested. Third-party evaluators are not official bodies: independence only as stated.
+CODE_SOURCES.push(
+  { ...EV, id: 'gb-aisi-research', name: 'UK AI Security Institute: research and blog lists (all publications)', category: 'government', basis: 'code:government',
+    website: 'https://www.aisi.gov.uk/research', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'No licence is stated on the site (18 Nov 2026): records link to and cite the pages; only short supporting passages are quoted.',
+    access_note: 'Read by a person (search rule EVA-1): the research and blog lists, newest first; evaluations, red-teaming, benchmark and research studies of named models. The sitemap source gb-aisi-evaluations only reads pre-deployment evaluation addresses. Both lists answered on 7 Dec 2026.',
+    enabled: false, country: 'GB', languages: ['en'] },
+  { ...EV, id: 'us-metr-updates', name: 'METR (Model Evaluation & Threat Research): published evaluation reports and updates', category: 'research', official: false, tier: 2, basis: 'code:research',
+    website: 'https://metr.org/blog/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'No open licence found (7 Dec 2026): linked and cited only; short supporting passages quoted.',
+    access_note: 'Read by a person (search rule EVA-3): pre-deployment and red-teaming reports on named models, including joint reports (e.g. with Redwood Research). Independence is recorded only as the page states it (the developer may review the text before publication). Answered on 7 Dec 2026.',
+    enabled: false, country: 'US', languages: ['en'] },
+  { ...EV, id: 'us-apollo-research', name: 'Apollo Research: published research and red-teaming reports', category: 'research', official: false, tier: 2, basis: 'code:research',
+    website: 'https://www.apolloresearch.ai/research', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    terms_note: 'No open licence found (7 Dec 2026): linked and cited only; short supporting passages quoted.',
+    access_note: 'Read by a person (search rule EVA-3): evaluations and red-teaming of named models. A post without published results or scope is held for the owner (the brief asks for results bound to their stated scope). Answered on 7 Dec 2026.',
+    enabled: false, country: 'GB', languages: ['en'] },
+);
 
 // ------------------------------------------------------------------ Standards Implementation Tracker (M3.18)
 // Free public sources only (owner's rule, 18 Nov 2026); standards texts are sold and stay "not collected: paid access"
