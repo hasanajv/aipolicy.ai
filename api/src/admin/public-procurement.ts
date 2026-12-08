@@ -3,7 +3,8 @@
 // record list and editor are the scaffold's (/admin/api/observatories/public-procurement/records…); this file adds:
 //
 //   GET  /review              everything waiting for the owner, SORTED BY RISK: published under decision P and not yet
-//                             reviewed by a person; held (pub_holds); candidates and in review
+//                             reviewed by a person; held (pub_holds); candidates and in review. A record decided by the
+//                             independent judges (owner decision 17 of 8 Dec 2026: no human review queue) is not listed.
 //   GET  /review.xlsx         the same list as an Excel workbook
 //   GET  /leads               "BOUGHT BUT NOT REGISTERED": contracts whose system was searched for in the Global Algorithm
 //                             Register and not found. ADMIN ONLY, a lead for review, never published as a finding.
@@ -22,7 +23,7 @@ import { readJson } from '../app.js';
 import { audit, type AdminEnv } from './auth.js';
 import { can, type Capability } from './permissions.js';
 import { PUBLIC_PROCUREMENT, NOTICE_KIND, PORTAL, reviewRisk, unquotedFields } from '../modules/datasets/public-procurement/definition.js';
-import { acceptOwnerDecisionRecord, loadRecord, moveRecord, publishRecord, submitRecord, updateRecord, ObservatoryError, type Actor } from '../modules/observatory/store.js';
+import { acceptOwnerDecisionRecord, loadRecord, moveRecord, publishRecord, submitRecord, updateRecord, ObservatoryError, NOT_DECIDED_BY_JUDGES, type Actor } from '../modules/observatory/store.js';
 import { liveStatus, PORTALS } from '../jobs/public-procurement-live.js';
 import { safeCell } from '../modules/observatory/public.js';
 
@@ -41,7 +42,7 @@ export async function reviewQueue(db: Db): Promise<ReviewItem[]> {
       h.id::int AS hold_id, h.reason AS hold_reason, (SELECT count(*)::int FROM obs_sources s WHERE s.record_id = o.id) AS sources
     FROM obs_records o JOIN ppr_contracts x ON x.id = o.id
     LEFT JOIN LATERAL (SELECT id, reason FROM pub_holds p WHERE p.subject_type = 'obs_records' AND p.subject_id = o.id AND p.state = 'held' ORDER BY p.id DESC LIMIT 1) h ON true
-    WHERE o.dataset = '${DS}' AND ((o.state = 'published' AND o.approval_basis = 'owner_decision') OR o.state IN ('candidate','in_review') OR h.id IS NOT NULL)`)).rows;
+    WHERE o.dataset = '${DS}' AND ((o.state = 'published' AND o.approval_basis = 'owner_decision' AND ${NOT_DECIDED_BY_JUDGES('o')}) OR o.state IN ('candidate','in_review') OR h.id IS NOT NULL)`)).rows;
   const items: ReviewItem[] = [];
   for (const r of rows) {
     const full = (await loadRecord(db, PUBLIC_PROCUREMENT, r.id))!;

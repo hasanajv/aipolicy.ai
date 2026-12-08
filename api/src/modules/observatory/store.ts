@@ -634,6 +634,34 @@ export async function publishByOwnerDecision(outer: Db, d: ObservatoryDef, id: s
 }
 
 /**
+ * Owner decision 17 (8 Dec 2026): no human review queue. A record decided by the independent judges carries the decision in
+ * obs_records.approval_decision (its reference names "owner decision 17"); the dataset review screens (admin/where-to-turn.ts,
+ * admin/commitments-tracker.ts) no longer list such a record as waiting for the owner. Its public label stays "not yet
+ * reviewed by a person" (approval basis owner_decision); a person can still open and accept it in the editor.
+ */
+export const JUDGES_DECISION_MARK = 'owner decision 17';
+export const NOT_DECIDED_BY_JUDGES = (alias = 'o') => `coalesce(${alias}.approval_decision, '') NOT ILIKE '%${JUDGES_DECISION_MARK}%'`;
+
+/**
+ * Record a later owner decision on a record that is ALREADY published by an owner decision (approval basis stays
+ * 'owner_decision': still not reviewed by a person). The decision and its reference replace the earlier one (the earlier
+ * one stays in the trail and the record versions); a trail line and a record version are written. Used for the independent
+ * judges' final decision (owner decision 17) on records published earlier under decision P.
+ */
+export async function recordOwnerDecision(outer: Db, d: ObservatoryDef, id: string, o: Pick<OwnerDecision, 'approver' | 'publisher' | 'reference' | 'note'>) {
+  const actor: Actor = { name: o.publisher, kind: 'system' };
+  return outer.transaction(async (db) => {
+    const s = await stateOf(db, d, id);
+    const cur = (await db.query<{ approval_basis: string; approval_decision: string | null; approved_by: string | null }>(`SELECT approval_basis, approval_decision, approved_by FROM obs_records WHERE id = $1`, [id])).rows[0]!;
+    if (s.state !== 'published' || cur.approval_basis !== 'owner_decision') throw new ObservatoryError('wrong_state', 409, { state: s.state, basis: cur.approval_basis, message: 'Only a record published by an owner decision and not yet reviewed by a person.' });
+    if (cur.approval_decision === o.reference && cur.approved_by === o.approver) return { id, unchanged: true };
+    await db.query(`UPDATE obs_records SET approved_by = $2, approval_decision = $3, approved_at = now(), updated_at = now() WHERE id = $1`, [id, o.approver, o.reference]);
+    await afterWrite(db, d, id, actor, 'decided_by_owner_decision', [{ field: 'approval_decision', from: cur.approval_decision, to: o.reference }], o.note.slice(0, 4000));
+    return { id, unchanged: false };
+  });
+}
+
+/**
  * The owner ACCEPTS a record published by an owner decision (decision P, 2 Dec 2026: "publish first, review later"): the
  * record stays published and from now on counts as reviewed by a person (approval basis 'person', the person's staff
  * account; human_review = individually_reviewed, so it may show as Verified). The server checklist must have no open
@@ -662,7 +690,7 @@ export async function acceptOwnerDecisionRecord(outer: Db, d: ObservatoryDef, id
  * check named in the trail; a person's edit uses updateRecord). Same cleaning, normalisation, trail, claims and version as
  * an edit. `fields`: values by field name; `sources`: the full new source list, when the check corrected a source.
  */
-export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: string, patch: { fields?: Record<string, unknown>; sources?: ObsSource[]; events?: ObsEvent[] }, by: string, note: string, o: { allowPublished?: boolean } = {}) {
+export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: string, patch: { fields?: Record<string, unknown>; sources?: ObsSource[]; events?: ObsEvent[]; claims?: ObsClaim[] }, by: string, note: string, o: { allowPublished?: boolean } = {}) {
   const actor: Actor = { name: by, kind: 'system' };
   return outer.transaction(async (db) => {
     const cur = await loadRecord(db, d, id);
@@ -677,15 +705,16 @@ export async function applyCheckCorrections(outer: Db, d: ObservatoryDef, id: st
     // events (a backfilled date of the instrument, Track B1): the caller passes the full list, the existing events first
     if (patch.events) await writeEvents(db, d, id, patch.events);
     await checkQuotations(db, d, id);
-    if (cur.state === 'published' && (diff.length || patch.sources || patch.events)) {
+    if (cur.state === 'published' && (diff.length || patch.sources || patch.events || patch.claims)) {
       await db.query(`INSERT INTO obs_changes (record_id, change, note, created_by) VALUES ($1,'updated',$2,$3)`, [id, note.slice(0, 600), by]);
       await db.query(`UPDATE obs_records SET public_updated_at = now() WHERE id = $1`, [id]);
     }
-    if (cur.state === 'published' && !diff.length && !patch.sources && !patch.events) return { changed: [], sources: false };
+    if (cur.state === 'published' && !diff.length && !patch.sources && !patch.events && !patch.claims) return { changed: [], sources: false };
     const parts: Diff[] = [...diff];
     if (patch.sources) parts.push({ field: 'sources', from: cur.sources.length, to: patch.sources.length });
     if (patch.events) parts.push({ field: 'events', from: cur.events.length, to: patch.events.length });
-    await afterWrite(db, d, id, actor, 'corrected_by_check', parts, note.slice(0, 4000));
+    if (patch.claims) parts.push({ field: 'claims', from: cur.claims.length, to: patch.claims.length });
+    await afterWrite(db, d, id, actor, 'corrected_by_check', parts, note.slice(0, 4000), { claims: patch.claims });
     return { changed: diff.map((x) => x.field), sources: !!patch.sources, events: !!patch.events };
   });
 }

@@ -222,3 +222,34 @@ describe('Public AI Procurement: the go-live threshold', () => {
     expect((await ctx.call('GET', '/v1/public-procurement/meta')).status).toBe(404);
   });
 });
+
+describe('Public AI Procurement: owner decision 17 (independent judges, no human review queue)', () => {
+  it('publishes a held contract on the judges\' passed check with their fixes and claims, rejects another (kept), and the owner\'s review no longer lists them', async () => {
+    const { db } = await setup();
+    const { applyCheckCorrections, publishByOwnerDecision, rejectByDecision } = await import('../src/modules/observatory/store.js');
+    const { reviewQueue } = await import('../src/admin/public-procurement.js');
+    const o = await importFile(db, batch([line('j-1', { check: { status: 'uncertain' } }), line('j-2', { check: { status: 'uncertain' } }), line('j-3')], 'passed'));
+    const [pub, rej] = o.held.map((x) => x.id) as [string, string];
+    const waiting = await reviewQueue(db);
+    expect(waiting.map((i) => i.id)).toEqual(expect.arrayContaining([pub, rej, o.published[0]]));
+    const by = 'import (adjudication test, owner decision 17: independent judges, not yet reviewed by a person)';
+    const cur = (await loadRecord(db, PUBLIC_PROCUREMENT, pub))!;
+    await applyCheckCorrections(db, PUBLIC_PROCUREMENT, pub, { fields: { value_amount: 90000, check_status: 'passed', check_notes: 'judges re-opened the notice (test)' },
+      claims: [...cur.claims.filter((c) => c.field !== 'value_amount'), { field: 'value_amount', statement: null, quote: 'Lot 2 value £90,000 (sample).', page: null, section: null, source_index: 0 } as any] }, by, 'judges\' fixes (test)');
+    const fixed = (await loadRecord(db, PUBLIC_PROCUREMENT, pub))!;
+    expect(fixed.claims.find((c) => c.field === 'value_amount')?.quote).toBe('Lot 2 value £90,000 (sample).');
+    await publishByOwnerDecision(db, PUBLIC_PROCUREMENT, pub, { approver: 'Owner decision 17 (test)', publisher: 'Adjudication test publication', checkedOn: '2026-12-08',
+      reference: 'docs/prompts/OWNER-DECISIONS-2026-12-08.md, owner decision 17; test line 1', note: 'not yet reviewed by a person (test)' });
+    await rejectByDecision(db, PUBLIC_PROCUREMENT, rej, { by, reason: 'AI not the thing bought (test)', reference: 'owner decision 17; test line 2' });
+    const states = Object.fromEntries((await db.query<{ id: string; state: string; approval_basis: string }>(`SELECT id, state, approval_basis FROM obs_records WHERE id = ANY($1::text[])`, [[pub, rej]])).rows.map((r) => [r.id, `${r.state}/${r.approval_basis}`]));
+    expect(states).toEqual({ [pub]: 'published/owner_decision', [rej]: 'rejected/person' });
+    const { decideHold } = await import('../src/modules/publishing/holds.js');
+    for (const [id, st] of [[pub, 'published'], [rej, 'rejected']] as const) {
+      for (const h of (await db.query<{ id: number }>(`SELECT id::int AS id FROM pub_holds WHERE subject_id = $1 AND state = 'held'`, [id])).rows) await decideHold(db, h.id, st, { name: by, staffId: null }, 'judges (test)');
+    }
+    const ids = (await reviewQueue(db)).map((i) => i.id);
+    expect(ids).not.toContain(pub);
+    expect(ids).not.toContain(rej);
+    expect(ids).toContain(o.published[0]);   // published under decision P, not decided by the judges: still waiting
+  });
+});
