@@ -13,6 +13,7 @@ Panel under decision 17: judge A (first pass, sources re-opened into fetchA), ju
   - December 2026 update: monthly update #1, opened for the six gated databases and cancelled before any step (no collection); approval recorded per database by the account "Claude (AI model): December 2026 monthly approval delegated by the owner (decision 19)" (inactive, cannot sign in) with the note "approved by Claude under owner decision 19 (owner: approvals by the owner start with the January 2027 update)"; then the 69 items the panel decided to publish adopted into it and published
   - Law Provision Matrix: 4 laws, 124 cells published (first_release_ai_checked); first releases closed
   - state duties: 10 duties and 10 delivery records published (owner_decision_batch); Texas SB 1964 (RIP-R2-022) rejected
-- [ ] Preview data refresh
+- [x] Preview data refresh (8 Dec 2026, 18:57 UTC): make.mjs, capture-explorer.mjs, capture-extra.mjs on a copy of the preview database taken after the apply, under build.lock, into publish3/data-src
+- [x] Decision-14 bar (scripts/section-bar.mts): no section verdict changed; two O3 parts now pass because of these publications: Security incidents (36 records / 4 sources without them, 75 / 6 with) and Risk register (34 / 4 → 44 / 6); Risk assessments stays below (12 records)
 
 Resume: verdict files are append-only; a judge skips ids already in its file.
