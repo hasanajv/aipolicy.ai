@@ -1,0 +1,108 @@
+Publication bar (decisions 14-16), 2026-12-08. Section: >=50 records, >=10 sources, >=5 jurisdictions. Part: >=20 records, >=5 sources.
+
+| Section / part | Records | Sources | Jurisdictions | Verdict |
+|---|---:|---:|---:|---|
+| **1 AI Law & Standards Database** | 561 | 409 | 118 | PASS |
+| &nbsp;&nbsp;↳ Laws, bills and regulations (/intelligence-hub/regulations/) | 333 | 244 | 73 | PASS |
+| &nbsp;&nbsp;↳ Policies and strategies (/intelligence-hub/policies/) | 196 | 176 | 102 | PASS |
+| &nbsp;&nbsp;↳ International agreements (/intelligence-hub/international/) | 32 | 36 | 0 | PASS |
+| &nbsp;&nbsp;↳ Compare article by article (/ai-law-provisions/), cells | 894 | 19 | 18 | PASS |
+| &nbsp;&nbsp;↳ Provision changes (/ai-law-provisions/changes/), text versions | 32 | 19 | 18 | PASS |
+| &nbsp;&nbsp;↳ Implementation tracker (/intelligence-hub/implementation/) | 0 | 0 | 0 | REMOVE |
+| &nbsp;&nbsp;↳ Bills step by step (/intelligence-hub/law-and-standards/bills/) | 11 | 4 | 2 | REMOVE |
+| &nbsp;&nbsp;↳ Compare proposals (/intelligence-hub/law-and-standards/compare-proposals/) | 8 | 6 | 0 | REMOVE |
+| **2 Rules in Practice Tracker** | 635 | 96 | 76 | PASS |
+| &nbsp;&nbsp;↳ Governance implementation (/rules-in-practice/) | 80 | 61 | 54 | PASS |
+| &nbsp;&nbsp;↳ Standards implementation (/rules-in-practice/standards/) | 41 | 8 | 6 | PASS |
+| &nbsp;&nbsp;↳ Duties on the state (/ai-law-provisions/state-duties/), duties | 101 | 9 | 9 | PASS |
+| &nbsp;&nbsp;↳ Duties on the state: delivery checks | 413 | 39 | 36 | PASS |
+| **3 Global Algorithm Register** | 10214 | 50 | 48 | PASS |
+| &nbsp;&nbsp;↳ Systems (/intelligence-hub/algorithm-register/) | 9989 | 36 | 48 | PASS |
+| &nbsp;&nbsp;↳ Impact assessments (/intelligence-hub/algorithm-register/impact-assessments/) | 225 | 19 | 5 | PASS |
+| &nbsp;&nbsp;↳ Register changes (/intelligence-hub/algorithm-register/changes/) | 0 | 0 | 0 | REMOVE |
+| **4 AI Evaluation & Audit Database** | 136 | 25 | 7 | PASS |
+| **5 AI Incident Map** | 203 | 295 | 35 | PASS |
+| &nbsp;&nbsp;↳ Incident Map changes (/registry/incident-map/changes/) | 266 | 295 | 35 | PASS |
+| **6 aipolicy Bias Registry** | 0 | 0 | 0 | EXEMPT (owner, decision 14) |
+| **7 AI Enforcement & Litigation Tracker** | 188 | 72 | 34 | PASS |
+| **8 AI Remedy Database** | 109 | 53 | 25 | KEPT (owner, decision 16) |
+| **9 Where to turn (hidden until go-live)** | 72 | 69 | 47 | PASS |
+| **10 Public AI Procurement Database (hidden until go-live)** | 977 | 5 | 31 | REMOVE |
+| **O1 Frontier AI & Commitments Observatory** | 845 | 50 | 16 | PASS |
+| &nbsp;&nbsp;↳ Models (/observatories/frontier-ai-commitments/models/) | 225 | 26 | 15 | PASS |
+| &nbsp;&nbsp;↳ Commitments Tracker (/observatories/frontier-ai-commitments/commitments/) | 558 | 22 | 3 | PASS |
+| &nbsp;&nbsp;↳ Chips and export controls (/observatories/frontier-ai-commitments/export-controls/) | 0 | 0 | 0 | REMOVE |
+| &nbsp;&nbsp;↳ Frontier developments (feed) | 62 | 19 | 10 | PASS |
+| **O2 AI Policy Pipeline Observatory** | 816 | 86 | 41 | PASS |
+| &nbsp;&nbsp;↳ Strategic measures (own records) | 3 | 3 | 2 | REMOVE |
+| &nbsp;&nbsp;↳ Geopolitics developments (held from view by placeOf) | 807 | 79 | 41 | PASS |
+| &nbsp;&nbsp;↳ Where the debates stand (/observatories/policy-pipeline/debates/) | 6 | 9 | 0 | REMOVE |
+| **O3 AI Safety & Risk Observatory** | 453 | 37 | 25 | PASS |
+| &nbsp;&nbsp;↳ Safety commitments | 44 | 11 | 0 | PASS |
+| &nbsp;&nbsp;↳ Safety frameworks | 34 | 18 | 5 | PASS |
+| &nbsp;&nbsp;↳ Risk register | 44 | 6 | 5 | PASS |
+| &nbsp;&nbsp;↳ Security incidents | 75 | 6 | 1 | PASS |
+| &nbsp;&nbsp;↳ Risk assessments | 12 | 6 | 5 | REMOVE |
+| &nbsp;&nbsp;↳ Safety research (view of research publications) | 168 | 7 | 19 | PASS |
+| &nbsp;&nbsp;↳ Safety and risk developments (feed) | 76 | 11 | 7 | PASS |
+| &nbsp;&nbsp;↳ PROPOSED: Risk register, assessments and security incidents as one part | 131 | 12 | 5 | PASS |
+| &nbsp;&nbsp;↳ PROPOSED: Developments of the remaining observatories, one feed | 138 | 28 | 14 | PASS |
+| **O4 AI & Society Observatory** | 1053 | 44 | 71 | PASS |
+| &nbsp;&nbsp;↳ Official indicators | 117 | 5 | 37 | PASS |
+| &nbsp;&nbsp;↳ Public opinion | 808 | 8 | 64 | PASS |
+| &nbsp;&nbsp;↳ Evidence tracker (studies) | 16 | 4 | 4 | REMOVE (within 30%) |
+| &nbsp;&nbsp;↳ Society developments (feed) | 112 | 33 | 17 | PASS |
+| &nbsp;&nbsp;↳ Research & Analysis: library / AI Research publications (/research/library/, /observatories/ai-research/) | 168 | 7 | 19 | PASS |
+
+Top sources per row:
+  db1: iso.org 65, windows.net 65, ca.gov 26, oecd.ai 19, cms.law 18
+  db1.legal: iso.org 65, windows.net 65, ca.gov 25, federalregister.gov 15, ropesgray.com 10
+  db1.policies: oecd.ai 16, cms.law 13, europa.eu 9, nist.gov 7, industry.gov.au 5
+  db1.international: un.org 6, gov.uk 4, pib.gov.in 2, soumu.go.jp 2, au.int 1
+  db1.matrix: ca.gov 155, cac.gov.cn 92, europa.eu 62, law.go.kr 62, ilga.gov 62
+  db1.provchanges: ca.gov 5, europa.eu 4, cac.gov.cn 3, law.go.kr 2, ilga.gov 2
+  db1.implementation: -
+  db1.bills: govinfo.gov 10, congress.gov 9, europa.eu 1, senate.gov 1
+  db1.compare: govinfo.gov 3, darioamodei.com 1, whitehouse.gov 1, europa.eu 1, cac.gov.cn 1
+  db2: europa.eu 86, overheid.nl 31, normattiva.it 19, ca.gov 12, law.go.kr 8
+  db2.gov: oecd.ai 8, artificialintelligenceact.eu 6, cms.law 5, gub.uy 2, overheid.nl 2
+  db2.std: overheid.nl 29, gov.uk 3, sf.gov 2, scottishairegister.com 2, euskadi.eus 2
+  db2.duties: europa.eu 54, normattiva.it 15, ca.gov 8, law.go.kr 6, govinfo.gov 5
+  db2.delivery: europa.eu 30, normattiva.it 3, ca.gov 3, gov.uk 3, coag.gov 2
+  db3: github.com 4146, githubusercontent.com 4077, overheid.nl 1696, europa.eu 1447, canada.ca 490
+  db3.systems: github.com 4077, githubusercontent.com 4077, overheid.nl 1692, europa.eu 1447, canada.ca 452
+  db3.ia: github.com 69, canada.ca 38, ct.gov 28, dhs.gov 27, overheid.nl 4
+  db3.changes: -
+  db4: aisi.gov.uk 24, metr.org 22, irregular.com 21, go.gov.sg 12, canada.ca 10
+  db5: govinfo.gov 13, garanteprivacy.it 12, biometricupdate.com 10, priv.gc.ca 7, europa.eu 6
+  db5.changes: govinfo.gov 21, biometricupdate.com 12, garanteprivacy.it 12, techcrunch.com 10, europa.eu 9
+  db6: -
+  db7: garanteprivacy.it 14, govinfo.gov 12, ftc.gov 8, priv.gc.ca 7, autoriteitpersoonsgegevens.nl 5
+  db8: europa.eu 25, officiele-overheidspublicaties.nl 10, ftc.gov 8, toeslagen.nl 8, gesetze-im-internet.de 5
+  db9: europa.eu 3, ip-rs.si 2, dvi.gov.lv 1, public.lu 1, dsb.gv.at 1
+  db10: service.gov.uk 412, usaspending.gov 268, europa.eu 260, sam.gov 22, tenders.gov.au 15
+  o1: gov.uk 247, archives.gov 128, huggingface.co 94, openai.com 44, claude.com 41
+  o1.models: huggingface.co 92, microsoft.ai 20, openai.com 18, blog.google 16, mistral.ai 13
+  o1.commitments: gov.uk 247, archives.gov 128, claude.com 41, openai.com 21, microsoft.com 19
+  o1.export: -
+  o1.dev: cac.gov.cn 9, blog.google 8, nvidia.com 6, openai.com 5, deepseek.com 5
+  o2: govinfo.gov 333, congress.gov 305, nj.us 97, leg.br 76, federalregister.gov 48
+  o2.measures: europa.eu 1, canada.ca 1, gov.br 1
+  o2.dev: govinfo.gov 329, congress.gov 305, nj.us 97, leg.br 76, federalregister.gov 48
+  o2.debates: darioamodei.com 5, govinfo.gov 4, whitehouse.gov 3, senate.gov 2, europa.eu 2
+  o3: aisi.gov.uk 76, openai.com 54, doi.org 53, gov.uk 37, arxiv.org 32
+  o3.commit: gov.uk 20, elysee.fr 20, archives.gov 15, europa.eu 9, amazon.science 1
+  o3.frameworks: anthropic.com 6, x.ai 4, claude.com 4, googleapis.com 4, openai.com 3
+  o3.register: internationalaisafetyreport.org 26, gov.uk 6, nist.gov 6, ncsc.gov.uk 3, cyber.gc.ca 2
+  o3.security: openai.com 33, mitre.org 15, cisa.gov 12, ic3.gov 10, anthropic.com 4
+  o3.assess: internationalaisafetyreport.org 4, gov.uk 3, ncsc.gov.uk 2, europa.eu 1, nist.gov 1
+  o3.research: doi.org 53, aisi.gov.uk 48, arxiv.org 32, openalex.org 27, anthropic.com 18
+  o3.dev: aisi.gov.uk 28, aisi.go.jp 13, gov.uk 8, ncsc.gov.uk 6, nist.gov 5
+  fold.o3.risk: openai.com 33, internationalaisafetyreport.org 30, mitre.org 15, cisa.gov 12, ic3.gov 10
+  fold.dev: aisi.gov.uk 30, aisi.go.jp 13, openai.com 9, cac.gov.cn 9, blog.google 8
+  o4: pewresearch.org 301, ipsos.com 220, kpmg.com 190, europa.eu 166, gov.uk 33
+  o4.indicators: europa.eu 106, stat.fi 3, statbank.dk 3, scb.se 3, ssb.no 2
+  o4.opinion: pewresearch.org 271, ipsos.com 220, kpmg.com 190, europa.eu 55, ico.org.uk 29
+  o4.evidence: doi.org 16, nber.org 3, arxiv.org 2, ilo.org 1
+  o4.dev: pewresearch.org 30, ons.gov.uk 14, gov.uk 13, gallup.com 7, ilo.org 5
+  r1: doi.org 53, aisi.gov.uk 48, arxiv.org 32, openalex.org 27, anthropic.com 18
