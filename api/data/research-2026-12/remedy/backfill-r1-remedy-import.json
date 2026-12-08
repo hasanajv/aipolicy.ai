@@ -1,0 +1,1636 @@
+{
+  "file": "data/research-2026-12/remedy/backfill-r1-remedy.jsonl",
+  "gate": "PASSED (not held).",
+  "dry": false,
+  "lines": 354,
+  "eligible": 267,
+  "unsupported": [],
+  "records": 28,
+  "filled": {
+    "event.adopted": 17,
+    "event.applicable": 17,
+    "eligibility_text": 28,
+    "procedure_text": 22,
+    "remedies_text": 21,
+    "remedy_types": 18,
+    "time_limits_text": 15,
+    "costs_text": 10,
+    "appeal_text": 10,
+    "formal_status": 7,
+    "formal_status_source": 7,
+    "event.entered_into_force": 6,
+    "legal_basis_provision": 3,
+    "institution_name": 1,
+    "jurisdiction": 4,
+    "event.amended": 3,
+    "languages_text": 2,
+    "legal_basis_instrument": 1,
+    "use_text": 7,
+    "use_source": 7,
+    "use_count": 7,
+    "use_unit": 7,
+    "use_period_from": 7,
+    "use_period_to": 7
+  },
+  "conflicts": [],
+  "blocked": [
+    {
+      "record_id": "AM-B6FA2955",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-011",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-5EF3BC2B",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-021",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-CF81C0D1",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-031",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-042",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-053",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-064",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-075",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-82DCC3FD",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-087",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-BDF7A64B",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-099",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-BE14AC4C",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-112",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-6A63B0FE",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-124",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-138",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-149",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-026F0BCB",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-161",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-EC9F167E",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-173",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-06331B5F",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-184",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-8EE7CBEA",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-195",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-207",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-1C41A59B",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-223",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-239",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-255",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-269",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-283",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-297",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-311",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "use_count",
+      "line": "rmbf-2026-12-b1-306",
+      "value": 5077,
+      "rule": "evidence of use only with its source: the record's evidence of use has no checked source, this value from https://www.autoriteitpersoonsgegevens.nl/system/files?file=2026-06%2FRapportage+klachten+2025.pdf"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "use_unit",
+      "line": "rmbf-2026-12-b1-307",
+      "value": "nationale klachten ontvangen (national complaints received)",
+      "rule": "evidence of use only with its source: the record's evidence of use has no checked source, this value from https://www.autoriteitpersoonsgegevens.nl/system/files?file=2026-06%2FRapportage+klachten+2025.pdf"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "use_period_from",
+      "line": "rmbf-2026-12-b1-308",
+      "value": "2025",
+      "rule": "evidence of use only with its source: the record's evidence of use has no checked source, this value from https://www.autoriteitpersoonsgegevens.nl/system/files?file=2026-06%2FRapportage+klachten+2025.pdf"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "use_period_to",
+      "line": "rmbf-2026-12-b1-309",
+      "value": "2025",
+      "rule": "evidence of use only with its source: the record's evidence of use has no checked source, this value from https://www.autoriteitpersoonsgegevens.nl/system/files?file=2026-06%2FRapportage+klachten+2025.pdf"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "legal_basis_instrument",
+      "line": "rmbf-2026-12-b1-325",
+      "value": "Regolamento (UE) 2016/679, art. 77; Codice in materia di protezione dei dati personali (d.lgs. 196/2003), artt. da 140-bis a 143",
+      "rule": "acc_practice_separate_from_law: the law is named on the page cited for the practical availability; its source must be the official text"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-326",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-340",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "date_key",
+      "line": "rmbf-2026-12-b1-354",
+      "value": "2026-12-08",
+      "rule": "acc_main_date_not_check_day: the main date of a mechanism is never the day a source was read (definition.ts, final audit 26 Nov 2026); the dates of the instrument are its events"
+    }
+  ],
+  "not_found": [],
+  "already": 0,
+  "derived": [
+    {
+      "record_id": "AM-B6FA2955",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-B6FA2955",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-B6FA2955",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-B6FA2955",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-B6FA2955",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-B6FA2955",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-5EF3BC2B",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-5EF3BC2B",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-5EF3BC2B",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-5EF3BC2B",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-CF81C0D1",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-CF81C0D1",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-CF81C0D1",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-CF81C0D1",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-CF81C0D1",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-CF81C0D1",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-7E3B893D",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-438C99BF",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-95A2317E",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-74C0B857",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-82DCC3FD",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-82DCC3FD",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32024R1689"
+    },
+    {
+      "record_id": "AM-82DCC3FD",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-82DCC3FD",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32024R1689"
+    },
+    {
+      "record_id": "AM-82DCC3FD",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-82DCC3FD",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32024R1689"
+    },
+    {
+      "record_id": "AM-BDF7A64B",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BDF7A64B",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32024R1689"
+    },
+    {
+      "record_id": "AM-BE14AC4C",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BE14AC4C",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32024R1689"
+    },
+    {
+      "record_id": "AM-BE14AC4C",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BE14AC4C",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32024R1689"
+    },
+    {
+      "record_id": "AM-6A63B0FE",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-6A63B0FE",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32024R1689"
+    },
+    {
+      "record_id": "AM-6A63B0FE",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-6A63B0FE",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32024R1689"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "institution_status",
+      "from": "not_stated",
+      "to": "named"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "institution_source",
+      "from": null,
+      "to": "https://sso.agc.gov.sg/Act/OSRAA2025"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://sso.agc.gov.sg/Act/OSRAA2025?ProvIds=P14-"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://sso.agc.gov.sg/Act/OSRAA2025?ProvIds=P14-"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://sso.agc.gov.sg/Act/OSRAA2025?ProvIds=P17-"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-EDD3810E",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://sso.agc.gov.sg/Act/OSRAA2025"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-E47EDE27",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
+    },
+    {
+      "record_id": "AM-026F0BCB",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-026F0BCB",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+    },
+    {
+      "record_id": "AM-026F0BCB",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-026F0BCB",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+    },
+    {
+      "record_id": "AM-026F0BCB",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-026F0BCB",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+    },
+    {
+      "record_id": "AM-EC9F167E",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-EC9F167E",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+    },
+    {
+      "record_id": "AM-EC9F167E",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-EC9F167E",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+    },
+    {
+      "record_id": "AM-EC9F167E",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-EC9F167E",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+    },
+    {
+      "record_id": "AM-06331B5F",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-06331B5F",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+    },
+    {
+      "record_id": "AM-8EE7CBEA",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-8EE7CBEA",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-C1AF63FC",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+    },
+    {
+      "record_id": "AM-1C41A59B",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1C41A59B",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf"
+    },
+    {
+      "record_id": "AM-1C41A59B",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1C41A59B",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf"
+    },
+    {
+      "record_id": "AM-1C41A59B",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1C41A59B",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-3AF3470F",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/discriminatieklachten-en-verzoek"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/discriminatieklachten-en-verzoek"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/discriminatieklachten-en-verzoek"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/discriminatieklachten-en-verzoek"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/discriminatieklachten-en-verzoek"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/discriminatieklachten-en-verzoek"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "languages_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "languages_source",
+      "from": null,
+      "to": "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/discriminatieklachten-en-verzoek"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "legal_basis_status",
+      "from": "not_checked",
+      "to": "named"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "legal_basis_source",
+      "from": null,
+      "to": "https://publicaties.mensenrechten.nl/publicatie/62446f1a20f34f5d83621065"
+    },
+    {
+      "record_id": "AM-9E2DDD37",
+      "field": "use_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.defenseurdesdroits.fr/demander-de-laide-au-defenseur-des-droits-146"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.defenseurdesdroits.fr/demander-de-laide-au-defenseur-des-droits-146"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://www.defenseurdesdroits.fr/demander-de-laide-au-defenseur-des-droits-146"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.defenseurdesdroits.fr/demander-de-laide-au-defenseur-des-droits-146"
+    },
+    {
+      "record_id": "AM-6D6B2324",
+      "field": "use_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.nationaleombudsman.nl/klacht-indienen/uw-klacht"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.nationaleombudsman.nl/klacht-indienen/uw-klacht"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://www.nationaleombudsman.nl/english/how-we-work"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.nationaleombudsman.nl/english/how-we-work"
+    },
+    {
+      "record_id": "AM-B9C57083",
+      "field": "use_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.ombudsman.org.uk/making-complaint"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.ombudsman.org.uk/making-complaint/making-complaint-about-uk-government-service"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://www.ombudsman.org.uk/making-complaint/making-complaint-about-uk-government-service"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://www.ombudsman.org.uk/sites/default/files/2026-08/the_ombudsman_s_annual_report_and_accounts_2025_to_2026_updated_aug_26.pdf"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.ombudsman.org.uk/making-complaint/how-we-deal-complaints"
+    },
+    {
+      "record_id": "AM-BBC4AFDC",
+      "field": "use_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "languages_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-4C4B3B49",
+      "field": "languages_source",
+      "from": null,
+      "to": "https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.garanteprivacy.it/diritti/come-agire-per-tutelare-i-tuoi-dati-personali/reclamo"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.garanteprivacy.it/diritti/come-agire-per-tutelare-i-tuoi-dati-personali/reclamo"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://www.garanteprivacy.it/garante/document?ID=9107633"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.garanteprivacy.it/diritti/come-agire-per-tutelare-i-tuoi-dati-personali/reclamo"
+    },
+    {
+      "record_id": "AM-30AE434D",
+      "field": "use_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://www.cnil.fr/fr/adresser-une-plainte"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://www.cnil.fr/fr/adresser-une-plainte"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://www.cnil.fr/fr/adresser-une-plainte"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "costs_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "costs_source",
+      "from": null,
+      "to": "https://publications.europa.eu/resource/celex/32016R0679"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://www.cnil.fr/fr/adresser-une-plainte"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://www.cnil.fr/fr/adresser-une-plainte"
+    },
+    {
+      "record_id": "AM-AFE8278B",
+      "field": "use_status",
+      "from": "not_stated",
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "eligibility_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "eligibility_source",
+      "from": null,
+      "to": "https://ico.org.uk/make-a-complaint/data-protection-complaints/"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "procedure_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "procedure_source",
+      "from": null,
+      "to": "https://ico.org.uk/make-a-complaint/data-protection-framework/"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "time_limits_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "time_limits_source",
+      "from": null,
+      "to": "https://ico.org.uk/make-a-complaint/data-protection-complaints/"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "appeal_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "appeal_source",
+      "from": null,
+      "to": "https://ico.org.uk/make-a-complaint/data-protection-framework/"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "remedies_status",
+      "from": null,
+      "to": "stated"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "remedies_source",
+      "from": null,
+      "to": "https://ico.org.uk/make-a-complaint/data-protection-framework/"
+    },
+    {
+      "record_id": "AM-1E736801",
+      "field": "use_status",
+      "from": "not_stated",
+      "to": "stated"
+    }
+  ],
+  "versions": 28
+}

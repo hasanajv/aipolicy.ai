@@ -17,9 +17,9 @@ Owner decision 17 says there is no human review queue. Every held or candidate r
 - **Disagreements:** 4. In 3 of them A rejected and B published. In 1, A published and B rejected.
 - **Fixes:** on none of the 36 agreed publishes were the two sets of fixes identical.
   - **Wording only (25 DHS/FTC privacy impact assessment records):** B adds a method note saying the PIA assesses the host system, not necessarily the AI component. On some records the two document titles differ only in format or by an edition qualifier. The final record takes A's fields plus B's method note.
-  - **Compatible (4):** IA-56022EB6, IA-CDE81FB6, IA-59A32852 and IA-8DDD633E. B labels the extra sources that A also said to keep. The final record takes both sets of fixes.
+  - **Compatible (3):** IA-56022EB6, IA-59A32852 and IA-8DDD633E. B labels the extra sources that A also said to keep. The final record takes both sets of fixes.
   - **No fix needed (1):** AR-9E2627DDFB. B's note repeats one the record already has, so the record is published with no fixes.
-  - **Real differences (7), settled by tie-break:** the statuses of three register entries and four impact-assessment records. See the next section.
+  - **Real differences (7), settled by tie-break:** the statuses of three register entries and four impact-assessment records. Six are in the next section. The seventh, IA-CDE81FB6 (CBP traveller self-service PIA), is published with A's document title, because B's edition qualifier "(update (j), July 2024)" could not be re-checked (dhs.gov answers 403 here); B's supporting sources and method note are kept.
 - **Names to remove:** neither judge listed any.
 
 ## Tie-breaks

@@ -1,0 +1,95 @@
+{
+  "file": "data/research-2026-12/algorithm-register/backfill-r1-algorithm-register.jsonl",
+  "gate": "PASSED (not held).",
+  "dry": false,
+  "lines": 8099,
+  "eligible": 2145,
+  "unsupported": [],
+  "records": 2026,
+  "filled": {
+    "risks_text": 104,
+    "mitigation_text": 75,
+    "conclusion_stated": 43,
+    "assessed_on": 2,
+    "source_updated": 64,
+    "first_published": 1847,
+    "start_date": 1,
+    "end_date": 1
+  },
+  "conflicts": [],
+  "blocked": [
+    {
+      "record_id": "IA-A5D53DA7",
+      "field": "assessed_on",
+      "line": "arbf-2026-12-b1-00079",
+      "value": "2021-08-18",
+      "rule": "ia_planned_is_not_completed: an assessment date and a conclusion are recorded only for an assessment a source states is completed (completion: not_stated)"
+    },
+    {
+      "record_id": "IA-E0081E51",
+      "field": "assessed_on",
+      "line": "arbf-2026-12-b1-00479",
+      "value": "2022-08-08",
+      "rule": "ia_planned_is_not_completed: an assessment date and a conclusion are recorded only for an assessment a source states is completed (completion: not_stated)"
+    },
+    {
+      "record_id": "IA-1BF1389D",
+      "field": "assessed_on",
+      "line": "arbf-2026-12-b1-00609",
+      "value": "2023-11-20",
+      "rule": "ia_planned_is_not_completed: an assessment date and a conclusion are recorded only for an assessment a source states is completed (completion: not_stated)"
+    },
+    {
+      "record_id": "IA-1817AAB7",
+      "field": "document_url",
+      "line": "arbf-2026-12-b1-00626",
+      "value": "https://assets.publishing.service.gov.uk/media/66d83f677a73423428aa2f14/School_attendance_data_collection_DPIA.pdf",
+      "rule": "ia_document_with_address: a document address goes with the availability \"published\" or \"summary published\" (availability: not_stated); an editor sets both"
+    },
+    {
+      "record_id": "IA-1817AAB7",
+      "field": "conclusion_stated",
+      "line": "arbf-2026-12-b1-00627",
+      "value": "This assessment is completed in consideration of Data Protection legislation and assures of compliance with that legislation.",
+      "rule": "ia_planned_is_not_completed: an assessment date and a conclusion are recorded only for an assessment a source states is completed (completion: not_stated)"
+    },
+    {
+      "record_id": "IA-1817AAB7",
+      "field": "assessed_on",
+      "line": "arbf-2026-12-b1-00630",
+      "value": "2024-09",
+      "rule": "ia_planned_is_not_completed: an assessment date and a conclusion are recorded only for an assessment a source states is completed (completion: not_stated)"
+    },
+    {
+      "record_id": "IA-82DAA312",
+      "field": "conclusion_stated",
+      "line": "arbf-2026-12-b1-00744",
+      "value": "Yes, the use of the system is proportional. The goal is to overcome the limitations of keyword search in a large, growing body of literature.",
+      "rule": "ia_planned_is_not_completed: an assessment date and a conclusion are recorded only for an assessment a source states is completed (completion: not_stated)"
+    },
+    {
+      "record_id": "IA-82DAA312",
+      "field": "assessed_on",
+      "line": "arbf-2026-12-b1-00747",
+      "value": "2025-11-11",
+      "rule": "ia_planned_is_not_completed: an assessment date and a conclusion are recorded only for an assessment a source states is completed (completion: not_stated)"
+    }
+  ],
+  "not_found": [],
+  "already": 0,
+  "derived": [
+    {
+      "record_id": "IA-127F9335",
+      "field": "date_key",
+      "from": null,
+      "to": "2025-12"
+    },
+    {
+      "record_id": "IA-529DBE45",
+      "field": "date_key",
+      "from": null,
+      "to": "2024-03-12"
+    }
+  ],
+  "versions": 2026
+}

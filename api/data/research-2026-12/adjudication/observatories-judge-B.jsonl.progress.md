@@ -1,3 +1,4 @@
 # observatories judge B progress (8 Dec 2026)
-DONE: 69/223 (47 non-publication records + 22 research publications). Metadata cache complete: /dev/shm/obsB/meta.jsonl.
-NEXT: 16 socioeconomic studies, then 160 research publications (metadata re-opened via arXiv API / Crossref / DataCite into /dev/shm/obsB/meta.jsonl).
+DONE: 223/223. All items decided (161 publish, 62 reject; 108 publish decisions carry field fixes; no names to redact).
+Sources re-opened 8 Dec 2026 via arXiv API, Crossref, DataCite, doi.org metadata, OpenAlex and publisher pages.
+NEXT: nothing; ready for merge with judge A.
