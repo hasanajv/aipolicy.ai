@@ -14,7 +14,7 @@ html.app-sheet-open, html.app-sheet-open body { overflow: hidden; }
   background: rgba(246,243,236,.82); -webkit-backdrop-filter: saturate(1.8) blur(18px); backdrop-filter: saturate(1.8) blur(18px);
   border-bottom: 1px solid transparent; transition: border-color .2s ease, background-color .2s ease; }
 .app-bar[data-scrolled] { border-bottom-color: rgba(22,26,34,.12); background: rgba(246,243,236,.9); }
-.app-bar__in { max-width: 47.5rem; margin: 0 auto; box-sizing: border-box; height: var(--app-bar-h); padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+.app-bar__in { max-width: 40rem; margin: 0 auto; box-sizing: border-box; height: var(--app-bar-h); padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; position: relative; }
 .app-bar__lead { min-width: 0; display: flex; align-items: center; }
 .app-bar__logo { display: flex; align-items: center; min-height: 44px; padding-left: 4px; }
@@ -215,7 +215,8 @@ html.is-app main details > summary { min-height: 44px; box-sizing: border-box; d
   margin: -6px -16px 0; padding: 10px 20px 40px; isolation: isolate; }
 /* no grid (owner, 2 Dec 2026): the soft warm light of the website hero's top right, a rose glow behind the heading and a
    paler one lower down */
-.hx-first::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+/* full width of the screen (8 Dec 2026): on a wide screen the glow no longer stops in a hard edge beside the column */
+.hx-first::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; pointer-events: none;
   background:
     radial-gradient(70% 38% at 88% 6%, rgba(232,190,178,.55) 0, rgba(246,228,223,.35) 45%, transparent 75%),
     radial-gradient(60% 30% at 8% 34%, rgba(251,243,224,.95) 0, transparent 70%),
@@ -317,7 +318,7 @@ html.is-app [class*="ac-"] { --ac-field: var(--app-card); }
 /* the news rows: the section above the headline (another rule made the row a flex line) */
 .np-fold > summary { display: block !important; }
 /* the tab bar keeps clear of the phone's rounded corners, so "Research" and "News" are never cut (owner, 2 Dec 2026) */
-html.is-app .app-tabs { padding-left: max(14px, env(safe-area-inset-left, 0px)) !important; padding-right: max(14px, env(safe-area-inset-right, 0px)) !important; }
+html.is-app .app-tabs { padding-left: max(14px, env(safe-area-inset-left, 0px), calc((100vw - 40rem) / 2)) !important; padding-right: max(14px, env(safe-area-inset-right, 0px), calc((100vw - 40rem) / 2)) !important; }
 html.is-app .app-tab__label { font-size: 0.65625rem; letter-spacing: -.015em; }
 
 /* ---- The top bar, seamless (owner, 2 Dec 2026: "this is not smooth") ----

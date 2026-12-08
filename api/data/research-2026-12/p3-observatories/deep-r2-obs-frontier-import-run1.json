@@ -501,5 +501,6 @@
    "outcome": "invalid",
    "reason": "A development needs its observatory, kind, evidence status, the source address and the source's own words. (obd_quoted)"
   }
- ]
+ ],
+ "complete_back_to_withdrawn": "8 Dec 2026: the date 2025-01-01 (earliest block start, importer default) was removed from the settings afterwards; the coverage note (deep-r2-obs-frontier.md) says these developers are only partly researched back to early 2025 and the dataset-level date does not move. Next imports of observatory research: --complete-back-to none unless the coverage note states a complete period."
 }

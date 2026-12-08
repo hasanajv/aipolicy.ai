@@ -24,7 +24,7 @@
     "missingNote": "A missing value is shown as its state — not collected, not applicable, or no evidence found — never as 0 or \"no\"."
   },
   "home": {
-    "pageTitle": "AI Governance Implementation Database — aipolicy",
+    "pageTitle": "Rules in Practice Tracker — aipolicy",
     "title": "AI Governance Implementation Database",
     "lede": "How AI governance is put into practice — in law, in institutions and in what public bodies actually do — observed indicator by indicator, per jurisdiction, each value with its source.",
     "description": "Indicators of how AI governance is implemented in each jurisdiction, each observation with its source. Not a ranking. A living database, updated monthly.",
@@ -37,7 +37,7 @@
     "counts": "{approved} indicators approved · {draft} indicators awaiting a researcher's approval · {obs} observations published"
   },
   "codebook": {
-    "pageTitle": "Indicator codebook — AI Governance Implementation Database — aipolicy",
+    "pageTitle": "Indicator codebook — Governance implementation — Rules in Practice Tracker — aipolicy",
     "title": "Indicator codebook",
     "lede": "Every indicator with its concept, operational definition, unit, source, coding rules, evidence requirements, missing-data treatment, update frequency and limitations. Indicators are drafts until a researcher approves them.",
     "filters": {
