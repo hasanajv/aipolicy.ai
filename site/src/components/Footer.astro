@@ -15,15 +15,15 @@ const showSignup = on('monthlySignup');
 // A link with "when" appears only once its condition holds: "apiDocsListed" — the Public API page is listed only once
 // info@aipolicy.ai works (owner decision B11, 24 Nov 2026; content/api-docs.json listing.listed).
 const shown = (l: { when?: string; href: string }) => (!l.when || (l.when === 'apiDocsListed' && apiDocs.listing?.listed === true)) && !hiddenHref(l.href);
-const colTitle = 'font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:10px;';
+const colTitle = 'font-size:0.6875rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#4A4F5C; margin-bottom:16px;';
 const hasStatus = Astro.slots.has('status');
 ---
-<footer style="padding:36px 0 22px; background:#EDE8DB; border-top:1px solid #DCD6C8;">
+<footer style="padding:72px 0 28px; background:#F3F0E8; border-top:1px solid #E6E1D5;">
   <div style="max-width:var(--page-max); box-sizing:border-box; margin:0 auto; padding:0 32px;">
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap:24px; margin-bottom:22px; align-items:start;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:48px 40px; margin-bottom:56px; align-items:start;">
       <div>
-        <Logo size={24} />
-        <p style="font-size:0.8125rem; line-height:1.5; color:#4A4F5C; max-width:260px; margin:12px 0 8px;">{f.blurb}</p>
+        <Logo size={30} />
+        <p style="font-size:0.8125rem; line-height:1.5; color:#4A4F5C; max-width:300px; margin:16px 0 12px;">{f.blurb}</p>
         <p style="font-size:0.75rem; color:#4A4F5C; margin:0;">{f.locations}<a href={`mailto:${f.email}`} style="font-size:0.75rem;">{f.email}</a></p>
       </div>
       {f.columns.map((col) => (
@@ -31,7 +31,7 @@ const hasStatus = Astro.slots.has('status');
           <div style={colTitle}>{col.title}</div>
           <div style="display:flex; flex-direction:column; gap:0;">
             {col.links.filter(shown).map((l) => (
-              <a href={l.href} class="footer-link" style="font-size:0.8125rem; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease; padding-block:3.5px; align-self:flex-start;">{l.label}</a>
+              <a href={l.href} class="footer-link" style="font-size:0.8125rem; color:#4A4F5C; text-decoration:none; transition:color 0.15s ease; padding-block:5px; align-self:flex-start;">{l.label}</a>
             ))}
           </div>
         </div>
@@ -57,7 +57,7 @@ const hasStatus = Astro.slots.has('status');
         )}
       </div>
     </div>
-    <div style="border-top:1px solid #DCD6C8; padding-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.75rem; color:#4A4F5C;">
+    <div style="border-top:1px solid #E6E1D5; padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.75rem; color:#4A4F5C;">
       <span>{f.copyright}</span>
       <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
         {f.legal.filter(shown).map((l) => <a href={l.href} style="color:#4A4F5C; text-decoration:none; display:inline-block; padding-block:4px;">{l.label}</a>)}

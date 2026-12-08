@@ -100,17 +100,13 @@ const inactiveStyle = 'font-weight:500;';
   )}
   <nav class="hx" aria-label="Main">
     <div class="hx__side hx__side--l">
-      <a href={nav.search.href} class="hx-search" aria-current={path === nav.search.href ? 'page' : undefined}>
-        <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
-        <span>{nav.search.label}</span>
-      </a>
+      {/* owner, 8 Dec 2026: no search button in the header */}
       <div class="hx-links">
         {nav.main.slice(0, 2).map((item) => <a href={item.href} class="hx-link" aria-current={active === item.id ? 'page' : undefined}>{item.label}</a>)}
       </div>
     </div>
     <div class="hx__mark">
-      <Logo size={isHome ? 50 : 44} />
-      <p class="hx-orn" aria-hidden="true"><span>{nav.ornament.record}</span><i></i><span data-hx-cov={nav.ornament.jurisdictions}></span></p>
+      <Logo size={isHome ? 60 : 54} />
     </div>
     <div class="hx__side hx__side--r">
       <div class="hx-links">
@@ -143,9 +139,6 @@ const inactiveStyle = 'font-weight:500;';
 
     <div class="site-header__actions" style="display:flex; align-items:center; gap:14px;">
       {/* Owner, 2 Dec 2026: no search icon in the header of the home page. */}
-      {!isHome && <a href={nav.search.href} aria-label={nav.search.label} title={nav.search.label} class="icon-btn hdr-search" aria-current={path === nav.search.href ? 'page' : undefined} style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
-        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
-      </a>}
       {showAccount && <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="icon-btn" style="text-decoration:none; color:#161A22; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border:1px solid #DCD6C8; border-radius:50%; transition:border-color 0.15s ease, color 0.15s ease;">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6.5" r="3.5"></circle><path d="M3.5 17c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path></svg>
       </a>}
@@ -158,9 +151,6 @@ const inactiveStyle = 'font-weight:500;';
 
     <div class="hdr-phone">
       {showReport && !isHome && path !== nav.report.href && <a href={nav.report.href} class="hdr-report hdr-report--phone">{nav.report.label}</a>}
-      {!isHome && <a href={nav.search.href} aria-label={nav.search.label} class="hdr-phone__search">
-        <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M12.6 12.6 17 17"></path></svg>
-      </a>}
     </div>
 
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
@@ -278,27 +268,21 @@ const inactiveStyle = 'font-weight:500;';
   .hx { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; max-width:var(--page-max); margin:0 auto; box-sizing:border-box; padding:16px 32px 12px; }
   .site-header[data-variant="home"] .hx { padding-top:22px; }
   .hx__side { display:flex; align-items:center; min-width:0; }
-  .hx__side--l { justify-content:space-between; padding-right:34px; }
-  .hx__side--r { justify-content:space-between; padding-left:34px; }
-  .hx-links { display:flex; align-items:center; gap:28px; }
-  .hx-link { position:relative; white-space:nowrap; text-decoration:none; color:#161A22; font-size:0.78125rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:6px 0; }
-  .hx-link::after { content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:#B23B2E; transform:scaleX(0); transform-origin:left; transition:transform 0.2s ease; }
-  .hx-link:hover::after, .hx-link:focus-visible::after { transform:scaleX(1); }
-  .hx-link[aria-current="page"] { color:#B23B2E; }
-  .hx-search { display:flex; align-items:center; gap:9px; text-decoration:none; color:#4A4F5C; font-size:0.875rem; font-weight:600; padding:8px 0; white-space:nowrap; }
-  .hx-search:hover, .hx-search[aria-current="page"] { color:#B23B2E; }
+  .hx__side--l { justify-content:flex-start; padding-right:24px; }
+  .hx__side--r { justify-content:flex-end; gap:8px; padding-left:24px; }
+  .hx-links { display:flex; align-items:center; gap:8px; }
+  .hx-link { white-space:nowrap; text-decoration:none; color:#161A22; font-size:0.875rem; font-weight:500; letter-spacing:0; padding:7px 15px; border-radius:999px; background:#EEEAE1; border:1px solid #E3DED2; transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+    .hx-link:hover { background:#E6E1D6; border-color:#D6D0C2; }
+  .hx-link:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
+  .hx-link[aria-current="page"] { color:#B23B2E; border-color:#E2C2BC; background:#F3E6E1; }
   .hx__mark { display:flex; flex-direction:column; align-items:center; }
-  .hx-orn { display:flex; align-items:center; gap:10px; margin:10px 0 0; width:340px; font-family:'SF Mono','Roboto Mono',ui-monospace,monospace; font-size:0.625rem; letter-spacing:0.2em; text-transform:uppercase; color:#4A4F5C; white-space:nowrap; text-align:center; }
-  .hx-orn::before, .hx-orn::after { content:""; flex:1; height:1px; background:#161A22; }
-  .hx-orn i { width:7px; height:7px; background:#B23B2E; transform:rotate(45deg); flex:none; }
-  .hx-orn:not(:has([data-hx-cov]:not(:empty))) i { display:none; }
-  .hx-tools { display:flex; align-items:center; gap:12px; }
-  .hx-acct { display:flex; align-items:center; justify-content:center; width:38px; height:38px; border:1px solid #DCD6C8; border-radius:50%; color:#161A22; text-decoration:none; }
+  .hx-tools { display:flex; align-items:center; gap:6px; margin-left:4px; }
+  .hx-acct { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid #E3DED2; border-radius:8px; color:#161A22; text-decoration:none; }
   .hx-acct:hover { border-color:#B23B2E; color:#B23B2E; }
   .hx-more { position:relative; }
-  .hx-more__btn { width:42px; height:42px; border-radius:50%; border:0; background:#161A22; color:#F6F3EC; display:grid; place-items:center; cursor:pointer; padding:0; }
-  .hx-more__btn:hover, .hx-more__btn[aria-expanded="true"] { background:#B23B2E; }
-  .hx-more__btn[data-on] { box-shadow:0 0 0 2px #F6F3EC, 0 0 0 4px #B23B2E; }
+  .hx-more__btn { width:34px; height:34px; border-radius:8px; border:1px solid #E3DED2; background:transparent; color:#161A22; display:grid; place-items:center; cursor:pointer; padding:0; }
+  .hx-more__btn:hover, .hx-more__btn[aria-expanded="true"] { background:#EEEAE1; border-color:#D6D0C2; }
+  .hx-more__btn[data-on] { color:#B23B2E; border-color:#E2C2BC; }
   .hx-more__btn:focus-visible { outline:3px solid #B23B2E; outline-offset:2px; }
   .hx-more__btn span { display:block; width:16px; height:12px; position:relative; }
   .hx-more__btn i, .hx-more__btn span::before, .hx-more__btn span::after { content:""; position:absolute; left:0; width:16px; height:1.7px; background:currentColor; border-radius:1px; }
@@ -310,15 +294,13 @@ const inactiveStyle = 'font-weight:500;';
   .hx-panel a:hover, .hx-panel a[aria-current="page"] { background:#EFEAE0; color:#B23B2E; }
   .hx-panel a.hx-panel__last { border-top:1px solid #DCD6C8; margin-top:6px; padding-top:14px; }
   @media (min-width:1240px) and (max-width:1439.98px) {
-    .hx-links { gap:20px; } .hx-link { font-size:0.71875rem; letter-spacing:0.06em; }
-    .hx__side--l { padding-right:24px; } .hx__side--r { padding-left:24px; }
-    .hx-orn { width:290px; }
-  }
+    .hx-links { gap:6px; } .hx-link { font-size:0.84375rem; padding:6px 12px; }
+    .hx__side--l { padding-right:16px; } .hx__side--r { padding-left:16px; }
+    }
   @media (max-width:379px) { .hdr-phone__search { display:none; } }
 </style>
 
 <script>
-  import { API_BASE, apiEnabled } from '../lib/api.js';
   // App back button. Every app page notes how deep it is in this session's history (0 = the page the app opened on).
   // Deeper than 0, the button goes one step back, like a phone's back button; on the first page, or if going back does
   // nothing, its own link (the page one level up) is followed.
@@ -394,21 +376,6 @@ const inactiveStyle = 'font-weight:500;';
       btn.addEventListener('click', () => set(panel.hidden));
       document.addEventListener('click', (e) => { if (!panel.hidden && !(e.target as HTMLElement).closest('.hx-more')) set(false); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) set(false, true); });
-    }
-  }
-  // "{n} jurisdictions" under the logo: jurisdictions in scope with at least one published record (/v1/coverage), read
-  // live; no figure is typed in, and without the API only "The open record" shows.
-  {
-    const cov = document.querySelector<HTMLElement>('[data-hx-cov]');
-    if (cov && apiEnabled) {
-      fetch(`${API_BASE}/v1/coverage`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          const rows = Array.isArray(d?.rows) ? d.rows : [];
-          const n = rows.filter((r: any) => Object.values(r?.cells || {}).some((c: any) => (c?.published ?? 0) > 0)).length;
-          if (n) cov.textContent = (cov.dataset.hxCov || '').replace('{n}', n.toLocaleString('en-GB'));
-        })
-        .catch(() => {});
     }
   }
 </script>

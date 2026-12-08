@@ -208,10 +208,5 @@
     "_note": "DRAFT (design pass, 1 Dec 2026; docs/WORDING-PACK-DESIGN-PASS.md): the header's red button while Ask aipolicy is hidden. Leads to the six audience doors on the home page.",
     "label": "Start here",
     "href": "/#start"
-  },
-  "ornament": {
-    "_note": "APPROVED (owner, 8 Dec 2026: header design \"L\", \"ok implement it\"): the line under the logo in the desktop header. {n} is read from the public API in the browser (/v1/coverage: jurisdictions in scope with at least one published record); without it only the first part shows.",
-    "record": "The open record",
-    "jurisdictions": "{n} jurisdictions"
   }
 }
