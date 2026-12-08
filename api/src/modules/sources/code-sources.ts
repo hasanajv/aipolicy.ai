@@ -843,7 +843,8 @@ CODE_SOURCES.push(...RISK_CODE_SOURCES, ...SOCIO_CODE_SOURCES);
 const CORE = { official: true, tier: 1 as const, ref: 'docs/coverage/CORE-COUNTRIES.md' };
 CODE_SOURCES.push(
   // BR
-  { ...CORE, datasets: ['law-and-standards'], id: 'br-camara-proposicoes', name: 'Câmara dos Deputados: proposições (dados abertos API)', category: 'parliament', official: true, tier: 1, basis: 'code:parliament',
+  { ...CORE, datasets: ['law-and-standards'], id: 'br-camara-dadosabertos',   // own id: 'br-camara-proposicoes' is the bill-page source of OBS-15 (final clean-up, 8 Dec 2026: two entries shared one id, so the sync kept only one)
+    name: 'Câmara dos Deputados: proposições (dados abertos API)', category: 'parliament', official: true, tier: 1, basis: 'code:parliament',
     website: 'https://dadosabertos.camara.leg.br/', api_url: 'https://dadosabertos.camara.leg.br/api/v2/proposicoes?keywords=intelig%C3%AAncia%20artificial&ordem=DESC&ordenarPor=id', connector: 'api_json', collection: 'manual', access: 'public', licence: null,
     access_note: 'Read by a person in the core-countries research (docs/coverage/CORE-COUNTRIES.md); the address answered HTTP 200 to one request on 8 Dec 2026. Switched off until a person tests a listing pattern in the registry.', enabled: false, country: 'BR', languages: ['pt'] },
   { ...CORE, datasets: ['law-and-standards'], id: 'br-senado-materias', name: 'Senado Federal: matérias legislativas', category: 'parliament', official: true, tier: 1, basis: 'code:parliament',
@@ -1170,7 +1171,8 @@ CODE_SOURCES.push(
     website: 'https://www.saflii.org/', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
     access_note: 'Added in core-countries round 2 (EMEA); HTTP 403 to one automated request on 8 Dec 2026; not worked around (research-2026-12/BLOCKED.md). Switched off until a person tests access.', enabled: false, country: 'ZA', languages: ['en'] },
   // NG
-  { ...CORE, datasets: ['enforcement'], id: 'ng-ndpc', name: 'Nigeria Data Protection Commission', category: 'regulator', official: true, tier: 1, basis: 'code:regulator',
+  { ...CORE, datasets: ['enforcement'], id: 'ng-ndpc-enforcement',   // own id: 'ng-ndpc' is the Remedy source of REM-7 (final clean-up, 8 Dec 2026: two entries shared one id)
+    name: 'Nigeria Data Protection Commission', category: 'regulator', official: true, tier: 1, basis: 'code:regulator',
     website: 'https://ndpc.gov.ng/', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
     access_note: 'Read by a person in the core-countries research (docs/coverage/CORE-COUNTRIES.md); the address answered HTTP 200 to one request on 8 Dec 2026. Switched off until a person tests a listing pattern in the registry.', enabled: false, country: 'NG', languages: ['en'] },
   { ...CORE, datasets: ['law-and-standards'], id: 'ng-nitda', name: 'NITDA (National Information Technology Development Agency)', category: 'government', official: true, tier: 1, basis: 'code:government',

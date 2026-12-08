@@ -1,4 +1,36 @@
-# AI Accountability & Remedy Observatory (dataset 9; M3.21–M3.24; listed, migration 141)
+# AI Remedy Database (formerly the AI Accountability & Remedy Observatory; dataset `accountability`; M3.21–M3.24; listed, migration 141)
+
+## Status on 8 Dec 2026 (corrected in the final clean-up; Changelog v1.22.9 and v1.24.0)
+
+The sections below were written on 23 Nov 2026. What has changed since, and overrides them where they differ:
+
+- **Name and place.** The dataset is shown as the **AI Remedy Database**, database 8 of the eight databases
+  (`site/src/content/accountability.json` `name`; `site/src/content/arms/databases.json`). Its pages keep the address
+  `/accountability/`. The breadcrumb reads "Databases / AI Remedy Database" (`AccountabilityShell.astro`, root
+  `DB.bias.crumb` = "Databases"), not "Intelligence Hub / …" as §7 says.
+- **Kept outside the publication bar.** Owner decision 16 (8 Dec 2026): the Remedy Database is kept whatever the bar of
+  decision 14 says. Measured on 8 Dec: 109 published records, 53 independent sources, 25 jurisdictions
+  (`api/data/research-2026-12/adjudication/section-bar-final.txt`); the public pages read their counts live.
+- **Outcomes (owner decision 6, migration 391).** A record can now also say what people got back: `outcome_type` (one of
+  compensation, settlement, refund, reinstatement, apology, policy_change, other) and `outcome_other_types`;
+  `outcome_amount` with `outcome_currency` (ISO 4217) and `outcome_amount_note` (what the amount is; amounts are never
+  converted or added together); `outcome_people_covered` with `outcome_people_note`; `outcome_date`; `outcome_status`
+  (where it stands, as the sources read show it); `outcome_source_url`, `outcome_source_quote` and
+  `outcome_quote_translation`. Database rules: an outcome only with its official source and a quotation
+  (`acc_outcome_has_its_source`), no outcome value without a type, an amount only with its currency and never negative
+  (`acc_outcome_amount_currency`). A route to a remedy keeps every outcome column empty. Rollback:
+  `migrations/down/391_remedy_outcomes.down.sql`.
+- **Published outcomes.** On the preview database on 8 Dec 2026 (final clean-up): 109 published records, 25 of them with an
+  outcome and 84 routes. The first seven outcomes (Changelog v1.22.9) were published, each with its official source and a quotation
+  (Netherlands DUO, two records; Sweden, Social Insurance Agency; United States, FTC DoNotPay, FTC Rite Aid proposed order,
+  EEOC iTutorGroup; United Kingdom, ICO Serco Leisure). The Australian Robodebt settlement, held back in v1.22.9,
+  was published later on 8 Dec by the independent judges (owner decision 17; AM-3FC049AE): the court's own site still
+  refused automated access, and the order of 23 June 2026 and the judgment [2026] FCA 1029 were read in full as copies on
+  the site of the court-appointed scheme administrator (adjudication/evals-remedy-final.jsonl). The deep research of 8 Dec (track B2, Europe and outside Europe) added the
+  others (docs/prompts/MONDAY-PROGRESS.md).
+- **Who publishes.** "Nothing is public without a person" (below) no longer describes all records: research records were
+  published under owner decisions P and Q and by the independent judges (owner decision 17), each labelled "not yet
+  reviewed by a person". AI stays off.
 
 ## In plain words (for the owner)
 
@@ -195,7 +227,8 @@ limitations (`definition.ts`).
 - **Pages:** `/accountability/` (explorer) and `/accountability/methodology/` indexed and in the sitemap;
   `/accountability/record/?id=AM-…` stays `noindex` and out of the sitemap (`astro.config.mjs` excludes
   `accountability/record` only), like every record page. Hub breadcrumb ("Intelligence Hub / AI Accountability & Remedy
-  Observatory", `AccountabilityShell.astro` `section`).
+  Observatory", `AccountabilityShell.astro` `section`). *Corrected 8 Dec 2026: the breadcrumb now reads "Databases / AI Remedy
+  Database".*
 - **Intelligence Hub entrance** (website and app): panel "R" after the Standards panel (`HubEntrance.jsx`
   `ObservatoryPanels`, same `Panel`, decorative ledger motif with its own pattern), "Records published" and "Countries" read
   live from `/v1/accountability/meta` (published records only). **Explore menu** (header, mobile menu;

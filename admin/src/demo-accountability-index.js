@@ -6,9 +6,12 @@ const PILLARS = [
   ['rules', 1, 'Rules'], ['practice', 2, 'Rules in practice'], ['visible', 3, 'Visible systems'],
   ['tested', 4, 'Tested systems'], ['enforcement', 5, 'Enforcement'], ['redress', 6, 'Redress'],
 ].map(([id, n, name]) => ({ id, n, name, measures: `${name} (sample description)` }));
-const OF = { rules: 5, practice: 5, visible: 5, tested: 4, enforcement: 5, redress: 5 };
-const PREFIX = { rules: 'R', practice: 'P', visible: 'V', tested: 'T', enforcement: 'E', redress: 'D' };
-const INDICATORS = PILLARS.flatMap((p) => Array.from({ length: OF[p.id] }, (_, i) => ({ id: `${PREFIX[p.id]}${i + 1}`, pillar: p.id, name: `Sample indicator ${i + 1} of ${p.name}` })));
+// The indicator set of method 1.1 (api/src/modules/accountability-index/indicators.ts): 28 indicators, D3 "Remedies
+// documented" removed (Phase 6 check, finding 12). Only the identifiers follow the method; names and values are samples.
+const IDS = { rules: ['R1', 'R2', 'R3', 'R4', 'R5'], practice: ['P1', 'P2', 'P3', 'P4', 'P5'], visible: ['V1', 'V2', 'V3', 'V4', 'V5'],
+  tested: ['T1', 'T2', 'T3', 'T4'], enforcement: ['E1', 'E2', 'E3', 'E4', 'E5'], redress: ['D1', 'D2', 'D4', 'D5'] };
+const OF = Object.fromEntries(Object.entries(IDS).map(([k, v]) => [k, v.length]));
+const INDICATORS = PILLARS.flatMap((p) => IDS[p.id].map((id, i) => ({ id, pillar: p.id, name: `Sample indicator ${i + 1} of ${p.name}` })));
 const day = (d) => { const t = new Date(); t.setDate(t.getDate() - d); return t.toISOString(); };
 const month = new Date().toISOString().slice(0, 7);
 
@@ -34,14 +37,14 @@ const robustness = { country: {
 }, us_state: null };
 
 // Like the live platform since 8 Dec 2026 (owner decision 1): the first edition is public; later editions follow the monthly update.
-let editions = [{ id: 1, edition: `${month}-01`, version: 1, method_version: '1.1 (sample)', status: 'published', label: 'First edition (sample)', computed_at: day(0), computed_by: 'monthly update (demo)', summary: null, published_at: day(0), published_by: 'owner decision 1 of 8 Dec 2026 (demo)', withheld_at: null, withheld_by: null, withheld_reason: null }];
+let editions = [{ id: 1, edition: `${month}-01`, version: 1, method_version: '1.1 (pilot, 8 Dec 2026; sample)', status: 'published', label: 'First edition (sample)', computed_at: day(0), computed_by: 'monthly update (demo)', summary: null, published_at: day(0), published_by: 'owner decision 1 of 8 Dec 2026 (demo)', withheld_at: null, withheld_by: null, withheld_reason: null }];
 const settings = { first_edition_ok: true, first_edition_id: 1, ok_by: 'the owner (decision 1 of 8 Dec 2026; demo)', ok_at: day(0), auto_publish: true };
 const challenges = [{ id: 1, enquiry_id: 1, unit: 'XC', indicator_id: null, message: 'The register of Country C (sample) lists more systems than the score assumes. (demo message)', received_at: day(3), status: 'received', decision_note: null, decided_by: null, decided_at: null }];
 const corrections = [];
 
 const current = () => editions.filter((e) => e.status !== 'superseded').sort((a, b) => b.id - a.id)[0] ?? null;
 const view = (e) => e && ({ ...e, edition: e.edition.slice(0, 7), coverage, changes: [{ unit: 'XB', indicator: 'V2', from: 0.5, to: 1, added: [], removed: [], why: 'A new published register record (sample).' }],
-  robustness, sources_not_used: [{ indicator: 'P5', source: 'public-procurement', reason: 'the database is not public yet (sample)' }], top5: scored.slice(0, 5).map(wrap), bottom5: scored.slice(-5).reverse().map(wrap) });
+  robustness, sources_not_used: [{ indicator: 'V4', source: 'public-procurement', reason: 'section removed (owner decision 15) (sample)' }], top5: scored.slice(0, 5).map(wrap), bottom5: scored.slice(-5).reverse().map(wrap) });
 
 export function accountabilityIndexDemo({ method, seg, body, me, can, ok, bad, log }) {
   if (seg[0] !== 'accountability-index') return null;

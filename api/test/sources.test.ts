@@ -51,6 +51,8 @@ describe('source registry: backfill and sync', () => {
     ]);
     // + 8: the Phase 2 sources registered in the registry by migration 380 (procurement portals, GDPR text, commitment texts);
     // + 1: AusTender, registered by migration 390 (deep research round 2, 8 Dec 2026)
+    // every code source has its own id (two entries with one id are synced as one: found in the final clean-up, 8 Dec 2026)
+    expect(new Set(CODE_SOURCES.map((s) => s.id)).size).toBe(CODE_SOURCES.length);
     expect(first.total).toBe(news - 3 + 6 + FEED_SEEDS.length + CODE_SOURCES.length + 8 + 1);
     expect(first.family_members).toMatchObject({ 'gdelt-country-news': 1, 'gdelt-country-policy': 1, 'gdelt-eu-ai-act': 1, 'gdelt-country-debate': 0 });
     expect((await ctx.db.query(`SELECT registry_id FROM news_sources WHERE id = 'gdelt-de-eu'`)).rows[0]).toEqual({ registry_id: 'gdelt-eu-ai-act' });

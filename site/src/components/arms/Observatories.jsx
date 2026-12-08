@@ -451,7 +451,8 @@ export function ObservatoryView({ slug, preview, method, num: obsNum, scope }) {
           { k: O.titleBlock.collected, v: ov?.collection?.schedule ?? O.titleBlock.monthly },
           { k: O.status.collection, v: ov?.collection?.last_successful ? dateText(ov.collection.last_successful.slice(0, 10)) : O.status.notYet },
           { k: preview ? O.preview.state.candidate : O.status.published, v: ov ? num(ov.published_items) : '—' },
-          { k: O.status.latest, v: ov?.latest_activity ? dateText(ov.latest_activity) : O.status.notYet },
+          // No "Not yet": when the API gives no latest date for this observatory's parts, the row is left out.
+          ...(ov?.latest_activity ? [{ k: O.status.latest, v: dateText(ov.latest_activity) }] : []),
         ]} />
         {!preview && <StatusChip live={stage === 'active' && (ov?.published_items ?? 0) > 0} />}
       </div>

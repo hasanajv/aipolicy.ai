@@ -351,7 +351,7 @@ const INDICATORS_AS_WRITTEN: readonly Indicator[] = [
       gov('GOV-ENF-03', 'Sanctions imposed under AI-specific law (as stated)', { count: true })] },
 
   // ------------------------------------------------------------------ 6. Redress
-  { id: 'D1', pillar: 'redress', name: 'Complaint route documented', question: 'Is there an official route to complain about an automated decision?',
+  { id: 'D1', pillar: 'redress', name: 'Complaint route documented', question: 'Is there an official complaint route that covers automated decisions?',
     rule: 'A published Where to turn route 1; otherwise GOV-CMP-02 (yes 1, an official source stating no 0). (Remedy records count for D2 only: one fact, one indicator.)',
     database: 'Where to turn; Governance Implementation', notRecorded: NR_DEFAULT,
     sources: [yes('Where to turn: published route', 'where-to-turn', 'wtt_routes', OBS('where-to-turn', 'wtt_routes', `true`, { url: 'x.complaint_page_url' })),

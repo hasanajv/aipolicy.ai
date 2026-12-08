@@ -253,7 +253,7 @@ for (const p of pages) {
         const items = n.itemListElement ?? [];
         const last = items.at(-1);
         if (last?.item && last.item !== url) report('jsonld-page', p.path, `breadcrumb ends at ${last.item}, not at this page`);
-        for (const it of items) if (it.name && !p.bodyText.includes(it.name) && !(p.title ?? '').includes(it.name)) report('jsonld-page', p.path, `breadcrumb name "${it.name}" is not shown on the page`);
+        for (const it of items) if (it.name && !p.bodyText.includes(it.name.replace(/…$/, '')) && !(p.title ?? '').includes(it.name.replace(/…$/, ''))) report('jsonld-page', p.path, `breadcrumb name "${it.name}" is not shown on the page`);
       }
       if (types.includes('Legislation')) {
         const outcome = /<article\b[^>]*\bdata-outcome="([^"]*)"/.exec(p.html)?.[1];

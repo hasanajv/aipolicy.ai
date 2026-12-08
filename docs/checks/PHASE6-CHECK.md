@@ -106,3 +106,9 @@ Fine: "Pilot edition"; "Built for peer review; not audited"; no "peer-reviewed",
 Admin screen behaviour in the browser, the monthly-update step end to end, CSV/Excel files, the map, layouts at
 390/1366 px. The copy of the database was taken while an import was writing to it; counts may differ slightly from
 the final preview database.
+
+**Status of the wording findings 24–30 (final clean-up, 8 Dec 2026).** 24–28: the page texts already read as proposed or
+are true after the method 1.1 coding fixes (owner decision 3; `site/src/content/accountability-index.json`). 29: the
+method lists "Data today" per indicator (`INDEX-METHOD.md` §3); the method has 28 indicators. 30: applied — the D1 question
+now reads "Is there an official complaint route that covers automated decisions?" (`indicators.ts`, `INDEX-METHOD.md`;
+Changelog v1.24.0).
