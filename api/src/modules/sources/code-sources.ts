@@ -1358,6 +1358,12 @@ CODE_SOURCES.push(
   { ...CORE, datasets: ['enforcement'], id: 'tw-ftc', name: '公平交易委員會 (Fair Trade Commission)', category: 'regulator', official: true, tier: 1, basis: 'code:regulator',
     website: 'https://www.ftc.gov.tw/', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
     access_note: 'Read by a person in the core-countries research (docs/coverage/CORE-COUNTRIES.md); the address answered HTTP 200 to one request on 8 Dec 2026. Switched off until a person tests a listing pattern in the registry.', enabled: false, country: 'TW', languages: ['zh-Hant'] },
+  { ...CORE, datasets: ['law-and-standards'], id: 'tw-gazette', name: '行政院公報資訊網 (Executive Yuan Gazette)', category: 'gazette', official: true, tier: 1, basis: 'code:gazette',
+    website: 'https://gazette.nat.gov.tw/egFront/', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Core-countries round 2 (Asia-Pacific), 8 Dec 2026: HTTP 200. Switched off until a person tests a listing pattern in the registry.', enabled: false, country: 'TW', languages: ['zh-Hant'] },
+  { ...CORE, datasets: ['enforcement'], id: 'tw-judicial-fjud', name: '司法院 裁判書查詢 (Judicial Yuan judgment search)', category: 'court', official: true, tier: 1, basis: 'code:court',
+    website: 'https://judgment.judicial.gov.tw/FJUD/default.aspx', connector: 'html_listing', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Core-countries round 2 (Asia-Pacific), 8 Dec 2026: the search form page answered 200 but a query was rejected by bot defense (research-2026-12/BLOCKED.md); not worked around. Switched off until a person tests the address.', enabled: false, country: 'TW', languages: ['zh-Hant'] },
   // CH
   { ...CORE, datasets: ['law-and-standards'], id: 'ch-fedlex-sparql', name: 'Fedlex (Bundesrecht, SPARQL endpoint)', category: 'gazette', official: true, tier: 1, basis: 'code:gazette',
     website: 'https://fedlex.data.admin.ch/', api_url: 'https://fedlex.data.admin.ch/sparqlendpoint', connector: 'search_api', collection: 'manual', access: 'public', licence: null,

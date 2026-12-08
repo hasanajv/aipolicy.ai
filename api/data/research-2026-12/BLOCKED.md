@@ -283,3 +283,5 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - a05.bocongan.gov.vn | connection reset (curl 56) | p4 core-countries round 2 APAC (vn-a05, Vietnam DPA) | 2026-12-08
 - vcca.gov.vn, anle.toaan.gov.vn | TLS certificate could not be verified through the session proxy (curl 60); not retried with verification off | p4 core-countries round 2 APAC (vn-vcca, vn-toaan-banan) | 2026-12-08
 - congbobanan.toaan.gov.vn | TLS handshake failed (curl 35) | p4 core-countries round 2 APAC (vn-toaan-banan) | 2026-12-08
+- judgment.judicial.gov.tw (FJUD query) | search request rejected by bot defense ("Request Rejected"); not worked around | p4 core-countries round 2 APAC (tw-judicial-fjud) | 2026-12-08
+- lis.ly.gov.tw | TLS handshake failed (curl 35); www.ly.gov.tw answered 200 | p4 core-countries round 2 APAC (tw-ly) | 2026-12-08
