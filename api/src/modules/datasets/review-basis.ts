@@ -10,7 +10,7 @@
 // All DRAFT wording (docs/WORDING-PACK-METHODOLOGY.md, part B). No imports: texts only.
 
 /** The five scaffold databases: added as a DRAFT entry beside their approved rule (an approved sentence is never edited silently). */
-export const INITIAL_COLLECTION_BASIS = 'DRAFT — Who approved the records: the first collection was published on 24 November 2026 by the owner\'s decision, after an independent check of each record against its sources; those records are labelled "bulk-published, not individually reviewed". Records added by monthly updates are published after an independent check against their sources and carry the label "not yet reviewed by a person".';
+export const INITIAL_COLLECTION_BASIS = 'DRAFT — Who approved the records: the first collection was published on 24 November 2026 by the owner\'s decision, after an independent check of each record against its sources; those records are labelled "bulk-published, not individually reviewed". Records added by monthly updates are also published after an independent check against their sources and carry the same label.';
 
 /** The observatories' tracker record types (first release open in the Target Registry). */
 export const FIRST_RELEASE_BASIS = 'DRAFT — Every record is checked against its source before it is published. Records of the first release may be approved after an independent AI check of each record against its official source; those approvals are recorded under the account "aipolicy first release — AI-checked", and no person read those records one by one. A record the AI check did not confirm waits for a person. Every monthly update is approved by a person. Nothing is published without a recorded approval.';

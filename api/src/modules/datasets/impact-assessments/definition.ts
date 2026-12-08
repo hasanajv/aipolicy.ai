@@ -211,7 +211,7 @@ export const IMPACT_ASSESSMENTS = defineObservatory({
       { id: 'planned_not_completed', text: 'A planned or required assessment is not a completed one. An assessment is shown as completed only where a source cited on the record states it; an assessment date, a level and a conclusion are shown only for completed assessments.' },
       { id: 'contents', text: 'Risks assessed, affected groups, consultation, mitigation, human oversight and monitoring are quoted as the document states them, with their source, or marked "not stated in the document". They are never inferred. "Not stated" describes the document, not what the organisation did.' },
       { id: 'links', text: 'Links to systems in the Algorithm Register are proposed by written rules that need two signals (for example the same organisation and the same document) and are shown only after a person confirms them.' },
-      { id: 'selection', text: 'Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — selected by written rules, without AI. Every candidate is checked against its sources before it is published; nothing is published automatically.' },
+      { id: 'selection', text: 'Candidates come from free public sources only — algorithm registers that state assessments and open-government portals that publish them — found by written collection and search rules. Every candidate is checked against its sources before it is published; nothing is published automatically.' },
       { id: 'review_basis', wording: 'draft', text: INITIAL_COLLECTION_BASIS },
     ],
     limitations: ['It is not a complete list of AI impact assessments. Most assessments are not published; many registers only say that one exists.',

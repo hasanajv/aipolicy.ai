@@ -124,14 +124,14 @@
       },
       {
         "h": "Where the records come from",
-        "p": "From free public sources only: algorithm registers that state assessments (for example in the Netherlands, the United Kingdom, the United States, Canada and France) and Canada’s Open Government Portal, where federal institutions publish their Algorithmic Impact Assessments. Candidates are selected by written rules, without AI. Paid databases are not used."
+        "p": "From free public sources only: algorithm registers that state assessments (for example in the Netherlands, the United Kingdom, the United States, Canada and France) and Canada’s Open Government Portal, where federal institutions publish their Algorithmic Impact Assessments. Candidates are found by written collection and search rules. Paid databases are not used."
       },
       {
         "h": "How a record is checked",
         "p": "Every candidate is checked against its sources, completed and published. Nothing is published automatically. Links to a system in the Algorithm Register are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them.",
         "_draftReplacement": {
           "status": "DRAFT — proposed replacement of the APPROVED paragraph above (methodology audit of 1 Dec 2026, A1; docs/WORDING-PACK-METHODOLOGY.md part B). Not shown on the page until the owner approves it.",
-          "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published automatically. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are published after an independent check against their sources and carry the label \"not yet reviewed by a person\". Links to a system in the Algorithm Register are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them."
+          "p": "Every candidate is checked against its sources and completed before it is published. Nothing is published automatically. The first collection was published on 24 November 2026 by the owner's decision, after an independent check of each record against its sources; those records are labelled \"bulk-published, not individually reviewed\". Records added by monthly updates are also published after an independent check against their sources and carry the same label. Links to a system in the Algorithm Register are proposed by rules that need two signals — for example the same organisation and the same document — and are shown only after a person confirms them."
         }
       },
       {
