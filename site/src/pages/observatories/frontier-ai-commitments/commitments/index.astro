@@ -4,9 +4,11 @@ import OverTime from '../../../../components/dbviz/OverTime.jsx';
 // threshold (site feature commitmentsTracker).
 import Shell from '../../../../components/observatory/CommitmentsShell.astro';
 import Explorer from '../../../../components/observatory/CommitmentsExplorer.jsx';
+import DueSoon from '../../../../components/observatory/CommitmentsDueSoon.jsx';   // Phase 10 A: "Due soon" and "Recently checked", from records only
 import T from '../../../../content/commitments-tracker.json';
 ---
 <Shell title={T.explorer.title} lede={T.explorer.lede} pageTitle={T.explorer.pageTitle} description={T.explorer.description}>
+  <DueSoon client:idle />
   <Explorer client:load />
   <OverTime client:idle dataset="commitments-tracker" />   {/* Phase 4 (7 Dec 2026): shown only with 3+ monthly points */}
 </Shell>

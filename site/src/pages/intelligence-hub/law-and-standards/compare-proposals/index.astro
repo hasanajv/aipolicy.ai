@@ -1,0 +1,81 @@
+---
+// Compare proposals (Monday prompt of 7 Dec 2026, Phase 10 C): laws, bills, government recommendations and proposals about
+// frontier or general-purpose AI on fixed questions. Each answer is Yes / Partly / No / Not addressed with its quote and
+// link; "Not yet researched" is never a finding. Rows by date, never by preference; no score, no rank. CSV download;
+// the Embed button only while chartEmbeds is on (Phase 9 B). Key-text cards below (Phase 10 E).
+// Hidden until content/debates-switch.json lists a row (feature compareProposals).
+import Shell from '../../../../components/debates/DebatesShell.astro';
+import KeyTextCard from '../../../../components/debates/KeyTextCard.astro';
+import T from '../../../../content/debates.json';
+import { LIVE, billHref, cellClass, fmtDate } from '../../../../lib/debates.js';
+import { on } from '../../../../lib/features.js';
+const P = T.compare, C = T.common;
+const trail = [{ name: C.hubLabel, href: C.hubHref }, { name: P.title }];
+const bills = on('billsStepByStep');
+const embedCode = `<iframe src="https://aipolicy.ai/embed/compare-proposals/" title="${P.title} (aipolicy)" width="100%" height="640" style="border:0;max-width:100%" loading="lazy"></iframe>`;
+const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: `${P.title} — aipolicy`, description: P.description, isAccessibleForFree: true,
+  distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://aipolicy.ai/intelligence-hub/law-and-standards/compare-proposals/compare-proposals.csv' }] };
+---
+<Shell title={P.title} lede={P.lede} pageTitle={P.pageTitle} description={P.description} trail={trail}>
+  <section class="p10-section">
+    <h2 class="hb-h3">{P.howToRead}</h2>
+    <p class="hb-sub tj">{P.howToReadText}</p>
+    <div class="p10-tablewrap" role="region" aria-label={P.title} tabindex="0">
+      <table class="p10-table">
+        <caption class="hb-sub" style="text-align:left;padding:8px 10px;margin:0">{P.title}</caption>
+        <thead>
+          <tr><th scope="col">{P.row}</th>{LIVE.columns.map((c) => <th scope="col">{c.label}</th>)}</tr>
+        </thead>
+        <tbody>
+          {LIVE.compare.map((r) => (
+            <tr id={`row-${r.slug}`}>
+              <th scope="row">
+                {r.name}
+                <div class="p10-meta">{r.kind_label ?? r.kind}{r.date && <> · {fmtDate(r.date)}</>}</div>
+                {r.disclosure && <div class="p10-meta"><strong>{P.disclosure}:</strong> {r.disclosure}</div>}
+                {bills && r.bills?.map((s) => <div class="p10-meta"><a href={billHref(s)}>{P.bill}</a></div>)}
+              </th>
+              {LIVE.columns.map((c) => {
+                const x = r.cells[c.key] ?? { value: 'not_researched' };
+                const nr = x.value === 'not_researched';
+                const free = c.key === 'status_and_date' && !nr;
+                return (
+                  <td>
+                    {free ? <span>{x.value}</span> : <span class={`p10-pill p10-pill--${cellClass(x.value)}`}>{P.values[x.value] ?? x.value}</span>}
+                    {!nr && (x.quote || x.url || x.missing) && (
+                      <details>
+                        <summary>{x.quote ? P.quote : C.officialLink}</summary>
+                        {x.quote && <p class="p10-quote">“{x.quote}”</p>}
+                        {!x.quote && x.value === 'Not addressed' && <p class="p10-meta">{x.note ?? P.notAddressedNote}</p>}
+                        {x.missing && <p class="p10-meta"><strong>{P.missing}:</strong> {x.missing}</p>}
+                        {x.url && <p class="p10-meta"><a href={x.url} rel="noopener" target="_blank">{C.officialLink}</a></p>}
+                      </details>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="p10-meta" style="margin-top:8px">{P.heldNote}</p>
+    <div class="p10-actions">
+      <a class="hb-btn hb-btn--ghost" href="/intelligence-hub/law-and-standards/compare-proposals/compare-proposals.csv" download>{P.csv}</a>
+    </div>
+    {on('chartEmbeds') && (
+      <details class="p10-embed" style="margin-top:12px">
+        <summary class="hb-btn hb-btn--ghost">{P.embed}</summary>
+        <p class="p10-meta">{P.embedNote}</p>
+        <textarea readonly aria-label={P.embed}>{embedCode}</textarea>
+      </details>
+    )}
+  </section>
+
+  <section class="p10-section">
+    <h2 class="hb-h2">{P.keyTexts}</h2>
+    <p class="hb-sub tj">{P.keyTextsNote}</p>
+    <div class="p10-cards">{LIVE.keyTexts.map((k) => <KeyTextCard card={k} />)}</div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Shell>

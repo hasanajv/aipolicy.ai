@@ -1,0 +1,29 @@
+---
+// Page frame of Phase 10 B-E (Monday prompt of 7 Dec 2026): bills step by step and compare proposals (inside the AI Law &
+// Standards Database), where the debates stand (AI Policy Pipeline Observatory). Hidden by their feature switches
+// (billsStepByStep, compareProposals, debatePages; content/debates-switch.json). Drawn with the Hub's classes (hub.css).
+// Wording: content/debates.json (decision P, listed in docs/WORDING-PACK-MONDAY.md).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import T from '../../content/debates.json';
+import '../../styles/hub.css';
+import '../../styles/debates.css';
+
+interface Props { title: string; lede?: string; pageTitle?: string; description?: string; trail: { name: string; href?: string }[]; active?: string; noReviewNote?: boolean }
+const { title, lede, pageTitle, description, trail, active = 'intelligence-hub', noReviewNote = false } = Astro.props;
+const C = T.common;
+---
+<BaseLayout title={pageTitle ?? `${title} — aipolicy`} description={description ?? lede} active={active} breadcrumbs={trail}>
+  <div class="hb p10">
+    <header class="hb-head hb-head--sub">
+      <div class="hb-wrap hb-head__top">
+        <p class="hb-eyebrow hb-crumb">{trail.slice(0, -1).map((t, i) => <>{i > 0 && <span class="hb-crumb__sep" aria-hidden="true">/</span>}{t.href ? <a href={t.href}>{t.name}</a> : <span>{t.name}</span>}</>)}</p>
+        <h1 class="hb-title">{title}</h1>
+        {lede && <p class="hb-lede is-open">{lede}</p>}
+        {!noReviewNote && <p class="hb-devnote p10-review" role="note">{C.reviewNote}</p>}
+      </div>
+    </header>
+    <div class="hb-wrap hb-body">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

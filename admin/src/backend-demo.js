@@ -32,6 +32,7 @@ import { whereToTurnDemo } from './demo-where-to-turn.js';
 import { officeLookupDemo } from './demo-office-lookup.js';   // Phase 9: public offices and chart embeds (sample data only)
 import { publicProcurementDemo } from './demo-public-procurement.js';
 import { commitmentsDemo } from './demo-commitments.js';   // Commitments Tracker review queue (sample promises only, marked demo)   // Where to turn review queue (sample routes only, marked demo)
+import { debatesDemo } from './demo-debates.js';   // Phase 10 B-E: bills, compare proposals, key texts, debate pages (sample items only, marked demo)
 import { governanceDemo } from './demo-governance.js';
 import { coverageDemo } from './demo-coverage.js';
 import { apiDemo } from './demo-api.js';
@@ -338,6 +339,8 @@ export async function request(method, path, body, { file = false, text = false, 
   if (wtt) return wtt;
   const ppr = publicProcurementDemo({ method, seg, body, can, ok, bad, log, me });   // Public AI Procurement Database (sample contracts only)
   if (ppr) return ppr;
+  const p10 = debatesDemo({ method, seg, body, can, ok, bad, log, me });   // Phase 10 B-E (sample items only)
+  if (p10) return p10;
   const ctr = commitmentsDemo({ method, seg, body, can, ok, bad, log, me });   // Commitments Tracker (sample promises only)
   if (ctr) return ctr;
   const obs = observatoryDemo({ method, seg, q, body, me, can, ok, bad, log });   // observatories (sample records only)

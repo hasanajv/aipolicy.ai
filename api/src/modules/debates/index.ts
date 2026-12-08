@@ -115,7 +115,9 @@ export function mapCompare(r: any) {
     const raw = String(v.value ?? '').trim();
     const nr = /^not researched$|^source not read$/i.test(raw) || !passed(v);
     const value = nr ? NOT_RESEARCHED : c.key === 'status_and_date' ? raw : (CELL_VALUES as readonly string[]).find((x) => x.toLowerCase() === raw.toLowerCase()) ?? NOT_RESEARCHED;
-    cells[c.key] = value === NOT_RESEARCHED ? { value } : { value, quote: (v.quotes ?? [])[0] ?? null, quotes: v.quotes ?? [], url: firstUrl(v), missing: v.missing ?? null, note: v.note ?? null, sources: (v.sources ?? []).map(src) };
+    // "Not addressed" quotes nothing (there is nothing to quote): it links to the text that was read in full
+    cells[c.key] = value === NOT_RESEARCHED ? { value } : { value, quote: (v.quotes ?? [])[0] ?? null, quotes: v.quotes ?? [], url: firstUrl(v) ?? (value === 'Not addressed' ? firstUrl(r) : null),
+      missing: v.missing ?? null, note: v.note ?? null, sources: (v.sources ?? []).map(src) };
   }
   return { name: r.name ?? null, kind: r.kind ?? null, kind_label: ROW_KINDS[String(r.kind ?? '').toLowerCase()] ?? null, date: r.date ?? null, cells,
     disclosure: r.disclosure ?? null, sources: (r.sources ?? []).map(src) };
@@ -171,7 +173,9 @@ export function loadFiles(dir = RESEARCH_DIR): Item[] {
 }
 
 // ------------------------------------------------------------------ the database (versions, never deleted)
-export const hashOf = (d: unknown) => crypto.createHash('sha256').update(JSON.stringify(d)).digest('hex');
+/** A hash of the data that does not depend on key order (jsonb stores keys in its own order). */
+const canon = (v: unknown): unknown => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v as object).sort().map((k) => [k, canon((v as any)[k])])) : v;
+export const hashOf = (d: unknown) => crypto.createHash('sha256').update(JSON.stringify(canon(d))).digest('hex');
 export interface Current { item_key: string; kind: Kind; version: number; state: string; held_reason: string | null; human_review: string; check_status: string; gate: string; data: any; data_hash: string; created_at: string }
 
 export async function current(db: Pick<Db, 'query'>, kind?: Kind): Promise<Current[]> {
@@ -386,4 +390,26 @@ export async function recheckBills(db: Db, fetcher: Fetcher | null, o: { runId?:
     } catch (e) { out.failed.push({ key: b.item_key, reason: (e as Error).message.slice(0, 200) }); }
   }
   return out;
+}
+
+// ------------------------------------------------------------------ the embed page of "Compare proposals" (Phase 9 B Embed button)
+const escH = (x: unknown) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+/** Plain HTML, no script, no cookie (served by /v1/embeds/page/compare-proposals with the embed CSP): always the current version. */
+export function compareEmbedHtml(live: ReturnType<typeof buildLive>, back: string): string {
+  const style = `:root{color-scheme:light dark;--bg:#fff;--fg:#161A22;--m:#4A4F5C;--l:#DCD6C8}@media (prefers-color-scheme:dark){:root{--bg:#14171D;--fg:#ECE8DF;--m:#B5B0A6;--l:#3A3F49}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 system-ui,sans-serif}main{padding:10px 12px;min-width:300px}h1{font-size:15px;margin:0 0 4px}
+.m{color:var(--m);font-size:12px}.w{overflow:auto;max-height:520px;border:1px solid var(--l)}table{border-collapse:collapse}th,td{border-bottom:1px solid var(--l);padding:5px 7px;text-align:left;vertical-align:top;min-width:110px}
+thead th{position:sticky;top:0;background:var(--bg)}a{color:var(--fg)}`;
+  if (!live.compare.length) return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>No longer published — aipolicy</title><style>${style}</style></head><body><main><h1>This table is no longer published.</h1><p><a href="${escH(back)}" target="_blank" rel="noopener">aipolicy</a></p></main></body></html>`;
+  const head = `<tr><th scope="col">Proposal</th>${live.columns.map((c) => `<th scope="col">${escH(c.label)}</th>`).join('')}</tr>`;
+  const rows = live.compare.map((r: any) => `<tr><th scope="row">${escH(r.name)}<div class="m">${escH(r.kind_label ?? r.kind)} · ${escH(r.date ?? '')}</div></th>${live.columns.map((c) => {
+    const x = r.cells[c.key] ?? { value: NOT_RESEARCHED };
+    if (x.value === NOT_RESEARCHED) return '<td class="m">Not yet researched</td>';
+    return `<td>${escH(x.value)}${x.url ? ` <a href="${escH(x.url)}" target="_blank" rel="noopener" title="${escH(x.quote ?? 'Official text')}">source</a>` : ''}</td>`;
+  }).join('')}</tr>`).join('');
+  const date = live.generated_at.slice(0, 10);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Compare proposals — aipolicy</title><style>${style}</style></head><body><main>`
+    + `<h1>Compare proposals</h1><p class="m">Rows in order of date, not of preference; no score. "Not yet researched" is not a finding. Not yet reviewed by a person.</p>`
+    + `<div class="w"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`
+    + `<p class="m">Source: aipolicy, AI Law &amp; Standards Database, data as of ${escH(date)}, aipolicy.ai · <a href="${escH(back)}" target="_blank" rel="noopener">Open on aipolicy</a></p></main></body></html>`;
 }

@@ -61,7 +61,10 @@ describe('research importer: mapping of each dataset into its existing tables', 
     expect(t('rules-in-practice', { part: 'standards' })).toBe('scaffold:standards-implementation');
     expect(t('rules-in-practice', { standard_reference: 'ISO/IEC 42001' })).toBe('scaffold:standards-implementation');
     expect(t('rules-in-practice', { indicator_id: 'GOV-1' })).toBe('governance:governance-implementation');
-    expect(t('rules-in-practice', { part: 'state-duties' })).toBe('unsupported:state-duties');   // reported, never guessed
+    expect(t('rules-in-practice', { part: 'state-duties' })).toBe('unsupported:state-duties');   // no coded duty named: reported, never guessed
+    expect(t('rules-in-practice', { existing_duty_id: 'SD-eu-ai-act-009', delivery_status: 'partly' })).toBe('state-duty:state-duties');
+    expect(t('rules-in-practice', { existing_duty_id: 'new', delivery_status: 'done' })).toBe('unsupported:state-duties');   // a new duty: codebook release
+    expect(t('rules-in-practice', { existing_duty_id: 'SD-eu-ai-act-039 (related: transparency obligations)', delivery_status: 'done' })).toBe('unsupported:state-duties');
     expect(t('rules-in-practice', {})).toBe('unsupported:rules-in-practice');
     expect(t('observatories')).toBe('scaffold:observatory-developments');
     expect(t('observatories', { record_dataset: 'safety-frameworks' })).toBe('scaffold:safety-frameworks');

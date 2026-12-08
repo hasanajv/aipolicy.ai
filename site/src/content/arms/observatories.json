@@ -210,8 +210,13 @@
           "label": "Chips and export controls",
           "api": "ai-geopolitics",
           "scope": {
-            "trackers": ["thresholds", "export_controls"],
-            "related": ["/intelligence-hub/law-and-standards/"]
+            "trackers": [
+              "thresholds",
+              "export_controls"
+            ],
+            "related": [
+              "/intelligence-hub/law-and-standards/"
+            ]
           }
         },
         {
@@ -219,6 +224,12 @@
           "label": "Commitments Tracker",
           "href": "/observatories/frontier-ai-commitments/commitments/",
           "liveWhen": "commitmentsTracker"
+        },
+        {
+          "key": "compare-proposals",
+          "label": "Compare proposals",
+          "href": "/intelligence-hub/law-and-standards/compare-proposals/",
+          "liveWhen": "compareProposals"
         }
       ]
     },
@@ -234,7 +245,10 @@
           "api": "ai-geopolitics",
           "scope": {
             "trackers": [],
-            "related": ["/intelligence-hub/policies/", "/intelligence-hub/international/"]
+            "related": [
+              "/intelligence-hub/policies/",
+              "/intelligence-hub/international/"
+            ]
           }
         },
         {
@@ -247,6 +261,18 @@
           "label": "Deadlines for governments",
           "href": "/ai-law-provisions/state-duties/",
           "liveWhen": "stateDuties"
+        },
+        {
+          "key": "bills",
+          "label": "Bills step by step",
+          "href": "/intelligence-hub/law-and-standards/bills/",
+          "liveWhen": "billsStepByStep"
+        },
+        {
+          "key": "debates",
+          "label": "Where the debates stand",
+          "href": "/observatories/policy-pipeline/debates/",
+          "liveWhen": "debatePages"
         }
       ]
     },

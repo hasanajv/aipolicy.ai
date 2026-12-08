@@ -116,6 +116,14 @@ export function operations(): Op[] {
     // Phase 4 (7 Dec 2026): monthly series ("Over time") and status histories
     { method: 'get', path: '/v1/series/{key}', tag: T.meta, summary: 'The monthly series of a database or observatory with at least 3 monthly points, each with its kind: (a) "When it happened" (by the date the source states) or (b) "What our record shows each month" (frozen at each snapshot), plus correction notes. Published records only; 404 while a database is hidden. {key}.csv returns the same as CSV.' },
     { method: 'get', path: '/v1/commitments-tracker/records/{id}/status-history', tag: T.meta, summary: 'Commitments Tracker (Phase 2 B): the dated public status history of one published promise; 404 while the tracker is hidden.' },
+    { method: 'get', path: '/v1/commitments-tracker/due-soon', tag: T.meta, summary: 'Commitments Tracker (Phase 10 A): "Due soon" (check-by date in the next 60 days, or past it and not yet assessed) and "Recently checked" (assessed in the last 90 days); published promises and public status only; 404 while the tracker is hidden.' },
+    // Phase 10 B-E (docs/DEBATES.md): published items only, labelled "Not yet reviewed by a person" until the owner reviews them
+    { method: 'get', path: '/v1/debates/bills', tag: T.law, summary: 'Bills step by step: each bill with the stage reached, every step on the official record (date, words, official link) and side states (attached to another bill; dropped or expired).' },
+    { method: 'get', path: '/v1/debates/bills/{slug}', tag: T.law, summary: 'One bill step by step, with its dated history of stage changes (the monthly update re-checks unfinished bills).' },
+    { method: 'get', path: '/v1/debates/compare', tag: T.law, summary: 'Compare proposals: laws, bills, government recommendations and proposals about frontier or general-purpose AI on fixed questions; each answer Yes / Partly / No / Not addressed with its quote and link, or "not_researched" (never a finding). Rows by date; no score or rank.' },
+    { method: 'get', path: '/v1/debates/compare.csv', tag: T.law, summary: 'Compare proposals as CSV.', produces: 'text/csv' },
+    { method: 'get', path: '/v1/debates/key-texts', tag: T.law, summary: 'Key texts explained: what each text proposes, what is new, what has actually been done, and the original. Summary by aipolicy; the original text is the authority.' },
+    { method: 'get', path: '/v1/debates/pages', tag: T.law, summary: 'Where the debates stand: one page per debate (question, what happened, positions on record, what is next). Empty until at least 4 complete pages passed the balance check; the status says how many are ready.' },
     { method: 'get', path: '/v1/series/status-history/{dataset}/{id}', tag: T.meta, summary: 'The dated status history of a Commitments promise or a Rules in Practice item (public statuses of published items only).' },
     { method: 'get', path: '/v1/accountability-index', tag: T.meta, summary: 'The aipolicy AI Accountability Index (pilot): the latest published edition — every jurisdiction with its score or "not yet scored" (and what is missing), the six pillars, the paper-vs-practice gap, the rank range, robustness and what changed. Computed only from published records. 404 until the first edition is published.' },
     { method: 'get', path: '/v1/accountability-index/unit/{code}', tag: T.meta, summary: 'One jurisdiction of the index: pillars, every indicator with the records behind it (linked), and its time series of published editions.' },
@@ -360,6 +368,9 @@ export function operations(): Op[] {
 
 /** Routes of /v1 and /v2 that are deliberately NOT part of the open research API, with the reason (checked by the test). */
 export const NOT_DESCRIBED: { route: RegExp; reason: string }[] = [
+  // Phase 9 (Monday prompt, 7 Dec 2026), added with Phase 10: both are behind site switches that are off
+  { route: /^GET \/v1\/office-lookup\//, reason: '"Look up a public office" (Phase 9 A): answers 404 until its go-live threshold is met; described here when it operates (docs/OFFICE-LOOKUP.md).' },
+  { route: /^GET \/v1\/embeds\//, reason: 'Charts others can embed (Phase 9 B; also the "Compare proposals" table, Phase 10 C): the iframe page and its chart data, for embedding sites, not the data API; off until the owner approves the licence (docs/CHART-EMBEDS.md).' },
   // STUBS of the over-time and state-duties design (docs/architecture/DESIGN-OVER-TIME-AND-STATE-DUTIES.md §2.8, §3.7). Each route is
   // described above (tag "AI Law Provision Matrix") by its package when it operates, and its row here is then removed.
   { route: /^GET \/v1\/analysis\/(early-warning|benchmark|benchmark\/ranking|effectiveness|policy-technology-gap)$/, reason: 'Analyses switched off by the owner (1 Dec 2026): not public; they answer 404 not_published until the owner publishes them (docs/ANALYSIS-METHODOLOGY.md §0).' },

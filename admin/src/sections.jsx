@@ -90,12 +90,12 @@ export const SECTIONS = {
   law: db('law-and-standards', {
     icon: 'book', count: 'policy', label: 'AI Law & Standards Database',
     about: 'The global database of AI laws, regulations, strategies, standards and institutions. Proposals from the crawler and the updates wait in Approvals and are checked one by one against the official text. Every change is versioned and logged.',
-    tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/provision-matrix', 'Compare article by article (Provision Matrix)', 'hub'), t('#/hub/legal-status', 'Legal status', 'hub'),
+    tools: [t('#/hub/overview', 'Hub overview', 'hub'), t('#/hub/verify', 'Proposals to verify', 'hub'), t('#/hub/law-review', 'Primary-source review', 'hub'), t('#/provision-matrix', 'Compare article by article (Provision Matrix)', 'hub'), t('#/debates', 'Bills, compare proposals, debates (review)', 'observatories'), t('#/hub/legal-status', 'Legal status', 'hub'),
       t('#/hub/verification', 'Verification centre', 'hub'), t('#/hub/documents', 'Documents', 'hub'), t('#/hub/countries', 'Countries', 'hub'),
       t('#/hub/directory', 'Institutions & more', 'hub'), t('#/hub/sources', 'Hub sources', 'hub'), t('#/hub/crawler', 'Crawler', 'hub'), t('#/hub/monthly', 'Country cycle', 'hub'),
       t('#/hub/archive', 'Data & verification archive', 'hub'), t('#/hub/external', 'OECD index', 'hub'), t('#/hub/briefings', 'Earlier AI briefings', 'hub'), t('#/hub/ai', 'AI & costs', 'hub'),
       t('#/hub/analytics', 'Analytics', 'hub'), t('#/hub/audit', 'Audit trail', 'hub')],
-    prefixes: ['hub', 'provision-matrix', 'provision-history'],   // provision-history: S2 screen (package P4); Duties on the state moved to the Rules in Practice Tracker (Phase 1)
+    prefixes: ['hub', 'provision-matrix', 'provision-history', 'debates'],   // debates: Phase 10 B-E review (bills, compare proposals, key texts, debate pages)   // provision-history: S2 screen (package P4); Duties on the state moved to the Rules in Practice Tracker (Phase 1)
   }),
   enforcement: obs('enforcement', 'AI Enforcement & Litigation Tracker', `Regulator actions and court cases about AI. An investigation is never a finding of wrongdoing. ${OBS_ABOUT}`),
   register: db('algorithm-register', {

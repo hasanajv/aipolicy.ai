@@ -17,6 +17,12 @@ One page, plain words (7 Dec 2026).
   published register, checks the offices' links, flags letter templates whose law page changed (they wait for a re-check)
   and counts offices and systems per month. The public tool stays off until 10 countries qualify (docs/OFFICE-LOOKUP.md).
 
+- **Bills step by step** (step "bill-stages"): re-checks the stage of every bill not yet finished from its official status
+  file; a bill that moved on gets a new version with the step, its date and the official link, and a dated entry in its
+  history. It counts "bills by stage" (each month) and "stage dates" (when it happened). Bills whose status file cannot be
+  read by a program (EU, UK) are re-checked by the research run. The Commitments Tracker's "Due soon" promises are
+  researched first in each research run (docs/DEBATES.md).
+
 ## What you do each month
 1. Approve or decline each dataset's changes (Monthly update page, "Your approval, database by database").
 2. Work through **"Published, awaiting your review"** on the same page: Accept (it may then show as Verified), Reject (it is
@@ -24,7 +30,9 @@ One page, plain words (7 Dec 2026).
    The counter shows how many are left; nothing expires, so this can be spread over several months.
 3. Decide the **held** records in each dataset's review list (private individuals, "not kept", procurement leads,
    uncertain records, failed batches, the Bias Registry).
-4. Look at **AIPolicy News → aipolicy updates**: accept, edit or unpublish the update articles; held ones wait for you.
+4. Look at **Bills, compare proposals, debates** (admin → AI Law & Standards Database): Accept, Unpublish with a reason,
+   Publish a held item after your review; the debate pages' balance check and switch (4 complete pages).
+5. Look at **AIPolicy News → aipolicy updates**: accept, edit or unpublish the update articles; held ones wait for you.
 
 ## Expected review time
 About 30 records an hour. The Monthly update page shows the count; e.g. 60 published and 15 held is about 2.5 hours. The

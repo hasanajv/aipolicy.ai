@@ -1,0 +1,349 @@
+{
+ "dataset": "rules-in-practice",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 23,
+ "counts": {
+  "published": 0,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 1,
+  "invalid": 0,
+  "unsupported": 20
+ },
+ "per_target": {
+  "state-duties": {
+   "unsupported": 20,
+   "held": 2,
+   "existing": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "RIP-2026-12-001",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "RIP-2026-12-002",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-eu-ai-act-039 (related: point (b), prohibited practices) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 3,
+   "id": "sd:8:v123",
+   "research_id": "RIP-2026-12-003",
+   "target": "state-duties",
+   "outcome": "held",
+   "reason": "a delivery status of a duty on the state is decided by a person (owner decision of 1 Dec 2026: every change after the first release is a person's); waiting in Admin → Duties on the state → candidates"
+  },
+  {
+   "line": 4,
+   "id": "sd:22:v124",
+   "research_id": "RIP-2026-12-004",
+   "target": "state-duties",
+   "outcome": "held",
+   "reason": "a delivery status of a duty on the state is decided by a person (owner decision of 1 Dec 2026: every change after the first release is a person's); waiting in Admin → Duties on the state → candidates; uncertain: the page says the new rules were \"endorsed\", not \"adopted\", and \"new\" implies earlier rules whose adoption notice was not found; a person should decide between \"partly\" and \"done\".; the independent check: uncertain (Source re-opened; quotes and the meeting date (18 November 2026) confirmed; page shows 'Publication 20 November 2026'. The page says 'endorsed', not 'adopted', and no text or adoption notice of the rules was found (AI Board page also read). The researcher's hold stands: a person decides between 'par)"
+  },
+  {
+   "line": 5,
+   "id": "sd:6",
+   "research_id": "RIP-2026-12-005",
+   "target": "state-duties",
+   "outcome": "existing",
+   "reason": "the published record already says \"partly\"; re-confirmed as of 2026-12-07, nothing to change"
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "RIP-2026-12-006",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-eu-ai-act-027 (related: members appointed, held as done) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "RIP-2026-12-007",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-eu-ai-act-028 (related: implementing act on the panel, held as done) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "RIP-2026-12-008",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "RIP-2026-12-009",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "RIP-2026-12-010",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "RIP-2026-12-011",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-eu-ai-act-039 (related: transparency obligations) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "RIP-2026-12-012",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "RIP-2026-12-013",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "RIP-2026-12-014",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-eo-14434): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": "RIP-2026-12-015",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-eo-14434): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": "RIP-2026-12-016",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-ca-eo-n-9-26): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": "RIP-2026-12-017",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-ca-eo-n-9-26): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": "RIP-2026-12-018",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-ca-eo-n-9-26): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": "RIP-2026-12-019",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-us-ca-sb53-007 (also SD-us-ca-sb53-006) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": "RIP-2026-12-020",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: jp-ai-promotion-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": "RIP-2026-12-021",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: jp-ai-promotion-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": "RIP-2026-12-022",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: jp-ai-promotion-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": "RIP-2026-12-023",
+   "target": "state-duties",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: jp-ai-promotion-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": []
+ },
+ "written": "2026-12-08T00:46:15.839Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 1,
+   "research_id": "RIP-2026-12-001",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 2,
+   "research_id": "RIP-2026-12-002",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-eu-ai-act-039 (related: point (b), prohibited practices) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 6,
+   "research_id": "RIP-2026-12-006",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-eu-ai-act-027 (related: members appointed, held as done) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 7,
+   "research_id": "RIP-2026-12-007",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-eu-ai-act-028 (related: implementing act on the panel, held as done) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 8,
+   "research_id": "RIP-2026-12-008",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 9,
+   "research_id": "RIP-2026-12-009",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 10,
+   "research_id": "RIP-2026-12-010",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (eu-ai-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 11,
+   "research_id": "RIP-2026-12-011",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-eu-ai-act-039 (related: transparency obligations) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 12,
+   "research_id": "RIP-2026-12-012",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 13,
+   "research_id": "RIP-2026-12-013",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (not stated): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 14,
+   "research_id": "RIP-2026-12-014",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-eo-14434): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 15,
+   "research_id": "RIP-2026-12-015",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-eo-14434): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 16,
+   "research_id": "RIP-2026-12-016",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-ca-eo-n-9-26): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 17,
+   "research_id": "RIP-2026-12-017",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-ca-eo-n-9-26): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 18,
+   "research_id": "RIP-2026-12-018",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: us-ca-eo-n-9-26): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 19,
+   "research_id": "RIP-2026-12-019",
+   "outcome": "unsupported",
+   "reason": "adds a related fact to SD-us-ca-sb53-007 (also SD-us-ca-sb53-006) without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record"
+  },
+  {
+   "line": 20,
+   "research_id": "RIP-2026-12-020",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: jp-ai-promotion-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 21,
+   "research_id": "RIP-2026-12-021",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: jp-ai-promotion-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 22,
+   "research_id": "RIP-2026-12-022",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: jp-ai-promotion-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  },
+  {
+   "line": 23,
+   "research_id": "RIP-2026-12-023",
+   "outcome": "unsupported",
+   "reason": "a new duty on the state (new: jp-ai-promotion-act): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead"
+  }
+ ]
+}

@@ -21,8 +21,13 @@
 //   incidents          → im_cases (+ im_sources, im_timeline), validated by the Incident Map's own validateCase
 //   law-standards      → intel_proposals, applied into intel_records by applyProposal (the Law & Standards path)
 //   rules-in-practice  → part "standards": obs_records / std_adoptions; part "governance": gov_observations (an approved
-//                        indicator is needed); part "state-duties": not imported here (the duties need the codebook release
-//                        format of state-duties-release) — reported, never guessed
+//                        indicator is needed); part "state-duties" (or a line with duty_id / existing_duty_id /
+//                        delivery_status): a proposed DELIVERY status of a duty already coded (plain id SD-<law>-<nnn>)
+//                        becomes a CANDIDATE version of its sd_delivery record (never published here: every change of a
+//                        duty on the state is a person's, owner decision of 1 Dec 2026, enforced by the database). A NEW
+//                        duty, or a line that only adds a related fact to a duty ("SD-… (related: …)"), is not imported:
+//                        duties are coded from the law's own text in a codebook release (state-duties-release) — reported,
+//                        never guessed; the line stays in its research file as a lead
 //
 // STEP 4, CLEAN (mechanical, no AI): links (http/https only, no user:password, tracking parameters and #fragments removed),
 // dates (YYYY, YYYY-MM or YYYY-MM-DD; "7 December 2026" and timestamps are rewritten), the dataset's required fields, and
@@ -176,8 +181,14 @@ export function cleanLine(raw: ResearchLine, required: readonly (string | string
 }
 
 // ------------------------------------------------------------------ targets
-export type TargetKind = 'scaffold' | 'incident' | 'register' | 'law' | 'governance' | 'unsupported';
+export type TargetKind = 'scaffold' | 'incident' | 'register' | 'law' | 'governance' | 'state-duty' | 'unsupported';
 export interface Target { kind: TargetKind; dataset: string; def?: ObservatoryDef; why?: string }
+
+/** The duty a state-duties line proposes a delivery status for: a plain coded id only ("SD-eu-ai-act-009"), never "new" or "SD-… (related: …)". */
+export function plainDutyId(x: ResearchLine): string | null {
+  const v = String(x.duty_id ?? x.existing_duty_id ?? '').trim();
+  return /^SD-[a-z0-9][a-z0-9-]{2,59}-[0-9]{3}$/.test(v) ? v : null;
+}
 
 /** Which existing table a line of a research dataset goes to. */
 export function targetOf(dataset: ResearchDataset, x: ResearchLine): Target {
@@ -194,7 +205,12 @@ export function targetOf(dataset: ResearchDataset, x: ResearchLine): Target {
     case 'rules-in-practice':
       if (part === 'standards' || part === 'standards-implementation' || (!part && x.standard_reference != null)) return scaffold('standards-implementation');
       if (part === 'governance' || part === 'governance-implementation' || (!part && x.indicator_id != null)) return { kind: 'governance', dataset: 'governance-implementation' };
-      if (part === 'state-duties' || part === 'state_duties' || (!part && x.duty_id != null)) return { kind: 'unsupported', dataset: 'state-duties', why: 'duties on the state are imported through their codebook release (npm run state-duties:release), not this importer' };
+      if (part === 'state-duties' || part === 'state_duties' || (!part && (x.duty_id != null || x.existing_duty_id != null || x.delivery_status != null))) {
+        const raw = String(x.duty_id ?? x.existing_duty_id ?? '').trim();
+        if (plainDutyId(x)) return { kind: 'state-duty', dataset: 'state-duties' };
+        if (/^SD-[a-z0-9-]+-\d{3}\b/.test(raw)) return { kind: 'unsupported', dataset: 'state-duties', why: `adds a related fact to ${raw.slice(0, 120)} without proposing that record's own status: a lead for the person who reviews that duty, not a delivery record` };
+        return { kind: 'unsupported', dataset: 'state-duties', why: `a new duty on the state (${String(x.law_id ?? x.law ?? 'law not stated').slice(0, 80)}): duties are coded from the law's own text in a codebook release (npm run state-duties:release), never from a research line; kept as a lead` };
+      }
       return { kind: 'unsupported', dataset: 'rules-in-practice', why: 'the line names no part (standards, governance or state-duties) and has none of their key fields' };
     case 'observatories': {
       const id = String(x.record_dataset ?? 'observatory-developments');
@@ -225,6 +241,7 @@ export const REQUIRED: Record<string, (string | string[])[]> = {
   'algorithm-register': ['jurisdiction', 'public_body', 'name_original', 'entry_url'],
   'law-and-standards': ['title', 'country', 'kind'],
   'governance-implementation': ['indicator_id', 'jurisdiction', 'period', 'value_status'],
+  'state-duties': ['delivery_status', 'evidence_url'],
 };
 export const requiredOf = (t: Target) => REQUIRED[t.dataset] ?? ['title'];
 
@@ -326,6 +343,9 @@ export async function existingIndex(db: Db, t: Target): Promise<DupIndex> {
   } else if (t.kind === 'law' && await has('intel_records')) {
     put((await db.query<any>(`SELECT id::text AS id, official_url AS url, title, coalesce(adopted_on, introduced_on, published_on, announced_on)::text AS d, country AS j, gazette_ref AS ref FROM intel_records WHERE deleted_at IS NULL`)).rows);
     put((await db.query<any>(`SELECT 'proposal:' || id::text AS id, fields->>'official_url' AS url, title, NULL AS d, country AS j, fields->>'gazette_ref' AS ref FROM intel_proposals WHERE action = 'create' AND status IN ('pending','needs_research')`)).rows);
+  } else if (t.kind === 'state-duty' && await has('sd_delivery')) {
+    put((await db.query<any>(`SELECT 'sd:' || id AS id, evidence_url AS url FROM sd_delivery WHERE evidence_url IS NOT NULL`)).rows);
+    put((await db.query<any>(`SELECT 'sd:' || delivery_id || ':v' || id AS id, evidence_url AS url FROM sd_delivery_versions WHERE evidence_url IS NOT NULL AND state IN ('candidate','published')`)).rows);
   } else if (t.kind === 'governance' && await has('gov_observations')) {
     put((await db.query<any>(`SELECT 'gov:' || id AS id, source_url AS url, indicator_id AS title, period AS d, jurisdiction AS j FROM gov_observations WHERE review_state IN ('proposed','confirmed')`)).rows);
   }
@@ -692,6 +712,49 @@ async function writeGovernance(c: Ctx, x: ResearchLine, d: Decision, extraIssues
   } catch (e) { return hold(`not published: ${(e as Error).message}`); }
 }
 
+/** Research delivery statuses → sd_delivery statuses ("done, date not established" is "done" with the basis not_established). */
+const SD_STATUS: Record<string, string> = { done: 'done', done_date_not_established: 'done', done_after_deadline: 'done_after_deadline', partly: 'partly', as_reported_by_commission: 'as_reported_by_commission',
+  no_official_notice_found: 'no_official_notice_found', not_yet_due: 'not_yet_due', not_assessed: 'not_assessed', not_yet_checked: 'not_assessed' };
+export const SD_PERSON_RULE = 'a delivery status of a duty on the state is decided by a person (owner decision of 1 Dec 2026: every change after the first release is a person\'s); waiting in Admin → Duties on the state → candidates';
+
+/** rules-in-practice, part state-duties: the proposed status of a coded duty → a candidate version of its delivery record. */
+async function writeStateDuty(c: Ctx, x: ResearchLine, d: Decision, dryRun = false) {
+  const { setDelivery } = await import('../modules/datasets/state-duties/delivery.js');
+  const { EVIDENCE_KINDS, EVIDENCED_STATUSES } = await import('../modules/datasets/state-duties/codebook.js');
+  const dutyId = plainDutyId(x)!;
+  const tag = `[${c.key}]`;
+  const prior = (await c.db.query<{ id: string }>(`SELECT 'sd:' || delivery_id || ':v' || id AS id FROM sd_delivery_versions WHERE change_reason LIKE $1 UNION ALL SELECT 'sd:' || id FROM sd_delivery WHERE review_note LIKE $1 LIMIT 1`, [`%${tag}%`])).rows[0];
+  if (prior) return { outcome: 'existing' as const, id: prior.id, reason: null };
+  const units = (await c.db.query<{ unit_code: string }>(`SELECT unit_code FROM sd_units WHERE duty_id = $1 ORDER BY (unit_code = 'self') DESC, unit_code`, [dutyId])).rows;
+  if (!units.length) return { outcome: 'invalid' as const, id: null, reason: `no coded duty ${dutyId} (or it has no unit)` };
+  const unit = str(x.unit_code) ?? (units[0]!.unit_code === 'self' || units.length === 1 ? units[0]!.unit_code : null);
+  if (!unit || !units.some((u) => u.unit_code === unit)) return { outcome: 'unsupported' as const, id: null, reason: `duty ${dutyId} has ${units.length} units and the line names none of them` };
+  const status = SD_STATUS[String(x.delivery_status ?? '').trim().toLowerCase()];
+  if (!status) return { outcome: 'invalid' as const, id: null, reason: `delivery_status "${String(x.delivery_status).slice(0, 40)}" is not a status of the codebook` };
+  const cur = (await c.db.query<any>(`SELECT id::text AS id, status, state FROM sd_delivery WHERE duty_id = $1 AND unit_code = $2 AND period = 'once'`, [dutyId, unit])).rows[0];
+  if (cur && cur.state === 'published' && cur.status === status && String(x.delivery_status) !== 'done_date_not_established')
+    return { outcome: 'existing' as const, id: `sd:${cur.id}`, reason: `the published record already says "${status}"; re-confirmed as of ${str(x.status_as_of) ?? 'the check'}, nothing to change` };
+  if (cur && cur.state !== 'published') return { outcome: 'unsupported' as const, id: `sd:${cur.id}`, reason: `the delivery record is ${cur.state} and waits for a person; the line is kept as a lead for that review` };
+  const evidenced = (EVIDENCED_STATUSES as readonly string[]).includes(status);
+  const kind = str(x.evidence_kind);
+  if (evidenced && !(EVIDENCE_KINDS as readonly string[]).includes(kind ?? '')) return { outcome: 'invalid' as const, id: null, reason: `evidence_kind "${kind}" is not an official source kind (${EVIDENCE_KINDS.join(', ')})` };
+  const reasons = [SD_PERSON_RULE, ...d.holdReasons];
+  if (dryRun) return { outcome: 'held' as const, id: cur ? `sd:${cur.id}` : null, reason: reasons.join('; ') };
+  const notStated = (v: unknown) => { const s = str(v); return s && !NOT_STATED.includes(s.toLowerCase()) ? s : null; };
+  const retrieved = x.sources?.find((s) => s.retrieved)?.retrieved ?? c.checkedOn;
+  const note = `Phase 3 research ${path.basename(c.file)}, line ${c.n} ${tag}; independent check: ${d.status ?? 'not recorded'}. ${notStated(x.notes) ?? ''}`.trim();
+  const r = await setDelivery(c.db, {
+    duty_id: dutyId, unit_code: unit, status: status as any,
+    delivered_on: x.delivery_status === 'done_date_not_established' ? null : cleanDate(x.delivered_on),
+    delivered_on_basis: x.delivery_status === 'done_date_not_established' ? 'not_established' : cleanDate(x.delivered_on) ? 'stated_in_document' : null,
+    delivered_on_note: notStated(x.delivered_on_basis), part_note: status === 'partly' ? (notStated(x.part_note) ?? notStated(x.notes) ?? notStated(x.what)) : null,
+    evidence: evidenced ? { evidence_url: cleanUrl(x.evidence_url) ?? primaryUrl(x)!, evidence_title: notStated(x.evidence_title), evidence_publisher: notStated(x.evidence_publisher), evidence_kind: kind as any,
+      evidence_quote: String(notStated(x.evidence_quote) ?? str(Object.values(x.quotes ?? {})[0]) ?? '').slice(0, 1500), evidence_date: cleanDate(x.evidence_date), evidence_retrieved_at: retrieved } : null,
+    as_of: cleanDate(x.status_as_of)?.length === 10 ? cleanDate(x.status_as_of) : null, origin: 'ai_research', note: cur ? null : note,
+  }, { kind: 'system', name: IMPORT_ACTOR }, { kind: 'status_change', reason: note.slice(0, 2000) });
+  return { outcome: 'held' as const, id: r.version_id ? `sd:${r.delivery_id}:v${r.version_id}` : `sd:${r.delivery_id}`, reason: reasons.join('; ') };
+}
+
 /**
  * --recheck: a record this importer created and still holds (a candidate with an open hold of this check) is re-mapped from
  * its research line after a mapping fix: the corrected fields and sources are written as a system correction (named in the
@@ -742,7 +805,7 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     try { raw = JSON.parse(text[i]!); if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('not a JSON object'); }
     catch (e) { push({ id: null, research_id: null, target: dataset, outcome: 'invalid', reason: `line is not JSON: ${(e as Error).message.slice(0, 200)}` }); continue; }
     const b = blockStart(raw.block); if (b && (!earliest || b < earliest)) earliest = b;
-    const rid = str(raw.id);
+    const rid = str(raw.id) ?? str(raw.research_id);   // some research files name the id research_id (Rules in Practice)
     const t = targetOf(dataset, raw);
     if (t.kind === 'unsupported') { push({ id: null, research_id: rid, target: t.dataset, outcome: 'unsupported', reason: t.why ?? 'not supported' }); continue; }
     const cl = cleanLine(aliased(t, raw), requiredOf(t));
@@ -755,7 +818,8 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     const idx = indexes.get(t.dataset)!;
     // A line imported before is "existing" (idempotent), not a duplicate: look its key up first.
     const already = t.kind === 'scaffold' ? (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE key = $1`, [key])).rows[0]?.id
-      : t.kind === 'incident' ? (await db.query<{ id: string }>(`SELECT id FROM im_cases WHERE key = $1`, [incidentSlug(raw.id, file, n)])).rows[0]?.id : null;
+      : t.kind === 'incident' ? (await db.query<{ id: string }>(`SELECT id FROM im_cases WHERE key = $1`, [incidentSlug(raw.id, file, n)])).rows[0]?.id
+      : t.kind === 'state-duty' ? (await db.query<{ id: string }>(`SELECT 'sd:' || delivery_id || ':v' || id AS id FROM sd_delivery_versions WHERE change_reason LIKE $1 UNION ALL SELECT 'sd:' || id FROM sd_delivery WHERE review_note LIKE $1 LIMIT 1`, [`%[${key}]%`])).rows[0]?.id : null;
     if (already && o.recheck && t.kind === 'scaffold') {
       const r = await recheckHeld(db, t, x, d, already, file, n, !!o.dryRun);
       if (r) { push({ id: already, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason }); log(`${t.dataset} ${already} ${r.outcome} (recheck)`); continue; }
@@ -765,6 +829,16 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     if (dup) { push({ id: dup, research_id: rid, target: t.dataset, outcome: 'duplicate', reason: `the same record is already there: ${dup}` }); continue; }
     remember(idx, x, t, rid ?? key);
     const extra = outcomeIssues(t, x);
+    if (t.kind === 'state-duty') {
+      // never published here; the dry run reads the database (unit, current status) but writes nothing
+      const checkedOnSd = cleanDate(x.check?.date) ?? new Date().toISOString().slice(0, 10);
+      try {
+        const r = await writeStateDuty({ db, file, n, key, checkedOn: checkedOnSd.length === 10 ? checkedOnSd : new Date().toISOString().slice(0, 10) }, x, d, !!o.dryRun);
+        push({ id: r.id ?? null, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason ?? null });
+        log(`${t.dataset} ${r.id} ${r.outcome}`);
+      } catch (e) { push({ id: null, research_id: rid, target: t.dataset, outcome: 'invalid', reason: (e as Error).message.slice(0, 500) }); }
+      continue;
+    }
     if (o.dryRun) { const r = [...d.holdReasons, ...extra]; push({ id: null, research_id: rid, target: t.dataset, outcome: d.publish && !extra.length ? 'published' : 'held', reason: r.join('; ') || null }); continue; }
     const checkedOn = cleanDate(x.check?.date) ?? cleanDate(x.date_retrieved) ?? x.sources?.find((s) => s.retrieved)?.retrieved ?? new Date().toISOString().slice(0, 10);
     const c: Ctx = { db, file, n, key, checkedOn: checkedOn.length === 10 ? checkedOn : new Date().toISOString().slice(0, 10) };

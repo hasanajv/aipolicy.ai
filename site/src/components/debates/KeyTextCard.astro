@@ -1,0 +1,22 @@
+---
+// A "Key text explained" card (Phase 10 E): what it proposes, what is new, what has actually been done, read the original.
+// Written by Claude Code during research; every sentence checked against the source (100%). The platform's AI stays off.
+import T from '../../content/debates.json';
+import { fmtDate } from '../../lib/debates.js';
+interface Props { card: any; headingLevel?: 2 | 3 }
+const { card, headingLevel = 3 } = Astro.props;
+const K = T.keyText, C = T.common;
+const H = headingLevel === 2 ? 'h2' : 'h3';
+const parts = [[K.proposes, card.what_it_proposes], [K.isNew, card.what_is_new], [K.done, card.what_has_been_done]].filter(([, xs]) => xs?.length);
+---
+<article class="hb-card p10-card p10-kt" id={`kt-${card.slug}`}>
+  <H class="hb-h3">{card.title}</H>
+  <p class="p10-meta">{K.by} {card.author} · {fmtDate(card.date)}</p>
+  {parts.map(([h, xs]) => <>
+    <h4>{h}</h4>
+    <ul>{xs.map((s) => <li class="p10-text">{s.sentence}{s.url && <> <a href={s.url} rel="noopener" target="_blank" aria-label={`${C.officialLink}: ${s.quote ?? ''}`.slice(0, 200)}>↗</a></>}</li>)}</ul>
+  </>)}
+  {card.figures_to_get_right?.length > 0 && <><h4>{K.figures}</h4><ul>{card.figures_to_get_right.map((f) => <li class="p10-text">{f}</li>)}</ul></>}
+  <p class="p10-actions"><a class="hb-btn hb-btn--ghost" href={card.original_url} rel="noopener" target="_blank">{C.readOriginal}</a></p>
+  <p class="p10-foot">{K.footer}{card.review && <> {card.review}.</>}</p>
+</article>

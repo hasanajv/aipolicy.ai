@@ -188,6 +188,16 @@
             "dataset": "law-provisions",
             "label": "Compare article by article",
             "href": "/ai-law-provisions/"
+          },
+          {
+            "label": "Bills step by step",
+            "href": "/intelligence-hub/law-and-standards/bills/",
+            "liveWhen": "billsStepByStep"
+          },
+          {
+            "label": "Compare proposals",
+            "href": "/intelligence-hub/law-and-standards/compare-proposals/",
+            "liveWhen": "compareProposals"
           }
         ]
       },

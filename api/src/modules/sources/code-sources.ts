@@ -372,6 +372,24 @@ CODE_SOURCES.push(
     access_note: 'Read by a person (search rule REM-2). Refused automated requests on 7 Dec 2026 (HTTP 403; research-2026-12/BLOCKED.md); not worked around. A person reads the judgment or order on the court\'s own site (search rule REM-2).', enabled: false, country: 'AU', languages: ['en'] },
 );
 
+// Phase 3 research, Rules in Practice Tracker batch 1 (7 Dec 2026): official sources of acts of implementation (designations,
+// guidelines, implementing acts, plans, reports) the research read that were not yet registered. Read by a person in the
+// monthly research run (api/data/research-2026-12/p3-rules-in-practice/SEARCH-RULES.md, RIP-1..RIP-7); switched off for
+// automatic collection until a person has tested each address. Linked to the tracker in
+// modules/datasets/governance-implementation/sources.ts (with the registered sources it also reads).
+const RIP = { datasets: ['governance-implementation'], official: true, tier: 1 as const, ref: 'api/data/research-2026-12/p3-rules-in-practice/SEARCH-RULES.md' };
+CODE_SOURCES.push(
+  { ...RIP, id: 'us-ca-assembly-privacy-committee', name: 'California State Assembly, Committee on Privacy and Consumer Protection: background papers and hearings', category: 'parliament', basis: 'code:parliament',
+    website: 'https://apcp.assembly.ca.gov/', connector: 'manual', collection: 'manual', access: 'public', licence: null,
+    access_note: 'Read by a person (search rule RIP-4): oversight background papers report on state duties (SB 53 CalCompute). The bill texts are the source for duties (leginfo, which refused automated requests on 7 Dec 2026).', enabled: false, country: 'US', languages: ['en'] },
+  { ...RIP, id: 'us-omb-memoranda', name: 'US Office of Management and Budget: memoranda to agencies', category: 'government', basis: 'code:government',
+    website: 'https://www.whitehouse.gov/omb/information-resources/guidance/memoranda/', connector: 'html_listing', collection: 'manual', access: 'public', licence: 'US government work, public domain (17 U.S.C. § 105)',
+    access_note: 'Read by a person (search rule RIP-3): AI memoranda and agency deliveries under executive orders.', enabled: false, country: 'US', languages: ['en'] },
+  { ...RIP, id: 'gb-govuk-ai-publications', name: 'GOV.UK: publications with "artificial intelligence" in the title (search)', category: 'government', basis: 'code:government',
+    website: 'https://www.gov.uk/search/all?keywords=artificial+intelligence&order=updated-newest', connector: 'manual', collection: 'manual', access: 'public', licence: 'Open Government Licence v3.0',
+    access_note: 'Read by a person (search rule RIP-5): government responses, regulators\' implementation reports and guidance. Search-based, so "as found", not exhaustive.', enabled: false, country: 'GB', languages: ['en'] },
+);
+
 // ------------------------------------------------------------------ The six intelligence observatories (aipolicy 2.0, WP3.2)
 // Free official and primary sources per observatory (docs/OBSERVATORIES.md §6). Each row lists the observatory datasets it
 // feeds (the lens ids, so each observatory's Sources tab shows it) and the record dataset it fills (ai-models,

@@ -1,6 +1,6 @@
 {
  "_note": "Written by `npm run debates:live` (api/src/jobs/debates-import.ts) from the published records only (decision P; Monday prompt Phase 10 B-E). Do not edit by hand. An empty list hides its pages (features.json onWhenData).",
- "generated_at": "2026-12-08T00:37:06.010Z",
+ "generated_at": "2026-12-08T00:42:35.930Z",
  "source": "checked research files (api/data/research-2026-12/phase10), decision P applied as the import does",
  "stages": [
   {
@@ -1958,7 +1958,7 @@
      "value": "Not addressed",
      "quote": null,
      "quotes": [],
-     "url": null,
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
      "missing": null,
      "note": "The whole 4-page document was read; it sets no threshold for frontier or general-purpose models.",
      "sources": []
@@ -1984,7 +1984,7 @@
      "value": "Not addressed",
      "quote": null,
      "quotes": [],
-     "url": null,
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
      "missing": null,
      "note": null,
      "sources": []
@@ -1993,7 +1993,7 @@
      "value": "Not addressed",
      "quote": null,
      "quotes": [],
-     "url": null,
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
      "missing": null,
      "note": null,
      "sources": []
@@ -2002,7 +2002,7 @@
      "value": "Not addressed",
      "quote": null,
      "quotes": [],
-     "url": null,
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
      "missing": null,
      "note": null,
      "sources": []
@@ -2011,7 +2011,7 @@
      "value": "Not addressed",
      "quote": null,
      "quotes": [],
-     "url": null,
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
      "missing": null,
      "note": null,
      "sources": []
@@ -2020,7 +2020,7 @@
      "value": "Not addressed",
      "quote": null,
      "quotes": [],
-     "url": null,
+     "url": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf",
      "missing": null,
      "note": null,
      "sources": []

@@ -1,0 +1,10 @@
+---
+// The seven stages of a bill, the stage reached marked (Phase 10 B). A list, so it reads in order without colour.
+import { LIVE } from '../../lib/debates.js';
+interface Props { reached: string | null; label?: string }
+const { reached, label } = Astro.props;
+const r = LIVE.stages.findIndex((s) => s.key === reached);
+---
+<ol class="p10-stages" aria-label={label}>
+  {LIVE.stages.map((s, i) => <li class={i < r ? 'is-done' : i === r ? 'is-done is-now' : ''} aria-current={i === r ? 'step' : undefined}>{s.label}</li>)}
+</ol>

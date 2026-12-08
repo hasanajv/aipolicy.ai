@@ -1,0 +1,21 @@
+---
+// Where the debates stand (Monday prompt of 7 Dec 2026, Phase 10 D): one page per debate, in the AI Policy Pipeline
+// Observatory. Hidden until at least 4 complete pages passed the balance check (feature debatePages; the job debates:live
+// lists debates only then). aipolicy takes no side in any debate.
+import Shell from '../../../../components/debates/DebatesShell.astro';
+import T from '../../../../content/debates.json';
+import { LIVE, DEBATES_BASE } from '../../../../lib/debates.js';
+const D = T.debates, C = T.common;
+const trail = [{ name: C.pipelineLabel, href: C.pipelineHref }, { name: D.title }];
+---
+<Shell title={D.title} lede={D.lede} pageTitle={D.pageTitle} description={D.description} trail={trail} active="observatories">
+  <div class="p10-cards">
+    {LIVE.debates.map((d) => (
+      <article class="hb-card p10-card">
+        <h2 class="hb-h3"><a href={`${DEBATES_BASE}${d.slug}/`}>{d.question}</a></h2>
+        <p class="p10-meta">{d.happened.length} · {D.happened.toLowerCase()} · {d.positions.length} · {D.positions.toLowerCase()}</p>
+      </article>
+    ))}
+  </div>
+  <p class="hb-devnote">{C.noSide}</p>
+</Shell>

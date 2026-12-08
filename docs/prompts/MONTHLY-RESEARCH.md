@@ -45,6 +45,27 @@ rest; batch fails above 10%) → **Clean** (Haiku: links, dates, duplicate pre-c
 MONDAY-PROGRESS.md: scope done; before → published (awaiting review) → held → dropped (reasons); unreachable sources;
 next-round scope.
 
+### Phase 10 (debates, bills, comparisons, key texts, promises with a check-by date)
+- **Commitments first:** start with the Commitments Tracker's "Due soon" list (admin → Commitments Tracker → Review queue
+  and due soon: check-by date in the next 60 days, and overdue promises not yet assessed). Look for the organisation's own
+  report or decision for each; "extended" only when the organisation itself announced a later date (both dates, the
+  announcement linked); "not kept" only with a primary source, and it is held for the owner. Same rules for every
+  company; the checker re-opens 100% of Anthropic records (our research tools include Claude, made by Anthropic).
+- **Bills (B):** the monthly update re-checks the stage of every unfinished bill from its official status file (step
+  `bill-stages`). The research run adds new bills (official status only: congress.gov and its status files, the
+  legislature's own page, the EU's procedure file) and the steps the status files cannot show (EU, UK). A draft never
+  introduced is not a bill: it goes on a debate page labelled "draft, not introduced".
+- **Compare proposals (C):** fill "not researched" cells from the text itself (quote and link); never write "Not
+  addressed" for a part not read. New rows by date. The checker re-opens 100% of cells. No score, no rank.
+- **Debates (D):** add new events (laws, votes, court rulings, official actions) and positions on record (named
+  organisations and office-holders only, their own statement, at most two sentences, dated and linked; never a press
+  paraphrase or a private individual). Positions are versioned, never edited silently. Then the balance check (Fable: loaded
+  words, one-sidedness, order by preference) for each changed page; record it in admin (Bills, compare proposals, debates →
+  Record balance check). The pages appear once 4 are complete and passed.
+- **Key texts (E):** a card for each new key text a debate or bill page links to; the checker checks 100% of sentences.
+- Files: `api/data/research-2026-12/phase10/` (or the month's folder) in the same field names; then
+  `cd api && npm run debates:import` and `npm run debates:live`, and rebuild the site.
+
 ## 3. End of the run
 1. **AI Accountability Index** (`docs/ACCOUNTABILITY-INDEX.md`): recompute the edition and save it as a dated edition
    (`cd api && npm run accountability-index:compute`; the approved monthly update does this by itself and, after the

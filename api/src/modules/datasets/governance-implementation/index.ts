@@ -3,12 +3,14 @@
 import type { Db } from '../../../db.js';
 import { seedCodebook } from './store.js';
 import { deriveProposals } from './derive.js';
+import { linkRulesInPracticeSources } from './sources.js';
 
 export * from './codebook.js';
 export * from './store.js';
 export * from './derive.js';
 export * from './public.js';
 export * from './export.js';
+export { RULES_IN_PRACTICE_SOURCES, linkRulesInPracticeSources } from './sources.js';
 
 export const DATASET_ID = 'governance-implementation';
 
@@ -16,5 +18,6 @@ export const DATASET_ID = 'governance-implementation';
 export async function prepareGovernance(db: Db, by = 'governance prepare', now = new Date()) {
   const codebook = await seedCodebook(db, by);
   const derivation = await deriveProposals(db, by, now);
-  return { codebook, derivation };
+  const sources = await linkRulesInPracticeSources(db);
+  return { codebook, derivation, sources };
 }

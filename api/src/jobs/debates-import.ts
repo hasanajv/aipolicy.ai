@@ -17,7 +17,14 @@ import { importItems, liveFromDb, liveFromFiles, loadFiles, RESEARCH_DIR } from 
 
 export const SITE_FILE = fileURLToPath(new URL('../../../site/src/content/debates-live.json', import.meta.url));
 
-export function writeLive(live: unknown, file = SITE_FILE) { fs.writeFileSync(file, `${JSON.stringify(live, null, 1)}\n`); }
+export const SWITCH_FILE = fileURLToPath(new URL('../../../site/src/content/debates-switch.json', import.meta.url));
+/** Writes the site's data file and its small switch index (the site's feature switches read only the index). */
+export function writeLive(live: any, file = SITE_FILE) {
+  fs.writeFileSync(file, `${JSON.stringify(live, null, 1)}\n`);
+  const idx = { _note: 'Written by `npm run debates:live` with debates-live.json: the slugs only, read by the feature switches (features.json onWhenData). An empty list hides its pages.',
+    bills: live.bills.map((b: any) => b.slug), compare: live.compare.map((r: any) => r.slug), debates: live.debates.map((d: any) => d.slug) };
+  fs.writeFileSync(path.join(path.dirname(file), 'debates-switch.json'), `${JSON.stringify(idx, null, 1)}\n`);
+}
 
 export async function runImport(db: Db, o: { dir?: string; dryRun?: boolean; file?: string | null } = {}) {
   const items = loadFiles(o.dir ?? RESEARCH_DIR);

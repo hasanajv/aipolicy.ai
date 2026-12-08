@@ -13,6 +13,7 @@ import { Hono } from 'hono';
 import type { Deps } from '../app.js';
 import { CHART_ID, countLoad, creditLine, embedChart, embedSvg, hostOf } from '../modules/embeds/index.js';
 import { EMBED_PAGE_CSP, backLink, embedPage } from '../modules/embeds/page.js';
+import { compareEmbedHtml, liveFromDb } from '../modules/debates/index.js';
 
 const monthName = (p: string) => { const [y, m] = p.split('-').map(Number); return new Date(Date.UTC(y!, m! - 1, 1)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }); };
 
@@ -23,6 +24,13 @@ export function embedRoutes(deps: Deps) {
   const page = async (c: any) => {
     const id = String(c.req.param('id') ?? '');
     const back = backLink(c.req.query('back'));
+    if (id === 'compare-proposals') {   // Phase 10 C: the "Compare proposals" table (always the current version)
+      const has = (await db.query<{ t: string | null }>(`SELECT to_regclass('p10_items')::text AS t`)).rows[0]?.t != null;
+      const live = has ? await liveFromDb(db) : null;
+      if (live?.compare.length) await countLoad(db, id, hostOf(c.req.header('referer') ?? ''));
+      const html = compareEmbedHtml(live ?? ({ compare: [] } as any), back === 'https://aipolicy.ai/' ? 'https://aipolicy.ai/intelligence-hub/law-and-standards/compare-proposals/' : back);
+      return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': EMBED_PAGE_CSP, 'Cache-Control': 'public, max-age=600', 'Referrer-Policy': 'no-referrer' } });
+    }
     const e = CHART_ID.test(id) ? await embedChart(db, id, c.req.query('edition') ?? null) : { published: false as const, id, reason: 'unknown_chart' as const };
     const r = 'error' in e ? { published: false as const, id, reason: 'not_published' as const } : e;
     // count the load of a published chart: chart, the embedding site's domain only, month (a burst is not counted; kept in memory only)
