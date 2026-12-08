@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-08",
+ "basis": "docs/prompts/OWNER-DECISIONS-2026-12-08.md (decisions 1, 5, 8, 11, 17)",
+ "database": "preview database (PGlite), written under the folder lock; nothing deleted",
+ "P10.A0.2/P10.DW2": {
+  "rechecked_on": "2026-12-08",
+  "sources": [
+   "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+   "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+   "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0359(COD)",
+   "https://leg.colorado.gov/bills/sb26-189",
+   "https://www.justice.gov (press release of 24 April 2026, 'moved to intervene')"
+  ],
+  "eur_lex_note": "EUR-Lex refused automated access (HTTP 202 challenge); checked via the Commission's own pages and the European Parliament procedure file (decision 11). Readers can verify at https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744",
+  "confirmed": [
+   "p10-a0-001",
+   "p10-a0-002",
+   "p10-a0-003",
+   "p10-a0-004",
+   "p10-a0-005",
+   "p10-a0-006",
+   "p10-a0-007",
+   "p10-a0-008",
+   "p10-a0-009"
+  ],
+  "applied_database": [
+   {
+    "record": "fc0bb33f-ce67-491b-8da1-75f7b4104799",
+    "change": "Article 50 guidelines summary: Article 50(2) transition to 2 Dec 2026",
+    "corrections_entry": 1,
+    "kind": "correction"
+   },
+   {
+    "record": "934a3a33-613d-43bb-ac79-b0fee60ef47d",
+    "change": "Digital Omnibus summary: dates of the postponement, the new prohibitions, the Article 50(2) transition and the sandbox deadline",
+    "corrections_entry": 2,
+    "kind": "clarification"
+   }
+  ],
+  "applied_files": [
+   "api/data/snapshot-2026-11/europe.json: 26 EU member state notes (two new prohibitions from 2 Dec 2026) and the Article 50 guidelines summary (004)",
+   "api/data/snapshot-2026-11/americas.json: 'DOJ intervened' -> 'DOJ moved to intervene' (2 places, 009); Colorado SB 26-189 effective-date wording (P10.A0.3)"
+  ],
+  "already_correct": "001-003 (high-risk and sandbox dates) were already shown correctly in the database deadlines and the matrix; 006-008 are facts confirmed, with no shown wording to change.",
+  "not_confirmed": "Whether the court granted the Justice Department's motion to intervene in xAI v. Colorado, and the state of the Attorney General's stay of enforcement: no court record was opened; the wording says only 'moved to intervene'."
+ },
+ "P10.A0.3": {
+  "record": "Colorado SB 26-189 (snapshot americas.json)",
+  "old": "Sources conflict on effective date: 2027-01-01 (with Attorney General rulemaking due by then) or 2026-08-12.",
+  "new": "Signed 2026-05-14 and in effect from that day (Session Laws 2026, chapter 131); it repeals and re-enacts the provisions of SB 24-205, and the deployer duties apply starting 2027-01-01 (Colorado General Assembly bill page).",
+  "source": "https://leg.colorado.gov/bills/sb26-189",
+  "database": "the database record 2f3a3798-551b-4d2b-b455-957102e6a2df already said 'adopted' with no 'intervened' wording; unchanged"
+ },
+ "P3.DS.5": {
+  "22f8917f-d797-466d-a2da-cf044cc00d2b": "rejected: duplicate of fff93bd2-bc8a-44b4-8604-d924c66d7e34 (listed as 'California SB 1119', no child's name)",
+  "1e375e23-e060-4564-960a-8d2e6de8c5b8": "published as its own record 99a04dc2-efd8-4167-b6eb-51965a4169fb (EN 18286:2026)",
+  "64e31c1f-c89d-4786-9463-c8e5f3981ccc": "merged: an update of 7ed37390-bdd6-4e4a-b51a-270a40db668b (Code of Practice on Transparency), Corrections entry 3 (kind update)"
+ },
+ "P3.DS.6": {
+  "sd_delivery_versions": {
+   "123": "decided 'partly' (FRIA template draft open for feedback until 15 Jan 2027); approval_ref set",
+   "124": "rejected ('partly' does not fit); replaced by version 125 'done' (rules of procedure endorsed at the AI Board's tenth meeting; date not established)"
+  },
+  "publication_note": "A published delivery version needs a person's approving account (database rule sd_dlv_published_by_an_approving_account; the AI-check account may not approve it). The preview database has no person account, so versions 123 and 125 wait as decided candidates in Admin -> Duties on the state; the owner's account publishes them with one click each.",
+  "new_duties": {
+   "rejected": {
+    "9": "a progress report, no duty set by a law",
+    "12": "a government response; no law sets the duty yet",
+    "13": "a government response; no law sets the duty yet"
+   },
+   "accepted_into_scope": {
+    "instruments": [
+     "jp-ai-promotion-act",
+     "us-ca-eo-n-9-26",
+     "us-eo-14434"
+    ],
+    "lines": [
+     1,
+     8,
+     10,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     22,
+     23
+    ]
+   },
+   "coding": "coded in the next monthly research run with the law text versions (lpm) they need; the batch file stays the research record"
+  }
+ },
+ "P3.DS.7": {
+  "published": [
+   "EV-2245E963",
+   "EV-2439D42E",
+   "EV-27DCDC9C",
+   "EV-4581975F",
+   "EV-4E4A85FB",
+   "EV-50FBB5C9",
+   "EV-6CEAD68B",
+   "EV-7399FD7C",
+   "EV-919D4917",
+   "EV-A99EFCA2",
+   "EV-AF550800",
+   "EV-C52BC996",
+   "EV-C54FF9EA",
+   "EV-C5703AFF",
+   "EV-E7621B35",
+   "EV-EC24D454",
+   "EV-F7D1B431",
+   "EV-0E31FE52",
+   "EV-113D5D32",
+   "EV-4043B7E3",
+   "EV-B5492EF6",
+   "EV-C70348E4",
+   "EV-1F7702E9",
+   "EV-EE875305",
+   "EV-62C74143",
+   "EV-9692281F"
+  ],
+  "country_left_empty": "Irregular's pages and the developers' self-reports state no evaluator country: left empty (not recorded = NA, owner decision 1)",
+  "rejected": {
+   "EV-6DB321A2": "tie (A reject, B publish), broken by a third reading: an incident report, already counted elsewhere",
+   "EV-F9E9477D": "report could not be opened",
+   "EV-3E9EBCB9": "no quotable results or scope",
+   "EV-8EE0AF16": "vendor comparison, out of scope"
+  },
+  "rejected_state": "hold rejected; the record stays a candidate with the reason (unpublished internally, never deleted)"
+ },
+ "P10.D.3": {
+  "p10-cmp-us-ca-sb53": "unpublished (official page not readable; researched again next round)",
+  "p10-cmp-us-ny-raise": "unpublished (same)"
+ },
+ "P3.X2": {
+  "records": 227,
+  "quote_added": 215,
+  "quote_pending": 12,
+  "pending_file": "api/data/research-2026-12/owner-2026-12-08/x2-quote-pending.json",
+  "public_marker": "record page: 'Not recorded: A quotation from the source (quote pending)'",
+  "note": "No record was unpublished or deleted."
+ },
+ "P2.B.4": {
+  "rule": "docs/COMMITMENTS-TRACKER.md §1-§3",
+  "osc_commitments": 44,
+  "carried": {
+   "SC-96C10BC7 -> CT-D3B5B297": "xAI, Seoul item F: partly kept (a draft framework published after the due date; document re-opened 8 Dec 2026)"
+  },
+  "already_in_tracker": "the 20 Seoul item F records (the other 6 'done' records are already 'kept' with the same evidence)",
+  "not_carried": {
+   "us_voluntary_2023 (15)": "a fact-sheet summary sentence, not the commitment's own words; item 1 of the commitments document is already a record for each signatory",
+   "eu_gpai_code_2025 (9)": "the quoted sentence is the Commission's description of the code, not a promise by the signatory (§1: the promise's exact words)"
+  }
+ },
+ "P2.C.6": {
+  "checked": "all 21 non-English EU-1 lists",
+  "result": "every translation is correct; added in EU-2 the inflected, plural and spelling forms notices use",
+  "version": "EU-2 (replaces EU-1; no search had been run under EU-1)"
+ }
+}

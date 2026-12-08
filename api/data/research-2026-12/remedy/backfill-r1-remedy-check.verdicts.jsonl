@@ -1,0 +1,354 @@
+{"line": 1, "record_id": "AM-B6FA2955", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 2, "record_id": "AM-B6FA2955", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 3, "record_id": "AM-B6FA2955", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 4, "record_id": "AM-B6FA2955", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 5, "record_id": "AM-B6FA2955", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 6, "record_id": "AM-B6FA2955", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 7, "record_id": "AM-B6FA2955", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 8, "record_id": "AM-B6FA2955", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 9, "record_id": "AM-B6FA2955", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 10, "record_id": "AM-B6FA2955", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 11, "record_id": "AM-B6FA2955", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 12, "record_id": "AM-5EF3BC2B", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 13, "record_id": "AM-5EF3BC2B", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 14, "record_id": "AM-5EF3BC2B", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 15, "record_id": "AM-5EF3BC2B", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 16, "record_id": "AM-5EF3BC2B", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 17, "record_id": "AM-5EF3BC2B", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 18, "record_id": "AM-5EF3BC2B", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 19, "record_id": "AM-5EF3BC2B", "field": "remedies_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 20, "record_id": "AM-5EF3BC2B", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 21, "record_id": "AM-5EF3BC2B", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 22, "record_id": "AM-CF81C0D1", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 23, "record_id": "AM-CF81C0D1", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 24, "record_id": "AM-CF81C0D1", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 25, "record_id": "AM-CF81C0D1", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 26, "record_id": "AM-CF81C0D1", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 27, "record_id": "AM-CF81C0D1", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 28, "record_id": "AM-CF81C0D1", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 29, "record_id": "AM-CF81C0D1", "field": "remedies_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 30, "record_id": "AM-CF81C0D1", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 31, "record_id": "AM-CF81C0D1", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 32, "record_id": "AM-7E3B893D", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 33, "record_id": "AM-7E3B893D", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 34, "record_id": "AM-7E3B893D", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 35, "record_id": "AM-7E3B893D", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 36, "record_id": "AM-7E3B893D", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 37, "record_id": "AM-7E3B893D", "field": "costs_text", "check_result": "pass", "check_reason": null}
+{"line": 38, "record_id": "AM-7E3B893D", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 39, "record_id": "AM-7E3B893D", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 40, "record_id": "AM-7E3B893D", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 41, "record_id": "AM-7E3B893D", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 42, "record_id": "AM-7E3B893D", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 43, "record_id": "AM-438C99BF", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 44, "record_id": "AM-438C99BF", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 45, "record_id": "AM-438C99BF", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 46, "record_id": "AM-438C99BF", "field": "procedure_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 47, "record_id": "AM-438C99BF", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 48, "record_id": "AM-438C99BF", "field": "costs_text", "check_result": "pass", "check_reason": null}
+{"line": 49, "record_id": "AM-438C99BF", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 50, "record_id": "AM-438C99BF", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 51, "record_id": "AM-438C99BF", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 52, "record_id": "AM-438C99BF", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 53, "record_id": "AM-438C99BF", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 54, "record_id": "AM-95A2317E", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 55, "record_id": "AM-95A2317E", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 56, "record_id": "AM-95A2317E", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 57, "record_id": "AM-95A2317E", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 58, "record_id": "AM-95A2317E", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 59, "record_id": "AM-95A2317E", "field": "costs_text", "check_result": "pass", "check_reason": null}
+{"line": 60, "record_id": "AM-95A2317E", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 61, "record_id": "AM-95A2317E", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 62, "record_id": "AM-95A2317E", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 63, "record_id": "AM-95A2317E", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 64, "record_id": "AM-95A2317E", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 65, "record_id": "AM-74C0B857", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 66, "record_id": "AM-74C0B857", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 67, "record_id": "AM-74C0B857", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 68, "record_id": "AM-74C0B857", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 69, "record_id": "AM-74C0B857", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 70, "record_id": "AM-74C0B857", "field": "costs_text", "check_result": "pass", "check_reason": null}
+{"line": 71, "record_id": "AM-74C0B857", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 72, "record_id": "AM-74C0B857", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 73, "record_id": "AM-74C0B857", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 74, "record_id": "AM-74C0B857", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 75, "record_id": "AM-74C0B857", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 76, "record_id": "AM-82DCC3FD", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 77, "record_id": "AM-82DCC3FD", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 78, "record_id": "AM-82DCC3FD", "field": "formal_status", "check_result": "pass", "check_reason": null}
+{"line": 79, "record_id": "AM-82DCC3FD", "field": "formal_status_source", "check_result": "pass", "check_reason": null}
+{"line": 80, "record_id": "AM-82DCC3FD", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 81, "record_id": "AM-82DCC3FD", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 82, "record_id": "AM-82DCC3FD", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 83, "record_id": "AM-82DCC3FD", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 84, "record_id": "AM-82DCC3FD", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 85, "record_id": "AM-82DCC3FD", "field": "remedies_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 86, "record_id": "AM-82DCC3FD", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 87, "record_id": "AM-82DCC3FD", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 88, "record_id": "AM-BDF7A64B", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 89, "record_id": "AM-BDF7A64B", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 90, "record_id": "AM-BDF7A64B", "field": "formal_status", "check_result": "pass", "check_reason": null}
+{"line": 91, "record_id": "AM-BDF7A64B", "field": "formal_status_source", "check_result": "pass", "check_reason": null}
+{"line": 92, "record_id": "AM-BDF7A64B", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 93, "record_id": "AM-BDF7A64B", "field": "procedure_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 94, "record_id": "AM-BDF7A64B", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 95, "record_id": "AM-BDF7A64B", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 96, "record_id": "AM-BDF7A64B", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 97, "record_id": "AM-BDF7A64B", "field": "remedies_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 98, "record_id": "AM-BDF7A64B", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 99, "record_id": "AM-BDF7A64B", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 100, "record_id": "AM-BE14AC4C", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 101, "record_id": "AM-BE14AC4C", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 102, "record_id": "AM-BE14AC4C", "field": "formal_status", "check_result": "pass", "check_reason": null}
+{"line": 103, "record_id": "AM-BE14AC4C", "field": "formal_status_source", "check_result": "pass", "check_reason": null}
+{"line": 104, "record_id": "AM-BE14AC4C", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 105, "record_id": "AM-BE14AC4C", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 106, "record_id": "AM-BE14AC4C", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 107, "record_id": "AM-BE14AC4C", "field": "procedure_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 108, "record_id": "AM-BE14AC4C", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 109, "record_id": "AM-BE14AC4C", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 110, "record_id": "AM-BE14AC4C", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 111, "record_id": "AM-BE14AC4C", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 112, "record_id": "AM-BE14AC4C", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 113, "record_id": "AM-6A63B0FE", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 114, "record_id": "AM-6A63B0FE", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 115, "record_id": "AM-6A63B0FE", "field": "formal_status", "check_result": "pass", "check_reason": null}
+{"line": 116, "record_id": "AM-6A63B0FE", "field": "formal_status_source", "check_result": "pass", "check_reason": null}
+{"line": 117, "record_id": "AM-6A63B0FE", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 118, "record_id": "AM-6A63B0FE", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 119, "record_id": "AM-6A63B0FE", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 120, "record_id": "AM-6A63B0FE", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 121, "record_id": "AM-6A63B0FE", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 122, "record_id": "AM-6A63B0FE", "field": "remedies_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 123, "record_id": "AM-6A63B0FE", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 124, "record_id": "AM-6A63B0FE", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 125, "record_id": "AM-EDD3810E", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 126, "record_id": "AM-EDD3810E", "field": "event.entered_into_force", "check_result": "pass", "check_reason": null}
+{"line": 127, "record_id": "AM-EDD3810E", "field": "formal_status", "check_result": "pass", "check_reason": null}
+{"line": 128, "record_id": "AM-EDD3810E", "field": "formal_status_source", "check_result": "pass", "check_reason": null}
+{"line": 129, "record_id": "AM-EDD3810E", "field": "legal_basis_provision", "check_result": "pass", "check_reason": null}
+{"line": 130, "record_id": "AM-EDD3810E", "field": "institution_name", "check_result": "pass", "check_reason": null}
+{"line": 131, "record_id": "AM-EDD3810E", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 132, "record_id": "AM-EDD3810E", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 133, "record_id": "AM-EDD3810E", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 134, "record_id": "AM-EDD3810E", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 135, "record_id": "AM-EDD3810E", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 136, "record_id": "AM-EDD3810E", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 137, "record_id": "AM-EDD3810E", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 138, "record_id": "AM-EDD3810E", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 139, "record_id": "AM-E47EDE27", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 140, "record_id": "AM-E47EDE27", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 141, "record_id": "AM-E47EDE27", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 142, "record_id": "AM-E47EDE27", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 143, "record_id": "AM-E47EDE27", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 144, "record_id": "AM-E47EDE27", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 145, "record_id": "AM-E47EDE27", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 146, "record_id": "AM-E47EDE27", "field": "procedure_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 147, "record_id": "AM-E47EDE27", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 148, "record_id": "AM-E47EDE27", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 149, "record_id": "AM-E47EDE27", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 150, "record_id": "AM-026F0BCB", "field": "event.adopted", "check_result": "pass", "check_reason": "pass: year of the amending statute (S.Q. 2021, c. 25) from the historical note; not a full adoption date."}
+{"line": 151, "record_id": "AM-026F0BCB", "field": "event.applicable", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 152, "record_id": "AM-026F0BCB", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 153, "record_id": "AM-026F0BCB", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 154, "record_id": "AM-026F0BCB", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 155, "record_id": "AM-026F0BCB", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 156, "record_id": "AM-026F0BCB", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 157, "record_id": "AM-026F0BCB", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 158, "record_id": "AM-026F0BCB", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 159, "record_id": "AM-026F0BCB", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 160, "record_id": "AM-026F0BCB", "field": "jurisdiction", "check_result": "pass", "check_reason": null}
+{"line": 161, "record_id": "AM-026F0BCB", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 162, "record_id": "AM-EC9F167E", "field": "event.adopted", "check_result": "pass", "check_reason": "pass: year of the amending statute (S.Q. 2021, c. 25) from the historical note; not a full adoption date."}
+{"line": 163, "record_id": "AM-EC9F167E", "field": "event.applicable", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 164, "record_id": "AM-EC9F167E", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 165, "record_id": "AM-EC9F167E", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 166, "record_id": "AM-EC9F167E", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 167, "record_id": "AM-EC9F167E", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 168, "record_id": "AM-EC9F167E", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 169, "record_id": "AM-EC9F167E", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 170, "record_id": "AM-EC9F167E", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 171, "record_id": "AM-EC9F167E", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 172, "record_id": "AM-EC9F167E", "field": "jurisdiction", "check_result": "pass", "check_reason": null}
+{"line": 173, "record_id": "AM-EC9F167E", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 174, "record_id": "AM-06331B5F", "field": "event.entered_into_force", "check_result": "pass", "check_reason": null}
+{"line": 175, "record_id": "AM-06331B5F", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 176, "record_id": "AM-06331B5F", "field": "event.amended", "check_result": "pass", "check_reason": null}
+{"line": 177, "record_id": "AM-06331B5F", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 178, "record_id": "AM-06331B5F", "field": "procedure_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 179, "record_id": "AM-06331B5F", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 180, "record_id": "AM-06331B5F", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 181, "record_id": "AM-06331B5F", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 182, "record_id": "AM-06331B5F", "field": "remedies_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 183, "record_id": "AM-06331B5F", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 184, "record_id": "AM-06331B5F", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 185, "record_id": "AM-8EE7CBEA", "field": "event.entered_into_force", "check_result": "pass", "check_reason": null}
+{"line": 186, "record_id": "AM-8EE7CBEA", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 187, "record_id": "AM-8EE7CBEA", "field": "event.amended", "check_result": "pass", "check_reason": null}
+{"line": 188, "record_id": "AM-8EE7CBEA", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 189, "record_id": "AM-8EE7CBEA", "field": "procedure_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 190, "record_id": "AM-8EE7CBEA", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 191, "record_id": "AM-8EE7CBEA", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 192, "record_id": "AM-8EE7CBEA", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 193, "record_id": "AM-8EE7CBEA", "field": "remedies_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 194, "record_id": "AM-8EE7CBEA", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 195, "record_id": "AM-8EE7CBEA", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 196, "record_id": "AM-C1AF63FC", "field": "event.entered_into_force", "check_result": "pass", "check_reason": null}
+{"line": 197, "record_id": "AM-C1AF63FC", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 198, "record_id": "AM-C1AF63FC", "field": "event.amended", "check_result": "pass", "check_reason": null}
+{"line": 199, "record_id": "AM-C1AF63FC", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 200, "record_id": "AM-C1AF63FC", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 201, "record_id": "AM-C1AF63FC", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 202, "record_id": "AM-C1AF63FC", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 203, "record_id": "AM-C1AF63FC", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 204, "record_id": "AM-C1AF63FC", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 205, "record_id": "AM-C1AF63FC", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 206, "record_id": "AM-C1AF63FC", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 207, "record_id": "AM-C1AF63FC", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 208, "record_id": "AM-1C41A59B", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 209, "record_id": "AM-1C41A59B", "field": "event.entered_into_force", "check_result": "pass", "check_reason": null}
+{"line": 210, "record_id": "AM-1C41A59B", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 211, "record_id": "AM-1C41A59B", "field": "formal_status", "check_result": "pass", "check_reason": "pass: the Notice of Approval states effective 1 January 2026; note that compliance with the ADMT article is due 1 January 2027 (section 7200(b)), and AI Act Art. 26(11) was coded by its application date instead, so the two are not coded on the same basis."}
+{"line": 212, "record_id": "AM-1C41A59B", "field": "formal_status_source", "check_result": "pass", "check_reason": null}
+{"line": 213, "record_id": "AM-1C41A59B", "field": "legal_basis_provision", "check_result": "pass", "check_reason": null}
+{"line": 214, "record_id": "AM-1C41A59B", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 215, "record_id": "AM-1C41A59B", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 216, "record_id": "AM-1C41A59B", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 217, "record_id": "AM-1C41A59B", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 218, "record_id": "AM-1C41A59B", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 219, "record_id": "AM-1C41A59B", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 220, "record_id": "AM-1C41A59B", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 221, "record_id": "AM-1C41A59B", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 222, "record_id": "AM-1C41A59B", "field": "jurisdiction", "check_result": "pass", "check_reason": null}
+{"line": 223, "record_id": "AM-1C41A59B", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 224, "record_id": "AM-3AF3470F", "field": "event.adopted", "check_result": "pass", "check_reason": null}
+{"line": 225, "record_id": "AM-3AF3470F", "field": "event.entered_into_force", "check_result": "pass", "check_reason": null}
+{"line": 226, "record_id": "AM-3AF3470F", "field": "event.applicable", "check_result": "pass", "check_reason": null}
+{"line": 227, "record_id": "AM-3AF3470F", "field": "formal_status", "check_result": "pass", "check_reason": "pass: same note as for AM-1C41A59B formal_status (effective 2026-01-01; ADMT compliance due 2027-01-01)."}
+{"line": 228, "record_id": "AM-3AF3470F", "field": "formal_status_source", "check_result": "pass", "check_reason": null}
+{"line": 229, "record_id": "AM-3AF3470F", "field": "legal_basis_provision", "check_result": "pass", "check_reason": null}
+{"line": 230, "record_id": "AM-3AF3470F", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 231, "record_id": "AM-3AF3470F", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 232, "record_id": "AM-3AF3470F", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 233, "record_id": "AM-3AF3470F", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 234, "record_id": "AM-3AF3470F", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 235, "record_id": "AM-3AF3470F", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 236, "record_id": "AM-3AF3470F", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 237, "record_id": "AM-3AF3470F", "field": "use_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 238, "record_id": "AM-3AF3470F", "field": "jurisdiction", "check_result": "pass", "check_reason": null}
+{"line": 239, "record_id": "AM-3AF3470F", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 240, "record_id": "AM-9E2DDD37", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 241, "record_id": "AM-9E2DDD37", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 242, "record_id": "AM-9E2DDD37", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 243, "record_id": "AM-9E2DDD37", "field": "costs_text", "check_result": "pass", "check_reason": null}
+{"line": 244, "record_id": "AM-9E2DDD37", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 245, "record_id": "AM-9E2DDD37", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 246, "record_id": "AM-9E2DDD37", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 247, "record_id": "AM-9E2DDD37", "field": "languages_text", "check_result": "pass", "check_reason": null}
+{"line": 248, "record_id": "AM-9E2DDD37", "field": "use_text", "check_result": "pass", "check_reason": null}
+{"line": 249, "record_id": "AM-9E2DDD37", "field": "use_count", "check_result": "pass", "check_reason": null}
+{"line": 250, "record_id": "AM-9E2DDD37", "field": "use_unit", "check_result": "pass", "check_reason": null}
+{"line": 251, "record_id": "AM-9E2DDD37", "field": "use_period_from", "check_result": "pass", "check_reason": null}
+{"line": 252, "record_id": "AM-9E2DDD37", "field": "use_period_to", "check_result": "pass", "check_reason": null}
+{"line": 253, "record_id": "AM-9E2DDD37", "field": "use_source", "check_result": "pass", "check_reason": null}
+{"line": 254, "record_id": "AM-9E2DDD37", "field": "legal_basis_instrument", "check_result": "pass", "check_reason": null}
+{"line": 255, "record_id": "AM-9E2DDD37", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 256, "record_id": "AM-6D6B2324", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 257, "record_id": "AM-6D6B2324", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 258, "record_id": "AM-6D6B2324", "field": "costs_text", "check_result": "pass", "check_reason": null}
+{"line": 259, "record_id": "AM-6D6B2324", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 260, "record_id": "AM-6D6B2324", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 261, "record_id": "AM-6D6B2324", "field": "time_limits_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 262, "record_id": "AM-6D6B2324", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 263, "record_id": "AM-6D6B2324", "field": "use_text", "check_result": "pass", "check_reason": null}
+{"line": 264, "record_id": "AM-6D6B2324", "field": "use_count", "check_result": "pass", "check_reason": null}
+{"line": 265, "record_id": "AM-6D6B2324", "field": "use_unit", "check_result": "pass", "check_reason": null}
+{"line": 266, "record_id": "AM-6D6B2324", "field": "use_period_from", "check_result": "pass", "check_reason": null}
+{"line": 267, "record_id": "AM-6D6B2324", "field": "use_period_to", "check_result": "pass", "check_reason": null}
+{"line": 268, "record_id": "AM-6D6B2324", "field": "use_source", "check_result": "pass", "check_reason": null}
+{"line": 269, "record_id": "AM-6D6B2324", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 270, "record_id": "AM-B9C57083", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 271, "record_id": "AM-B9C57083", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 272, "record_id": "AM-B9C57083", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 273, "record_id": "AM-B9C57083", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 274, "record_id": "AM-B9C57083", "field": "remedy_types", "check_result": "fail", "check_reason": "quote does not support the value: 'we will send you a letter or report containing our decision' says the decision is sent to the complainant, not published. The same page does say 'When we make such a letter or report public, we ensure that your identity cannot be traced.'; use that sentence as the quote if finding_published is kept."}
+{"line": 275, "record_id": "AM-B9C57083", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 276, "record_id": "AM-B9C57083", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 277, "record_id": "AM-B9C57083", "field": "use_text", "check_result": "pass", "check_reason": null}
+{"line": 278, "record_id": "AM-B9C57083", "field": "use_count", "check_result": "pass", "check_reason": null}
+{"line": 279, "record_id": "AM-B9C57083", "field": "use_unit", "check_result": "pass", "check_reason": null}
+{"line": 280, "record_id": "AM-B9C57083", "field": "use_period_from", "check_result": "pass", "check_reason": null}
+{"line": 281, "record_id": "AM-B9C57083", "field": "use_period_to", "check_result": "pass", "check_reason": null}
+{"line": 282, "record_id": "AM-B9C57083", "field": "use_source", "check_result": "pass", "check_reason": null}
+{"line": 283, "record_id": "AM-B9C57083", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 284, "record_id": "AM-BBC4AFDC", "field": "eligibility_text", "check_result": "pass", "check_reason": "pass: verbatim; a scope sentence from the landing page rather than an eligibility rule."}
+{"line": 285, "record_id": "AM-BBC4AFDC", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 286, "record_id": "AM-BBC4AFDC", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 287, "record_id": "AM-BBC4AFDC", "field": "costs_text", "check_result": "pass", "check_reason": null}
+{"line": 288, "record_id": "AM-BBC4AFDC", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 289, "record_id": "AM-BBC4AFDC", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 290, "record_id": "AM-BBC4AFDC", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 291, "record_id": "AM-BBC4AFDC", "field": "use_text", "check_result": "pass", "check_reason": null}
+{"line": 292, "record_id": "AM-BBC4AFDC", "field": "use_count", "check_result": "pass", "check_reason": null}
+{"line": 293, "record_id": "AM-BBC4AFDC", "field": "use_unit", "check_result": "pass", "check_reason": null}
+{"line": 294, "record_id": "AM-BBC4AFDC", "field": "use_period_from", "check_result": "pass", "check_reason": null}
+{"line": 295, "record_id": "AM-BBC4AFDC", "field": "use_period_to", "check_result": "pass", "check_reason": null}
+{"line": 296, "record_id": "AM-BBC4AFDC", "field": "use_source", "check_result": "pass", "check_reason": null}
+{"line": 297, "record_id": "AM-BBC4AFDC", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 298, "record_id": "AM-4C4B3B49", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 299, "record_id": "AM-4C4B3B49", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 300, "record_id": "AM-4C4B3B49", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 301, "record_id": "AM-4C4B3B49", "field": "costs_text", "check_result": "pass", "check_reason": "pass: quoted from GDPR Art. 57(3), the law that governs the complaint; the AP page itself states no costs."}
+{"line": 302, "record_id": "AM-4C4B3B49", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 303, "record_id": "AM-4C4B3B49", "field": "languages_text", "check_result": "pass", "check_reason": null}
+{"line": 304, "record_id": "AM-4C4B3B49", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 305, "record_id": "AM-4C4B3B49", "field": "use_text", "check_result": "fail", "check_reason": "source could not be re-opened: on 8 Dec 2026 the page answers with a bot-check (image CAPTCHA), so the quote could not be confirmed. The official PDF of the same report states the figure in other words: 'De AP ontving ruim 13.500 klachten en tips over mogelijke schendingen van de AVG.' Re-quote from the PDF."}
+{"line": 306, "record_id": "AM-4C4B3B49", "field": "use_count", "check_result": "pass", "check_reason": "pass: 5,077 national complaints is verbatim in the report. Note: use_text (13,500 complaints and tips) and use_count (5,077 national complaints) count different things."}
+{"line": 307, "record_id": "AM-4C4B3B49", "field": "use_unit", "check_result": "pass", "check_reason": null}
+{"line": 308, "record_id": "AM-4C4B3B49", "field": "use_period_from", "check_result": "pass", "check_reason": null}
+{"line": 309, "record_id": "AM-4C4B3B49", "field": "use_period_to", "check_result": "pass", "check_reason": null}
+{"line": 310, "record_id": "AM-4C4B3B49", "field": "use_source", "check_result": "fail", "check_reason": "source could not be re-opened (bot-check page on 8 Dec 2026), so the supporting quote could not be confirmed; the use_count/unit/period lines rest on the PDF. Point use_source at the PDF or re-check the page by hand."}
+{"line": 311, "record_id": "AM-4C4B3B49", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 312, "record_id": "AM-30AE434D", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 313, "record_id": "AM-30AE434D", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 314, "record_id": "AM-30AE434D", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 315, "record_id": "AM-30AE434D", "field": "costs_text", "check_result": "pass", "check_reason": "pass: quoted from GDPR Art. 57(3); the Garante page itself states no costs."}
+{"line": 316, "record_id": "AM-30AE434D", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 317, "record_id": "AM-30AE434D", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 318, "record_id": "AM-30AE434D", "field": "appeal_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 319, "record_id": "AM-30AE434D", "field": "use_text", "check_result": "pass", "check_reason": null}
+{"line": 320, "record_id": "AM-30AE434D", "field": "use_count", "check_result": "pass", "check_reason": null}
+{"line": 321, "record_id": "AM-30AE434D", "field": "use_unit", "check_result": "pass", "check_reason": null}
+{"line": 322, "record_id": "AM-30AE434D", "field": "use_period_from", "check_result": "pass", "check_reason": null}
+{"line": 323, "record_id": "AM-30AE434D", "field": "use_period_to", "check_result": "pass", "check_reason": null}
+{"line": 324, "record_id": "AM-30AE434D", "field": "use_source", "check_result": "pass", "check_reason": null}
+{"line": 325, "record_id": "AM-30AE434D", "field": "legal_basis_instrument", "check_result": "pass", "check_reason": null}
+{"line": 326, "record_id": "AM-30AE434D", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 327, "record_id": "AM-AFE8278B", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 328, "record_id": "AM-AFE8278B", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 329, "record_id": "AM-AFE8278B", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 330, "record_id": "AM-AFE8278B", "field": "costs_text", "check_result": "pass", "check_reason": "pass: quoted from GDPR Art. 57(3); the CNIL pages read state no costs."}
+{"line": 331, "record_id": "AM-AFE8278B", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 332, "record_id": "AM-AFE8278B", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 333, "record_id": "AM-AFE8278B", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 334, "record_id": "AM-AFE8278B", "field": "use_text", "check_result": "pass", "check_reason": null}
+{"line": 335, "record_id": "AM-AFE8278B", "field": "use_count", "check_result": "pass", "check_reason": null}
+{"line": 336, "record_id": "AM-AFE8278B", "field": "use_unit", "check_result": "pass", "check_reason": null}
+{"line": 337, "record_id": "AM-AFE8278B", "field": "use_period_from", "check_result": "pass", "check_reason": null}
+{"line": 338, "record_id": "AM-AFE8278B", "field": "use_period_to", "check_result": "pass", "check_reason": null}
+{"line": 339, "record_id": "AM-AFE8278B", "field": "use_source", "check_result": "pass", "check_reason": null}
+{"line": 340, "record_id": "AM-AFE8278B", "field": "date_key", "check_result": "pass", "check_reason": null}
+{"line": 341, "record_id": "AM-1E736801", "field": "eligibility_text", "check_result": "pass", "check_reason": null}
+{"line": 342, "record_id": "AM-1E736801", "field": "procedure_text", "check_result": "pass", "check_reason": null}
+{"line": 343, "record_id": "AM-1E736801", "field": "time_limits_text", "check_result": "pass", "check_reason": null}
+{"line": 344, "record_id": "AM-1E736801", "field": "appeal_text", "check_result": "pass", "check_reason": null}
+{"line": 345, "record_id": "AM-1E736801", "field": "remedies_text", "check_result": "pass", "check_reason": null}
+{"line": 346, "record_id": "AM-1E736801", "field": "remedy_types", "check_result": "pass", "check_reason": null}
+{"line": 347, "record_id": "AM-1E736801", "field": "costs_text", "check_result": "pending", "check_reason": "no value (missing-value code); not in scope of this check"}
+{"line": 348, "record_id": "AM-1E736801", "field": "use_text", "check_result": "pass", "check_reason": null}
+{"line": 349, "record_id": "AM-1E736801", "field": "use_count", "check_result": "pass", "check_reason": null}
+{"line": 350, "record_id": "AM-1E736801", "field": "use_unit", "check_result": "pass", "check_reason": null}
+{"line": 351, "record_id": "AM-1E736801", "field": "use_period_from", "check_result": "pass", "check_reason": null}
+{"line": 352, "record_id": "AM-1E736801", "field": "use_period_to", "check_result": "pass", "check_reason": null}
+{"line": 353, "record_id": "AM-1E736801", "field": "use_source", "check_result": "pass", "check_reason": null}
+{"line": 354, "record_id": "AM-1E736801", "field": "date_key", "check_result": "pass", "check_reason": null}

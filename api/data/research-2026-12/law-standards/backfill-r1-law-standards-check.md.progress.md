@@ -1,0 +1,13 @@
+# B1 law-standards check — progress (checker, 2026-12-08)
+- Original files backed up untouched: b1check/orig/
+- Fresh fetch of 82 source URLs: b1check/dl/ (key = sha1(url)[:16]); scripts in b1check/scripts/
+- Quote matcher: scripts/match.py -> match.json. First pass: 157 of 296 quoted lines found on fresh text.
+- Next: alternate official fetches for blocked sources (alt.json), then semantic review of value vs quote -> verdicts.jsonl (append per line).
+- NOTE: disk nearly full; do NOT download pubinfo_2025.zip whole (use range reads).
+- 11:55 CA bulk zip members extracted by range read (ca/lob, ca-*.txt in dl). alt.json maps lines/URLs to alternate texts. Match now 255/296.
+- Remaining unreopened: law.go.kr (reset), ILGA (TLS), legistar (TLS), Normattiva (JS), CO 5 lines, UT 2, NY 1.
+- 12:10 UT repeal found (ut63i2). Korea law.go.kr body not obtainable (AJAX + resets), ILGA TLS cert fail, legistar TLS, GU/Normattiva JS: these lines will be recorded as fail: source_not_reopenable (unless a proxy is found).
+- Next: semantic review value-vs-quote, writing verdicts to verdicts.jsonl one line at a time.
+- 12:45 verdicts.jsonl written (296 quoted lines) by scripts/decide.py from match.json + manual review (issues.txt). Next: merge into output file + write check md.
+- 12:55 DONE. Results merged into api/data/research-2026-12/law-standards/backfill-r1-law-standards.jsonl (488 lines; values/quotes/sources unchanged); check report backfill-r1-law-standards-check.md written. Gate HELD (67/296 fail = 22.6%).
+- Not committed: the working copy is not a git repository.

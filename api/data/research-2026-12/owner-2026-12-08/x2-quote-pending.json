@@ -1,0 +1,148 @@
+[
+ {
+  "id": "IA-1BD1CC1E",
+  "dataset": "impact-assessments",
+  "title": "Department of Homeland Security — CBP — Algorithmic or AI impact assessment: ERNIE",
+  "reason": "passage too short to quote"
+ },
+ {
+  "id": "IA-A686A831",
+  "dataset": "impact-assessments",
+  "title": "State of Connecticut — DCP — Algorithmic or AI impact assessment: Vynod",
+  "reason": "no supporting passage found in the opened sources",
+  "tried": [
+   [
+    "https://data.ct.gov/d/8kut-uzcx#h71d284f32c89",
+    "200"
+   ]
+  ]
+ },
+ {
+  "id": "EN-0BDF9EB0",
+  "dataset": "enforcement",
+  "title": "Garante, provv. n. 317 of 16 September 2021 (doc. web 9703988)",
+  "reason": "the only passage found does not support the record well enough",
+  "tried": [
+   [
+    "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9703988",
+    "200"
+   ]
+  ]
+ },
+ {
+  "id": "AM-6D6B2324",
+  "dataset": "accountability",
+  "title": "Défenseur des droits — Complaint to an ombuds",
+  "reason": "the only passage found does not support the record well enough",
+  "tried": [
+   [
+    "https://www.defenseurdesdroits.fr/demander-de-laide-au-defenseur-des-droits-146",
+    "200"
+   ]
+  ]
+ },
+ {
+  "id": "EN-CDB22D29",
+  "dataset": "enforcement",
+  "title": "Glukhin v. Russia, application no. 11519/20, ECtHR judgment of 4 July 2023",
+  "reason": "the only passage found does not support the record well enough",
+  "tried": [
+   [
+    "https://hudoc.echr.coe.int/app/conversion/docx/html/body?library=ECHR&id=001-225655",
+    "200"
+   ],
+   [
+    "https://hudoc.echr.coe.int/app/conversion/pdf/?library=ECHR&id=003-7694109-10618091&filename=Judgment%20Glukhin%20v.%20Russia.pdf",
+    "200"
+   ]
+  ]
+ },
+ {
+  "id": "AM-026F0BCB",
+  "dataset": "accountability",
+  "title": "Quebec, Act respecting the protection of personal information in the private sector, section 12.1 — Human review or intervention",
+  "reason": "no supporting passage found in the opened sources",
+  "tried": [
+   [
+    "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1",
+    "307"
+   ]
+  ]
+ },
+ {
+  "id": "AM-1C41A59B",
+  "dataset": "accountability",
+  "title": "CCPA regulations on automated decision-making technology, risk assessments and cybersecurity audits — Access to information (named in the Law & Standards Database)",
+  "reason": "the only passage found does not support the record well enough",
+  "tried": [
+   [
+    "https://cppa.ca.gov/regulations/ccpa_updates.html",
+    "200"
+   ]
+  ]
+ },
+ {
+  "id": "AM-9E2DDD37",
+  "dataset": "accountability",
+  "title": "College voor de Rechten van de Mens — Report or complaint to an equality body",
+  "reason": "the only passage found does not support the record well enough",
+  "tried": [
+   [
+    "https://www.mensenrechten.nl/mensenrechten-voor-jou/discriminatie-en-gelijke-behandeling/wat-kun-je-doen-als-je-je-gediscrimineerd-voelt",
+    "200"
+   ]
+  ]
+ },
+ {
+  "id": "AM-3AF3470F",
+  "dataset": "accountability",
+  "title": "CCPA regulations on automated decision-making technology, risk assessments and cybersecurity audits — Opt-out (named in the Law & Standards Database)",
+  "reason": "the only passage found does not support the record well enough",
+  "tried": [
+   [
+    "https://cppa.ca.gov/regulations/ccpa_updates.html",
+    "200"
+   ]
+  ]
+ },
+ {
+  "id": "AM-BBC4AFDC",
+  "dataset": "accountability",
+  "title": "Parliamentary and Health Service Ombudsman — Complaint to an ombuds",
+  "reason": "the only passage found does not support the record well enough",
+  "tried": [
+   [
+    "https://www.ombudsman.org.uk/making-complaint",
+    "200"
+   ]
+  ]
+ },
+ {
+  "id": "AM-EC9F167E",
+  "dataset": "accountability",
+  "title": "Quebec, Act respecting the protection of personal information in the private sector, section 12.1 — Right to an explanation",
+  "reason": "no supporting passage found in the opened sources",
+  "tried": [
+   [
+    "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1",
+    "307"
+   ]
+  ]
+ },
+ {
+  "id": "EN-147DFD07",
+  "dataset": "enforcement",
+  "title": "Verwaltungsgerichtshof, Ro 2025/04/0007, decision of 24 June 2026; DSB penal decision of 2019",
+  "reason": "the only passage found does not support the record well enough",
+  "tried": [
+   [
+    "https://www.vwgh.gv.at/medien/mitteilungen/ro2025-04-0007.html",
+    "200"
+   ],
+   [
+    "https://www.bvwg.gv.at/Aktuelles/Publikationen-des-BVwG/Ausgew-hlte-Entscheidungen-des-Bundesverwaltungsgerichts/Datenschutzverfahren--sterreichische-Post.html",
+    "200"
+   ]
+  ]
+ }
+]
