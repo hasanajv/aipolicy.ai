@@ -2,3 +2,9 @@
 
 - 2026-12-08: an earlier run's 195 lines (140 records; place, developer, outcome) were found in the scratchpad (bf-im/out.jsonl), not yet in this file. Copied here unchanged, with archive URLs added where the Wayback availability lookup had returned one (45 lines).
 - Next: last 2 records of the first pass (IM-3CA095 place/developer, IM-644A43 place); then region, city and investigation_date for all 190 published records, newest first; archive lookups for the rest of the source URLs.
+- Done (this run): IM-3CA095 and IM-644A43 marked not_found (sources dead or blocked), 1 flag. region/city/investigation_date for the 34 newest records (to IM-F128BB, 2025-08-06).
+- Method: helper scripts in scratchpad bf-im (view.py shows records newest first with source snippets; add2.py appends one line per decision after checking the quote is in the fetched source text). Next: continue from record index 34 (view.py 34 ...).
+- Through index 100 (IM-0CD8B4, 2023-12-07) done for region/city/investigation_date. Next: view.py 100 ...
+- All 190 published records now covered for region/city/investigation_date (oldest: IM-BAB40F, 2016). 2 flags (IM-3CA095 dead UNOS source; IM-6BB50B dead vu.nl source, both archived).
+- Conventions used: country-wide or online harms get region/city not_applicable; a court seat is not taken as the incident city; a year read from a docket/case/register number carries a basis note "(aipolicy)"; relative dates ("last year", "filed Thursday") are not computed; media/NGO research with no official proceeding gets investigation_date not_applicable.
+- Remaining: Wayback availability lookups for source URLs added in this run (scratchpad bf-im/arch2.py writes arch.json; merge archive_url into lines that lack it). All lines are check_result pending (4 verified_via_proxy) and need a second-person check before import.

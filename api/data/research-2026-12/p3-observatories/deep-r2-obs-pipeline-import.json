@@ -1,0 +1,235 @@
+{
+ "dataset": "observatories",
+ "file": "deep-r2-obs-pipeline.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 23,
+ "counts": {
+  "published": 21,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "published": 21,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "OD-49F43802",
+   "research_id": "obs-2026-12-r2p-001",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "OD-3CF29BE7",
+   "research_id": "obs-2026-12-r2p-002",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "OD-FFD6FDB2",
+   "research_id": "obs-2026-12-r2p-003",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": "OD-F5AC50DB",
+   "research_id": "obs-2026-12-r2p-004",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": "OD-FE2DBA04",
+   "research_id": "obs-2026-12-r2p-005",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "OD-7CBA8333",
+   "research_id": "obs-2026-12-r2p-006",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "possible duplicate; the independent check: uncertain (All quotes re-matched by script against the source as re-fetched on 8 Dec 2026. Facts confirmed on LEGISinfo (second reading and referral 29 Oct 2026; in committee; Standing Committee on Canadian Heritage). Held as a possible duplicate: the existing record \"Bill C-34, Safe Social Media Act (Digital ); possible duplicate of an existing record (research note: c422f41e-6662-4ac1-a981-41c617739e33 (AI Law & Standards: Bill C-34, Safe Social Media Act)): held so a person decides whether it is new or belongs to that record, never shown twice"
+  },
+  {
+   "line": 7,
+   "id": "OD-02D468DB",
+   "research_id": "obs-2026-12-r2p-007",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "OD-EBBF14F4",
+   "research_id": "obs-2026-12-r2p-008",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "OD-853C96A4",
+   "research_id": "obs-2026-12-r2p-009",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "OD-090FCCD0",
+   "research_id": "obs-2026-12-r2p-010",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "OD-8C4EB4C0",
+   "research_id": "obs-2026-12-r2p-011",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "OD-DD3482D7",
+   "research_id": "obs-2026-12-r2p-012",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "OD-219C6435",
+   "research_id": "obs-2026-12-r2p-013",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "OD-4EA5D1FF",
+   "research_id": "obs-2026-12-r2p-014",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "possible duplicate; the independent check: uncertain (All quotes re-matched by script against the source as re-fetched on 8 Dec 2026. Facts confirmed on the UN pages (Geneva, 6 and 7 July 2026; programme wording). Held as a possible duplicate: the existing record \"Global Dialogue on AI Governance\" (id 964416a2-e3ad-4598-97c8-471f077aae69) already state); possible duplicate of an existing record (research note: 964416a2-e3ad-4598-97c8-471f077aae69 (Global Dialogue on AI Governance)): held so a person decides whether it is new or belongs to that record, never shown twice"
+  },
+  {
+   "line": 15,
+   "id": "OD-13C3068E",
+   "research_id": "obs-2026-12-r2p-015",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "OD-4D43AA10",
+   "research_id": "obs-2026-12-r2p-016",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "OD-B67CA651",
+   "research_id": "obs-2026-12-r2p-017",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "OD-76483367",
+   "research_id": "obs-2026-12-r2p-018",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "OD-C11D6AE7",
+   "research_id": "obs-2026-12-r2p-019",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "OD-5D53753C",
+   "research_id": "obs-2026-12-r2p-020",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "OD-FB257E15",
+   "research_id": "obs-2026-12-r2p-021",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "OD-AC0CF10E",
+   "research_id": "obs-2026-12-r2p-022",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "OD-6129716B",
+   "research_id": "obs-2026-12-r2p-023",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-obs-pipeline-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "observatory-developments",
+    "proposed": 51,
+    "open": 51
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  }
+ },
+ "written": "2026-12-08T11:29:12.876Z",
+ "dropped_or_not_imported": []
+}

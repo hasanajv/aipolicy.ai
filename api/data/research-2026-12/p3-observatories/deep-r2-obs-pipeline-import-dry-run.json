@@ -1,0 +1,212 @@
+{
+ "dataset": "observatories",
+ "file": "deep-r2-obs-pipeline.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 23,
+ "counts": {
+  "published": 21,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "published": 21,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-001",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-002",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-003",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-004",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-005",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-006",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "possible duplicate; the independent check: uncertain (All quotes re-matched by script against the source as re-fetched on 8 Dec 2026. Facts confirmed on LEGISinfo (second reading and referral 29 Oct 2026; in committee; Standing Committee on Canadian Heritage). Held as a possible duplicate: the existing record \"Bill C-34, Safe Social Media Act (Digital ); possible duplicate of an existing record (research note: c422f41e-6662-4ac1-a981-41c617739e33 (AI Law & Standards: Bill C-34, Safe Social Media Act)): held so a person decides whether it is new or belongs to that record, never shown twice"
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-007",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-008",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-009",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-010",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-011",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-012",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-013",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-014",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "possible duplicate; the independent check: uncertain (All quotes re-matched by script against the source as re-fetched on 8 Dec 2026. Facts confirmed on the UN pages (Geneva, 6 and 7 July 2026; programme wording). Held as a possible duplicate: the existing record \"Global Dialogue on AI Governance\" (id 964416a2-e3ad-4598-97c8-471f077aae69) already state); possible duplicate of an existing record (research note: 964416a2-e3ad-4598-97c8-471f077aae69 (Global Dialogue on AI Governance)): held so a person decides whether it is new or belongs to that record, never shown twice"
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-015",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-016",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-017",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-018",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-019",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-020",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-021",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-022",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": "obs-2026-12-r2p-023",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-r2-obs-pipeline-import-dry-run.json",
+ "written": "2026-12-08T11:27:08.725Z",
+ "dropped_or_not_imported": []
+}
