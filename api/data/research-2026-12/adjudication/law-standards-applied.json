@@ -1,0 +1,1703 @@
+{
+ "date": "2026-12-08",
+ "dry": false,
+ "actor": "import (adjudication 2026-12-08, owner decision 17: independent judges, not yet reviewed by a person)",
+ "input": "data/research-2026-12/adjudication/law-standards-final.jsonl",
+ "summary": {
+  "publish": 121,
+  "reject": 17,
+  "already_final": 3
+ },
+ "records_before": [
+  {
+   "state": "archived",
+   "n": 3
+  },
+  {
+   "state": "awaiting_verification",
+   "n": 78
+  },
+  {
+   "state": "published",
+   "n": 391
+  }
+ ],
+ "records_after": [
+  {
+   "state": "archived",
+   "n": 3
+  },
+  {
+   "state": "published",
+   "n": 505
+  },
+  {
+   "state": "rejected",
+   "n": 10
+  }
+ ],
+ "proposals_after": [
+  {
+   "status": "approved",
+   "n": 667
+  },
+  {
+   "status": "pending",
+   "n": 2
+  },
+  {
+   "status": "rejected",
+   "n": 7
+  }
+ ],
+ "thresholds_after": [
+  {
+   "state": "published",
+   "n": 6
+  }
+ ],
+ "open_review_tasks": [
+  {
+   "queue": "hub_proposal",
+   "n": 53
+  },
+  {
+   "queue": "law_review",
+   "n": 389
+  },
+  {
+   "queue": "legal_status_brief",
+   "n": 51
+  }
+ ],
+ "after": {},
+ "outcomes": [
+  {
+   "id": "860432ef-9f2c-4317-99dc-b0cfff501933",
+   "line": 1,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "kind",
+    "subtype",
+    "status",
+    "binding",
+    "adopted_on",
+    "summary"
+   ]
+  },
+  {
+   "id": "8a2ef51e-68a9-4ca5-bf33-fcdaa7186285",
+   "line": 2,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source opened: the article is about the Ministerial Council for AI and Development; it names no federal law on AI in health. Unsupported. | B: Source re-opened: the article is about the Ministerial Council for AI and Development; it does not mention a federal law on smart health applications or A"
+  },
+  {
+   "id": "62561ad1-f1a3-452d-9ce4-067b1a4ca28f",
+   "line": 3,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "kind",
+    "subtype",
+    "status",
+    "adopted_on",
+    "summary_detail",
+    "official_url",
+    "evidence +2"
+   ]
+  },
+  {
+   "id": "ce2218f0-fddf-4845-8c76-cc0c9edb13d1",
+   "line": 4,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "announced_on",
+    "summary_detail",
+    "official_url",
+    "evidence +2"
+   ]
+  },
+  {
+   "id": "4e5e9684-36f5-4c7f-aed8-c08859b6408a",
+   "line": 5,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "summary",
+    "summary_detail",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "cc364c2c-99eb-4b8a-b4c2-f4a4438c4b9f",
+   "line": 6,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary",
+    "evidence +2"
+   ]
+  },
+  {
+   "id": "b0cec4a8-879d-4c29-bb82-56a7a981e92e",
+   "line": 7,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Not one identifiable instrument ('several bills'). Official URL is a search page (blocked); the article opened covers only one bill of March 2024 and does not support the registry, Ley 25.326 or government-opposition claims. | B: Not one identifiable instrument ('several bills'). The only readabl"
+  },
+  {
+   "id": "17173d00-f470-4980-8c28-196c4ee4f5e6",
+   "line": 8,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "summary",
+    "official_url"
+   ]
+  },
+  {
+   "id": "f1b512f5-3e60-4ead-adfe-5ea892eb9252",
+   "line": 9,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "published_on",
+    "summary",
+    "summary_detail"
+   ]
+  },
+  {
+   "id": "e5666e8d-d90f-47ef-b96b-8e0c5651ca24",
+   "line": 10,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "in_force_on",
+    "summary_detail"
+   ]
+  },
+  {
+   "id": "44b5efae-f023-4e8d-8b14-91ade963971f",
+   "line": 11,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "introduced_on",
+    "summary"
+   ]
+  },
+  {
+   "id": "dd39ad2c-af96-4cdc-b6cf-a9ed3d57da79",
+   "line": 12,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "scope"
+   ]
+  },
+  {
+   "id": "2cad4a58-d0f8-41fa-8691-b10cab26bb46",
+   "line": 13,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "in_force_on",
+    "summary_detail"
+   ]
+  },
+  {
+   "id": "3d245547-6169-4f3d-88b1-84d16c955651",
+   "line": 14,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "b13f8e28-18ff-41d0-93f9-c5e75830ddda",
+   "line": 15,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "summary",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "e186eec6-3043-4673-83c8-b4cd683e8c66",
+   "line": 16,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "title",
+    "status",
+    "introduced_on",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "80646548-bb6a-4aba-b9d8-5c16569ddf39",
+   "line": 17,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "status",
+    "summary",
+    "summary_detail"
+   ]
+  },
+  {
+   "id": "7935a364-8330-42f9-8af6-6ebb883b91c1",
+   "line": 18,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "official_url",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "c7c52568-9f4f-47e7-97ad-f8426b572cdd",
+   "line": 19,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "5ece22f2-9eda-48a3-82fd-5486d8c1f9bf",
+   "line": 20,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "b5cb1f7c-9463-4f77-b7a4-31d50965b207",
+   "line": 21,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "subtype",
+    "adopted_on",
+    "summary_detail",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "38102677-7ed8-480d-9248-bc0a625a3a6d",
+   "line": 22,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "3c6934bc-725d-4543-b3ba-e60cc77daf57",
+   "line": 23,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "status",
+    "announced_on",
+    "introduced_on"
+   ]
+  },
+  {
+   "id": "28c2fcee-41a1-4306-bc1f-cc6a112110dd",
+   "line": 24,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "220f47a8-05e7-4774-910d-d6428d3c0232",
+   "line": 25,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "official_url",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "49ffbea3-e1b0-4f02-855d-f6c09290d7b6",
+   "line": 26,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "kind",
+    "subtype",
+    "status",
+    "summary_detail",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "d2112d81-979e-43ae-9d2d-32f0d32f702e",
+   "line": 27,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "published_on",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "fa26185b-3833-45be-99db-6c51aeabd8a6",
+   "line": 28,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "14dfddd2-6ad1-4c7b-857c-9ffd674af150",
+   "line": 29,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "title",
+    "introduced_on",
+    "summary"
+   ]
+  },
+  {
+   "id": "7110cb51-de6a-468b-9d90-b23b12231f8a",
+   "line": 30,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "8b0ce58b-4e11-423a-9fb4-880302e7f1e4",
+   "line": 31,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "evidence +2"
+   ]
+  },
+  {
+   "id": "0303864f-7750-4172-9969-1de8a8352ad6",
+   "line": 32,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "in_force_on",
+    "official_url"
+   ]
+  },
+  {
+   "id": "3744a927-dbc7-468e-90fb-b824140d57ee",
+   "line": 33,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "722478b5-eed6-42d1-8447-7eb52aa48e13",
+   "line": 34,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-breaker re-opened the Open Development Mekong record: published by Open Development Cambodia, author Cambodia's Ministry of Posts and Telecommunications, place Phnom Penh, coverage Cambodia; it cites the Pentagonal Strategy and never mentions Lao PDR. The record wrongly assigns Cambodia's draft "
+  },
+  {
+   "id": "d3e6f1b2-da9c-4fac-8420-e541e392c58f",
+   "line": 35,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "status",
+    "introduced_on"
+   ]
+  },
+  {
+   "id": "74134528-9986-476c-920b-cd359cfcbf76",
+   "line": 36,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "introduced_on",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "fe320c03-a3a8-4ac0-8d39-9f1dd7a1d1c9",
+   "line": 37,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary_detail"
+   ]
+  },
+  {
+   "id": "2f094c40-58f3-43ae-916d-812914250c2d",
+   "line": 38,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary_detail",
+    "official_url"
+   ]
+  },
+  {
+   "id": "de2e7969-c31f-453a-beee-1e4146d9ad26",
+   "line": 39,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "official_url",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "75a6f23e-b6d7-4e93-bd33-89900859620c",
+   "line": 40,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "title",
+    "summary",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "97c4fa70-8190-4a98-8235-b1f27a1879b0",
+   "line": 41,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "d24088de-ddfb-4b29-b297-398bbe2a2b61",
+   "line": 42,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source opened (Regulations.AI): the entry is itself marked 'Not confirmed'; no official or independent source for a NITDA draft code of practice. | B: Source re-opened: regulations.ai itself says its check of 9 Sep 2026 'could not confirm it: the page we found may be about another document'. No N"
+  },
+  {
+   "id": "6fd37494-b22e-4129-a8b2-0f9ba9250b5e",
+   "line": 43,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "04dce93c-67fb-4013-bf05-def93f59ea2c",
+   "line": 44,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "introduced_on",
+    "published_on",
+    "summary_detail",
+    "official_url",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "ab67aeb3-656a-431d-a554-b4302d71b0c9",
+   "line": 45,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on"
+   ]
+  },
+  {
+   "id": "163c471d-ad52-4792-9df0-3b749b32f6f2",
+   "line": 46,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "5d0f52ce-d52c-40f5-9d2b-0726373130a1",
+   "line": 47,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "official_url",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "1fb910a1-dcbd-4d83-a45a-3ff75aed58b5",
+   "line": 48,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "announced_on",
+    "ends_on",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "a1907f8c-058a-4e1b-a657-7b3f63695de0",
+   "line": 49,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary_detail"
+   ]
+  },
+  {
+   "id": "c5c7fc47-60bd-41c3-a8a3-0660a4b1a63d",
+   "line": 50,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "b2116f30-2e06-4357-aaf0-1182bd342129",
+   "line": 51,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "f693d511-747f-4c88-8090-80a867404624",
+   "line": 52,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on"
+   ]
+  },
+  {
+   "id": "58df7000-faf7-40f5-a239-79517b5eb23c",
+   "line": 53,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "52a3879b-84bc-4441-acaa-d45a78e3232e",
+   "line": 54,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "666c2edd-3219-459e-90b1-c7fd6dfa006d",
+   "line": 55,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "summary",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "89e624d6-fe89-401e-8fea-6307a45a7fdf",
+   "line": 56,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "in_force_on"
+   ]
+  },
+  {
+   "id": "de3adff4-234d-46f8-bed9-767db3417d56",
+   "line": 57,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "6172ad74-a6cc-4655-bb8f-19403647c8a7",
+   "line": 58,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "1f0ff029-5616-4720-a49e-00945bd64f38",
+   "line": 59,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "c0e702bc-544b-4cc4-8e11-3546efb70ea7",
+   "line": 60,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "official_url",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "54ae0629-ddee-418e-af85-3fb819be1ef2",
+   "line": 61,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "db5f1b1b-30a7-47b6-bb0f-eba69def3e9c",
+   "line": 62,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "status"
+   ]
+  },
+  {
+   "id": "93aab455-a249-40ce-bd51-1df548745995",
+   "line": 63,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "introduced_on",
+    "summary"
+   ]
+  },
+  {
+   "id": "8b6a427d-a34d-42c4-917e-9627498ce5be",
+   "line": 64,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "f1f105f7-98b8-4d61-9c97-529207ccacdb",
+   "line": 65,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "413cb5a8-3755-4aeb-b9c0-762b4104cae0",
+   "line": 66,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "official_url",
+    "gazette_ref"
+   ]
+  },
+  {
+   "id": "cf60b890-acde-4adb-87f1-f07d2242ce96",
+   "line": 67,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Duplicate of the published record 6a324649 (New York S.9051B/A.10379C, unsafe AI chatbot features for minors). | B: Duplicate. The Assembly page re-opened shows S9051B/A10379C signed on 28 Oct 2026 as Chapter 368; that bill is already published as 'New York S.9051B/A.10379C (unsafe AI chatbot fea"
+  },
+  {
+   "id": "45587447-c51a-4db3-889d-04e6e051961a",
+   "line": 68,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "official_url",
+    "gazette_ref",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "34cf6944-a48b-4fbe-9ade-31b581adeb5f",
+   "line": 69,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "summary"
+   ]
+  },
+  {
+   "id": "d046c063-4c15-48e8-86f0-e10e757929be",
+   "line": 70,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "in_force_on",
+    "summary",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "b31a57a3-fb85-4d01-83d5-4096a8ef63cd",
+   "line": 71,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "bd0f1331-4987-4433-bfb1-6fc1fdd0d486",
+   "line": 72,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Duplicate of the published record 33f0ed90 (Africa Declaration on Artificial Intelligence, Kigali). | B: Duplicate of the published record 'Africa Declaration on Artificial Intelligence (Kigali, Global AI Summit on Africa)'. Source re-opened (adopted 4 Apr 2025); nothing new to add."
+  },
+  {
+   "id": "2843a1c2-dbfa-4d6f-ab8f-7b6a3125605c",
+   "line": 73,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-breaker checked the database: ISO/IEC 22989:2022 is already published as record 6cf890a3. Duplicate (A). | A: Duplicate of the published record for ISO/IEC 22989:2022. | B: iso.org blocked (403); the ISO catalogue entry appears in the search index with the publication date. In scope as an AI sta"
+  },
+  {
+   "id": "77762fc9-84c7-4915-89f1-3d6014508342",
+   "line": 74,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-breaker checked the database: ISO/IEC 23894:2023 is already published as record 94a081da. Duplicate (A). | A: Duplicate of the published record for ISO/IEC 23894:2023. | B: iso.org blocked (403); the ISO catalogue entry appears in the search index with the publication date. In scope as an AI sta"
+  },
+  {
+   "id": "14addcbc-e69d-4226-b1e7-36be9bdb28db",
+   "line": 75,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-breaker checked the database: ISO/IEC 42001:2023 is already published as record 71eed4d2. Duplicate (A). | A: Duplicate of the published record for ISO/IEC 42001:2023. | B: iso.org blocked (403); the ISO catalogue entry appears in the search index with the publication date. In scope as an AI sta"
+  },
+  {
+   "id": "cc6af482-4668-4815-b6f8-3a074230a4b7",
+   "line": 76,
+   "type": "record",
+   "decision": "reject",
+   "before": "awaiting_verification",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-breaker checked the database: ISO/IEC 42005:2025 (record 732515ab) and ISO/IEC 42006:2025 (record c461fdb3) are already published separately. Duplicate (A). | A: Both standards (ISO/IEC 42005:2025 and 42006:2025) are already published as separate records. | B: iso.org blocked (403); the ISO cata"
+  },
+  {
+   "id": "564409ce-e5ce-4764-997b-e4a4dbc85c82",
+   "line": 77,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": [
+    "adopted_on",
+    "summary",
+    "evidence +1"
+   ]
+  },
+  {
+   "id": "531c388c-0c26-4323-9500-547139b7a679",
+   "line": 78,
+   "type": "record",
+   "decision": "publish",
+   "before": "awaiting_verification",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "proposal:76f97ea5-8c35-4687-b690-1f4198b02c1d",
+   "line": 79,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status",
+    "in_force_on",
+    "summary",
+    "evidence +1"
+   ],
+   "record_id": "bbb569ed-66e4-4b74-a35d-ed2db0b61d0f"
+  },
+  {
+   "id": "proposal:ed6d6ac2-8980-458f-b13a-67a9aed4f5c4",
+   "line": 80,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "title",
+    "status"
+   ],
+   "record_id": "ab8d1662-f532-4024-bb9f-9985409a67c8"
+  },
+  {
+   "id": "proposal:ab803053-2ea3-4fea-895e-9724b4b43a19",
+   "line": 81,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "title",
+    "status"
+   ],
+   "record_id": "4cd56ce8-99c2-457f-8af9-56efe9511fe1"
+  },
+  {
+   "id": "proposal:18a980ac-935c-470f-955e-6846726fe3a3",
+   "line": 82,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "published_on",
+    "adopted_on",
+    "summary_detail"
+   ],
+   "record_id": "5e1be8a4-85f6-4fff-a785-ba3ebdb5757e"
+  },
+  {
+   "id": "proposal:b4f2d9b4-ae27-414c-84e8-ed75ac18147b",
+   "line": 83,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status",
+    "summary_detail"
+   ],
+   "record_id": "9ad51191-1531-4b89-af51-d684723783be"
+  },
+  {
+   "id": "proposal:c36895d4-94f9-4c1b-af48-652bcfb9559e",
+   "line": 84,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "043a1228-7d78-4ee5-a288-8e910acee80e"
+  },
+  {
+   "id": "proposal:b885aee6-6120-41a0-90e2-054cf5fee1aa",
+   "line": 85,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status",
+    "summary_detail"
+   ],
+   "record_id": "2499708a-b8c4-4bee-90d4-7691a34af795"
+  },
+  {
+   "id": "proposal:a820d2f9-866a-48ed-942f-8384e275d0d5",
+   "line": 86,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "99a7c02b-40c4-465e-80d5-1f4cb1103bff"
+  },
+  {
+   "id": "proposal:4c037f53-53d1-4a3a-ac04-6a7c201ce57e",
+   "line": 87,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "5cbfacf4-5076-4e4a-a57e-0648d6f9b927"
+  },
+  {
+   "id": "proposal:e08915cf-6a5e-4329-9ef4-d27a86112b3b",
+   "line": 88,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "ac1fbb52-3f84-4835-811f-f64aca380881"
+  },
+  {
+   "id": "proposal:279f5f89-9865-4621-91bb-580842ddb0bd",
+   "line": 89,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "d979ad1c-3894-4e48-8083-b02531f79d90"
+  },
+  {
+   "id": "proposal:27f088f3-81ab-49e6-a674-fcacd8ae051e",
+   "line": 90,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "7b1892eb-8987-4927-a699-a34d21f7474c"
+  },
+  {
+   "id": "proposal:a13423a2-861d-4931-adde-6e1369b78e59",
+   "line": 91,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "2e3a3e74-66de-4e88-af79-01eb64f4941b"
+  },
+  {
+   "id": "proposal:145c0fc4-08e6-445a-98b6-19f28c0d43f6",
+   "line": 92,
+   "type": "proposal",
+   "decision": "reject",
+   "before": "pending",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: A correcting amendment to document 2025-00711, not a separate measure; record it as a note on that rule. | B: Not a separate instrument: Federal Register 2025-02655 (re-opened through the API) is a one-item correcting amendment to the rule of 16 January 2025 (2025-00711, published here). Record i"
+  },
+  {
+   "id": "proposal:4f8c0104-9e89-4669-b0ba-2bb35a89d430",
+   "line": 93,
+   "type": "proposal",
+   "decision": "reject",
+   "before": "pending",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-breaker: same rule as the published record 0cede388 (BIS revision of licence review policy for advanced chips to China and Macau, presumption of denial to case-by-case, Nvidia H200). B verified the Federal Register text, but the instrument is already published. Duplicate. Suggest adding Federal "
+  },
+  {
+   "id": "proposal:4d936c55-9f94-47ed-abc3-841dce74af60",
+   "line": 94,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "70300928-8ebc-464f-8392-f6cb924c8fde"
+  },
+  {
+   "id": "proposal:865a1f45-779c-4c41-ac75-0dd202577df7",
+   "line": 95,
+   "type": "proposal",
+   "decision": "reject",
+   "before": "pending",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Duplicate of the published record 77d152e9 (BIS interim final rule: Addressing Remote Access to Advanced Semiconductors). | B: Duplicate of the published record 'BIS interim final rule: Addressing Remote Access to Advanced Semiconductors' (same Federal Register document 2026-23529, re-opened thro"
+  },
+  {
+   "id": "proposal:e8051bc6-b844-4024-9850-a9adae79dc3b",
+   "line": 96,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "31e7395b-bdc5-40bd-b705-1f8f1096c9b5"
+  },
+  {
+   "id": "proposal:c61ca05b-bc6f-46fc-b069-5661ab1435a7",
+   "line": 97,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status",
+    "published_on",
+    "summary",
+    "summary_detail",
+    "evidence +3"
+   ],
+   "record_id": "4ac4feb2-1fef-44db-ab63-768d1854cbac"
+  },
+  {
+   "id": "proposal:3bbdcc36-a71b-4663-917f-5f822bd7de42",
+   "line": 98,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "enforcement_on",
+    "evidence +1"
+   ],
+   "record_id": "886631d6-97e8-4c07-a85f-a5ad044d2831"
+  },
+  {
+   "id": "proposal:22f8917f-d797-466d-a2da-cf044cc00d2b",
+   "line": 99,
+   "type": "proposal",
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "changed": [],
+   "note": "already in its final state"
+  },
+  {
+   "id": "proposal:b11fe535-a113-4609-98d3-2637c0d97bbd",
+   "line": 100,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "official_url",
+    "status",
+    "in_force_on"
+   ],
+   "record_id": "4c59f8ec-538c-49eb-8b3a-073326ed169b"
+  },
+  {
+   "id": "proposal:fb09ed82-f6db-489f-b5d5-711046fb53b7",
+   "line": 101,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "summary"
+   ],
+   "record_id": "7c5d9abb-4867-4767-a6ea-fccfda8b0307"
+  },
+  {
+   "id": "proposal:948708da-e1a6-4f1f-a639-ab51eec6d583",
+   "line": 102,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [],
+   "record_id": "1e3001e8-1c24-4b11-96b8-d048720da7bb"
+  },
+  {
+   "id": "proposal:41411661-e699-42e1-8eef-b81b63ed95df",
+   "line": 103,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "gazette_ref",
+    "in_force_on",
+    "summary_detail"
+   ],
+   "record_id": "dc3e0619-601d-49fc-b4de-7ddd4b5cbfdd"
+  },
+  {
+   "id": "proposal:a758bb43-ccd2-49ea-8cce-815707499167",
+   "line": 104,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [],
+   "record_id": "c193a302-ff25-45f7-9a56-0987e6d54095"
+  },
+  {
+   "id": "proposal:33addcfd-0e77-435d-9d60-f44dc1693d99",
+   "line": 105,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [],
+   "record_id": "6517fdd8-dbab-43bf-944c-e48d8e254028"
+  },
+  {
+   "id": "proposal:210727c6-1da1-4251-b3da-ed376f4c41c6",
+   "line": 106,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [],
+   "record_id": "9447b6f8-2760-4343-8379-74d99f218df8"
+  },
+  {
+   "id": "proposal:1e375e23-e060-4564-960a-8d2e6de8c5b8",
+   "line": 107,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "approved",
+   "after": "approved",
+   "changed": [],
+   "note": "already in its final state",
+   "record_id": "99a04dc2-efd8-4167-b6eb-51965a4169fb"
+  },
+  {
+   "id": "proposal:64e31c1f-c89d-4786-9463-c8e5f3981ccc",
+   "line": 108,
+   "type": "proposal",
+   "decision": "reject",
+   "before": "rejected",
+   "after": "rejected",
+   "changed": [],
+   "note": "already in its final state"
+  },
+  {
+   "id": "proposal:9fb2ae85-3043-4335-98f4-8821b619ceff",
+   "line": 109,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "summary"
+   ],
+   "record_id": "aa75b7a3-b85f-49bc-93d9-7125f58c362f"
+  },
+  {
+   "id": "proposal:bef6a180-0737-4cd1-aac9-b69894d32b94",
+   "line": 110,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "announced_on"
+   ],
+   "record_id": "df2f6aad-11e4-4764-9cab-578e111cec1a"
+  },
+  {
+   "id": "proposal:e63f187c-c115-4555-8756-b9c26baf14d3",
+   "line": 111,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "introduced_on",
+    "published_on",
+    "summary"
+   ],
+   "record_id": "5f08a6b7-f575-4097-a51a-abaab9361b1a"
+  },
+  {
+   "id": "proposal:bf528005-4a06-4679-b1e5-f5dae25b9d46",
+   "line": 112,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "adopted_on",
+    "summary_detail"
+   ],
+   "record_id": "9123c090-f064-4e2f-b83a-7ecb231125f6"
+  },
+  {
+   "id": "proposal:f62d8cb6-cf21-4d9e-b7a7-e42fded57867",
+   "line": 113,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "adopted_on"
+   ],
+   "record_id": "72940e3c-68c0-4bfd-9166-a6a626719345"
+  },
+  {
+   "id": "proposal:4272744b-2456-41ae-a409-3d5c1985303d",
+   "line": 114,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "title",
+    "adopted_on",
+    "summary",
+    "summary_detail"
+   ],
+   "record_id": "b58ada09-de7e-4ad2-a744-d161a1d5c3a2"
+  },
+  {
+   "id": "proposal:e57133ea-aa8e-45c7-8f30-66ef6b18df77",
+   "line": 115,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status",
+    "adopted_on"
+   ],
+   "record_id": "318ebc1c-72b0-4d51-b863-8a2d83bdb3e8"
+  },
+  {
+   "id": "proposal:a63e85cc-6ff3-4be9-a11c-60ea45395158",
+   "line": 116,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status"
+   ],
+   "record_id": "20594e47-4e14-4cfc-9940-fd2caff27839"
+  },
+  {
+   "id": "proposal:4a068420-8ccc-4a59-b24b-4fbcd9dd2376",
+   "line": 117,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status",
+    "ends_on",
+    "evidence +1"
+   ],
+   "record_id": "c5871705-13b6-47ff-9253-1026915c87cf"
+  },
+  {
+   "id": "proposal:0bf52e21-e83f-46d5-8b9e-f85e05039335",
+   "line": 118,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "adopted_on",
+    "published_on"
+   ],
+   "record_id": "6f39e34d-6c21-4776-b221-d452963467d5"
+  },
+  {
+   "id": "proposal:515f74ef-024f-42da-a2e6-6c7bf2f11ec5",
+   "line": 119,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "title",
+    "introduced_on",
+    "summary"
+   ],
+   "record_id": "358f5c87-5a8c-403c-a3e6-9541680d6c21"
+  },
+  {
+   "id": "proposal:e8d36a50-f1f9-4cfc-bd55-fdc855e978d8",
+   "line": 120,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [],
+   "record_id": "1d5a1f50-2b2d-46aa-82c4-596e5fbdafb9"
+  },
+  {
+   "id": "proposal:75585e9b-48f6-4bcf-a952-09b46efaf978",
+   "line": 121,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "adopted_on"
+   ],
+   "record_id": "4093ad2f-a5f3-46e8-9826-d05338d5de68"
+  },
+  {
+   "id": "proposal:8eae67d0-d173-466f-950c-4bfe7da7fcd9",
+   "line": 122,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "announced_on",
+    "summary"
+   ],
+   "record_id": "a0442a9e-c3db-4ec1-b255-8144aae9e0b7"
+  },
+  {
+   "id": "proposal:ef923152-8131-4556-b0f0-1c6039abd049",
+   "line": 123,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "official_url"
+   ],
+   "record_id": "2c631e24-0760-48a7-8f9d-3fb48f065d68"
+  },
+  {
+   "id": "proposal:0c04daf1-d0ca-47eb-a830-a4fe69191425",
+   "line": 124,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "adopted_on",
+    "summary_detail"
+   ],
+   "record_id": "7639fa53-9291-4ce2-9d20-ef20ce7d8719"
+  },
+  {
+   "id": "proposal:fc3cf99c-da1d-48d0-b7a5-578d910a7c00",
+   "line": 125,
+   "type": "proposal",
+   "decision": "reject",
+   "before": "pending",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Same instrument as the pending matrix proposal proposal:c61ca05b-bc6f-46fc-b069-5661ab1435a7 (CETS No. 225), which is published; move this summary to that record. | B: Duplicate: same treaty as the matrix proposal 'Council of Europe Framework Convention ... (CETS No. 225)', which is published ins"
+  },
+  {
+   "id": "proposal:876b25da-d12a-4e4e-849e-8c9987775b7b",
+   "line": 126,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "introduced_on",
+    "status",
+    "title"
+   ],
+   "record_id": "10d8f23c-bda6-48aa-b5b7-fdbf52e98fc0"
+  },
+  {
+   "id": "proposal:a0d68da8-c3cb-49b1-a716-a3c11bf7ecd3",
+   "line": 127,
+   "type": "proposal",
+   "decision": "reject",
+   "before": "pending",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-breaker checked the database: the Act of 3 July 2026 on artificial intelligence systems (Dz.U. 2026 item 1003) is already published as record ec4d1f56 with adopted_on 2026-07-03. Duplicate (A). B's dates (published 27 Jul 2026; in force 14 days after publication, with exceptions) can be checked "
+  },
+  {
+   "id": "proposal:74a4aadc-6fc9-4de7-9f2f-b17c79044daa",
+   "line": 128,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "status",
+    "adopted_on",
+    "summary",
+    "evidence +1"
+   ],
+   "record_id": "34aabf33-3e24-4ddd-b82f-6be36fd428c6"
+  },
+  {
+   "id": "proposal:7bd26a58-f80a-4404-a83f-34958192cab7",
+   "line": 129,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [],
+   "record_id": "06696b6e-b418-46ce-ab21-4f041036ecc7"
+  },
+  {
+   "id": "proposal:a1ffc4e0-f3d3-4fa9-89e2-20360c182882",
+   "line": 130,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "confidence",
+    "adopted_on",
+    "summary"
+   ],
+   "record_id": "78810ac0-1a45-4148-a7a7-2c404604570b"
+  },
+  {
+   "id": "proposal:7fbee8b5-35e4-419a-8f87-27aaba3179e4",
+   "line": 131,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "adopted_on"
+   ],
+   "record_id": "6f046fa3-f79e-4ba8-9743-dd845b6ce108"
+  },
+  {
+   "id": "proposal:1b108946-5352-455d-b5a7-d0c5533f3ec8",
+   "line": 132,
+   "type": "proposal",
+   "decision": "publish",
+   "before": "pending",
+   "after": "approved",
+   "changed": [
+    "summary"
+   ],
+   "record_id": "6d7493ef-8dfd-45ef-9ef8-f89a030d9018"
+  },
+  {
+   "id": "threshold:1",
+   "line": 133,
+   "type": "threshold",
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "threshold:2",
+   "line": 134,
+   "type": "threshold",
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "provision_key"
+   ]
+  },
+  {
+   "id": "threshold:3",
+   "line": 135,
+   "type": "threshold",
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "threshold:4",
+   "line": 136,
+   "type": "threshold",
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "threshold:5",
+   "line": 137,
+   "type": "threshold",
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": []
+  },
+  {
+   "id": "threshold:6",
+   "line": 138,
+   "type": "threshold",
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "date_basis"
+   ]
+  }
+ ]
+}

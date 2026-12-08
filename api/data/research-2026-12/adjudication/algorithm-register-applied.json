@@ -1,0 +1,1011 @@
+{
+ "date": "2026-12-08",
+ "actor": "import (adjudication 2026-12-08, owner decision 17: independent judges, not yet reviewed by a person)",
+ "publisher": "Adjudication 2026-12-08 publication",
+ "input": "data/research-2026-12/adjudication/algorithm-register-final.jsonl",
+ "outcomes": [
+  {
+   "id": "AR-2CA984DC75",
+   "line": 1,
+   "decision": "reject",
+   "before": "held",
+   "after": "rejected",
+   "changed": [
+    "hidden_reason"
+   ],
+   "note": "A: Source re-opened 8 Dec 2026 (City of Seattle AI Usage Report 2026 Q3, clerk.seattle.gov/~cfpics/cf_323759_q3.pdf, Appendix A). AI Pilots table: status \"Not started\", decision \"Paused due to security concerns\", text \"The pilot was never started due to security concerns.\" A pilot that never started"
+  },
+  {
+   "id": "AR-3628248751",
+   "line": 2,
+   "decision": "reject",
+   "before": "held",
+   "after": "rejected",
+   "changed": [
+    "hidden_reason"
+   ],
+   "note": "A: Source re-opened 8 Dec 2026 (City of Seattle AI Usage Report 2026 Q3, clerk.seattle.gov/~cfpics/cf_323759_q3.pdf, Appendix A). AI Pilots table: status \"Cancelled\", cost $0; text \"Seattle IT determined public records and compliance risks were too high at the time, leading to cancellation of the pi"
+  },
+  {
+   "id": "AR-4498CD12E1",
+   "line": 3,
+   "decision": "reject",
+   "before": "held",
+   "after": "rejected",
+   "changed": [
+    "hidden_reason"
+   ],
+   "note": "A: Source re-opened 8 Dec 2026 (City of Seattle AI Usage Report 2026 Q3, clerk.seattle.gov/~cfpics/cf_323759_q3.pdf, Appendix A). AI Pilots table: status \"Cancelled\", cost n/a; text \"This pilot aimed to build a multilingual AI chatbot to help residents find answers to common City questions.\" The sou"
+  },
+  {
+   "id": "AR-55E127C8C8",
+   "line": 4,
+   "decision": "reject",
+   "before": "held",
+   "after": "rejected",
+   "changed": [
+    "hidden_reason"
+   ],
+   "note": "A: Source re-opened 8 Dec 2026 (City of Seattle AI Usage Report 2026 Q3, clerk.seattle.gov/~cfpics/cf_323759_q3.pdf, Appendix A). AI Software table: Chat.D-ID, Office of Labor Standards, status \"Never used\"; text \"OLS considered using it ... but it was never used.\" Considered and never used, with no"
+  },
+  {
+   "id": "AR-93B2E04A24",
+   "line": 5,
+   "decision": "reject",
+   "before": "held",
+   "after": "rejected",
+   "changed": [
+    "hidden_reason"
+   ],
+   "note": "A: Source re-opened 8 Dec 2026 (City of Seattle AI Usage Report 2026 Q3, clerk.seattle.gov/~cfpics/cf_323759_q3.pdf, Appendix A). AI Pilots table: status \"Cancelled\", cost n/a; text \"This pilot sought to create an AI assistant to help businesses navigate City licensing, permitting, and support servi"
+  },
+  {
+   "id": "IA-0014EAB7",
+   "line": 6,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to the central government's (SLM Rijk) DPIA on Microsoft 365 Copilot; slmmicrosoftrijk.nl could not be opened on 8 Dec 2026 (connection reset / HTTP 503). The entry says: \"De DPIA en "
+  },
+  {
+   "id": "IA-02951BA0",
+   "line": 7,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Page re-opened 8 Dec 2026: \"DHS/CBP/PIA-058 Publicly Available Social Media Monitoring and Situational Awareness Initiat"
+  },
+  {
+   "id": "IA-07162655",
+   "line": 8,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to the central government's (SLM Rijk) DPIA on Microsoft 365 Copilot; slmmicrosoftrijk.nl could not be opened on 8 Dec 2026 (connection reset / HTTP 503). The entry says: \"De DPIA SLM"
+  },
+  {
+   "id": "IA-0BCEF05B",
+   "line": 9,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). Field \"Impacttoetsen: DPIA\" with one address, a general privacy page of Stichting Inlichtingenbureau (…/Privacy-en-Veiligheid/Privacy-en-burgers), which could not be opened on 8 Dec 2026 (host unreachable). The address is another organ"
+  },
+  {
+   "id": "IA-13F476E2",
+   "line": 10,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Document re-opened 8 Dec 2026 (archives.gov): \"Privacy Impact Assessment (PIA) – Name of Project: National Archives Cata"
+  },
+  {
+   "id": "IA-14A0C9BC",
+   "line": 11,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-1A52689E",
+   "line": 12,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to the central government's (SLM Rijk) DPIA on Microsoft 365 Copilot; slmmicrosoftrijk.nl could not be opened on 8 Dec 2026 (connection reset / HTTP 503). The entry says: \"De DPIA SLM"
+  },
+  {
+   "id": "IA-1B79E2CA",
+   "line": 13,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-1D2AA5CD",
+   "line": 14,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to the central government's (SLM Rijk) DPIA on Microsoft 365 Copilot; slmmicrosoftrijk.nl could not be opened on 8 Dec 2026 (connection reset / HTTP 503). The entry gives only the SLM"
+  },
+  {
+   "id": "IA-22308CCE",
+   "line": 15,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-2AA3C53C",
+   "line": 16,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-3B8DAC8A",
+   "line": 17,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Page re-opened 8 Dec 2026: \"DHS/ALL/PIA-097 Use of Conditionally Approved Commercial Generative Artificial Intelligence "
+  },
+  {
+   "id": "IA-3F95E596",
+   "line": 18,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-40201331",
+   "line": 19,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: ODAP inventory re-opened 8 Dec 2026 (inventaire-odap-v2.csv, data.gouv.fr, Observatoire des Algorithmes Publics, a civil-society inventory): row 29 \"Mon espace santé\", \"AIPD publique\" = \"Non (mais réalisée)\"; its own sources are press and third-party pages. No public body and no document states t"
+  },
+  {
+   "id": "IA-43BE24EC",
+   "line": 20,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. The address is an internal CBP SharePoint link (cbpgov.sharepoint.com), not a public source, and was not requested. By i"
+  },
+  {
+   "id": "IA-468DB87D",
+   "line": 21,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to the central government's (SLM Rijk) DPIA on Microsoft 365 Copilot; slmmicrosoftrijk.nl could not be opened on 8 Dec 2026 (connection reset / HTTP 503). The entry says: \"De DPIA SLM"
+  },
+  {
+   "id": "IA-4DD1B9C4",
+   "line": 22,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-4E2B80D9",
+   "line": 23,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Page re-opened 8 Dec 2026: \"Privacy Impact Assessments (PIA) Collection\", DHS's general index of all PIAs. It is not a d"
+  },
+  {
+   "id": "IA-5DB548D4",
+   "line": 24,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). Field \"Impacttoetsen: DPIA\" with one address: the Informatiebeveiligingsdienst's collective DPIA for Datamask (20250207-IBD-DPIA-Datamask.docx; HTTP 403 on 8 Dec 2026). By its name it is the IBD's collective document, not this organisa"
+  },
+  {
+   "id": "IA-6003820A",
+   "line": 25,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-65EC9937",
+   "line": 26,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). Gemeente Amsterdam, \"Public Eye\" (status now \"Buiten gebruik\"): field \"Impacttoetsen\" = \"Privacy Quickscan\", a screening and not an impact assessment of a defined kind; the one address is labelled \"stroomschema public eye\" (a flow char"
+  },
+  {
+   "id": "IA-6ED67A29",
+   "line": 27,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to the central government's (SLM Rijk) DPIA on Microsoft 365 Copilot; slmmicrosoftrijk.nl could not be opened on 8 Dec 2026 (connection reset / HTTP 503). The entry says: \"De DPIA en "
+  },
+  {
+   "id": "IA-6F7120CA",
+   "line": 28,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: ODAP inventory re-opened 8 Dec 2026 (inventaire-odap-v2.csv, data.gouv.fr, Observatoire des Algorithmes Publics, a civil-society inventory): row 19 \"Polygraphe\", \"AIPD publique\" = \"Non (mais réalisée)\"; its own sources are press and third-party pages. No public body and no document states that th"
+  },
+  {
+   "id": "IA-75322DDC",
+   "line": 29,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: ATRS record \"MoJ: Splink Master Record\" re-opened 8 Dec 2026 (gov.uk), section 5.1: \"DPIAs/DPIA screenings conducted for each Splink use case\", followed by two blog posts on bias in data linking and the MoJ ethics framework. No single assessment is identified (several unnamed DPIAs or screenings)"
+  },
+  {
+   "id": "IA-79D6F978",
+   "line": 30,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Document re-opened 8 Dec 2026 (fdic.gov): \"Privacy Impact Assessment (PIA) for Framework for Oversight of Compliance and"
+  },
+  {
+   "id": "IA-7B2975EA",
+   "line": 31,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Address re-opened 8 Dec 2026: the DOI resolves to a USGS ScienceBase catalogue item, a data release on Joshua tree distr"
+  },
+  {
+   "id": "IA-8526E33F",
+   "line": 32,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-92ED64B0",
+   "line": 33,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to a SURF news item about SURF's DPIA on Microsoft 365 Copilot (page re-opened 8 Dec 2026: \"Dat is de conclusie van een nieuwe DPIA (Data Protection Impact Assessment) op Microsoft 36"
+  },
+  {
+   "id": "IA-98BFBCF5",
+   "line": 34,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. The address (state.gov …/MED-PLTR-MED-PIA-for-Public-Facing-Site.pdf) answered HTTP 403 from two networks on 8 Dec 2026 "
+  },
+  {
+   "id": "IA-A1C8A62A",
+   "line": 35,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: ODAP inventory re-opened 8 Dec 2026 (inventaire-odap-v2.csv, data.gouv.fr, Observatoire des Algorithmes Publics, a civil-society inventory): row 30 \"Affelnet lycée\", \"AIPD publique\" = \"Non (mais réalisée)\"; its own sources are press and third-party pages. No public body and no document states tha"
+  },
+  {
+   "id": "IA-B1C93AE0",
+   "line": 36,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Addresses re-opened 8 Dec 2026: vegspec.org and develop.vegspec.org are the VegSpec web application itself (\"USDA NRCS V"
+  },
+  {
+   "id": "IA-BFBBD716",
+   "line": 37,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to a SURF news item about SURF's DPIA on Microsoft 365 Copilot (page re-opened 8 Dec 2026: \"Dat is de conclusie van een nieuwe DPIA (Data Protection Impact Assessment) op Microsoft 36"
+  },
+  {
+   "id": "IA-C3476FB7",
+   "line": 38,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Document re-opened 8 Dec 2026 (fdic.gov): \"Privacy Impact Assessment (PIA) for Examination Tools Suite (ETS), 08/04/2025"
+  },
+  {
+   "id": "IA-CAEC4AEC",
+   "line": 39,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-DDD34873",
+   "line": 40,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to the central government's (SLM Rijk) DPIA on Microsoft 365 Copilot; slmmicrosoftrijk.nl could not be opened on 8 Dec 2026 (connection reset / HTTP 503). The entry gives only the SLM"
+  },
+  {
+   "id": "IA-DF7C9D6B",
+   "line": 41,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Document re-opened 8 Dec 2026: \"Privacy Impact Assessment Update for the Enforcement Integrated Database (EID) – EAGLE, "
+  },
+  {
+   "id": "IA-E2BF3F1B",
+   "line": 42,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). The entry's field \"Impacttoetsen: DPIA\" points only to a SURF news item about SURF's DPIA on Microsoft 365 Copilot (page re-opened 8 Dec 2026: \"Dat is de conclusie van een nieuwe DPIA (Data Protection Impact Assessment) op Microsoft 36"
+  },
+  {
+   "id": "IA-E410584D",
+   "line": 43,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Document re-opened 8 Dec 2026: \"Privacy Impact Assessment Update for the Automated Commercial Environment (ACE) Moderniz"
+  },
+  {
+   "id": "IA-E50B77C4",
+   "line": 44,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Register entry re-opened 8 Dec 2026 (algoritmes.overheid.nl). Rijksdienst voor Ondernemend Nederland, \"Risicocontrole SDE++ subsidieaanvragen\": field \"Impacttoetsen\" = \"Zie verwerkingsregister\". The cited page (avgregisterrijksoverheid.nl, re-opened 8 Dec 2026) is the processing-register entry \"U"
+  },
+  {
+   "id": "IA-E76F77F9",
+   "line": 45,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-EF282563",
+   "line": 46,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-EF5076F3",
+   "line": 47,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-F5E6B58F",
+   "line": 48,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-F5E79738",
+   "line": 49,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: Source re-opened 8 Dec 2026 (OMB 2025 federal AI use case inventory, official ombegov repository file, last commit 14 May 2026): the row's PIA field reads \"To be posted on https://www.hhs.gov/pia/index.html, pending HHS OCIO action\". No assessment is linked or stated as done; the address is a gen"
+  },
+  {
+   "id": "IA-FD367BFF",
+   "line": 50,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "A: OMB 2025 federal AI use case inventory row re-read 8 Dec 2026 (official ombegov repository file, commit of 14 May 2026): it gives this address as the PIA link for the use case. Page re-opened 8 Dec 2026 (doi.gov/privacy/btfa_pia): the index \"Bureau of Trust Funds Administration Privacy Impact Ass"
+  },
+  {
+   "id": "AR-2AD73181D5",
+   "line": 51,
+   "decision": "publish",
+   "before": "held",
+   "after": "listed",
+   "changed": [
+    "status",
+    "notes"
+   ]
+  },
+  {
+   "id": "AR-408ABDB1EE",
+   "line": 52,
+   "decision": "publish",
+   "before": "held",
+   "after": "listed",
+   "changed": [
+    "notes"
+   ]
+  },
+  {
+   "id": "AR-5C64E5B85B",
+   "line": 53,
+   "decision": "publish",
+   "before": "held",
+   "after": "listed",
+   "changed": [
+    "status",
+    "notes"
+   ]
+  },
+  {
+   "id": "AR-9E2627DDFB",
+   "line": 54,
+   "decision": "publish",
+   "before": "held",
+   "after": "listed",
+   "changed": []
+  },
+  {
+   "id": "IA-021008EB",
+   "line": 55,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-141170D0",
+   "line": 56,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-1CD9A3D1",
+   "line": 57,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-1DF956AE",
+   "line": 58,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-2BF9AF4C",
+   "line": 59,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-330C3334",
+   "line": 60,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-3332053D",
+   "line": 61,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-38F309C8",
+   "line": 62,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-530E2C1D",
+   "line": 63,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-641D2102",
+   "line": 64,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-64B61A59",
+   "line": 65,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-7B1CCF98",
+   "line": 66,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-818E0896",
+   "line": 67,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-84889BF8",
+   "line": 68,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-883E6C8C",
+   "line": 69,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-A9F10A5F",
+   "line": 70,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-AD1E0713",
+   "line": 71,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-B1302CFF",
+   "line": 72,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-BA577BB6",
+   "line": 73,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-BD93C613",
+   "line": 74,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-C621C756",
+   "line": 75,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "document_url",
+    "method_note",
+    "editor_notes",
+    "summary",
+    "sources"
+   ]
+  },
+  {
+   "id": "IA-D331FFC9",
+   "line": 76,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-D9F01C33",
+   "line": 77,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-E3438DCE",
+   "line": 78,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "author_name",
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-FC65E59E",
+   "line": 79,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-56022EB6",
+   "line": 80,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary",
+    "sources"
+   ]
+  },
+  {
+   "id": "IA-CDE81FB6",
+   "line": 81,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary",
+    "sources"
+   ]
+  },
+  {
+   "id": "IA-59A32852",
+   "line": 82,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "type_basis",
+    "completion_status",
+    "completion_basis",
+    "completion_source_url",
+    "document_availability",
+    "editor_notes",
+    "summary",
+    "sources"
+   ]
+  },
+  {
+   "id": "IA-8DDD633E",
+   "line": 83,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "type_basis",
+    "method_note",
+    "editor_notes",
+    "summary",
+    "sources"
+   ]
+  },
+  {
+   "id": "IA-6EE44612",
+   "line": 84,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "type_basis",
+    "method_note",
+    "editor_notes",
+    "summary",
+    "sources"
+   ]
+  },
+  {
+   "id": "IA-747D9421",
+   "line": 85,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "summary",
+    "completion_status",
+    "completion_basis",
+    "completion_source_url",
+    "assessed_on",
+    "author_name",
+    "editor_notes",
+    "date_key",
+    "sources"
+   ]
+  },
+  {
+   "id": "IA-CB0AEFD9",
+   "line": 86,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "title",
+    "summary",
+    "assessment_type",
+    "type_basis",
+    "document_availability",
+    "editor_notes",
+    "sources"
+   ]
+  },
+  {
+   "id": "IA-2647787A",
+   "line": 87,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-break (A publish, B reject). The linked SSA page (ssa.gov/privacy/pia/e-Auth PIA May 31 2011.htm) answered HTTP 403 again to the tie-breaker on 8 Dec 2026 (curl and WebFetch). A's identification of the document rests on a web search index, not on the document; no judge has read it. The method pu"
+  },
+  {
+   "id": "IA-4A4E23BA",
+   "line": 88,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-break (A reject, B publish). Tie-breaker read the PDF on 8 Dec 2026: 'Privacy Impact Assessment Update for the Automated Targeting System – TSA/CBP Common Operating Picture Phase II, DHS/CBP/PIA-006(d), September 16, 2014'. It is a narrow update about the TSA/CBP Common Operating Picture; it men"
+  },
+  {
+   "id": "IA-920C98ED",
+   "line": 89,
+   "decision": "publish",
+   "before": "candidate",
+   "after": "published",
+   "changed": [
+    "document_title",
+    "method_note",
+    "editor_notes",
+    "summary"
+   ]
+  },
+  {
+   "id": "IA-E51FEC72",
+   "line": 90,
+   "decision": "reject",
+   "before": "candidate",
+   "after": "rejected",
+   "changed": [],
+   "note": "Tie-break (A reject, B publish). Tie-breaker read the PDF on 8 Dec 2026 (DHS/ALL/PIA-043(a) Talent Acquisition, appendix update). The ICE section lists ESP, HITS and TOPS, not a résumé screening tool, and the document states (footnote 95): 'DHS will not purchase or use any features that leverage art"
+  }
+ ],
+ "after": {
+  "review_tasks": {
+   "ok": true
+  },
+  "search": {
+   "ok": true
+  }
+ },
+ "counts": {
+  "impact_assessments": [
+   {
+    "state": "published",
+    "n": 225
+   },
+   {
+    "state": "rejected",
+    "n": 48
+   }
+  ],
+  "algorithm_register_listed": 9989,
+  "algorithm_register_held_for_owner": 0,
+  "holds_still_held": 0,
+  "open_review_tasks": []
+ },
+ "totals": {
+  "publish": 37,
+  "reject": 53
+ }
+}

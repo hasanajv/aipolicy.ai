@@ -1,0 +1,31 @@
+{
+  "file": "data/research-2026-12/incidents/backfill-r1-incidents.jsonl",
+  "gate": "PASSED (not held)",
+  "dry": false,
+  "lines": 768,
+  "eligible": 247,
+  "unsupported": [],
+  "records": 139,
+  "filled": {
+    "developer": 14,
+    "region": 86,
+    "investigation_date": 85,
+    "place": 3,
+    "outcome": 11,
+    "city": 47
+  },
+  "conflicts": [],
+  "blocked": [
+    {
+      "record_id": "IM-1F661B",
+      "field": "place",
+      "line": "imbf-2026-12-b1-027",
+      "value": "North Island (25 supermarkets; not listed in the source)",
+      "rule": "im_value_from_source: the value itself says part of it is not in the source; an editor decides what the source supports"
+    }
+  ],
+  "not_found": [],
+  "already": 0,
+  "derived": [],
+  "versions": 139
+}
