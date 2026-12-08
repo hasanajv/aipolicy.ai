@@ -1,0 +1,123 @@
+{
+ "dataset": "law-standards",
+ "file": "r2-apac-law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 12,
+ "counts": {
+  "published": 12,
+  "held": 0,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "published": 12
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "P4-LAW-CN-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "P4-LAW-CN-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "P4-LAW-CN-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "P4-LAW-IN-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "P4-LAW-JP-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "P4-LAW-KR-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "P4-LAW-KR-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "P4-LAW-SG-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "P4-LAW-ID-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "P4-LAW-ID-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "P4-LAW-VN-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "P4-LAW-TW-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": "2012-01-01",
+ "report": "r2-apac-law-standards-import-dry-run.json",
+ "written": "2026-12-08T18:53:59.808Z",
+ "dropped_or_not_imported": []
+}

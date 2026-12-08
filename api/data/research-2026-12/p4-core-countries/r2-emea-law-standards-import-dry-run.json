@@ -1,0 +1,180 @@
+{
+ "dataset": "law-standards",
+ "file": "r2-emea-law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 19,
+ "counts": {
+  "published": 18,
+  "held": 1,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "published": 18,
+   "held": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "P4-LAW-ZA-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "P4-LAW-ZA-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "P4-LAW-ZA-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "P4-LAW-NG-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "P4-LAW-NG-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "P4-LAW-NG-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "P4-LAW-NG-004",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "P4-LAW-KE-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "P4-LAW-SA-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "P4-LAW-SA-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "P4-LAW-AE-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "P4-LAW-AE-002",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-emea-law-standards-check.jsonl): fix. Fixes applied on 2026-12-08: official_url, add_source, notes_append.)"
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "P4-LAW-TR-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "P4-LAW-TR-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": "P4-LAW-CH-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": "P4-LAW-CH-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": "P4-LAW-CH-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": "P4-LAW-NO-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": "P4-LAW-NO-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": "2013-01-01",
+ "report": "r2-emea-law-standards-import-dry-run.json",
+ "written": "2026-12-08T18:54:17.152Z",
+ "dropped_or_not_imported": []
+}

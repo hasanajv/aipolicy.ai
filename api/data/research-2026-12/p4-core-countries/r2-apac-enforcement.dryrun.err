@@ -1,0 +1,1 @@
+[migrate] WARNING: Applied migration file(s) changed after they were applied: 382_office_lookup_and_embeds.sql. A migration is frozen once applied; put the correction in a new file. After review, `npm run migrate -- --rebaseline <file>` records the new text (docs/architecture/MIGRATIONS.md).

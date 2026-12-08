@@ -1,0 +1,76 @@
+{
+ "dataset": "enforcement",
+ "file": "r2-apac-enforcement.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 6,
+ "counts": {
+  "published": 4,
+  "held": 2,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 4,
+   "held": 2
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "P4-ENF-CN-002",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "P4-ENF-JP-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "P4-ENF-SG-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "P4-ENF-KR-002",
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-apac-enforcement-check.jsonl): fix. Fixes applied on 2026-12-08: finding, appeal_status, final_status.)"
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "P4-ENF-KR-003",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "P4-ENF-KR-004",
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-apac-enforcement-check.jsonl): fix. Fixes applied on 2026-12-08: finding, appeal_status, final_status.)"
+  }
+ ],
+ "complete_back_to": "2025-01-01",
+ "report": "r2-apac-enforcement-import-dry-run.json",
+ "written": "2026-12-08T18:54:04.081Z",
+ "dropped_or_not_imported": []
+}

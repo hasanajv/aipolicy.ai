@@ -1,0 +1,116 @@
+{
+ "dataset": "law-standards",
+ "file": "law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 11,
+ "counts": {
+  "published": 7,
+  "held": 4,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "held": 4,
+   "published": 7
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "P4-LAW-CO-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/law-standards-check.jsonl): uncertain.)"
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "P4-LAW-PE-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/law-standards-check.jsonl): uncertain.)"
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "P4-LAW-MX-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "P4-LAW-JP-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "P4-LAW-BR-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "P4-LAW-VN-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/law-standards-check.jsonl): uncertain.)"
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "P4-LAW-VN-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "P4-LAW-SG-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "P4-LAW-AR-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "P4-LAW-AU-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "P4-LAW-KE-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/law-standards-check.jsonl): uncertain.)"
+  }
+ ],
+ "complete_back_to": "2025-01-01",
+ "report": "law-standards-import-dry-run.json",
+ "written": "2026-12-08T18:53:51.219Z",
+ "dropped_or_not_imported": []
+}

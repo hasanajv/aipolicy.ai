@@ -1,0 +1,68 @@
+{
+ "dataset": "enforcement",
+ "file": "enforcement.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 5,
+ "counts": {
+  "published": 4,
+  "held": 1,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "enforcement": {
+   "published": 4,
+   "held": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "P4-ENF-CN-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "P4-ENF-KR-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "P4-ENF-TR-001",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "P4-ENF-TR-002",
+   "target": "enforcement",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "P4-ENF-CO-001",
+   "target": "enforcement",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/enforcement-check.jsonl): uncertain. Fixes applied on 2026-12-08: appeal_status (code).)"
+  }
+ ],
+ "complete_back_to": "2026-01-01",
+ "report": "enforcement-import-dry-run.json",
+ "written": "2026-12-08T18:53:55.585Z",
+ "dropped_or_not_imported": []
+}

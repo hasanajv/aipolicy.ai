@@ -1,0 +1,608 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-frontier-models.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 72,
+ "counts": {
+  "published": 48,
+  "held": 24,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "published": 8,
+   "held": 20
+  },
+  "ai-models": {
+   "published": 40,
+   "held": 4
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-001",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-002",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-003",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-004",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-005",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-006",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-007",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-008",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-009",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-010",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-011",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-012",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-013",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-014",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-015",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-016",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-017",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-018",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-019",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-020",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-021",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-022",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-023",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-024",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-025",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-026",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "clean step: weights_access: invalid"
+  },
+  {
+   "line": 27,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-027",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 28,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-028",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-029",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-030",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-031",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-032",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 33,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-033",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-034",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-035",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-036",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-037",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 38,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-038",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-039",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 40,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-040",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 41,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-041",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 42,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-042",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 43,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-043",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 44,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-044",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 45,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-045",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 46,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-046",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 47,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-047",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 48,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-048",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 49,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-049",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 50,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-050",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 51,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-051",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 52,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-052",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 53,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-053",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 54,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-054",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 55,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-055",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 56,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-056",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 57,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-057",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid; clean step: evidence_status: invalid"
+  },
+  {
+   "line": 58,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-058",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 59,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-059",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "clean step: kind: invalid"
+  },
+  {
+   "line": 60,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-060",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 61,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-061",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "clean step: weights_access: invalid"
+  },
+  {
+   "line": 62,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-062",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 63,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-063",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "clean step: weights_access: invalid"
+  },
+  {
+   "line": 64,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-064",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 65,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-065",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 66,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-066",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 67,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-067",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 68,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-068",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 69,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-069",
+   "target": "ai-models",
+   "outcome": "held",
+   "reason": "clean step: weights_access: invalid"
+  },
+  {
+   "line": 70,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-070",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 71,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-071",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 72,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tfm-072",
+   "target": "ai-models",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": "2025-01-01",
+ "report": "deep-thin-frontier-models-import-dry-run.json",
+ "written": "2026-12-08T18:53:47.209Z",
+ "dropped_or_not_imported": []
+}

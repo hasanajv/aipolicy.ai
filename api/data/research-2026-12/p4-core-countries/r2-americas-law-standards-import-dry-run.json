@@ -1,0 +1,180 @@
+{
+ "dataset": "law-standards",
+ "file": "r2-americas-law-standards.jsonl",
+ "gate": "passed",
+ "dry_run": true,
+ "lines": 19,
+ "counts": {
+  "published": 14,
+  "held": 5,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 0,
+  "unsupported": 0
+ },
+ "per_target": {
+  "law-and-standards": {
+   "published": 14,
+   "held": 5
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": null,
+   "research_id": "P4-LAW-BR-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": "P4-LAW-BR-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": null,
+   "research_id": "P4-LAW-BR-004",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "P4-LAW-CA-001",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 5,
+   "id": null,
+   "research_id": "P4-LAW-CA-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": null,
+   "research_id": "P4-LAW-CA-003",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-law-standards-check.jsonl): fix. Fixes applied on 2026-12-08: ai_relation, in_force_on, applicable_on.)"
+  },
+  {
+   "line": 7,
+   "id": null,
+   "research_id": "P4-LAW-MX-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": null,
+   "research_id": "P4-LAW-MX-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": null,
+   "research_id": "P4-LAW-CL-001",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-law-standards-check.jsonl): fix. Fixes applied on 2026-12-08: ai_relation, in_force_on.)"
+  },
+  {
+   "line": 10,
+   "id": null,
+   "research_id": "P4-LAW-CL-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": null,
+   "research_id": "P4-LAW-CO-002",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-law-standards-check.jsonl): fix. Fixes applied on 2026-12-08: ai_relation.)"
+  },
+  {
+   "line": 12,
+   "id": null,
+   "research_id": "P4-LAW-CO-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": null,
+   "research_id": "P4-LAW-CO-004",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": null,
+   "research_id": "P4-LAW-AR-002",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-law-standards-check.jsonl): fix. Fixes applied on 2026-12-08: kind, subtype, status, binding.)"
+  },
+  {
+   "line": 15,
+   "id": null,
+   "research_id": "P4-LAW-AR-003",
+   "target": "law-and-standards",
+   "outcome": "held",
+   "reason": "Open scope question of the independent check: waits for the decision-17 panel (adjudication/dec19b-*.jsonl).; the independent check: uncertain (Independent check (p4-core-countries/r2-americas-law-standards-check.jsonl): fix. Fixes applied on 2026-12-08: subtype, status, ai_relation.)"
+  },
+  {
+   "line": 16,
+   "id": null,
+   "research_id": "P4-LAW-AR-004",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": null,
+   "research_id": "P4-LAW-AR-005",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": null,
+   "research_id": "P4-LAW-PE-002",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": null,
+   "research_id": "P4-LAW-PE-003",
+   "target": "law-and-standards",
+   "outcome": "published",
+   "reason": null
+  }
+ ],
+ "complete_back_to": "2025-01-01",
+ "report": "r2-americas-law-standards-import-dry-run.json",
+ "written": "2026-12-08T18:54:08.220Z",
+ "dropped_or_not_imported": []
+}
