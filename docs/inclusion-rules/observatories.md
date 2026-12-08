@@ -29,7 +29,7 @@ thresholds) are Law & Standards records; observatories show them as developments
 
 | Case | Decision under these rules |
 |---|---|
-| NVIDIA and AWS blog posts on platform features, customer stories, a desk-side developer kit, an executive profile (OD-4F8998E2, OD-303682D5, OD-23DD5C36, OD-159EEF…) | O3: not developments. Reject `NOT_A_DEVELOPMENT`. |
+| NVIDIA and AWS blog posts on platform features, customer stories, a desk-side developer kit, an executive profile (OD-4F8998E2, OD-303682D5, OD-23DD5C36, OD-159EC03D) | O3: not developments. Reject `NOT_A_DEVELOPMENT`. |
 | NVIDIA MLPerf results for its own hardware (OD-0F1011AB) | O3: self-reported benchmark. Reject. (A third-party evaluation would go to Evaluations.) |
 | NVIDIA release on AI factories in Israel with more than 200,000 GPUs (OD-3D3CA147); supply agreements for substrate capacity (OD-D584284C) | O3: capacity commitments with size and partners. Publish. |
 | AISI incident report of 4 Aug 2026 (OD-035E9578) | O1: the same event is also an Evaluation candidate (EV-6DB321A2, rejected there as a merge) and an Incident Map candidate; the observatory may show it as a development that links to the Incident Map case. |
