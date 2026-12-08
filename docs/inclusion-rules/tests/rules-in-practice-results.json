@@ -1,0 +1,214 @@
+{
+ "dataset": "rules-in-practice",
+ "models": [
+  "sonnet",
+  "opus"
+ ],
+ "passes": {
+  "sonnet": {
+   "gov_observations:79": {
+    "id": "gov_observations:79",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "G2",
+    "why": "The scanner page fails, but the repair search found the Direction générale des Entreprises page (stored copy, HTTP 200) showing the government launched its national AI strategy (SNIA), so publish with that source replacing the scanner page."
+   },
+   "gov_observations:84": {
+    "id": "gov_observations:84",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "G2",
+    "why": "Opened official pages from the Department for Digital Transformation and AgID show the government published the Strategia Italiana per l'IA 2024-2026 as its own strategy, and the definition says the drafter does not matter, so publish with the government sources replacing the scanner page."
+   },
+   "gov_observations:98": {
+    "id": "gov_observations:98",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "G2",
+    "why": "The SDAIA NSDAI page (stored copy) shows the strategy was approved by the King on 17 July 2020, so publish with that source replacing the scanner page."
+   },
+   "RIP-2026-12-014": {
+    "id": "RIP-2026-12-014",
+    "decision": "reject",
+    "reason_code": "NOT_PUBLIC_ACT",
+    "stopped_at": "D3",
+    "why": "Sec. 2(a) is a standing instruction to use certain words, not a single act with an official public trace."
+   },
+   "RIP-2026-12-015": {
+    "id": "RIP-2026-12-015",
+    "decision": "reject",
+    "reason_code": "NOT_PUBLIC_ACT",
+    "stopped_at": "D3",
+    "why": "The submission of proposed legislative language goes to the President and the order does not require it to be published."
+   },
+   "RIP-2026-12-018": {
+    "id": "RIP-2026-12-018",
+    "decision": "reject",
+    "reason_code": "NOT_PUBLIC_ACT",
+    "stopped_at": "D3",
+    "why": "The recommendations go to the Governor's office and the order does not require them to be published."
+   },
+   "RIP-2026-12-020": {
+    "id": "RIP-2026-12-020",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "D1",
+    "why": "Art. 18 already has a published duty (RIP-2026-12-021), and the second plan adopted on 14 July 2026 is a new version on its delivery row."
+   },
+   "RIP-R2-012": {
+    "id": "RIP-R2-012",
+    "decision": "reject",
+    "reason_code": "NOT_PUBLIC_ACT",
+    "stopped_at": "D3",
+    "why": "The benchmarking process is classified and the voluntary framework is negotiated privately with developers, and publication is not required."
+   },
+   "RIP-R2-019": {
+    "id": "RIP-R2-019",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "P2",
+    "why": "The MSIT press release has a stored copy and adds the State Council approval date of 20 Jan 2026, which row sd_delivery:388 lacks, so add it as a step with the press release as a second source."
+   },
+   "RIP-R2-015": {
+    "id": "RIP-R2-015",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "D4",
+    "why": "No duplicate exists, the section's 'must' is quoted from the opened legislation.gov.uk text, and the progress statement is a published act delivered on 15 Dec 2025, before the 18 Dec 2025 deadline."
+   },
+   "RIP-2026-12-012": {
+    "id": "RIP-2026-12-012",
+    "decision": "reject",
+    "reason_code": "NO_LEGAL_DUTY",
+    "stopped_at": "D2",
+    "why": "Only a government response page was opened, with no law text containing an obligation quoted."
+   },
+   "RIP-2026-12-023": {
+    "id": "RIP-2026-12-023",
+    "decision": "reject",
+    "reason_code": "NO_LEGAL_DUTY",
+    "stopped_at": "D2",
+    "why": "Article 19 establishes the Headquarters directly by the Act and imposes no shall/must on a government body, so no further act is owed."
+   },
+   "RIP-R2-004": {
+    "id": "RIP-R2-004",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "P2",
+    "why": "The opened Commission page adds a fact not on the row (practical examples announced but not yet published); publish it with the status kept as not yet delivered, since the future-tense quote does not show delivery."
+   }
+  },
+  "opus": {
+   "gov_observations:79": {
+    "id": "gov_observations:79",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "G3",
+    "why": "Publish with fixes: the cited scanner page does not name the strategy, so it is replaced under the C3 repair by the stored Direction générale des Entreprises copy (HTTP 200), which shows the French Government launched and runs the SNIA as its own strategy."
+   },
+   "gov_observations:84": {
+    "id": "gov_observations:84",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "G3",
+    "why": "Publish with fixes: the scanner source is replaced by the opened Department for Digital Transformation and AgID pages, which publish the Strategia Italiana per l'IA 2024-2026 as Italy's strategy, not as a draft; drafting by an expert committee does not matter under GOV-LEG-03."
+   },
+   "gov_observations:98": {
+    "id": "gov_observations:98",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "G3",
+    "why": "Publish with fixes: the scanner source is replaced by SDAIA's stored NSDAI page, which states the King approved the strategy on 17 July 2020, an adoption by the head of state."
+   },
+   "RIP-2026-12-014": {
+    "id": "RIP-2026-12-014",
+    "decision": "reject",
+    "reason_code": "NOT_PUBLIC_ACT",
+    "stopped_at": "D3",
+    "why": "Sec. 2(a) is a standing instruction to use certain words, with no single act that leaves an official public trace."
+   },
+   "RIP-2026-12-015": {
+    "id": "RIP-2026-12-015",
+    "decision": "reject",
+    "reason_code": "NOT_PUBLIC_ACT",
+    "stopped_at": "D3",
+    "why": "The duty is a submission to the President that the order does not require to be published."
+   },
+   "RIP-2026-12-018": {
+    "id": "RIP-2026-12-018",
+    "decision": "reject",
+    "reason_code": "NOT_PUBLIC_ACT",
+    "stopped_at": "D3",
+    "why": "The duty is a submission of recommendations to the Governor's office that the order does not require to be published."
+   },
+   "RIP-2026-12-020": {
+    "id": "RIP-2026-12-020",
+    "decision": "reject",
+    "reason_code": "MERGE_AS_UPDATE",
+    "stopped_at": "C5",
+    "why": "Article 18 is already the published duty RIP-2026-12-021, so the second plan (Cabinet decision 14 Jul 2026) is a new version of its delivery row, not a second duty."
+   },
+   "RIP-R2-012": {
+    "id": "RIP-R2-012",
+    "decision": "reject",
+    "reason_code": "NOT_PUBLIC_ACT",
+    "stopped_at": "D3",
+    "why": "Sec. 3 requires a classified benchmarking process and a voluntary framework designed with AI developers, and neither has to be published."
+   },
+   "RIP-R2-019": {
+    "id": "RIP-R2-019",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "P2",
+    "why": "The stored MSIT press release counts as opened under C1 and adds a fact not on sd_delivery:388: State Council approval on 20 Jan 2026."
+   },
+   "RIP-R2-015": {
+    "id": "RIP-R2-015",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "P1",
+    "why": "Section 137 of the opened legislation.gov.uk text says the government 'must' publish a progress statement, and the statement was presented to Parliament and published on 15 Dec 2025, within the deadline."
+   },
+   "RIP-2026-12-012": {
+    "id": "RIP-2026-12-012",
+    "decision": "reject",
+    "reason_code": "NO_LEGAL_DUTY",
+    "stopped_at": "D2",
+    "why": "The only source opened is a government response page, which is not law text, and no provision with an obligation was found or quoted."
+   },
+   "RIP-2026-12-023": {
+    "id": "RIP-2026-12-023",
+    "decision": "reject",
+    "reason_code": "NO_LEGAL_DUTY",
+    "stopped_at": "D2",
+    "why": "Article 19 sets up the Headquarters through the Act itself and obliges no government body to do any act, so it is an effect of the law, not a duty on the state."
+   },
+   "RIP-R2-004": {
+    "id": "RIP-R2-004",
+    "decision": "publish",
+    "reason_code": "",
+    "stopped_at": "P2",
+    "why": "The opened Commission page quotes, in future tense, that the practical examples are still to come, a fact the candidate row does not yet record; under P1 the row status is fixed to match the evidence, never rejected."
+   }
+  }
+ },
+ "n": 13,
+ "agree": 13,
+ "missing": [],
+ "match_reference": {
+  "sonnet": 4,
+  "opus": 4
+ },
+ "with_reference": 4,
+ "agree_by_set": {
+  "disagreement": [
+   9,
+   9
+  ],
+  "control": [
+   4,
+   4
+  ]
+ },
+ "disagree": []
+}
