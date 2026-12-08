@@ -285,3 +285,4 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - congbobanan.toaan.gov.vn | TLS handshake failed (curl 35) | p4 core-countries round 2 APAC (vn-toaan-banan) | 2026-12-08
 - judgment.judicial.gov.tw (FJUD query) | search request rejected by bot defense ("Request Rejected"); not worked around | p4 core-countries round 2 APAC (tw-judicial-fjud) | 2026-12-08
 - lis.ly.gov.tw | TLS handshake failed (curl 35); www.ly.gov.tw answered 200 | p4 core-countries round 2 APAC (tw-ly) | 2026-12-08
+- shura.gov.sa, www.bog.gov.sa, ndmo.gov.sa (and again laws.boe.gov.sa, gac.gov.sa) | TLS handshake reset through the session proxy (curl error 35); not worked around | p4 core-countries round 2 EMEA (Saudi Arabia legislature, Board of Grievances, NDMO, Bureau of Experts, competition authority) | 2026-12-08
