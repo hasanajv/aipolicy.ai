@@ -61,6 +61,7 @@ import { shortQuote } from '../modules/observatory/public.js';
 import type { ObsClaim, ObsSource } from '../modules/observatory/types.js';
 import { addHold } from '../modules/publishing/holds.js';
 import { readGate, readVerdicts, type Gate } from './where-to-turn-import.js';
+import { MISSING_CODE_SET } from '../modules/research-data/missing.js';
 
 export const RESEARCH_DATASETS = ['enforcement', 'incidents', 'algorithm-register', 'remedy', 'law-standards', 'rules-in-practice', 'evaluation-audit', 'observatories'] as const;
 export type ResearchDataset = (typeof RESEARCH_DATASETS)[number];
@@ -188,7 +189,14 @@ export function cleanLine(raw: ResearchLine, required: readonly (string | string
   if (!sources.length) errors.push('no source with a usable web address (every record links to its official primary source)');
   for (const r of required) {
     const alts = Array.isArray(r) ? r : [r];
-    if (!alts.some((f) => line[f] != null && String(line[f]).trim() !== '')) errors.push(`required field missing: ${alts.join(' or ')}`);
+    if (alts.some((f) => line[f] != null && String(line[f]).trim() !== '')) continue;
+    // Collection rule C4: a value the sources do not give is written null with its reason code in "missing" (e.g.
+    // { country: null, missing: { country: "not_found" } }). That is the same honest gap as "not stated": imported EMPTY and
+    // held for a person to fill (a clean issue), never dropped as invalid (8 Dec 2026, deep-thin-evals-third).
+    const missing = (raw.missing && typeof raw.missing === 'object' ? raw.missing : {}) as Record<string, unknown>;
+    const coded = alts.find((f) => typeof missing[f] === 'string' && MISSING_CODE_SET.has(String(missing[f])));
+    if (coded) issues.push(`${coded}: not given by the sources (${String(missing[coded])}), left empty for a person to fill`);
+    else errors.push(`required field missing: ${alts.join(' or ')}`);
   }
   return { line, issues, errors };
 }

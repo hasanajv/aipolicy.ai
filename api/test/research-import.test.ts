@@ -127,6 +127,15 @@ describe('research importer: mapping of each dataset into its existing tables', 
     expect(bad.issues.join()).toMatch(/decided_on.*not a date/);
   });
 
+  it('a required field written null with its reason code (rule C4) is imported empty and held, not invalid', () => {
+    const t = targetOf('enforcement', {});
+    const coded = cleanLine(aliased(t, enf('c', { country: null, missing: { country: 'not_found' } } as any)), requiredOf(t));
+    expect(coded.errors.join()).not.toMatch(/country/);
+    expect(coded.issues.join()).toMatch(/country: not given by the sources \(not_found\)/);
+    const bare = cleanLine(aliased(t, enf('d', { country: null } as any)), requiredOf(t));
+    expect(bare.errors.join()).toMatch(/required field missing: country/);
+  });
+
   it('decides under decision P: passed → published; uncertain, held reason, private person, gate → held; failed → dropped', () => {
     expect(decide(enf('a'), { gate: 'passed' })).toMatchObject({ publish: true, drop: null });
     expect(decide(enf('a', { check: { status: 'not_sampled' } }), { gate: 'passed' }).publish).toBe(true);
