@@ -32,7 +32,7 @@ export function backfillGate(checkText: string | null): { ok: boolean; reason: s
   if (checkText == null) return { ok: false, reason: 'no independent check file' };
   // the gate in bold ("**Gate: PASSED**") or as a heading ("## Gate: PASSED (not held)")
   const gate = (/\*\*Gate[^*]*?:\s*([^*]+)\*\*/i.exec(checkText)?.[1] ?? /^#{1,6}\s*Gate[^:\n]*:\s*(.+)$/im.exec(checkText)?.[1]
-    ?? /\bGate[^:*\n]{0,20}:\s*\*\*([^*]+)\*\*/i.exec(checkText)?.[1])   // "Gate result: **PASSED, not held.**"?.trim() ?? '';
+    ?? /\bGate[^:*\n]{0,20}:\s*\*\*([^*]+)\*\*/i.exec(checkText)?.[1])?.trim() ?? '';   // also "Gate result: **PASSED, not held.**"
   if (/HELD/i.test(gate) && !/not held/i.test(gate)) return { ok: false, reason: `the check holds the batch: ${gate}` };
   if (!/PASS/i.test(gate)) return { ok: false, reason: `the check file states no PASSED gate (found "${gate || 'nothing'}")` };
   return { ok: true, reason: gate };
