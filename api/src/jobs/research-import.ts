@@ -442,7 +442,7 @@ export function publicationShape(x: ResearchLine): ResearchLine {
   return out;
 }
 /** Research Publications: the identifiers that make two records the same publication (unique in the table). */
-export const publicationKeys = (x: { arxiv_id?: unknown; doi?: unknown }) => [str(x.arxiv_id) ? `arxiv|${String(x.arxiv_id).replace(/v\d+$/, '')}` : null, str(x.doi) ? `doi|${String(x.doi).toLowerCase()}` : null].filter(Boolean) as string[];
+export const publicationKeys = (x: { arxiv_id?: unknown; doi?: unknown; [k: string]: unknown }) => [str(x.arxiv_id) ? `arxiv|${String(x.arxiv_id).replace(/v\d+$/, '')}` : null, str(x.doi) ? `doi|${String(x.doi).toLowerCase()}` : null].filter(Boolean) as string[];
 /** The meta fields of a research line, kept whatever the target. */
 const LINE_META = ['id', 'quotes', 'sources', 'check', 'held_reason', 'block', 'notes', 'translation', 'names_private_individual', 'possible_duplicate_of', 'record_dataset', 'date_retrieved', 'title', 'jurisdiction', 'country'];
 export function observatoryShape(dataset: string, x: ResearchLine): ResearchLine {

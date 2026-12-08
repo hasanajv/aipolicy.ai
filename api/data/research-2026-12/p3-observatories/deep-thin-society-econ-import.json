@@ -1,0 +1,594 @@
+{
+ "dataset": "observatories",
+ "file": "deep-thin-society-econ.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 61,
+ "counts": {
+  "published": 46,
+  "held": 8,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 7,
+  "unsupported": 0
+ },
+ "per_target": {
+  "observatory-developments": {
+   "published": 35,
+   "held": 8
+  },
+  "socioeconomic-evidence": {
+   "invalid": 6
+  },
+  "socioeconomic-indicators": {
+   "published": 11,
+   "invalid": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "OD-12C98949",
+   "research_id": "obs-2026-12-b3-tse-001",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 2,
+   "id": "OD-93146AFE",
+   "research_id": "obs-2026-12-b3-tse-002",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 3,
+   "id": "OD-C6E5F133",
+   "research_id": "obs-2026-12-b3-tse-003",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 4,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tse-004",
+   "target": "socioeconomic-evidence",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 5,
+   "id": "OD-CBFD988A",
+   "research_id": "obs-2026-12-b3-tse-005",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 6,
+   "id": "OD-DFE23A2D",
+   "research_id": "obs-2026-12-b3-tse-006",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 7,
+   "id": "OD-6088FECF",
+   "research_id": "obs-2026-12-b3-tse-007",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 8,
+   "id": "OD-24B3285B",
+   "research_id": "obs-2026-12-b3-tse-008",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 9,
+   "id": "OD-2A8E0BB9",
+   "research_id": "obs-2026-12-b3-tse-009",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 10,
+   "id": "OD-C28C067E",
+   "research_id": "obs-2026-12-b3-tse-010",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 11,
+   "id": "OD-05FA150E",
+   "research_id": "obs-2026-12-b3-tse-011",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 12,
+   "id": "OD-98E25BE1",
+   "research_id": "obs-2026-12-b3-tse-012",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 13,
+   "id": "OD-502C8F1B",
+   "research_id": "obs-2026-12-b3-tse-013",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 14,
+   "id": "OD-883CCE63",
+   "research_id": "obs-2026-12-b3-tse-014",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 15,
+   "id": "OD-227FD266",
+   "research_id": "obs-2026-12-b3-tse-015",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 16,
+   "id": "SX-147CE10A",
+   "research_id": "obs-2026-12-b3-tse-016",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 17,
+   "id": "SX-D98D1241",
+   "research_id": "obs-2026-12-b3-tse-017",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 18,
+   "id": "SX-F6E5CAAC",
+   "research_id": "obs-2026-12-b3-tse-018",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 19,
+   "id": "SX-EB18C682",
+   "research_id": "obs-2026-12-b3-tse-019",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 20,
+   "id": "SX-09848B85",
+   "research_id": "obs-2026-12-b3-tse-020",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 21,
+   "id": "SX-B57B0EC1",
+   "research_id": "obs-2026-12-b3-tse-021",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 22,
+   "id": "SX-5198A252",
+   "research_id": "obs-2026-12-b3-tse-022",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 23,
+   "id": "SX-C88096D1",
+   "research_id": "obs-2026-12-b3-tse-023",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 24,
+   "id": "SX-D0AE2822",
+   "research_id": "obs-2026-12-b3-tse-024",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 25,
+   "id": "SX-08596E4B",
+   "research_id": "obs-2026-12-b3-tse-025",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 26,
+   "id": "SX-90DDFD42",
+   "research_id": "obs-2026-12-b3-tse-026",
+   "target": "socioeconomic-indicators",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 27,
+   "id": "OD-6B999AE8",
+   "research_id": "obs-2026-12-b3-tse-027",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication)"
+  },
+  {
+   "line": 28,
+   "id": "OD-BD36519B",
+   "research_id": "obs-2026-12-b3-tse-028",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 29,
+   "id": "OD-6D4CB83F",
+   "research_id": "obs-2026-12-b3-tse-029",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 30,
+   "id": "OD-E8BC45AE",
+   "research_id": "obs-2026-12-b3-tse-030",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 31,
+   "id": "OD-C7F483D0",
+   "research_id": "obs-2026-12-b3-tse-031",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 32,
+   "id": "OD-172D628D",
+   "research_id": "obs-2026-12-b3-tse-032",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication)"
+  },
+  {
+   "line": 33,
+   "id": "OD-5C060C11",
+   "research_id": "obs-2026-12-b3-tse-033",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 34,
+   "id": "OD-4521B55E",
+   "research_id": "obs-2026-12-b3-tse-034",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 35,
+   "id": "OD-16E9EA7A",
+   "research_id": "obs-2026-12-b3-tse-035",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 36,
+   "id": "OD-D323E15B",
+   "research_id": "obs-2026-12-b3-tse-036",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 37,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tse-037",
+   "target": "socioeconomic-indicators",
+   "outcome": "invalid",
+   "reason": "A statistical series needs its producer, its series key, its unit, the release date, the address it was read from and its values. (sei_published_values)"
+  },
+  {
+   "line": 38,
+   "id": "OD-FFF16FCB",
+   "research_id": "obs-2026-12-b3-tse-038",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 39,
+   "id": "OD-85F1CA8B",
+   "research_id": "obs-2026-12-b3-tse-039",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 40,
+   "id": "OD-C64FD0D0",
+   "research_id": "obs-2026-12-b3-tse-040",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 41,
+   "id": "OD-C5B1B7AE",
+   "research_id": "obs-2026-12-b3-tse-041",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 42,
+   "id": "OD-22FBB25B",
+   "research_id": "obs-2026-12-b3-tse-042",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 43,
+   "id": "OD-34428D98",
+   "research_id": "obs-2026-12-b3-tse-043",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 44,
+   "id": "OD-422B697C",
+   "research_id": "obs-2026-12-b3-tse-044",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 45,
+   "id": "OD-6EA56C65",
+   "research_id": "obs-2026-12-b3-tse-045",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 46,
+   "id": "OD-5006271E",
+   "research_id": "obs-2026-12-b3-tse-046",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 47,
+   "id": "OD-61A83504",
+   "research_id": "obs-2026-12-b3-tse-047",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 48,
+   "id": "OD-26FEF8DF",
+   "research_id": "obs-2026-12-b3-tse-048",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication)"
+  },
+  {
+   "line": 49,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tse-049",
+   "target": "socioeconomic-evidence",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 50,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tse-050",
+   "target": "socioeconomic-evidence",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 51,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tse-051",
+   "target": "socioeconomic-evidence",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 52,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tse-052",
+   "target": "socioeconomic-evidence",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 53,
+   "id": null,
+   "research_id": "obs-2026-12-b3-tse-053",
+   "target": "socioeconomic-evidence",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 54,
+   "id": "OD-76242366",
+   "research_id": "obs-2026-12-b3-tse-054",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 55,
+   "id": "OD-C103BA27",
+   "research_id": "obs-2026-12-b3-tse-055",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 56,
+   "id": "OD-F91B7CF3",
+   "research_id": "obs-2026-12-b3-tse-056",
+   "target": "observatory-developments",
+   "outcome": "published",
+   "reason": null
+  },
+  {
+   "line": 57,
+   "id": "OD-A4E85E11",
+   "research_id": "obs-2026-12-b3-tse-057",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication)"
+  },
+  {
+   "line": 58,
+   "id": "OD-1EC60D41",
+   "research_id": "obs-2026-12-b3-tse-058",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication)"
+  },
+  {
+   "line": 59,
+   "id": "OD-D4476BC4",
+   "research_id": "obs-2026-12-b3-tse-059",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication)"
+  },
+  {
+   "line": 60,
+   "id": "OD-1BFC2218",
+   "research_id": "obs-2026-12-b3-tse-060",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication)"
+  },
+  {
+   "line": 61,
+   "id": "OD-F1714398",
+   "research_id": "obs-2026-12-b3-tse-061",
+   "target": "observatory-developments",
+   "outcome": "held",
+   "reason": "not published: checklist_open: No official source (a decision, judgment, filing or the authority’s own publication)"
+  }
+ ],
+ "complete_back_to": null,
+ "report": "deep-thin-society-econ-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "observatory-developments",
+    "proposed": 73,
+    "open": 73
+   },
+   {
+    "dataset": "socioeconomic-indicators",
+    "proposed": 4,
+    "open": 4
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": {
+   "error": "not_found"
+  }
+ },
+ "written": "2026-12-08T17:23:01.718Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 4,
+   "research_id": "obs-2026-12-b3-tse-004",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 37,
+   "research_id": "obs-2026-12-b3-tse-037",
+   "outcome": "invalid",
+   "reason": "A statistical series needs its producer, its series key, its unit, the release date, the address it was read from and its values. (sei_published_values)"
+  },
+  {
+   "line": 49,
+   "research_id": "obs-2026-12-b3-tse-049",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 50,
+   "research_id": "obs-2026-12-b3-tse-050",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 51,
+   "research_id": "obs-2026-12-b3-tse-051",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 52,
+   "research_id": "obs-2026-12-b3-tse-052",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  },
+  {
+   "line": 53,
+   "research_id": "obs-2026-12-b3-tse-053",
+   "outcome": "invalid",
+   "reason": "A study needs its Research Publications record, its method, at least one outcome and its finding with the finding's basis. (sev_coded)"
+  }
+ ]
+}
