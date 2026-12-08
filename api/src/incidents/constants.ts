@@ -226,12 +226,24 @@ export const FEED_SEEDS: FeedSeed[] = [
     disabled_reason: 'oaic.gov.au answered HTTP 403 with a browser challenge on 17 November 2026. It cannot be read automatically; check by hand.' },
   { id: 'eu-edps-press', name: 'EDPS press releases', publisher: 'European Data Protection Supervisor', url: 'https://www.edps.europa.eu/press-publications/press-news/press-releases_en', kind: 'html', country: null, language: 'en', enabled: false,
     disabled_reason: 'edps.europa.eu answered HTTP 403 on 17 November 2026. It cannot be read automatically; check by hand.' },
+  // Phase 3 research, batch 1 (8 Dec 2026): official sources the Incident Map research read that were not yet feeds. Read with the
+  // written search rules INC-1..INC-6 (api/data/research-2026-12/p3-incidents/SEARCH-RULES.md); all answered HTTP 200 on 8 Dec 2026.
+  { id: 'us-ntsb-press', name: 'NTSB news releases', publisher: 'National Transportation Safety Board (United States)', url: 'https://www.ntsb.gov/news/press-releases/Pages/default.aspx', kind: 'html', country: 'US', language: 'en', enabled: true },
+  { id: 'us-ntsb-investigations', name: 'NTSB investigations', publisher: 'National Transportation Safety Board (United States)', url: 'https://www.ntsb.gov/investigations/Pages/default.aspx', kind: 'html', country: 'US', language: 'en', enabled: true },
+  { id: 'us-nhtsa-odi', name: 'NHTSA defect investigations and recalls (action numbers)', publisher: 'National Highway Traffic Safety Administration (United States)', url: 'https://api.nhtsa.gov/safetyIssues/byNhtsaId?nhtsaId=PE26007', kind: 'html', country: 'US', language: 'en', enabled: false,
+    disabled_reason: 'Not a list: NHTSA\'s own interface answers one action number at a time (PE, EA, AQ, RQ + year + number), and www.nhtsa.gov answered HTTP 403 on 8 December 2026. Read by a person in the monthly research run: each new action number, keeping those about driving automation (search rule INC-1).' },
+  { id: 'us-id-ag-news', name: 'Idaho Attorney General: newsroom', publisher: 'Office of the Idaho Attorney General', url: 'https://www.ag.idaho.gov/newsroom/', kind: 'html', country: 'US', language: 'en', enabled: true },
+  { id: 'us-ne-ag-news', name: 'Nebraska Attorney General: news', publisher: 'Nebraska Attorney General', url: 'https://ago.nebraska.gov/news', kind: 'html', country: 'US', language: 'en', enabled: true },
+  { id: 'us-wv-ag-news', name: 'West Virginia Attorney General: news', publisher: 'West Virginia Attorney General', url: 'https://ago.wv.gov/news', kind: 'html', country: 'US', language: 'en', enabled: true },
+  { id: 'us-ia-ag-news', name: 'Iowa Attorney General: newsroom', publisher: 'Iowa Attorney General', url: 'https://www.iowaattorneygeneral.gov/newsroom', kind: 'html', country: 'US', language: 'en', enabled: true },
 ];
 /** Keyword rules of the intake: an item is kept when its title or summary contains one of these (case-insensitive, whole words where the word is short). */
 export const DEFAULT_KEYWORDS = [
   // English
   'algorithm', 'algorithmic', 'automated decision', 'automated decision-making', 'automated processing', 'artificial intelligence', 'AI', 'machine learning', 'facial recognition', 'face recognition', 'biometric', 'profiling',
   'chatbot', 'generative AI', 'deepfake', 'predictive policing', 'credit scoring', 'automated system', 'robodebt', 'scoring',
+  // search rule INC-1 (Phase 3 research, 8 Dec 2026): vehicle automation, for the NTSB and NHTSA feeds
+  'driving automation', 'automated driving', 'self-driving', 'driverless', 'autonomous vehicle', 'driver assistance', 'Autopilot',
   // French
   'algorithme', 'intelligence artificielle', 'reconnaissance faciale', 'biométrique', 'biométrie', 'profilage', 'décision automatisée',
   // German

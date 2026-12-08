@@ -74,6 +74,7 @@ import { manualTargets } from '../modules/automation/schedules.js';
 import { registerPhase2Sources, PHASE2_DATASETS } from '../modules/sources/phase2.js';
 import { countSeries } from '../modules/series/index.js';
 import { monthlyIndex } from '../modules/accountability-index/edition.js';
+import { monthlyOfficeLookup } from '../modules/office-lookup/monthly.js';
 import { RUN_TARGET_IDS, OBSERVATORY_COLLECT_STEP, jobTypesOfStep, targetsOfStep, targetById } from '../modules/targets/registry.js';
 
 export const MU_JOB = 'monthly-update';
@@ -565,6 +566,16 @@ export const STEPS: StepDef[] = [
     try {
       const r = await monthlyIndex(c.db, { runId: c.runId, publish: false });
       return done({ summary: r.summary, counts: { scored: r.scored, units: r.units, changes: r.changes }, raw: r });
+    } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
+  } },
+  // Phase 9 A (Monday prompt, 7 Dec 2026): the office lookup. Rebuilds the institution index from the register, proposes
+  // name variants (never merged by the rules), re-checks official office links, takes a letter template offline when its
+  // law changed, writes ts_points. docs/OFFICE-LOOKUP.md §8.
+  { key: 'office-lookup', phase: 11, dataset: 'algorithm-register', label: 'Look up a public office: rebuild the institution index from the register, propose name variants, re-check official links, flag letter templates whose law changed, monthly points', kind: 'snapshot', run: async (c) => {
+    try {
+      const fetcher = async (u: string) => { const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(20_000), headers: { 'User-Agent': 'aipolicy link check' } }); return { ok: r.ok, status: r.status, text: () => r.text() }; };
+      const r = await monthlyOfficeLookup(c.db, { runId: c.runId, fetcher });
+      return done({ summary: r.summary, counts: r.counts, raw: r.raw });
     } catch (e) { return done({ summary: `Failed: ${errText(e)}`, errors: [errText(e)] }, true); }
   } },
   { key: 'report', phase: 12, dataset: null, label: 'Run report: per dataset, what was read, what is new and what waits for review; e-mail notice', kind: 'report', run: async (c) => {

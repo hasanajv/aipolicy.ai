@@ -184,6 +184,16 @@ describe('research importer: import under decision P', () => {
     expect(r.complete_back_to).toBe('2025-01-01');
   });
 
+  it('incidents: a start date the source does not state is left empty and the case held, never guessed (rule 7)', async () => {
+    const { db } = await setup();
+    const r = await importResearchFile(db, 'incidents', batch([incident('n1', { date_start: 'not stated' })], 'passed'));
+    expect(r.counts).toMatchObject({ held: 1, invalid: 0 });
+    const row = (await db.query<any>(`SELECT state, date_start, date_key, year, hold_reason FROM im_cases`)).rows[0];
+    expect(row).toMatchObject({ state: 'in_review', date_start: null, date_key: '2021-03-01', year: 2021 });
+    expect(row.hold_reason).toMatch(/start date .*not stated/);
+    expect((await importResearchFile(db, 'incidents', batch([incident('n1', { date_start: 'not stated' })], 'passed'))).counts).toMatchObject({ existing: 1, duplicate: 0 });
+  });
+
   it('algorithm register: registers a new source, lists checked entries, hides held ones with the reason', async () => {
     const { db } = await setup();
     const r = await importResearchFile(db, 'algorithm-register', batch([register('r1'), register('r2', { held_reason: 'entry text not read' })], 'passed'));

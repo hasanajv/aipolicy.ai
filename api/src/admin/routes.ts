@@ -73,7 +73,8 @@ import { sourceHealthAdmin } from './source-health.js';
 import { adminSearchApi } from './admin-search.js';
 import { groupingCountsAdmin } from './grouping-counts.js';
 import { whereToTurnAdmin } from './where-to-turn.js';
-import { accountabilityIndexAdmin } from './accountability-index.js';   // Phase 6: Research → Index
+import { accountabilityIndexAdmin } from './accountability-index.js';
+import { officeLookupAdmin } from './office-lookup.js';   // Phase 9: office lookup and chart embeds   // Phase 6: Research → Index
 import { commitmentsTrackerAdmin } from './commitments-tracker.js';
 import { publicProcurementAdmin } from './public-procurement.js';
 import { correctionsAdmin } from './corrections.js';
@@ -264,6 +265,9 @@ export function adminApi(deps: Deps) {
   app.use('/accountability-index', requireArea('experiments'));   // Phase 6 (7 Dec 2026): Research → Index
   app.use('/accountability-index/*', requireArea('experiments'));
   app.route('/accountability-index', accountabilityIndexAdmin(deps));
+  app.use('/office-lookup', requireArea('hub'));   // Phase 9 (7 Dec 2026): Global Algorithm Register → Office lookup
+  app.use('/office-lookup/*', requireArea('hub'));
+  app.route('/office-lookup', officeLookupAdmin(deps));
   app.use('/where-to-turn', requireArea('observatories'));
   app.use('/where-to-turn/*', requireArea('observatories'));
   app.route('/where-to-turn', whereToTurnAdmin(deps));

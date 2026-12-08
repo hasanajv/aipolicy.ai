@@ -172,7 +172,8 @@ export const ROUTE_CAPABILITIES: [RegExp, RouteGuard][] = [
   [/^\/evidence(\/|$)/, rw('sources')],
   [/^\/changes(\/|$)/, rw('sources')],                  // M4.8 change detection: suggestions limited to the person's datasets inside; run now: administrators
   [/^\/observatories(\/|$)/, rw('observatories')],
-  [/^\/accountability-index(\/|$)/, rw('experiments')],   // Phase 6: Research → Index (the aipolicy AI Accountability Index); publishing and withholding: the owner (checked in the route)
+  [/^\/accountability-index(\/|$)/, rw('experiments')],
+  [/^\/office-lookup(\/|$)/, rw('hub')],   // Phase 9: the office lookup (institutions, merges, coverage notes, letter templates) and chart embed loads   // Phase 6: Research → Index (the aipolicy AI Accountability Index); publishing and withholding: the owner (checked in the route)
   [/^\/where-to-turn(\/|$)/, rw('observatories')],
   [/^\/public-procurement(\/|$)/, rw('observatories')],   // Public AI Procurement Database: the owner's review (admin/public-procurement.ts)
   [/^\/commitments-tracker(\/|$)/, rw('observatories')],   // Commitments Tracker: the owner's review (admin/commitments-tracker.ts)       // Where to turn (database 9): the owner's review of decision P (admin/where-to-turn.ts)

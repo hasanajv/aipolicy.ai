@@ -1,0 +1,126 @@
+{
+ "dataset": "incidents",
+ "file": "batch-1.jsonl",
+ "gate": "passed",
+ "dry_run": false,
+ "lines": 8,
+ "counts": {
+  "published": 0,
+  "held": 7,
+  "dropped": 0,
+  "duplicate": 0,
+  "existing": 0,
+  "invalid": 1,
+  "unsupported": 0
+ },
+ "per_target": {
+  "incident-map": {
+   "held": 7,
+   "invalid": 1
+  }
+ },
+ "results": [
+  {
+   "line": 1,
+   "id": "IM-4150EC",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Bias Registry arm: every Incident Map case is held for the owner (decision P, rule 6); nothing is published automatically."
+  },
+  {
+   "line": 2,
+   "id": null,
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "invalid",
+   "reason": "date_start is missing"
+  },
+  {
+   "line": 3,
+   "id": "IM-D6A1B7",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Bias Registry arm: every Incident Map case is held for the owner (decision P, rule 6); nothing is published automatically."
+  },
+  {
+   "line": 4,
+   "id": "IM-2B81E7",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Checker marked uncertain (money sought and legal status confirmed only from press; complaint not retrieved). Concerns a private individual (not named here); unproven allegations in pending litigation; press sources only, grade C. Bias Registry arm: every Incident Map case is held for the owner (decision P, rule 6); nothing is published automatically.; the independent check: uncertain (Re-opened both press pages directly. Every statement in the record matches them: police chief's sentence (MPR, 24 Mar 2026); 'more than five months' (MPR) vs 'nearly six months' (KVLY); West Fargo statement; arrest 14 Jul 2025; charges dismissed 24 Dec 2025; federal suit against the City of Fargo an)"
+  },
+  {
+   "line": 5,
+   "id": "IM-879087",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Unproven allegation without the subject's position. Bias Registry arm: every Incident Map case is held for the owner (decision P, rule 6); nothing is published automatically."
+  },
+  {
+   "line": 6,
+   "id": "IM-89FA55",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Bias Registry arm: every Incident Map case is held for the owner (decision P, rule 6); nothing is published automatically."
+  },
+  {
+   "line": 7,
+   "id": "IM-612BED",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Concerns a private individual (a child, not named). Bias Registry arm: every Incident Map case is held for the owner (decision P, rule 6); nothing is published automatically."
+  },
+  {
+   "line": 8,
+   "id": "IM-88DC4F",
+   "research_id": null,
+   "target": "incident-map",
+   "outcome": "held",
+   "reason": "Concerns a private individual (not named here); unproven allegations in pending litigation; sources are the plaintiff's court filing, the plaintiff's lawyers and press. Bias Registry arm: every Incident Map case is held for the owner (decision P, rule 6); nothing is published automatically."
+  }
+ ],
+ "complete_back_to": null,
+ "report": "batch-1-import.json",
+ "after": {
+  "verification": {
+   "ok": true,
+   "checks": 13
+  },
+  "search": {
+   "ok": true,
+   "documents": null
+  },
+  "dedup": [
+   {
+    "dataset": "incident-map",
+    "proposed": 0,
+    "open": 0
+   }
+  ],
+  "coverage": {
+   "ok": true
+  },
+  "snapshot": [
+   {
+    "dataset": "incident-map",
+    "version": "2026-11-25",
+    "created": false
+   }
+  ]
+ },
+ "written": "2026-12-08T00:03:22.030Z",
+ "dropped_or_not_imported": [
+  {
+   "line": 2,
+   "research_id": null,
+   "outcome": "invalid",
+   "reason": "date_start is missing"
+  }
+ ]
+}

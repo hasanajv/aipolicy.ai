@@ -50,6 +50,13 @@ export const FEATURE_NEEDS: Record<string, readonly Prerequisite[]> = {
   // data-driven on the site (site/src/content/public-procurement-live.json, written by jobs/public-procurement-live.ts once
   // one jurisdiction is complete for 2024-2026 with checked records and its search rules published); ds_datasets.public decides the listing
   publicProcurement: [],
+  // Phase 6: data-driven on the site (site/src/content/accountability-index-live.json, once the first edition is published with the owner's OK)
+  accountabilityIndex: [],
+  // Phase 9 A: data-driven on the site (site/src/content/office-lookup-live.json, written by `npm run office-lookup:live` once
+  // 10 countries have both indexed offices and checked Where to turn routes and every automatic name merge is checked)
+  officeLookup: [],
+  // Phase 9 B: charts others can embed; an owner decision (the credit line's licence), not a server prerequisite
+  chartEmbeds: [],
 };
 export type Prerequisite = 'ai' | 'payments' | 'email' | 'registryOperator' | 'hosting' | 'alertsOperator' | 'reviewMethod' | 'responsiblePerson' | 'ethicsApproval' | 'launchedStudy' | 'firstReport' | 'firstCoverage';
 const DECLARED: Record<Exclude<Prerequisite, 'ai' | 'payments' | 'email'>, string> = {

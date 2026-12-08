@@ -443,15 +443,23 @@ async function writeScaffold(c: Ctx, t: Target, x: ResearchLine, d: Decision, ex
   }
 }
 
+/** The Incident Map key of a research line (stable across runs, so a re-run finds the case it created). */
+export const incidentSlug = (id: unknown, file: string, n: number) => `research-${String(id ?? `${path.basename(file, '.jsonl')}-${n}`)}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').slice(0, 110);
+
 async function writeIncident(c: Ctx, x: ResearchLine, d: Decision, extraIssues: string[]) {
   const { validateCase, publicId } = await import('../incidents/validate.js');
   const { addHistory, addChange, setFields, replaceSources, replaceTimeline, checklist, ensureFeeds } = await import('../incidents/store.js');
   const { TEXT_FIELDS, ARRAY_FIELDS, NUMBER_FIELDS, INTERNAL_FIELDS } = await import('../incidents/constants.js');
-  const slug = `research-${String(x.id ?? `${path.basename(c.file, '.jsonl')}-${c.n}`)}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').slice(0, 110);
-  const v = validateCase({ ...x, key: slug, sources: (x.sources ?? []).map((s) => ({ ...s, retrieved_at: s.retrieved ?? s.retrieved_at ?? null })),
+  const slug = incidentSlug(x.id, c.file, c.n);
+  // Rule 7 (never guess): a start date the source does not state ("not stated", emptied by the clean step) is stored EMPTY and
+  // the case held with that reason. The case validator wants a date, so the key date stands in for the validation only; it is
+  // never written as the start (the case's own checklist then also lists "Start" as an empty required field).
+  const noStart = !str(x.date_start) && !!str(x.date_key);
+  const v = validateCase({ ...x, key: slug, ...(noStart ? { date_start: x.date_key } : {}), sources: (x.sources ?? []).map((s) => ({ ...s, retrieved_at: s.retrieved ?? s.retrieved_at ?? null })),
     review_note: x.held_reason ?? null }, 'research 2026-12');
   if (!v.case) return { outcome: 'invalid' as const, id: null, reason: v.errors.join('; ') };
-  const row = v.case;
+  const row = noStart ? { ...v.case, date_start: null as unknown as string } : v.case;
+  if (noStart) extraIssues = [...extraIssues, 'start date (date_start) not stated in the sources: left empty for a person to set'];
   const existing = (await c.db.query<{ id: string }>(`SELECT id FROM im_cases WHERE key = $1`, [row.key])).rows[0];
   if (existing) return { outcome: 'existing' as const, id: existing.id, reason: null };
   const reasons = [...d.holdReasons, ...extraIssues];
@@ -666,7 +674,8 @@ export async function importResearchFile(db: Db, dataset: ResearchDataset, file:
     if (!indexes.has(t.dataset)) indexes.set(t.dataset, await existingIndex(db, t));
     const idx = indexes.get(t.dataset)!;
     // A line imported before is "existing" (idempotent), not a duplicate: look its key up first.
-    const already = t.kind === 'scaffold' ? (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE key = $1`, [key])).rows[0]?.id : null;
+    const already = t.kind === 'scaffold' ? (await db.query<{ id: string }>(`SELECT id FROM obs_records WHERE key = $1`, [key])).rows[0]?.id
+      : t.kind === 'incident' ? (await db.query<{ id: string }>(`SELECT id FROM im_cases WHERE key = $1`, [incidentSlug(raw.id, file, n)])).rows[0]?.id : null;
     if (already && o.recheck && t.kind === 'scaffold') {
       const r = await recheckHeld(db, t, x, d, already, file, n, !!o.dryRun);
       if (r) { push({ id: already, research_id: rid, target: t.dataset, outcome: r.outcome, reason: r.reason }); log(`${t.dataset} ${already} ${r.outcome} (recheck)`); continue; }
