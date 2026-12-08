@@ -1,0 +1,199 @@
+code,iso3,iso_numeric,name,kind,un_m49_region,un_m49_subregion,eu_member
+DZ,DZA,012,Algeria,country,Africa,Northern Africa,false
+EG,EGY,818,Egypt,country,Africa,Northern Africa,false
+LY,LBY,434,Libya,country,Africa,Northern Africa,false
+MA,MAR,504,Morocco,country,Africa,Northern Africa,false
+SD,SDN,729,Sudan,country,Africa,Northern Africa,false
+TN,TUN,788,Tunisia,country,Africa,Northern Africa,false
+BI,BDI,108,Burundi,country,Africa,Eastern Africa,false
+KM,COM,174,Comoros,country,Africa,Eastern Africa,false
+DJ,DJI,262,Djibouti,country,Africa,Eastern Africa,false
+ER,ERI,232,Eritrea,country,Africa,Eastern Africa,false
+ET,ETH,231,Ethiopia,country,Africa,Eastern Africa,false
+KE,KEN,404,Kenya,country,Africa,Eastern Africa,false
+MG,MDG,450,Madagascar,country,Africa,Eastern Africa,false
+MW,MWI,454,Malawi,country,Africa,Eastern Africa,false
+MU,MUS,480,Mauritius,country,Africa,Eastern Africa,false
+MZ,MOZ,508,Mozambique,country,Africa,Eastern Africa,false
+RW,RWA,646,Rwanda,country,Africa,Eastern Africa,false
+SC,SYC,690,Seychelles,country,Africa,Eastern Africa,false
+SO,SOM,706,Somalia,country,Africa,Eastern Africa,false
+SS,SSD,728,South Sudan,country,Africa,Eastern Africa,false
+TZ,TZA,834,Tanzania,country,Africa,Eastern Africa,false
+UG,UGA,800,Uganda,country,Africa,Eastern Africa,false
+ZM,ZMB,894,Zambia,country,Africa,Eastern Africa,false
+ZW,ZWE,716,Zimbabwe,country,Africa,Eastern Africa,false
+AO,AGO,024,Angola,country,Africa,Middle Africa,false
+CM,CMR,120,Cameroon,country,Africa,Middle Africa,false
+CF,CAF,140,Central African Republic,country,Africa,Middle Africa,false
+TD,TCD,148,Chad,country,Africa,Middle Africa,false
+CG,COG,178,Republic of the Congo,country,Africa,Middle Africa,false
+CD,COD,180,Democratic Republic of the Congo,country,Africa,Middle Africa,false
+GQ,GNQ,226,Equatorial Guinea,country,Africa,Middle Africa,false
+GA,GAB,266,Gabon,country,Africa,Middle Africa,false
+ST,STP,678,São Tomé & Príncipe,country,Africa,Middle Africa,false
+BW,BWA,072,Botswana,country,Africa,Southern Africa,false
+SZ,SWZ,748,Eswatini,country,Africa,Southern Africa,false
+LS,LSO,426,Lesotho,country,Africa,Southern Africa,false
+NA,NAM,516,Namibia,country,Africa,Southern Africa,false
+ZA,ZAF,710,South Africa,country,Africa,Southern Africa,false
+BJ,BEN,204,Benin,country,Africa,Western Africa,false
+BF,BFA,854,Burkina Faso,country,Africa,Western Africa,false
+CV,CPV,132,Cape Verde,country,Africa,Western Africa,false
+CI,CIV,384,Côte d’Ivoire,country,Africa,Western Africa,false
+GM,GMB,270,Gambia,country,Africa,Western Africa,false
+GH,GHA,288,Ghana,country,Africa,Western Africa,false
+GN,GIN,324,Guinea,country,Africa,Western Africa,false
+GW,GNB,624,Guinea-Bissau,country,Africa,Western Africa,false
+LR,LBR,430,Liberia,country,Africa,Western Africa,false
+ML,MLI,466,Mali,country,Africa,Western Africa,false
+MR,MRT,478,Mauritania,country,Africa,Western Africa,false
+NE,NER,562,Niger,country,Africa,Western Africa,false
+NG,NGA,566,Nigeria,country,Africa,Western Africa,false
+SN,SEN,686,Senegal,country,Africa,Western Africa,false
+SL,SLE,694,Sierra Leone,country,Africa,Western Africa,false
+TG,TGO,768,Togo,country,Africa,Western Africa,false
+CA,CAN,124,Canada,country,Americas,Northern America,false
+US,USA,840,United States,country,Americas,Northern America,false
+AG,ATG,028,Antigua & Barbuda,country,Americas,Caribbean,false
+BS,BHS,044,Bahamas,country,Americas,Caribbean,false
+BB,BRB,052,Barbados,country,Americas,Caribbean,false
+CU,CUB,192,Cuba,country,Americas,Caribbean,false
+DM,DMA,212,Dominica,country,Americas,Caribbean,false
+DO,DOM,214,Dominican Republic,country,Americas,Caribbean,false
+GD,GRD,308,Grenada,country,Americas,Caribbean,false
+HT,HTI,332,Haiti,country,Americas,Caribbean,false
+JM,JAM,388,Jamaica,country,Americas,Caribbean,false
+KN,KNA,659,Saint Kitts and Nevis,country,Americas,Caribbean,false
+LC,LCA,662,Saint Lucia,country,Americas,Caribbean,false
+VC,VCT,670,Saint Vincent and the Grenadines,country,Americas,Caribbean,false
+TT,TTO,780,Trinidad & Tobago,country,Americas,Caribbean,false
+BZ,BLZ,084,Belize,country,Americas,Central America,false
+CR,CRI,188,Costa Rica,country,Americas,Central America,false
+SV,SLV,222,El Salvador,country,Americas,Central America,false
+GT,GTM,320,Guatemala,country,Americas,Central America,false
+HN,HND,340,Honduras,country,Americas,Central America,false
+MX,MEX,484,Mexico,country,Americas,Central America,false
+NI,NIC,558,Nicaragua,country,Americas,Central America,false
+PA,PAN,591,Panama,country,Americas,Central America,false
+AR,ARG,032,Argentina,country,Americas,South America,false
+BO,BOL,068,Bolivia,country,Americas,South America,false
+BR,BRA,076,Brazil,country,Americas,South America,false
+CL,CHL,152,Chile,country,Americas,South America,false
+CO,COL,170,Colombia,country,Americas,South America,false
+EC,ECU,218,Ecuador,country,Americas,South America,false
+GY,GUY,328,Guyana,country,Americas,South America,false
+PY,PRY,600,Paraguay,country,Americas,South America,false
+PE,PER,604,Peru,country,Americas,South America,false
+SR,SUR,740,Suriname,country,Americas,South America,false
+UY,URY,858,Uruguay,country,Americas,South America,false
+VE,VEN,862,Venezuela,country,Americas,South America,false
+KZ,KAZ,398,Kazakhstan,country,Asia,Central Asia,false
+KG,KGZ,417,Kyrgyzstan,country,Asia,Central Asia,false
+TJ,TJK,762,Tajikistan,country,Asia,Central Asia,false
+TM,TKM,795,Turkmenistan,country,Asia,Central Asia,false
+UZ,UZB,860,Uzbekistan,country,Asia,Central Asia,false
+CN,CHN,156,China,country,Asia,Eastern Asia,false
+JP,JPN,392,Japan,country,Asia,Eastern Asia,false
+KP,PRK,408,North Korea,country,Asia,Eastern Asia,false
+KR,KOR,410,South Korea,country,Asia,Eastern Asia,false
+MN,MNG,496,Mongolia,country,Asia,Eastern Asia,false
+TW,TWN,158,Taiwan,country,Asia,Eastern Asia,false
+BN,BRN,096,Brunei,country,Asia,South-eastern Asia,false
+KH,KHM,116,Cambodia,country,Asia,South-eastern Asia,false
+ID,IDN,360,Indonesia,country,Asia,South-eastern Asia,false
+LA,LAO,418,Laos,country,Asia,South-eastern Asia,false
+MY,MYS,458,Malaysia,country,Asia,South-eastern Asia,false
+MM,MMR,104,Myanmar,country,Asia,South-eastern Asia,false
+PH,PHL,608,Philippines,country,Asia,South-eastern Asia,false
+SG,SGP,702,Singapore,country,Asia,South-eastern Asia,false
+TH,THA,764,Thailand,country,Asia,South-eastern Asia,false
+TL,TLS,626,Timor-Leste,country,Asia,South-eastern Asia,false
+VN,VNM,704,Vietnam,country,Asia,South-eastern Asia,false
+AF,AFG,004,Afghanistan,country,Asia,Southern Asia,false
+BD,BGD,050,Bangladesh,country,Asia,Southern Asia,false
+BT,BTN,064,Bhutan,country,Asia,Southern Asia,false
+IN,IND,356,India,country,Asia,Southern Asia,false
+IR,IRN,364,Iran,country,Asia,Southern Asia,false
+MV,MDV,462,Maldives,country,Asia,Southern Asia,false
+NP,NPL,524,Nepal,country,Asia,Southern Asia,false
+PK,PAK,586,Pakistan,country,Asia,Southern Asia,false
+LK,LKA,144,Sri Lanka,country,Asia,Southern Asia,false
+AM,ARM,051,Armenia,country,Asia,Western Asia,false
+AZ,AZE,031,Azerbaijan,country,Asia,Western Asia,false
+BH,BHR,048,Bahrain,country,Asia,Western Asia,false
+CY,CYP,196,Cyprus,country,Asia,Western Asia,true
+GE,GEO,268,Georgia,country,Asia,Western Asia,false
+IQ,IRQ,368,Iraq,country,Asia,Western Asia,false
+IL,ISR,376,Israel,country,Asia,Western Asia,false
+JO,JOR,400,Jordan,country,Asia,Western Asia,false
+KW,KWT,414,Kuwait,country,Asia,Western Asia,false
+LB,LBN,422,Lebanon,country,Asia,Western Asia,false
+OM,OMN,512,Oman,country,Asia,Western Asia,false
+QA,QAT,634,Qatar,country,Asia,Western Asia,false
+SA,SAU,682,Saudi Arabia,country,Asia,Western Asia,false
+PS,PSE,275,Palestine,country,Asia,Western Asia,false
+SY,SYR,760,Syria,country,Asia,Western Asia,false
+TR,TUR,792,Türkiye,country,Asia,Western Asia,false
+AE,ARE,784,United Arab Emirates,country,Asia,Western Asia,false
+YE,YEM,887,Yemen,country,Asia,Western Asia,false
+BY,BLR,112,Belarus,country,Europe,Eastern Europe,false
+BG,BGR,100,Bulgaria,country,Europe,Eastern Europe,true
+CZ,CZE,203,Czechia,country,Europe,Eastern Europe,true
+HU,HUN,348,Hungary,country,Europe,Eastern Europe,true
+PL,POL,616,Poland,country,Europe,Eastern Europe,true
+MD,MDA,498,Moldova,country,Europe,Eastern Europe,false
+RO,ROU,642,Romania,country,Europe,Eastern Europe,true
+RU,RUS,643,Russia,country,Europe,Eastern Europe,false
+SK,SVK,703,Slovakia,country,Europe,Eastern Europe,true
+UA,UKR,804,Ukraine,country,Europe,Eastern Europe,false
+DK,DNK,208,Denmark,country,Europe,Northern Europe,true
+EE,EST,233,Estonia,country,Europe,Northern Europe,true
+FI,FIN,246,Finland,country,Europe,Northern Europe,true
+IS,ISL,352,Iceland,country,Europe,Northern Europe,false
+IE,IRL,372,Ireland,country,Europe,Northern Europe,true
+LV,LVA,428,Latvia,country,Europe,Northern Europe,true
+LT,LTU,440,Lithuania,country,Europe,Northern Europe,true
+NO,NOR,578,Norway,country,Europe,Northern Europe,false
+SE,SWE,752,Sweden,country,Europe,Northern Europe,true
+GB,GBR,826,United Kingdom,country,Europe,Northern Europe,false
+AL,ALB,008,Albania,country,Europe,Southern Europe,false
+AD,AND,020,Andorra,country,Europe,Southern Europe,false
+BA,BIH,070,Bosnia & Herzegovina,country,Europe,Southern Europe,false
+HR,HRV,191,Croatia,country,Europe,Southern Europe,true
+GR,GRC,300,Greece,country,Europe,Southern Europe,true
+IT,ITA,380,Italy,country,Europe,Southern Europe,true
+MT,MLT,470,Malta,country,Europe,Southern Europe,true
+ME,MNE,499,Montenegro,country,Europe,Southern Europe,false
+MK,MKD,807,North Macedonia,country,Europe,Southern Europe,false
+PT,PRT,620,Portugal,country,Europe,Southern Europe,true
+SM,SMR,674,San Marino,country,Europe,Southern Europe,false
+RS,SRB,688,Serbia,country,Europe,Southern Europe,false
+SI,SVN,705,Slovenia,country,Europe,Southern Europe,true
+ES,ESP,724,Spain,country,Europe,Southern Europe,true
+VA,VAT,336,Holy See,country,Europe,Southern Europe,false
+AT,AUT,040,Austria,country,Europe,Western Europe,true
+BE,BEL,056,Belgium,country,Europe,Western Europe,true
+FR,FRA,250,France,country,Europe,Western Europe,true
+DE,DEU,276,Germany,country,Europe,Western Europe,true
+LI,LIE,438,Liechtenstein,country,Europe,Western Europe,false
+LU,LUX,442,Luxembourg,country,Europe,Western Europe,true
+MC,MCO,492,Monaco,country,Europe,Western Europe,false
+NL,NLD,528,Netherlands,country,Europe,Western Europe,true
+CH,CHE,756,Switzerland,country,Europe,Western Europe,false
+AU,AUS,036,Australia,country,Oceania,Australia and New Zealand,false
+NZ,NZL,554,New Zealand,country,Oceania,Australia and New Zealand,false
+FJ,FJI,242,Fiji,country,Oceania,Melanesia,false
+PG,PNG,598,Papua New Guinea,country,Oceania,Melanesia,false
+SB,SLB,090,Solomon Islands,country,Oceania,Melanesia,false
+VU,VUT,548,Vanuatu,country,Oceania,Melanesia,false
+KI,KIR,296,Kiribati,country,Oceania,Micronesia,false
+MH,MHL,584,Marshall Islands,country,Oceania,Micronesia,false
+FM,FSM,583,Micronesia,country,Oceania,Micronesia,false
+NR,NRU,520,Nauru,country,Oceania,Micronesia,false
+PW,PLW,585,Palau,country,Oceania,Micronesia,false
+WS,WSM,882,Samoa,country,Oceania,Polynesia,false
+TO,TON,776,Tonga,country,Oceania,Polynesia,false
+TV,TUV,798,Tuvalu,country,Oceania,Polynesia,false
+EU,,,European Union,supranational,Europe,Supranational,false
+INT,,,International and multilateral,international,Global,International,false

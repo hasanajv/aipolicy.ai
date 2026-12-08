@@ -26,7 +26,7 @@ export function debatesRoutes(deps: Deps) {
     return c.json({ ...b, history: hist });
   });
   app.get('/compare', async (c) => { const l = await live(); return c.json({ columns: l?.columns ?? [], values: l?.cell_values ?? [], rows: l?.compare ?? [] }); });
-  app.get('/compare.csv', async (c) => {
+  app.get('/compare.csv', async () => {
     const l = await live();
     // no published row yet: the header line only (never an error, never old data)
     return new Response(l ? compareCsv(l) : compareCsv({ compare: [] } as any), { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="aipolicy-compare-proposals.csv"', 'Cache-Control': 'public, max-age=600' } });

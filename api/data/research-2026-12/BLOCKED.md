@@ -80,3 +80,20 @@ One line per host: host | what happened | dataset and helper | date. Blocks are 
 - x.ai | HTTP 403 on /news | p3-observatories batch 1 (xAI newsroom) | 2026-12-07
 - about.fb.com (/news/category/technology/ai/feed/) | HTTP 404 (not a block; feed address not found) | p3-observatories batch 1 | 2026-12-07
 - www.aisi.gov.uk (two posts: letter to the Prime Minister of 29 Nov 2026; UK-Germany joint statement), deepmind.google (Genie 4 post) | not blocked; the page text could not be read with a plain request (body loaded by script, or returned compressed) | p3-observatories batch 1 | 2026-12-07
+- www.digital.gov.au, www.dta.gov.au | no response again (connection failed) on the list page, the article and an FOI PDF (/sites/default/files/documents/2026-07/FOI35_...) | p3-algorithm-register round 2 (Australia) | 2026-12-08
+- www.data.gouv.fr, static.data.gouv.fr | no response (connection failed) on the API and on two resource files | p3-algorithm-register round 2 (ODAP inventory, Antibes) | 2026-12-08
+- data.jrc.ec.europa.eu | "Request Rejected" page from the site's firewall on the dataset record | p3-algorithm-register round 2 (EU JRC Public Sector Tech Watch); interoperable-europe.ec.europa.eu was reachable | 2026-12-08
+- www.kratid.ee | HTTP 403 again, on the page and on its data interface | p3-algorithm-register round 2 (Estonia) | 2026-12-08
+- watech.wa.gov | HTTP 403 on two pages | p3-algorithm-register round 2 (Washington State ADS inventory) | 2026-12-08
+- dir.texas.gov | HTTP 403 on /artificial-intelligence-ai | p3-algorithm-register round 2 (Texas automated decision systems inventory) | 2026-12-08
+- www.sanjoseca.gov | HTTP 403 again; www.genai.ca.gov | HTTP 403 | p3-algorithm-register round 2 | 2026-12-08
+- github.com, api.github.com | HTTP 403 (repository access not enabled for the session); raw.githubusercontent.com was reachable and was used for the US federal 2025 files | p3-algorithm-register round 2 | 2026-12-08
+- maki.beki.bund.de | page reachable; its entries come from the page's own query interface, which the session was not permitted to call. Not worked around; needs a browser | p3-algorithm-register round 2 (Germany MaKI) | 2026-12-08
+- clerk.seattle.gov (/search/clerk-files/323759) | not blocked, but the search page is an automated-access challenge script; the report PDFs (/~cfpics/cf_323759_q1..q3.pdf) were reachable | p3-algorithm-register round 2 (Seattle) | 2026-12-08
+- open.canada.ca (resource PDF download) | "Request Rejected" with a browser-style client name, HTTP 200 with the default client (not a block) | p3-algorithm-register round 2 (Canada AIA) | 2026-12-08
+- www.atg.wa.gov, www.ncdoj.gov, www.doj.nh.gov, nmdoj.gov | HTTP 403 on the news list pages (Washington, North Carolina, New Hampshire, New Mexico attorneys general) | p3-enforcement round 2 (Americas, Asia-Pacific) | 2026-12-08
+- www.oaic.gov.au (/news/media-centre and /rss), www.mass.gov (/orgs/office-of-the-attorney-general/news) | HTTP 403 again | p3-enforcement round 2 | 2026-12-08
+- www.wvago.gov | no response (connection failed); ag.ky.gov | HTTP 401 on the press attachments folder | p3-enforcement round 2 | 2026-12-08
+- www.pipc.go.kr | reachable; several requests dropped by the proxy tunnel and succeeded on retry (English press list and notice pages read) | p3-enforcement round 2 | 2026-12-08
+- www.texasattorneygeneral.gov, www.myfloridalegal.com | reachable today with a plain request (listed as blocked on 7 Dec); releases read | p3-enforcement round 2 | 2026-12-08
+- www.ftc.gov (/feeds/press-release.xml: 404), www.pdpc.gov.sg and www.gov.br/anpd (lists loaded by script), www.courtlistener.com (API: 401 without a key), illinoisattorneygeneral.gov and arkansasag.gov (404 on guessed list addresses) | not blocks; content not readable at the addresses tried | p3-enforcement round 2 | 2026-12-08

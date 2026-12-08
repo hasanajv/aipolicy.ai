@@ -1,0 +1,61 @@
+{
+ "kept": 526,
+ "groups": {
+  "impact-assessments": {
+   "not supported": 81
+  },
+  "enforcement": {
+   "source not opened": 3,
+   "no official source": 36,
+   "core facts not supported": 14,
+   "required fields empty": 3,
+   "not supported": 1,
+   "duplicate": 1,
+   "does not fit the table": 1,
+   "not confirmed": 1,
+   "not confirmed / private individuals": 1
+  },
+  "accountability": {
+   "required fields empty": 4,
+   "source not opened": 1,
+   "does not fit the table": 7,
+   "does not fit the table / not confirmed": 1
+  },
+  "standards-implementation": {
+   "required field empty / source not opened": 1
+  },
+  "evaluations": {
+   "required fields empty": 1,
+   "source does not support it": 1,
+   "checklist open": 1,
+   "does not fit the table": 2
+  },
+  "governance-implementation": {
+   "not supported": 56
+  },
+  "where-to-turn": {
+   "source not read": 25
+  },
+  "commitments-tracker": {
+   "does not fit the table": 11,
+   "not a promise": 1,
+   "not confirmed": 2
+  },
+  "public-procurement": {
+   "AI not shown to be the thing bought": 234,
+   "buyer not stated": 3,
+   "buyer not confirmed": 1,
+   "does not fit the dataset": 1,
+   "possible duplicate": 3,
+   "does not fit the table": 18,
+   "notice words missing": 5
+  },
+  "ai-models": {
+   "possible duplicate": 2
+  },
+  "observatory-developments": {
+   "source not confirmed": 2,
+   "possible duplicate": 1
+  }
+ }
+}

@@ -1,0 +1,1992 @@
+{
+  "title": "aipolicy jurisdiction crosswalk",
+  "description": "Every jurisdiction code aipolicy uses, with ISO 3166-1 alpha-3 and numeric codes (the join keys of the World Bank, OECD and V-Dem country_text_id), UN M49 region and sub-region, and EU membership. EU and INT are aipolicy codes, not ISO codes.",
+  "sources": [
+    "ISO 3166-1 via the i18n-iso-countries package (api dependency)",
+    "UN M49 grouping as in api/src/countries.ts",
+    "EU membership: the 27 member states since 1 February 2020"
+  ],
+  "licence": "CC-BY-4.0",
+  "rows": [
+    {
+      "code": "DZ",
+      "iso3": "DZA",
+      "iso_numeric": "012",
+      "name": "Algeria",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Northern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "EG",
+      "iso3": "EGY",
+      "iso_numeric": "818",
+      "name": "Egypt",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Northern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "LY",
+      "iso3": "LBY",
+      "iso_numeric": "434",
+      "name": "Libya",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Northern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "MA",
+      "iso3": "MAR",
+      "iso_numeric": "504",
+      "name": "Morocco",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Northern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "SD",
+      "iso3": "SDN",
+      "iso_numeric": "729",
+      "name": "Sudan",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Northern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "TN",
+      "iso3": "TUN",
+      "iso_numeric": "788",
+      "name": "Tunisia",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Northern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "BI",
+      "iso3": "BDI",
+      "iso_numeric": "108",
+      "name": "Burundi",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "KM",
+      "iso3": "COM",
+      "iso_numeric": "174",
+      "name": "Comoros",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "DJ",
+      "iso3": "DJI",
+      "iso_numeric": "262",
+      "name": "Djibouti",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "ER",
+      "iso3": "ERI",
+      "iso_numeric": "232",
+      "name": "Eritrea",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "ET",
+      "iso3": "ETH",
+      "iso_numeric": "231",
+      "name": "Ethiopia",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "KE",
+      "iso3": "KEN",
+      "iso_numeric": "404",
+      "name": "Kenya",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "MG",
+      "iso3": "MDG",
+      "iso_numeric": "450",
+      "name": "Madagascar",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "MW",
+      "iso3": "MWI",
+      "iso_numeric": "454",
+      "name": "Malawi",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "MU",
+      "iso3": "MUS",
+      "iso_numeric": "480",
+      "name": "Mauritius",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "MZ",
+      "iso3": "MOZ",
+      "iso_numeric": "508",
+      "name": "Mozambique",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "RW",
+      "iso3": "RWA",
+      "iso_numeric": "646",
+      "name": "Rwanda",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "SC",
+      "iso3": "SYC",
+      "iso_numeric": "690",
+      "name": "Seychelles",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "SO",
+      "iso3": "SOM",
+      "iso_numeric": "706",
+      "name": "Somalia",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "SS",
+      "iso3": "SSD",
+      "iso_numeric": "728",
+      "name": "South Sudan",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "TZ",
+      "iso3": "TZA",
+      "iso_numeric": "834",
+      "name": "Tanzania",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "UG",
+      "iso3": "UGA",
+      "iso_numeric": "800",
+      "name": "Uganda",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "ZM",
+      "iso3": "ZMB",
+      "iso_numeric": "894",
+      "name": "Zambia",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "ZW",
+      "iso3": "ZWE",
+      "iso_numeric": "716",
+      "name": "Zimbabwe",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Eastern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "AO",
+      "iso3": "AGO",
+      "iso_numeric": "024",
+      "name": "Angola",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "CM",
+      "iso3": "CMR",
+      "iso_numeric": "120",
+      "name": "Cameroon",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "CF",
+      "iso3": "CAF",
+      "iso_numeric": "140",
+      "name": "Central African Republic",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "TD",
+      "iso3": "TCD",
+      "iso_numeric": "148",
+      "name": "Chad",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "CG",
+      "iso3": "COG",
+      "iso_numeric": "178",
+      "name": "Republic of the Congo",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "CD",
+      "iso3": "COD",
+      "iso_numeric": "180",
+      "name": "Democratic Republic of the Congo",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "GQ",
+      "iso3": "GNQ",
+      "iso_numeric": "226",
+      "name": "Equatorial Guinea",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "GA",
+      "iso3": "GAB",
+      "iso_numeric": "266",
+      "name": "Gabon",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "ST",
+      "iso3": "STP",
+      "iso_numeric": "678",
+      "name": "São Tomé & Príncipe",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Middle Africa",
+      "eu_member": false
+    },
+    {
+      "code": "BW",
+      "iso3": "BWA",
+      "iso_numeric": "072",
+      "name": "Botswana",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Southern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "SZ",
+      "iso3": "SWZ",
+      "iso_numeric": "748",
+      "name": "Eswatini",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Southern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "LS",
+      "iso3": "LSO",
+      "iso_numeric": "426",
+      "name": "Lesotho",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Southern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "NA",
+      "iso3": "NAM",
+      "iso_numeric": "516",
+      "name": "Namibia",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Southern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "ZA",
+      "iso3": "ZAF",
+      "iso_numeric": "710",
+      "name": "South Africa",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Southern Africa",
+      "eu_member": false
+    },
+    {
+      "code": "BJ",
+      "iso3": "BEN",
+      "iso_numeric": "204",
+      "name": "Benin",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "BF",
+      "iso3": "BFA",
+      "iso_numeric": "854",
+      "name": "Burkina Faso",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "CV",
+      "iso3": "CPV",
+      "iso_numeric": "132",
+      "name": "Cape Verde",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "CI",
+      "iso3": "CIV",
+      "iso_numeric": "384",
+      "name": "Côte d’Ivoire",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "GM",
+      "iso3": "GMB",
+      "iso_numeric": "270",
+      "name": "Gambia",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "GH",
+      "iso3": "GHA",
+      "iso_numeric": "288",
+      "name": "Ghana",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "GN",
+      "iso3": "GIN",
+      "iso_numeric": "324",
+      "name": "Guinea",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "GW",
+      "iso3": "GNB",
+      "iso_numeric": "624",
+      "name": "Guinea-Bissau",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "LR",
+      "iso3": "LBR",
+      "iso_numeric": "430",
+      "name": "Liberia",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "ML",
+      "iso3": "MLI",
+      "iso_numeric": "466",
+      "name": "Mali",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "MR",
+      "iso3": "MRT",
+      "iso_numeric": "478",
+      "name": "Mauritania",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "NE",
+      "iso3": "NER",
+      "iso_numeric": "562",
+      "name": "Niger",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "NG",
+      "iso3": "NGA",
+      "iso_numeric": "566",
+      "name": "Nigeria",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "SN",
+      "iso3": "SEN",
+      "iso_numeric": "686",
+      "name": "Senegal",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "SL",
+      "iso3": "SLE",
+      "iso_numeric": "694",
+      "name": "Sierra Leone",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "TG",
+      "iso3": "TGO",
+      "iso_numeric": "768",
+      "name": "Togo",
+      "kind": "country",
+      "un_m49_region": "Africa",
+      "un_m49_subregion": "Western Africa",
+      "eu_member": false
+    },
+    {
+      "code": "CA",
+      "iso3": "CAN",
+      "iso_numeric": "124",
+      "name": "Canada",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Northern America",
+      "eu_member": false
+    },
+    {
+      "code": "US",
+      "iso3": "USA",
+      "iso_numeric": "840",
+      "name": "United States",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Northern America",
+      "eu_member": false
+    },
+    {
+      "code": "AG",
+      "iso3": "ATG",
+      "iso_numeric": "028",
+      "name": "Antigua & Barbuda",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "BS",
+      "iso3": "BHS",
+      "iso_numeric": "044",
+      "name": "Bahamas",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "BB",
+      "iso3": "BRB",
+      "iso_numeric": "052",
+      "name": "Barbados",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "CU",
+      "iso3": "CUB",
+      "iso_numeric": "192",
+      "name": "Cuba",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "DM",
+      "iso3": "DMA",
+      "iso_numeric": "212",
+      "name": "Dominica",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "DO",
+      "iso3": "DOM",
+      "iso_numeric": "214",
+      "name": "Dominican Republic",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "GD",
+      "iso3": "GRD",
+      "iso_numeric": "308",
+      "name": "Grenada",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "HT",
+      "iso3": "HTI",
+      "iso_numeric": "332",
+      "name": "Haiti",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "JM",
+      "iso3": "JAM",
+      "iso_numeric": "388",
+      "name": "Jamaica",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "KN",
+      "iso3": "KNA",
+      "iso_numeric": "659",
+      "name": "Saint Kitts and Nevis",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "LC",
+      "iso3": "LCA",
+      "iso_numeric": "662",
+      "name": "Saint Lucia",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "VC",
+      "iso3": "VCT",
+      "iso_numeric": "670",
+      "name": "Saint Vincent and the Grenadines",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "TT",
+      "iso3": "TTO",
+      "iso_numeric": "780",
+      "name": "Trinidad & Tobago",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Caribbean",
+      "eu_member": false
+    },
+    {
+      "code": "BZ",
+      "iso3": "BLZ",
+      "iso_numeric": "084",
+      "name": "Belize",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Central America",
+      "eu_member": false
+    },
+    {
+      "code": "CR",
+      "iso3": "CRI",
+      "iso_numeric": "188",
+      "name": "Costa Rica",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Central America",
+      "eu_member": false
+    },
+    {
+      "code": "SV",
+      "iso3": "SLV",
+      "iso_numeric": "222",
+      "name": "El Salvador",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Central America",
+      "eu_member": false
+    },
+    {
+      "code": "GT",
+      "iso3": "GTM",
+      "iso_numeric": "320",
+      "name": "Guatemala",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Central America",
+      "eu_member": false
+    },
+    {
+      "code": "HN",
+      "iso3": "HND",
+      "iso_numeric": "340",
+      "name": "Honduras",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Central America",
+      "eu_member": false
+    },
+    {
+      "code": "MX",
+      "iso3": "MEX",
+      "iso_numeric": "484",
+      "name": "Mexico",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Central America",
+      "eu_member": false
+    },
+    {
+      "code": "NI",
+      "iso3": "NIC",
+      "iso_numeric": "558",
+      "name": "Nicaragua",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Central America",
+      "eu_member": false
+    },
+    {
+      "code": "PA",
+      "iso3": "PAN",
+      "iso_numeric": "591",
+      "name": "Panama",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "Central America",
+      "eu_member": false
+    },
+    {
+      "code": "AR",
+      "iso3": "ARG",
+      "iso_numeric": "032",
+      "name": "Argentina",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "BO",
+      "iso3": "BOL",
+      "iso_numeric": "068",
+      "name": "Bolivia",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "BR",
+      "iso3": "BRA",
+      "iso_numeric": "076",
+      "name": "Brazil",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "CL",
+      "iso3": "CHL",
+      "iso_numeric": "152",
+      "name": "Chile",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "CO",
+      "iso3": "COL",
+      "iso_numeric": "170",
+      "name": "Colombia",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "EC",
+      "iso3": "ECU",
+      "iso_numeric": "218",
+      "name": "Ecuador",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "GY",
+      "iso3": "GUY",
+      "iso_numeric": "328",
+      "name": "Guyana",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "PY",
+      "iso3": "PRY",
+      "iso_numeric": "600",
+      "name": "Paraguay",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "PE",
+      "iso3": "PER",
+      "iso_numeric": "604",
+      "name": "Peru",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "SR",
+      "iso3": "SUR",
+      "iso_numeric": "740",
+      "name": "Suriname",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "UY",
+      "iso3": "URY",
+      "iso_numeric": "858",
+      "name": "Uruguay",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "VE",
+      "iso3": "VEN",
+      "iso_numeric": "862",
+      "name": "Venezuela",
+      "kind": "country",
+      "un_m49_region": "Americas",
+      "un_m49_subregion": "South America",
+      "eu_member": false
+    },
+    {
+      "code": "KZ",
+      "iso3": "KAZ",
+      "iso_numeric": "398",
+      "name": "Kazakhstan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Central Asia",
+      "eu_member": false
+    },
+    {
+      "code": "KG",
+      "iso3": "KGZ",
+      "iso_numeric": "417",
+      "name": "Kyrgyzstan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Central Asia",
+      "eu_member": false
+    },
+    {
+      "code": "TJ",
+      "iso3": "TJK",
+      "iso_numeric": "762",
+      "name": "Tajikistan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Central Asia",
+      "eu_member": false
+    },
+    {
+      "code": "TM",
+      "iso3": "TKM",
+      "iso_numeric": "795",
+      "name": "Turkmenistan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Central Asia",
+      "eu_member": false
+    },
+    {
+      "code": "UZ",
+      "iso3": "UZB",
+      "iso_numeric": "860",
+      "name": "Uzbekistan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Central Asia",
+      "eu_member": false
+    },
+    {
+      "code": "CN",
+      "iso3": "CHN",
+      "iso_numeric": "156",
+      "name": "China",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "JP",
+      "iso3": "JPN",
+      "iso_numeric": "392",
+      "name": "Japan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "KP",
+      "iso3": "PRK",
+      "iso_numeric": "408",
+      "name": "North Korea",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "KR",
+      "iso3": "KOR",
+      "iso_numeric": "410",
+      "name": "South Korea",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "MN",
+      "iso3": "MNG",
+      "iso_numeric": "496",
+      "name": "Mongolia",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "TW",
+      "iso3": "TWN",
+      "iso_numeric": "158",
+      "name": "Taiwan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "BN",
+      "iso3": "BRN",
+      "iso_numeric": "096",
+      "name": "Brunei",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "KH",
+      "iso3": "KHM",
+      "iso_numeric": "116",
+      "name": "Cambodia",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "ID",
+      "iso3": "IDN",
+      "iso_numeric": "360",
+      "name": "Indonesia",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "LA",
+      "iso3": "LAO",
+      "iso_numeric": "418",
+      "name": "Laos",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "MY",
+      "iso3": "MYS",
+      "iso_numeric": "458",
+      "name": "Malaysia",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "MM",
+      "iso3": "MMR",
+      "iso_numeric": "104",
+      "name": "Myanmar",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "PH",
+      "iso3": "PHL",
+      "iso_numeric": "608",
+      "name": "Philippines",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "SG",
+      "iso3": "SGP",
+      "iso_numeric": "702",
+      "name": "Singapore",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "TH",
+      "iso3": "THA",
+      "iso_numeric": "764",
+      "name": "Thailand",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "TL",
+      "iso3": "TLS",
+      "iso_numeric": "626",
+      "name": "Timor-Leste",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "VN",
+      "iso3": "VNM",
+      "iso_numeric": "704",
+      "name": "Vietnam",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "South-eastern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "AF",
+      "iso3": "AFG",
+      "iso_numeric": "004",
+      "name": "Afghanistan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "BD",
+      "iso3": "BGD",
+      "iso_numeric": "050",
+      "name": "Bangladesh",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "BT",
+      "iso3": "BTN",
+      "iso_numeric": "064",
+      "name": "Bhutan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "IN",
+      "iso3": "IND",
+      "iso_numeric": "356",
+      "name": "India",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "IR",
+      "iso3": "IRN",
+      "iso_numeric": "364",
+      "name": "Iran",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "MV",
+      "iso3": "MDV",
+      "iso_numeric": "462",
+      "name": "Maldives",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "NP",
+      "iso3": "NPL",
+      "iso_numeric": "524",
+      "name": "Nepal",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "PK",
+      "iso3": "PAK",
+      "iso_numeric": "586",
+      "name": "Pakistan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "LK",
+      "iso3": "LKA",
+      "iso_numeric": "144",
+      "name": "Sri Lanka",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Southern Asia",
+      "eu_member": false
+    },
+    {
+      "code": "AM",
+      "iso3": "ARM",
+      "iso_numeric": "051",
+      "name": "Armenia",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "AZ",
+      "iso3": "AZE",
+      "iso_numeric": "031",
+      "name": "Azerbaijan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "BH",
+      "iso3": "BHR",
+      "iso_numeric": "048",
+      "name": "Bahrain",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "CY",
+      "iso3": "CYP",
+      "iso_numeric": "196",
+      "name": "Cyprus",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": true
+    },
+    {
+      "code": "GE",
+      "iso3": "GEO",
+      "iso_numeric": "268",
+      "name": "Georgia",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "IQ",
+      "iso3": "IRQ",
+      "iso_numeric": "368",
+      "name": "Iraq",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "IL",
+      "iso3": "ISR",
+      "iso_numeric": "376",
+      "name": "Israel",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "JO",
+      "iso3": "JOR",
+      "iso_numeric": "400",
+      "name": "Jordan",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "KW",
+      "iso3": "KWT",
+      "iso_numeric": "414",
+      "name": "Kuwait",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "LB",
+      "iso3": "LBN",
+      "iso_numeric": "422",
+      "name": "Lebanon",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "OM",
+      "iso3": "OMN",
+      "iso_numeric": "512",
+      "name": "Oman",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "QA",
+      "iso3": "QAT",
+      "iso_numeric": "634",
+      "name": "Qatar",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "SA",
+      "iso3": "SAU",
+      "iso_numeric": "682",
+      "name": "Saudi Arabia",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "PS",
+      "iso3": "PSE",
+      "iso_numeric": "275",
+      "name": "Palestine",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "SY",
+      "iso3": "SYR",
+      "iso_numeric": "760",
+      "name": "Syria",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "TR",
+      "iso3": "TUR",
+      "iso_numeric": "792",
+      "name": "Türkiye",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "AE",
+      "iso3": "ARE",
+      "iso_numeric": "784",
+      "name": "United Arab Emirates",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "YE",
+      "iso3": "YEM",
+      "iso_numeric": "887",
+      "name": "Yemen",
+      "kind": "country",
+      "un_m49_region": "Asia",
+      "un_m49_subregion": "Western Asia",
+      "eu_member": false
+    },
+    {
+      "code": "BY",
+      "iso3": "BLR",
+      "iso_numeric": "112",
+      "name": "Belarus",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "BG",
+      "iso3": "BGR",
+      "iso_numeric": "100",
+      "name": "Bulgaria",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "CZ",
+      "iso3": "CZE",
+      "iso_numeric": "203",
+      "name": "Czechia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "HU",
+      "iso3": "HUN",
+      "iso_numeric": "348",
+      "name": "Hungary",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "PL",
+      "iso3": "POL",
+      "iso_numeric": "616",
+      "name": "Poland",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "MD",
+      "iso3": "MDA",
+      "iso_numeric": "498",
+      "name": "Moldova",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "RO",
+      "iso3": "ROU",
+      "iso_numeric": "642",
+      "name": "Romania",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "RU",
+      "iso3": "RUS",
+      "iso_numeric": "643",
+      "name": "Russia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "SK",
+      "iso3": "SVK",
+      "iso_numeric": "703",
+      "name": "Slovakia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "UA",
+      "iso3": "UKR",
+      "iso_numeric": "804",
+      "name": "Ukraine",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Eastern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "DK",
+      "iso3": "DNK",
+      "iso_numeric": "208",
+      "name": "Denmark",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "EE",
+      "iso3": "EST",
+      "iso_numeric": "233",
+      "name": "Estonia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "FI",
+      "iso3": "FIN",
+      "iso_numeric": "246",
+      "name": "Finland",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "IS",
+      "iso3": "ISL",
+      "iso_numeric": "352",
+      "name": "Iceland",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "IE",
+      "iso3": "IRL",
+      "iso_numeric": "372",
+      "name": "Ireland",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "LV",
+      "iso3": "LVA",
+      "iso_numeric": "428",
+      "name": "Latvia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "LT",
+      "iso3": "LTU",
+      "iso_numeric": "440",
+      "name": "Lithuania",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "NO",
+      "iso3": "NOR",
+      "iso_numeric": "578",
+      "name": "Norway",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "SE",
+      "iso3": "SWE",
+      "iso_numeric": "752",
+      "name": "Sweden",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "GB",
+      "iso3": "GBR",
+      "iso_numeric": "826",
+      "name": "United Kingdom",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Northern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "AL",
+      "iso3": "ALB",
+      "iso_numeric": "008",
+      "name": "Albania",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "AD",
+      "iso3": "AND",
+      "iso_numeric": "020",
+      "name": "Andorra",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "BA",
+      "iso3": "BIH",
+      "iso_numeric": "070",
+      "name": "Bosnia & Herzegovina",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "HR",
+      "iso3": "HRV",
+      "iso_numeric": "191",
+      "name": "Croatia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "GR",
+      "iso3": "GRC",
+      "iso_numeric": "300",
+      "name": "Greece",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "IT",
+      "iso3": "ITA",
+      "iso_numeric": "380",
+      "name": "Italy",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "MT",
+      "iso3": "MLT",
+      "iso_numeric": "470",
+      "name": "Malta",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "ME",
+      "iso3": "MNE",
+      "iso_numeric": "499",
+      "name": "Montenegro",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "MK",
+      "iso3": "MKD",
+      "iso_numeric": "807",
+      "name": "North Macedonia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "PT",
+      "iso3": "PRT",
+      "iso_numeric": "620",
+      "name": "Portugal",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "SM",
+      "iso3": "SMR",
+      "iso_numeric": "674",
+      "name": "San Marino",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "RS",
+      "iso3": "SRB",
+      "iso_numeric": "688",
+      "name": "Serbia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "SI",
+      "iso3": "SVN",
+      "iso_numeric": "705",
+      "name": "Slovenia",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "ES",
+      "iso3": "ESP",
+      "iso_numeric": "724",
+      "name": "Spain",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": true
+    },
+    {
+      "code": "VA",
+      "iso3": "VAT",
+      "iso_numeric": "336",
+      "name": "Holy See",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Southern Europe",
+      "eu_member": false
+    },
+    {
+      "code": "AT",
+      "iso3": "AUT",
+      "iso_numeric": "040",
+      "name": "Austria",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": true
+    },
+    {
+      "code": "BE",
+      "iso3": "BEL",
+      "iso_numeric": "056",
+      "name": "Belgium",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": true
+    },
+    {
+      "code": "FR",
+      "iso3": "FRA",
+      "iso_numeric": "250",
+      "name": "France",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": true
+    },
+    {
+      "code": "DE",
+      "iso3": "DEU",
+      "iso_numeric": "276",
+      "name": "Germany",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": true
+    },
+    {
+      "code": "LI",
+      "iso3": "LIE",
+      "iso_numeric": "438",
+      "name": "Liechtenstein",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": false
+    },
+    {
+      "code": "LU",
+      "iso3": "LUX",
+      "iso_numeric": "442",
+      "name": "Luxembourg",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": true
+    },
+    {
+      "code": "MC",
+      "iso3": "MCO",
+      "iso_numeric": "492",
+      "name": "Monaco",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": false
+    },
+    {
+      "code": "NL",
+      "iso3": "NLD",
+      "iso_numeric": "528",
+      "name": "Netherlands",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": true
+    },
+    {
+      "code": "CH",
+      "iso3": "CHE",
+      "iso_numeric": "756",
+      "name": "Switzerland",
+      "kind": "country",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Western Europe",
+      "eu_member": false
+    },
+    {
+      "code": "AU",
+      "iso3": "AUS",
+      "iso_numeric": "036",
+      "name": "Australia",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Australia and New Zealand",
+      "eu_member": false
+    },
+    {
+      "code": "NZ",
+      "iso3": "NZL",
+      "iso_numeric": "554",
+      "name": "New Zealand",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Australia and New Zealand",
+      "eu_member": false
+    },
+    {
+      "code": "FJ",
+      "iso3": "FJI",
+      "iso_numeric": "242",
+      "name": "Fiji",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Melanesia",
+      "eu_member": false
+    },
+    {
+      "code": "PG",
+      "iso3": "PNG",
+      "iso_numeric": "598",
+      "name": "Papua New Guinea",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Melanesia",
+      "eu_member": false
+    },
+    {
+      "code": "SB",
+      "iso3": "SLB",
+      "iso_numeric": "090",
+      "name": "Solomon Islands",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Melanesia",
+      "eu_member": false
+    },
+    {
+      "code": "VU",
+      "iso3": "VUT",
+      "iso_numeric": "548",
+      "name": "Vanuatu",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Melanesia",
+      "eu_member": false
+    },
+    {
+      "code": "KI",
+      "iso3": "KIR",
+      "iso_numeric": "296",
+      "name": "Kiribati",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Micronesia",
+      "eu_member": false
+    },
+    {
+      "code": "MH",
+      "iso3": "MHL",
+      "iso_numeric": "584",
+      "name": "Marshall Islands",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Micronesia",
+      "eu_member": false
+    },
+    {
+      "code": "FM",
+      "iso3": "FSM",
+      "iso_numeric": "583",
+      "name": "Micronesia",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Micronesia",
+      "eu_member": false
+    },
+    {
+      "code": "NR",
+      "iso3": "NRU",
+      "iso_numeric": "520",
+      "name": "Nauru",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Micronesia",
+      "eu_member": false
+    },
+    {
+      "code": "PW",
+      "iso3": "PLW",
+      "iso_numeric": "585",
+      "name": "Palau",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Micronesia",
+      "eu_member": false
+    },
+    {
+      "code": "WS",
+      "iso3": "WSM",
+      "iso_numeric": "882",
+      "name": "Samoa",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Polynesia",
+      "eu_member": false
+    },
+    {
+      "code": "TO",
+      "iso3": "TON",
+      "iso_numeric": "776",
+      "name": "Tonga",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Polynesia",
+      "eu_member": false
+    },
+    {
+      "code": "TV",
+      "iso3": "TUV",
+      "iso_numeric": "798",
+      "name": "Tuvalu",
+      "kind": "country",
+      "un_m49_region": "Oceania",
+      "un_m49_subregion": "Polynesia",
+      "eu_member": false
+    },
+    {
+      "code": "EU",
+      "iso3": null,
+      "iso_numeric": null,
+      "name": "European Union",
+      "kind": "supranational",
+      "un_m49_region": "Europe",
+      "un_m49_subregion": "Supranational",
+      "eu_member": false
+    },
+    {
+      "code": "INT",
+      "iso3": null,
+      "iso_numeric": null,
+      "name": "International and multilateral",
+      "kind": "international",
+      "un_m49_region": "Global",
+      "un_m49_subregion": "International",
+      "eu_member": false
+    }
+  ]
+}

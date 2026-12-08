@@ -1,0 +1,42 @@
+{
+  "status": "DRAFT: proposed codes, awaiting the owner (docs/DATA-SCIENCE-REVIEW.md, decision B4)",
+  "source": "api/src/modules/research-data/missing.ts",
+  "codes": [
+    {
+      "code": "not_stated",
+      "label": "Not stated by the source",
+      "definition": "The source was opened and read; it does not give this value.",
+      "example": "A fine decision that names no amount."
+    },
+    {
+      "code": "not_found",
+      "label": "Not found",
+      "definition": "The places listed in the search rules were searched and no source giving this value was found.",
+      "example": "No public statement by the company was found."
+    },
+    {
+      "code": "not_checked",
+      "label": "Not checked in this round",
+      "definition": "Nobody looked for this value yet; it may exist.",
+      "example": "A procurement record not yet matched against the Algorithm Register."
+    },
+    {
+      "code": "not_applicable",
+      "label": "Not applicable",
+      "definition": "The field does not apply to this record.",
+      "example": "Sanction amount of a case that is still pending."
+    },
+    {
+      "code": "withheld",
+      "label": "Withheld",
+      "definition": "Known, but deliberately not published (for example the name of a private individual).",
+      "example": "A complainant who is a private person."
+    },
+    {
+      "code": "not_recorded",
+      "label": "Not recorded",
+      "definition": "Empty in aipolicy's data without a recorded reason (older records and imports).",
+      "example": "A legacy record imported before reasons were kept."
+    }
+  ]
+}

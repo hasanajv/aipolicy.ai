@@ -102,7 +102,7 @@ describe('office search and browse', () => {
   it('browses country → level → region → office, alphabetically', () => {
     const b = browse(offices);
     expect(b.map((c: any) => c.country)).toEqual(['NL', 'CH', 'GB']);   // Netherlands, Switzerland, United Kingdom
-    expect(b[0].levels.map((l: any) => l.level)).toEqual(['national', 'local']);
+    expect(b[0]!.levels.map((l: any) => l.level)).toEqual(['national', 'local']);
   });
   it('has no network request: the search module only computes', () => {
     const src = fs.readFileSync(new URL('../../site/src/lib/office-search.js', import.meta.url), 'utf8');
