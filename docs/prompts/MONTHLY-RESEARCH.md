@@ -1,8 +1,11 @@
 # Monthly research run (one month, self-contained)
 
 Written 7 Dec 2026 (Monday prompt, Phase 4 item 3). A short version of Phase 3 for one month. Start a fresh session with
-this file. **No schedule is created yet:** the schedule (first Monday of each month, Europe/Zurich, outside 15:00-18:00
-Zurich time) waits for the owner's OK (docs/prompts/MONDAY-PROGRESS.md, "Waiting for owner").
+this file. **Schedule (owner decision 9, 8 Dec 2026: approved):** a scheduled task runs every Monday at 05:17 Zurich time
+(Europe/Zurich) and does the work only on the first Monday of the month; on any other Monday it stops at once. The main
+session creates this scheduled task (sub-agents do not create it); until it exists, the run is started by hand from this
+file. Its prompt: "Start the monthly research run from docs/prompts/MONTHLY-RESEARCH.md if today is the first Monday of
+the month (Europe/Zurich); otherwise do nothing." 
 
 > **Start from `docs/prompts/DO-THE-UPDATE.md` (8 Dec 2026).** Where this file differs, that one wins: Opus 5.5 only
 > (no Fable or Haiku), save-as-you-go and the 15-minute autosave, other trackers as leads only, 100% checking, and

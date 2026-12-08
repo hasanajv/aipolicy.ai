@@ -1,6 +1,6 @@
 {
  "_note": "Written by `npm run debates:live` (api/src/jobs/debates-import.ts) from the published records only (decision P; Monday prompt Phase 10 B-E). Do not edit by hand. An empty list hides its pages (features.json onWhenData).",
- "generated_at": "2026-12-08T14:48:49.286Z",
+ "generated_at": "2026-12-08T15:09:09.980Z",
  "source": "database (p10_items, current published versions)",
  "stages": [
   {
@@ -3401,7 +3401,7 @@
      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00363.xml",
      "date": "2025-07-01",
      "what": "US Senate votes 99-1 to strike the state AI law moratorium from the reconciliation bill (H.R. 1)",
-     "quote": "<vote_result_text>Amendment Agreed to (99-1)</vote_result_text>",
+     "quote": "Amendment Agreed to (99-1)",
      "status": null,
      "sources": [
       {

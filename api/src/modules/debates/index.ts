@@ -92,7 +92,7 @@ export function mapBill(r: any) {
   const steps = (r.steps ?? []).map((s: any) => {
     const k = stageKey(s.stage);
     return { stage: k ?? String(s.stage), label: k ? STAGES[stageRank(k)]!.label : String(s.stage), main: k != null, date: s.date ?? null, body: s.body ?? null,
-      quote: s.quote ?? null, url: firstUrl(s), sources: (s.sources ?? []).map(src), checked: passed(s) || !s.check };
+      quote: untag(s.quote ?? null), url: firstUrl(s), sources: (s.sources ?? []).map(src), checked: passed(s) || !s.check };
   }).filter((s: any) => s.checked);
   // newest first, as the official record lists them (stable for the same date: the higher stage first)
   steps.sort((a: any, b: any) => String(b.date ?? '').localeCompare(String(a.date ?? '')) || stageRank(b.stage) - stageRank(a.stage));
@@ -127,8 +127,11 @@ export function mapCompare(r: any) {
  *  voice", as the research files write it, counts; fixed 8 Dec 2026: it had been left out by an exact-match list). */
 export const PUBLIC_ROLE = /^(office|office[-_ ]holder|organi[sz]ation)(\b|'s official voice$)/i;
 
+/** A quote taken from an official XML status file keeps its words but not its markup (<vote_result_text>…). */
+const untag = (q: string | null) => (typeof q === 'string' ? q.replace(/<\/?[a-zA-Z_][\w.-]*>/g, '').trim() : q);
+
 export function mapDebate(r: any) {
-  const ev = (x: any) => ({ date: x.date ?? null, what: x.what ?? null, quote: (x.quotes ?? [])[0] ?? null, url: firstUrl(x), status: x.status ?? null, sources: (x.sources ?? []).map(src) });
+  const ev = (x: any) => ({ date: x.date ?? null, what: x.what ?? null, quote: untag((x.quotes ?? [])[0] ?? null), url: firstUrl(x), status: x.status ?? null, sources: (x.sources ?? []).map(src) });
   const happened = (r.happened ?? []).filter(passed).map(ev).sort((a: any, b: any) => String(a.date).localeCompare(String(b.date)));
   // positions: named organisations and office-holders only; a position the checker held (disputed context, not an official voice) is left out
   const positions = (r.positions ?? []).filter((p: any) => passed(p) && !p.held_reason && PUBLIC_ROLE.test(String(p.role ?? '').trim()))
