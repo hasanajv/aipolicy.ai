@@ -23,7 +23,7 @@
       "bullets": [
         "Licence: AIPolicy's own work in every database is published under CC BY 4.0, now stated for Where to turn, the Commitments Tracker and the Public AI Procurement Database as well. Quoted words of sources keep their own terms.",
         "Downloads (CSV, Excel, JSON and R) are free for anyone signed in with a free reader account (was: open without an account, since 1 Dec 2026). Reading the databases needs no account. The AI Law Provision Matrix table stays open.",
-        "Citation: every suggested citation names \"AIPolicy\" as its author, with the database's name, its version and data date, and its address (was: \"aipolicy\", followed by \"A Swiss-based research project\"). No person is named.",
+        "Citation: every suggested citation names \"AIPolicy\" as its author, with the database's name, its version and data date, and its address, including those on country profiles, Law & Standards records, Algorithm Register entries and Incident Map cases (was: \"aipolicy\", followed by \"A Swiss-based research project\"). No person is named.",
         "Chart embeds are on: the Embed button under the charts, the embed pages and the \"Use our charts\" page. Embedded charts are CC BY 4.0 and carry the credit line \"Source: AIPolicy (aipolicy.ai)\", with the database and the data date.",
         "AI Law Provision Matrix method: the agreement rate between the two checking runs is now stated, 917 of 930 answers (98.6 %)."
       ]
