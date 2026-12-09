@@ -5,7 +5,7 @@ import path from 'node:path';
 import { afterAll } from 'vitest';
 import type { Db } from '../src/db.js';
 import { pgDb } from '../src/db.js';
-import { openPglite, wrapPglite } from '../src/db-pglite.js';
+import { openPglite, wrapPglite, pgliteExtensions } from '../src/db-pglite.js';
 import { migrate } from '../src/migrate.js';
 import { loadConfig } from '../src/config.js';
 import { createApp, type Deps } from '../src/app.js';
@@ -39,12 +39,19 @@ afterAll(async () => {
   // failed although every test had passed (release verification, 1 Dec 2026).
 }, 180_000);
 
+let migrated: Promise<File | Blob> | undefined;
+
 /** A fresh, migrated database for one test context. `pg` keeps the query/exec shape tests use for direct reads. */
 async function freshDb(): Promise<{ db: Db; pg: Pick<Db, 'query' | 'exec'> }> {
   if (!PG_URL) {
     // Not kept in `opened`: an unreferenced PGlite instance is garbage-collected with its memory, as before; holding
     // every instance of a large test file until the end of the file exhausts memory.
-    const db = wrapPglite(await openPglite());
+    // Migrating from zero takes about 7 s (several times that on CI), so a test calling setup() four times ran into
+    // the 30 s limit. The first setup() of a test file migrates once and keeps the data folder; every later one starts
+    // from that copy (about 2 s). migrate() still runs on the copy, so it is checked like a fresh database.
+    const { PGlite } = await import('@electric-sql/pglite');
+    migrated ??= (async () => { const pg = await openPglite(); await migrate(wrapPglite(pg)); const dump = await pg.dumpDataDir('none'); await pg.close(); return dump; })();
+    const db = wrapPglite(await PGlite.create({ loadDataDir: await migrated, extensions: await pgliteExtensions() }));
     await migrate(db);
     return { db, pg: db };
   }
