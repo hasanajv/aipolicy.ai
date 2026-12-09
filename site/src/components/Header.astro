@@ -85,8 +85,8 @@ const activeStyle = 'font-weight:600; border-bottom:2px solid #B23B2E; padding-b
 const inactiveStyle = 'font-weight:500;';
 ---
 <header class="site-header" data-variant={variant} style={`position:sticky; top:0; z-index:50; background:rgba(246,243,236,0.92); backdrop-filter:blur(8px);${isHome ? '' : ' border-bottom:1px solid #DCD6C8;'}`}>
-  {/* Desktop header (owner, 8 Dec 2026, design "L"): the logo in the very middle; Databases and Observatories to its left,
-      Research & Analysis and News & Publications to its right (no search: owner, 8 Dec 2026); the account and a round menu button (About, How we verify, Advisory, Contact) in the right corner.
+  {/* Desktop header (owner, 9 Dec 2026, replaces design "L" of 8 Dec): the logo in the left corner; Databases, Observatories,
+      Research & Analysis and News & Publications on the right (no search: owner, 8 Dec 2026), then the account and a round menu button (About, How we verify, Advisory, Contact) in the right corner.
       Report AI bias, Look up an office and the red button keep their place in a slim row above (not on Home, where they sit
       in the hero). Same links and wording as before; only the layout changed. Below 1240 px the phone menu is used. */}
   {!isHome && (showLookup || showReport || !hideCta) && (
@@ -98,18 +98,13 @@ const inactiveStyle = 'font-weight:500;';
     </div></div>
   )}
   <nav class="hx" aria-label="Main">
-    <div class="hx__side hx__side--l">
-      {/* owner, 8 Dec 2026: no search button in the header */}
-      <div class="hx-links">
-        {nav.main.slice(0, 2).map((item) => <a href={item.href} class="hx-link" aria-current={active === item.id ? 'page' : undefined}>{item.label}</a>)}
-      </div>
-    </div>
     <div class="hx__mark">
       <Logo size={isHome ? 60 : 54} />
     </div>
     <div class="hx__side hx__side--r">
+      {/* owner, 8 Dec 2026: no search button in the header */}
       <div class="hx-links">
-        {nav.main.slice(2).filter((item) => item.id !== 'services').map((item) => <a href={item.href} class="hx-link" aria-current={active === item.id ? 'page' : undefined}>{item.label}</a>)}
+        {nav.main.filter((item) => item.id !== 'services').map((item) => <a href={item.href} class="hx-link" aria-current={active === item.id ? 'page' : undefined}>{item.label}</a>)}
       </div>
       <div class="hx-tools">
         {showAccount && <a href={nav.account.href} aria-label={nav.account.label} title={nav.account.label} class="hx-acct">
@@ -261,17 +256,16 @@ const inactiveStyle = 'font-weight:500;';
   .hx-util .hdr-report { padding:6px 12px; font-size:0.8125rem; }
   .hx-util .hdr-lookup { padding:6px 4px; font-size:0.8125rem; }
   .hx-cta { text-decoration:none; background:#B23B2E; color:#F6F3EC; font-size:0.8125rem; font-weight:700; padding:7px 14px; border-radius:2px; transition:background 0.15s ease; }
-  .hx { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; max-width:var(--page-max); margin:0 auto; box-sizing:border-box; padding:16px 32px 12px; }
+  .hx { grid-template-columns:auto minmax(0,1fr); align-items:center; max-width:var(--page-max); margin:0 auto; box-sizing:border-box; padding:16px 32px 12px; }
   .site-header[data-variant="home"] .hx { padding-top:22px; }
   .hx__side { display:flex; align-items:center; min-width:0; }
-  .hx__side--l { justify-content:flex-start; padding-right:24px; }
   .hx__side--r { justify-content:flex-end; gap:8px; padding-left:24px; }
   .hx-links { display:flex; align-items:center; gap:8px; }
   .hx-link { white-space:nowrap; text-decoration:none; color:#161A22; font-size:0.875rem; font-weight:500; letter-spacing:0; padding:7px 15px; border-radius:999px; background:#EEEAE1; border:1px solid #E3DED2; transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
     .hx-link:hover { background:#E6E1D6; border-color:#D6D0C2; }
   .hx-link:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
   .hx-link[aria-current="page"] { color:#B23B2E; border-color:#E2C2BC; background:#F3E6E1; }
-  .hx__mark { display:flex; flex-direction:column; align-items:center; }
+  .hx__mark { display:flex; flex-direction:column; align-items:flex-start; }
   .hx-tools { display:flex; align-items:center; gap:6px; margin-left:4px; }
   .hx-acct { display:flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid #E3DED2; border-radius:8px; color:#161A22; text-decoration:none; }
   .hx-acct:hover { border-color:#B23B2E; color:#B23B2E; }
@@ -291,7 +285,7 @@ const inactiveStyle = 'font-weight:500;';
   .hx-panel a.hx-panel__last { border-top:1px solid #DCD6C8; margin-top:6px; padding-top:14px; }
   @media (min-width:1240px) and (max-width:1439.98px) {
     .hx-links { gap:6px; } .hx-link { font-size:0.84375rem; padding:6px 12px; }
-    .hx__side--l { padding-right:16px; } .hx__side--r { padding-left:16px; }
+    .hx__side--r { padding-left:16px; }
     }
   @media (max-width:379px) { .hdr-phone__search { display:none; } }
 </style>

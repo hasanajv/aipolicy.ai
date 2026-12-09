@@ -662,3 +662,20 @@ The owner asked for a darker background and a minimalist illustration. Five dark
 - Shown only at 1280 px or wider and 700 px or taller; hidden in forced-colors mode.
 - Checked at 7 desktop sizes: it never overlaps text, buttons or the film.
 The same day the home heading was set to break in two lines for both words: "Fair AI," / "for all." and "Safe AI," / "for all." (`components/HomePage.jsx`).
+
+## 9 Dec 2026 — Fit to the screen (automatic scale on laptops and desktops) and logo on the left
+
+- **Owner (9 Dec 2026):** "everything in the website … seem too big without reducing the screen size … people often do not
+  know how to adjust their screens … make sure this change happens automatically in any device"; and "push the logo to the
+  corner left, and keep all others (Databases, Observatories …) on the right side".
+- **Decision:** on screens 1024 px wide or more (not the app) the root element gets CSS `zoom` in steps, the smaller of a
+  width step and a height step: 0.95 below 1680 × 950, 0.9 below 1536 × 860, 0.85 below 1440 × 800, 0.8 below 1366 × 720
+  (`site/src/styles/global.css`, custom property `--fit` carries the step). This is the same as the reader zooming out,
+  so every length (px and rem) shrinks together and the layout stays as designed. Media queries are not affected by CSS
+  zoom, so breakpoints still follow the real screen. Phones and tablets keep their own layouts. The reader's own zoom and
+  font-size setting still apply on top (WCAG 1.4.4).
+- `--page-max` uses `46vw / var(--fit, 1)` so the column uses the room the scale frees.
+- The wide-screen growth of 8 Dec now starts at 1920 px instead of 1440 px and stops at 115 % at 2560 px
+  (`clamp(100%, 55% + 0.375vw, 115%)`), replacing the 8 Dec formula.
+- Desktop header: design "L" of 8 Dec (logo in the middle) is replaced; the logo is in the left corner and all four main
+  links, the account and the menu button are on the right.

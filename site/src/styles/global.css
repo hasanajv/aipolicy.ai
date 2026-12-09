@@ -25,14 +25,18 @@
 /* One page column for the whole site (polish pass, 2 Dec 2026; docs/SIZING-AUDIT-2026-12-02.md): 1320 wide with its
    32 px gutters, centred, so the header, every page's content and the footer share the home page's left edge.
    --page-max = the outer width of a border-box wrapper; --page-in = the content width of a content-box wrapper. */
-/* Screen size and browser zoom (8 Dec 2026; docs/architecture/DECISIONS.md "Fluid scale for wide viewports"): a 1440 px
-   laptop at 80 % zoom has an 1800 px CSS viewport, a 1920 monitor at 80 % one of 2400 px. Up to 1440 px nothing changes
-   (phones, tablets, laptops, and anyone who zooms in). Above it the root font size grows linearly to 120 % at 2560 px,
-   and since every font size in styles/*.css is in rem, text grows with it; the page column grows from 1320 to about
-   1840 px. The base is the reader's own default font size (100 % = their setting), so browser zoom and the font-size
-   setting still enlarge everything (WCAG 1.4.4): the largest scale is 1.2 × the smallest, well inside the 2.5 × limit. */
-html { font-size: clamp(100%, 74.2857% + 0.28571vw, 120%); }
-:root { --page-max: clamp(82.5rem, 46vw + 657.6px, 120rem); --page-in: calc(var(--page-max) - 64px);
+/* Fit to the screen automatically (owner, 9 Dec 2026: "the website pages seem too big"; most visitors never change their
+   browser zoom). docs/architecture/DECISIONS.md "Fit to the screen". Phones and tablets (under 1024 px) keep their own
+   layouts unchanged. On laptops and desktops the whole page is scaled down a little, exactly as if the visitor had zoomed
+   out, by the smaller of two steps: one for the screen's width and one for its height (short laptop screens are the
+   usual problem). 1680 x 950 or larger: 100 %. The browser's own zoom and font-size setting still work on top (WCAG 1.4.4).
+   Very wide screens (over 1920 px) still get slightly larger text, up to 115 % at 2560 px. Not in the app (phone design). */
+html { font-size: clamp(100%, 55% + 0.375vw, 115%); }
+@media (min-width: 1024px) and (max-width: 1679.98px), (min-width: 1024px) and (max-height: 949.98px) { html:not(.is-app) { zoom: .95; --fit: .95; } }
+@media (min-width: 1024px) and (max-width: 1535.98px), (min-width: 1024px) and (max-height: 859.98px) { html:not(.is-app) { zoom: .9; --fit: .9; } }
+@media (min-width: 1024px) and (max-width: 1439.98px), (min-width: 1024px) and (max-height: 799.98px) { html:not(.is-app) { zoom: .85; --fit: .85; } }
+@media (min-width: 1024px) and (max-width: 1365.98px), (min-width: 1024px) and (max-height: 719.98px) { html:not(.is-app) { zoom: .8; --fit: .8; } }
+:root { --page-max: clamp(82.5rem, 46vw / var(--fit, 1) + 657.6px, 120rem); /* --fit: the screen-fit step above, so the column uses the room it frees */ --page-in: calc(var(--page-max) - 64px);
   /* reading columns (prose pages, articles): in rem, so they widen with the text */
   --read-max: 62.5rem;
   /* page titles (h1 of every page but Home's hero) grow with the screen like the home hero: 28 on phones, 40 at 1366,

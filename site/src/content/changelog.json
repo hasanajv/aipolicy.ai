@@ -2,6 +2,19 @@
   "_status": "All entries stand as published. Entries v1.15.0, v1.16.0, v1.16.1, v1.16.3 and v1.16.4 (30 Nov and 1 Dec 2026, once DRAFT) and the decision-P entries v1.17.0 and v1.18.0 to v1.18.9 (8 Dec 2026) were settled by owner decision 8 of 8 Dec 2026 (nothing left to be confirmed); nothing in this file waits for the owner. Entries v1.19.0 and v1.19.1 (8 Dec 2026) are published under the owner's decisions of 8 Dec 2026. Entry v1.22.0 (8 Dec 2026) is published under the owner's decision 3 of 8 Dec 2026.",
   "entries": [
     {
+      "_status": "Published on 9 Dec 2026 at the owner's request of 9 Dec 2026 (layout only; no wording changed).",
+      "version": "v1.25.0",
+      "date": "2026-12-09",
+      "tag": "design",
+      "title": "Pages fit the screen by themselves; logo on the left",
+      "desc": "On laptops and desktop screens the website now scales itself to the screen, as if the reader had zoomed out a little, so the pages no longer look too large on common laptop screens. Nobody has to change any setting. Phones, tablets and the app are unchanged, and the browser's own zoom still works.",
+      "bullets": [
+        "Laptops and desktops: the page is shown at 80 to 100 % of its full size, chosen from the screen's width and height; screens of 1680 × 950 or larger are unchanged.",
+        "The page column widens to use the space this frees.",
+        "Header: the logo now sits in the left corner, and Databases, Observatories, Research & Analysis and News & Publications sit together on the right."
+      ]
+    },
+    {
       "_status": "Published on 8 Dec 2026 under the owner's decisions of 8 Dec 2026 (docs/prompts/OWNER-DECISIONS-2026-12-08.md, decisions 14, 15, 17 and 19): final clean-up before the merge.",
       "version": "v1.24.0",
       "date": "2026-12-08",
