@@ -18,7 +18,8 @@ const snapshot = path.join(apiDir, 'schema.sql');
 const url = process.env.TEST_PG_URL;
 if (!url) { console.error('schema:snapshot: set TEST_PG_URL to an administrative PostgreSQL connection.'); process.exit(2); }
 const name = `aip_schema_${process.pid}`;
-const run = (cmd, args, opts = {}) => { const r = spawnSync(cmd, args, { encoding: 'utf8', cwd: apiDir, ...opts }); if (r.status !== 0) throw new Error(`${cmd} failed: ${r.stderr || r.stdout}`); return r.stdout; };
+// maxBuffer: the schema dump is larger than Node's 1 MB default, which ended pg_dump early and failed the check.
+const run = (cmd, args, opts = {}) => { const r = spawnSync(cmd, args, { encoding: 'utf8', cwd: apiDir, maxBuffer: 256 * 1024 * 1024, ...opts }); if (r.status !== 0) throw new Error(`${cmd} failed: ${r.stderr || r.stdout}`); return r.stdout; };
 // Normalise: drop comments, SET lines, ownership and version-specific noise; keep the order pg_dump gives.
 const normalise = (sql) => sql.split('\n').filter((l) => !/^--/.test(l) && !/^SET /.test(l) && !/^SELECT pg_catalog\.set_config/.test(l) && !/OWNER TO /.test(l) && !/^\\(un)?restrict /.test(l))
   .join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';

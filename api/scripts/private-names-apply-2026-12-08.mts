@@ -60,10 +60,8 @@ function mask(s: string, names: string[]): string {
   }
   return out;
 }
-const idx = (p: string, re: RegExp) => { const m = p.match(re); return m ? Number(m[1]) : null; };
 
 async function applyRecord(db: Db, id: string, r: PlanRecord, plan: Plan, dry: boolean) {
-  const names = plan.names[id] ?? [];
   const isCase = r.ds === 'incident-map';
   const d = isCase ? null : observatory(r.ds);
   if (!isCase && !d) throw new Error(`${id}: unknown dataset ${r.ds}`);
@@ -182,8 +180,8 @@ try {
   const left: Record<string, string[]> = {};
   for (const o of out) { const l = await namesLeft(db, o.id, o.dataset, plan.names[o.id] ?? []); if (l.length) left[o.id] = l; }
   const m = (id: string, s: string) => mask(s, plan.names[id] ?? []);
-  const urlsKept = Object.fromEntries(Object.entries(left).map(([id, ps]) => [id, ps.filter((p) => /url$/.test(p))]).filter(([, ps]) => ps.length));
-  const textLeft = Object.fromEntries(Object.entries(left).map(([id, ps]) => [id, ps.filter((p) => !/url$/.test(p))]).filter(([, ps]) => ps.length));
+  const urlsKept = Object.fromEntries(Object.entries(left).map(([id, ps]) => [id, ps.filter((p) => /url$/.test(p))]).filter(([, ps]) => ps?.length));
+  const textLeft = Object.fromEntries(Object.entries(left).map(([id, ps]) => [id, ps.filter((p) => !/url$/.test(p))]).filter(([, ps]) => ps?.length));
   const report = {
     date: TODAY, dry, actor: ACTOR, reason: REASON,
     rule: 'Private individuals are never named in a public field (title, case name, summary, parties, quotes shown publicly, source link text). Public officials acting in office, companies, courts, regulators and authors of published research stay named.',

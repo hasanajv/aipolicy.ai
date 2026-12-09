@@ -197,8 +197,9 @@ export function incidentRoutes(deps: Deps) {
     if (q.events && !['key', 'all'].includes(q.events)) return c.json({ error: 'invalid', field: 'events' }, 400);
     const where = [PUB, 'c.date_key IS NOT NULL'], params: unknown[] = [];
     // Dates are ISO text of different precision (a year, a month, a day): compared as text, a year covers all of it.
-    if (q.from) { params.push(q.from); where.push(`coalesce(t.date, c.date_key) >= $${params.length}`); }
-    if (q.to) { params.push(`${q.to}~`); where.push(`coalesce(t.date, c.date_key) <= $${params.length}`); }
+    // Byte order (COLLATE "C"): under a language collation such as en_US the '~' end marker sorts before the digits.
+    if (q.from) { params.push(q.from); where.push(`coalesce(t.date, c.date_key) COLLATE "C" >= $${params.length}`); }
+    if (q.to) { params.push(`${q.to}~`); where.push(`coalesce(t.date, c.date_key) COLLATE "C" <= $${params.length}`); }
     const all = q.events === 'all';
     // One item per case (its key date, with the event recorded for that date), or with events=all one item per timeline event.
     const rows = (await db.query<any>(all

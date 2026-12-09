@@ -636,7 +636,7 @@ describe('research import: an id reused by two research files (deep research rou
     const a = write('deep-r2-a.jsonl', 'Sample survey A on AI use', 'https://stats.example.org/a');
     const b = write('deep-r2-b.jsonl', 'Sample survey B on AI trust', 'https://stats.example.org/b');
     // (the sample source is not an official one, so each line is held, i.e. imported unpublished: still a new record)
-    const made = (r: { counts: Record<string, number> }) => r.counts.published + r.counts.held;
+    const made = (r: { counts: Record<string, number> }) => (r.counts.published ?? 0) + (r.counts.held ?? 0);
     expect(made(await importResearchFile(db, 'observatories', a))).toBe(1);
     const rb = await importResearchFile(db, 'observatories', b);
     expect(made(rb)).toBe(1);
@@ -902,7 +902,7 @@ describe('research importer: AI & Society economy slice (deep research, thin sec
     expect(sei.map((s) => s.source_type)).toEqual(['statistical_api', 'other', 'bibliographic_index']);
     const other = [{ url: 'https://x.example/', source_type: 'press_release' }];
     inferObservatorySources('enforcement', other as any, {});
-    expect(other[0].source_type).toBe('press_release');   // datasets without a map are left alone
+    expect(other[0]!.source_type).toBe('press_release');   // datasets without a map are left alone
   });
 
   it('series of one statistical table address are told apart by series key and release date; the same series and release is a duplicate', () => {

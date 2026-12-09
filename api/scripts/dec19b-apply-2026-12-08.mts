@@ -66,7 +66,7 @@ export interface Outcome { id: string; dataset: string; line: number; decision: 
 
 // ------------------------------------------------------------------ AI Models (observatory records)
 const MODEL_FIELDS = new Set(['model_name', 'announced_on', 'announced_basis', 'announcement_url', 'weights_access', 'modalities', 'model_card_url']);
-async function modelPatch(db: Db, def: ObservatoryDef, d: Decision, cur: FullRecord) {
+async function modelPatch(_db: Db, def: ObservatoryDef, d: Decision, cur: FullRecord) {
   const fields: Record<string, unknown> = {};
   let sources: ObsSource[] | null = null;
   const done: string[] = [], notes: string[] = [];

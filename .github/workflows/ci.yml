@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: node api/scripts/check-secrets.mjs
 
@@ -30,8 +30,8 @@ jobs:
     strategy: { fail-fast: false, matrix: { shard: [1, 2, 3, 4] } }   # the full suite takes about an hour on one hosted runner
     defaults: { run: { working-directory: api } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm, cache-dependency-path: api/package-lock.json }
       - run: npm ci
       - run: npx playwright-core install --with-deps chromium   # the newsletter's PDF is printed with Chromium
@@ -60,8 +60,8 @@ jobs:
     env:
       TEST_PG_URL: postgres://postgres@127.0.0.1:5432/postgres
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm, cache-dependency-path: api/package-lock.json }
       - run: npm ci
       - run: npx playwright-core install --with-deps chromium
@@ -75,8 +75,8 @@ jobs:
     timeout-minutes: 10
     defaults: { run: { working-directory: admin } }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm, cache-dependency-path: admin/package-lock.json }
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
@@ -96,8 +96,8 @@ jobs:
     env:
       PUBLIC_FEATURE_PROFILE: ${{ matrix.profile }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm, cache-dependency-path: site/package-lock.json }
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
