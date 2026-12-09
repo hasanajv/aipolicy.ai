@@ -86,7 +86,9 @@ jobs:
 
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # The website build now draws about 2,600 sharing images one by one (scripts/og-images.mjs), about 17 minutes
+    # with the app build on a 4-core machine; 15 minutes cancelled both profiles on 9 Dec 2026 (run 48250525483).
+    timeout-minutes: 45
     defaults: { run: { working-directory: site } }
     # Both feature profiles must pass the same build checks (docs/ACTIVATION-CHECKLIST.md). The profile is always set
     # explicitly: the build stops without it (site/scripts/require-feature-profile.mjs).
