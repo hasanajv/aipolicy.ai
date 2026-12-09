@@ -22,7 +22,7 @@ describe('Phase 10 B-E removed (owner decision 15): 410 Gone, no embed, no admin
     const emb = await ctx.call('GET', '/v1/embeds/page/compare-proposals');
     expect(await emb.text()).not.toContain('Compare proposals');
     const owner = await staffCaller(ctx, 'super_admin', 'Test owner');
-    expect((await owner('GET', '/debates')).status).toBe(404);
+    expect((await owner('GET', '/debates')).status).toBe(403);   // no admin screen any more: an unknown admin path is refused
     // the stored records: never deleted, an old version never rewritten, the history append-only
     await db.query(`INSERT INTO p10_items (item_key, kind, version, is_current, state, unpublished_reason, check_status, gate, data, data_hash, created_by)
       VALUES ('p10-bill-us-s2937','bill',1,true,'unpublished','section removed (owner decision 15)','passed','passed','{"slug":"us-s2937"}','h','test')`);
