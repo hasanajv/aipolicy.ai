@@ -403,19 +403,3 @@ export default function CountryProfile({ slug, initial = null, initialMeta = nul
     </div>
   );
 }
-
-export function ImplementationRows({ items, showCountry }) {
-  const I = T.implementation;
-  return (
-    <ul class="hb-recs">{items.map((r) => (
-      <li class="hb-rec">
-        <div class="hb-rec__top"><span class="hb-status hb-status--applies">{r.status.replace(/_/g, ' ')}</span>{showCountry && r.country_name && <span>{flagOf(r.country)} {r.country_name}</span>}</div>
-        <h3 class="hb-rec__title"><a href={recordHref(r.id)} data-record-field="title">{r.title}</a></h3>
-        <p class="hb-rec__meta">{['adopted_on', 'published_on', 'in_force_on', 'applicable_on'].filter((k) => r[k]).map((k) => <span>{T.record.dates[k]} {fmtDate(r[k])}</span>)}</p>
-        <p class="hb-rec__meta"><span>{r.summary.met} {I.met}</span><span>{r.summary.scheduled} {I.scheduled}</span><span>{r.summary.delayed} {I.delayed}</span><span class={r.summary.unconfirmed ? 'hb-no' : ''}>{r.summary.unconfirmed} {I.unconfirmed}</span><span>{r.updates.length} {I.updates}</span><span>{r.enforcement} {I.enforcement}</span></p>
-        {!!r.milestones.length && <ul style="margin:8px 0 0;padding-left:18px;font-size:0.84375rem;line-height:1.6">{r.milestones.map((m) => <li><time datetime={m.due_on}>{fmtDate(m.due_on)}</time> — {m.title} <span class="hb-muted">({T.implementation.status[m.status] ?? m.status})</span></li>)}</ul>}
-        {!!r.gaps.length && <p class="hb-small hb-no" style="margin:6px 0 0">{r.gaps.join(' · ')}</p>}
-      </li>
-    ))}</ul>
-  );
-}

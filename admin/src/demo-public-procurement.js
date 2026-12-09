@@ -53,14 +53,6 @@ const COVERAGE = [
   { id: 1, jurisdiction: 'UK', portal: 'contracts_finder', notice_kind: 'award', period_from: '2024-01-01', period_to: '2026-12-07', rules_version: 'UK-1', searched_on: '2026-12-07', complete: true, candidates: 40, records: 2, excluded: 38, note: 'sample run' },
 ];
 const PORTALS = { EU: ['ted'], US: ['sam_gov', 'usaspending'], UK: ['contracts_finder', 'find_a_tender'] };
-const status = () => {
-  const jurisdictions = Object.entries(PORTALS).map(([j, ps]) => {
-    const missing = ps.flatMap((p) => ['award', 'tender'].map((k) => `${p}/${k}`)).filter((pk) => !COVERAGE.some((c) => c.jurisdiction === j && c.complete && `${c.portal}/${c.notice_kind}` === pk));
-    const published = PP_RECORDS.filter((r) => r.state === 'published' && j === 'UK').length;
-    return { jurisdiction: j, complete: !missing.length, missing_runs: missing, rules_version: `${j}-1`, rules_published: true, published, unchecked: 0, met: false };
-  });
-  return { met: false, qualifying: [], jurisdictions, published: PP_RECORDS.filter((r) => r.state === 'published').length, period: { from: '2024-01-01', to: '2026-12-31' } };
-};
 const leads = () => PP_RECORDS.filter((r) => r.register_status === 'not_found' && !['rejected', 'archived'].includes(r.state)).map((r) => ({ id: r.id, title: r.title, country: r.country, state: r.state,
   buyer_name: r.buyer_name, suppliers: r.suppliers, notice_id: r.notice_id, notice_url: r.notice_url, notice_date: r.notice_date, register_note: 'Searched the Register by buyer and supplier (sample).', why_ai_quote: r.why_ai_quote }));
 
@@ -69,10 +61,9 @@ export function publicProcurementDemo({ method, seg, body, can, ok, bad, log, me
   if (!can('observatories')) return bad(403, 'not_allowed');
   if (method === 'GET' && seg[1] === 'review') {
     const items = PP_RECORDS.filter(queueOf).map(item).sort((a, b) => a.risk_rank - b.risk_rank);
-    return ok({ items, counts: { awaiting_review: items.filter((i) => i.queue === 'awaiting_review').length, held: items.filter((i) => i.queue === 'held').length, waiting: items.filter((i) => i.queue === 'waiting').length }, leads: leads().length, status: status() });
+    return ok({ items, counts: { awaiting_review: items.filter((i) => i.queue === 'awaiting_review').length, held: items.filter((i) => i.queue === 'held').length, waiting: items.filter((i) => i.queue === 'waiting').length }, leads: leads().length });
   }
   if (method === 'GET' && seg[1] === 'leads') return ok({ items: leads(), note: 'Bought but not registered: leads for review only. Never published as a finding. (sample data)' });
-  if (method === 'GET' && seg[1] === 'status') return ok(status());
   if (method === 'GET' && seg[1] === 'rules') return ok({ items: RULES });
   if (method === 'GET' && seg[1] === 'coverage') return ok({ items: COVERAGE, portals: PORTALS });
   if (method === 'POST' && seg[1] === 'rules') {

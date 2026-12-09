@@ -2,8 +2,8 @@
 // The rules under test: a notice counts only with the notice's own AI words; decision P (published only after the
 // independent check passed, labelled not individually reviewed; held categories held); the database refuses an incomplete
 // or unchecked publication; "bought but not registered" is an admin-only lead, never public; the Register link; versions and
-// snapshots from the first record; search rules are versioned (a change needs its reason); the go-live threshold (one
-// jurisdiction complete for 2024–2026, checked records, rules published). No network: files go to a temporary folder.
+// snapshots from the first record; search rules are versioned (a change needs its reason); the public API answers 410 Gone
+// (section removed, owner decision 15; its go-live switch went on 9 Dec 2026). No network: files go to a temporary folder.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,7 +11,6 @@ import { describe, expect, it } from 'vitest';
 import { setup, staffCaller } from './helpers.js';
 import { PUBLIC_PROCUREMENT, cpvFamilies } from '../src/modules/datasets/public-procurement/index.js';
 import { importFile, importPublicProcurement, mapLine, portalOf, noticeKind, recheckChecklistHolds } from '../src/jobs/public-procurement-import.js';
-import { applyLive, liveStatus } from '../src/jobs/public-procurement-live.js';
 import { checklist, loadRecord } from '../src/modules/observatory/store.js';
 import { syncVersions } from '../src/modules/publishing/versions.js';
 
@@ -181,37 +180,7 @@ describe('Public AI Procurement: public API, leads and the owner\'s review', () 
   });
 });
 
-describe('Public AI Procurement: the go-live threshold', () => {
-  it('stays off until one jurisdiction is complete (every portal × kind), with checked records and its rules published', async () => {
-    const { db } = await setup();
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ppr-live-'));
-    const file = path.join(dir, 'public-procurement-live.json'), content = path.join(dir, 'public-procurement.json');
-    fs.writeFileSync(content, JSON.stringify({ methodology: { searchRules: [] } }));
-    await importFile(db, batch([line('l-1')], 'passed'));
-    const run = (portal: string, kind: string, complete = true, on = '2026-12-07') => db.query(`INSERT INTO ppr_search_coverage (jurisdiction, portal, notice_kind, period_from, period_to, rules_version, searched_on, complete, recorded_by)
-      VALUES ('UK',$1,$2,'2024-01-01',$4,'UK-1',$4,$3,'test')`, [portal, kind, complete, on]);
-    await run('contracts_finder', 'award'); await run('contracts_finder', 'tender'); await run('find_a_tender', 'award'); await run('find_a_tender', 'tender', false);
-    let s = await applyLive(db, { file, contentFile: content });
-    const uk = () => s.jurisdictions.find((j) => j.jurisdiction === 'UK')!;
-    expect(s.met).toBe(false);
-    expect(uk()).toMatchObject({ complete: false, missing_runs: ['find_a_tender/tender'], published: 1 });
-    expect(JSON.parse(fs.readFileSync(file, 'utf8')).jurisdictions).toEqual([]);
-    await run('find_a_tender', 'tender', true, '2026-12-08');   // a re-run the next day, read to the end
-    s = await liveStatus(db, { contentFile: content });
-    expect(uk()).toMatchObject({ complete: true, rules_published: false, met: false });     // the rules must be published first
-    fs.writeFileSync(content, JSON.stringify({ methodology: { searchRules: [{ version: 'UK-1' }] } }));
-    // an unchecked record keeps it off
-    const o = await importFile(db, batch([line('l-2', { check: undefined })], 'passed'));
-    expect(o.held).toHaveLength(1);
-    s = await liveStatus(db, { contentFile: content });
-    expect(uk()).toMatchObject({ unchecked: 1, met: false });
-    await db.query(`UPDATE ppr_contracts SET check_status = 'uncertain' WHERE id = $1`, [o.held[0]!.id]);
-    s = await applyLive(db, { file, contentFile: content });
-    expect(s).toMatchObject({ met: true, qualifying: ['UK'] });
-    expect(JSON.parse(fs.readFileSync(file, 'utf8')).jurisdictions).toEqual(['UK']);
-    expect((await db.query<any>(`SELECT public FROM ds_datasets WHERE id = 'public-procurement'`)).rows[0].public).toBe(true);
-  });
-
+describe('Public AI Procurement: removed section (owner decision 15)', () => {
   it('removed section (owner decision 15): the public endpoints answer 410 Gone', async () => {
     const ctx = await setup();
     expect((await ctx.call('GET', '/v1/public-procurement/meta')).status).toBe(410);

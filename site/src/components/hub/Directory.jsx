@@ -1,9 +1,8 @@
-// Directory-style Intelligence Hub pages: countries index, institutions, implementation tracker, international,
+// Directory-style Intelligence Hub pages: countries index, institutions, international,
 // one sector, search results and the watchlist. Each default-exported page picks its view by `view`.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { T, HUB, useApi, useMeta, fmtDate, recordHref, countryHref, flagOf, fill, readQuery, patchQuery, useQuerySync, qs, useWatch, useSmall } from './lib.js';
 import { State, RecordRow, Select, Ext, Pager } from './ui.jsx';
-import { ImplementationRows } from './CountryProfile.jsx';
 import { Timeline } from './Developments.jsx';
 import WorldMap from './WorldMap.jsx';
 import COUNTRIES from '../../data/hub-countries.json';
@@ -151,17 +150,6 @@ function Institution() {
   );
 }
 
-function Implementation() {
-  const [country, setCountry] = useState('');
-  const s = useApi(`/implementation${qs({ country })}`);
-  return (
-    <>
-      <div class="hb-filters"><Select label={T.lists.filters.country} value={country} onChange={setCountry} options={COUNTRIES.map((c) => [c.code, c.name])} /></div>
-      <State s={s} empty={s.data && !s.data.items.length} emptyText={T.implementation.empty}>{s.data && <><h2 class="visually-hidden">{T.search.records}</h2><ImplementationRows items={s.data.items} showCountry /></>}</State>
-    </>
-  );
-}
-
 function International() {
   const s = useApi('/international');
   const meta = useMeta();
@@ -221,5 +209,5 @@ function Search() {
   );
 }
 
-const VIEWS = { countries: Countries, institutions: Institutions, institution: Institution, implementation: Implementation, international: International, sector: Sector, search: Search, watchlist: Watchlist };
+const VIEWS = { countries: Countries, institutions: Institutions, institution: Institution, international: International, sector: Sector, search: Search, watchlist: Watchlist };
 export default function Directory({ view }) { const V = VIEWS[view]; return V ? <V /> : null; }

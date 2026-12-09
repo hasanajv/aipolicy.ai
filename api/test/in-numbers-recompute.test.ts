@@ -2,14 +2,13 @@
 // blocks not covered by in-numbers.test.ts (Law & Standards, Incident Map, Enforcement). For every other block each
 // figure is recomputed here straight from the records with its own SQL and compared with computeNumbers: Rules in
 // Practice, Global Algorithm Register, AI Evaluation & Audit, AI Remedy, Where to turn, Commitments Tracker, Public AI
-// Procurement, the four observatories, and the Phase 10 figure "bills by stage and jurisdiction". Every fixture also has
+// Procurement and the four observatories (the Phase 10 bills figure went with Bills step by step, owner decision 15). Every fixture also has
 // a record that must NOT be counted (draft, held, hidden or an old version).
 import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import type { Db } from '../src/db.js';
 import { setup } from './helpers.js';
-import { computeNumbers, BILL_STAGES, NUMBERS } from '../src/modules/numbers/index.js';
-import { STAGES } from '../src/modules/debates/index.js';
+import { computeNumbers, NUMBERS } from '../src/modules/numbers/index.js';
 import { CURRENT_CODEBOOK } from '../src/modules/datasets/law-provisions/codebook.js';
 import { importRelease, type Release } from '../src/modules/datasets/law-provisions/store.js';
 import { OBSERVATORIES } from '../src/modules/datasets/grouping.js';
@@ -247,33 +246,12 @@ describe('In numbers: the remaining blocks recomputed from the records', () => {
     for (const o of OBSERVATORIES) expect(fig((await computeNumbers(db, o.key, NOW))!, 'records')?.value ?? 0).toBeLessThanOrEqual(before[o.key]);
   });
 
-  it('Phase 10: bills by stage and jurisdiction counts the current published version of each bill once', async () => {
+  it('removed part Bills step by step (owner decision 15): a p10 bill is never counted in Law & Standards', async () => {
     const { db } = await setup();
-    expect(BILL_STAGES).toEqual(STAGES.map((s) => s.key));
-    const empty = (await computeNumbers(db, 'law-and-standards', NOW))!;
-    expect(fig(empty, 'bills_followed')).toBeUndefined();               // no bill: no figure, no empty chart
-    expect(chart(empty, 'bills_by_stage')).toBeUndefined();
-    const bill = async (key: string, version: number, current: boolean, state: string, j: string, stage: string | null) => {
-      const data = { jurisdiction: j, stage_reached: stage, bill_number: key };
-      await db.query(`INSERT INTO p10_items (item_key, kind, version, is_current, state, held_reason, check_status, gate, data, data_hash, created_by)
-        VALUES ($1,'bill',$2,$3,$4,$5,'passed','passed',$6,$7,'test')`, [key, version, current, state, state === 'held' ? 'uncertain (sample)' : null, JSON.stringify(data), hex()]);
-    };
-    await bill('p10-bill-a', 1, false, 'published', 'US (federal)', 'introduced');   // old version: not counted
-    await bill('p10-bill-a', 2, true, 'published', 'US (federal)', 'in_committee');
-    await bill('p10-bill-b', 1, true, 'published', 'US (federal)', 'in_committee');
-    await bill('p10-bill-c', 1, true, 'published', 'US (federal)', 'signed_or_enacted');
-    await bill('p10-bill-d', 1, true, 'published', 'EU', 'in_force');
-    await bill('p10-bill-e', 1, true, 'held', 'EU', 'introduced');                  // held: not counted
+    await db.query(`INSERT INTO p10_items (item_key, kind, version, is_current, state, check_status, gate, data, data_hash, created_by)
+      VALUES ('p10-bill-a','bill',1,true,'published','passed','passed',$1,$2,'test')`, [JSON.stringify({ jurisdiction: 'EU', stage_reached: 'in_force' }), hex()]);
     const b = (await computeNumbers(db, 'law-and-standards', NOW))!;
-    const want = await n(db, `SELECT count(*) AS n FROM p10_items WHERE kind = 'bill' AND is_current AND state = 'published'`);
-    expect(fig(b, 'bills_followed')).toMatchObject({ value: want, unit: 'bills', headline: true });
-    expect(want).toBe(4);
-    const t = chart(b, 'bills_by_stage');
-    expect(t).toMatchObject({ form: 'table', base: 4, percent: false });
-    expect(t.columns.map((c: any) => c.key)).toEqual(['in_committee', 'signed_or_enacted', 'in_force']);   // stage order, only stages with a bill
-    expect(t.rows).toEqual([
-      { code: 'US (federal)', label: 'US (federal)', n: 3, extra: { in_committee: 2, signed_or_enacted: 1, in_force: 0 } },
-      { code: 'EU', label: 'EU', n: 1, extra: { in_committee: 0, signed_or_enacted: 0, in_force: 1 } },
-    ]);
+    expect(fig(b, 'bills_followed')).toBeUndefined();
+    expect(chart(b, 'bills_by_stage')).toBeUndefined();
   });
 });

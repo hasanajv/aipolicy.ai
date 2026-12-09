@@ -5,7 +5,7 @@
 //   Leads        — "bought but not registered": contracts whose system was not found in the Global Algorithm Register.
 //                  ADMIN ONLY, a lead for review, never published as a finding. Link a Register entry from here.
 //   Search rules — every rules version (the rule-change log); a change is a new version with its reason.
-//   Coverage     — the recorded search runs, and what the go-live threshold still needs.
+//   Coverage     — the recorded search runs (no go-live: the section was removed, owner decision 15).
 import { useState } from 'preact/hooks';
 import { api, useLoad, PageHeader, Loading, Empty, Button, Icon, Dialog, Tabs, toast, errText, fmtDate, saveBlob } from '../../ui.jsx';
 
@@ -124,16 +124,9 @@ function Rules() {
 
 function Coverage() {
   const { data, loading } = useLoad('/public-procurement/coverage');
-  const st = useLoad('/public-procurement/status');
-  if (loading || st.loading) return <Loading />;
-  const s = st.data;
+  if (loading) return <Loading />;
   return (
     <>
-      {s && <div data-go-live>
-        <p class="muted">Go-live threshold: one jurisdiction complete for 2024–2026 (every portal, awards and tenders), with checked records and its search rules published. {s.met ? `Met for ${s.qualifying.join(', ')}: run npm run public-procurement:live and rebuild.` : 'Not met: the public pages stay hidden.'}</p>
-        <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table"><thead><tr><th>Jurisdiction</th><th>Complete</th><th>Still to search</th><th>Rules published</th><th>Published</th><th>Without a check</th></tr></thead>
-          <tbody>{s.jurisdictions.map((j) => <tr key={j.jurisdiction}><td>{j.jurisdiction}</td><td>{j.complete ? 'yes' : 'no'}</td><td class="small">{j.missing_runs.join(', ') || '—'}</td><td>{j.rules_published ? `yes (${j.rules_version})` : 'no'}</td><td>{j.published}</td><td>{j.unchecked}</td></tr>)}</tbody></table></div>
-      </div>}
       <h3>Recorded search runs</h3>
       {!(data?.items ?? []).length ? <Empty title="No search run recorded" text="A run is recorded by the importer (batch-N-coverage.json) or through POST /admin/api/public-procurement/coverage." /> : (
         <div class="table-wrap" tabIndex={0} role="region" aria-label="Table"><table class="table"><thead><tr><th>Jurisdiction</th><th>Portal</th><th>Notices</th><th>Period</th><th>Rules</th><th>Searched</th><th>Complete</th><th>Candidates / records / excluded</th></tr></thead>
@@ -148,7 +141,7 @@ export default function ProcurementReview() {
   return (
     <>
       <PageHeader eyebrow="Public AI Procurement Database" title="Review" sub="What governments buy: public contracts and tenders for AI systems. For information: records not yet decided go to the independent judges, who publish or reject each one with a reason (your decision 17 of 8 Dec 2026); nothing here waits for you, but you may still decide any of them. Nothing is deleted: a rejected record is unpublished with its reason." />
-      <Tabs label="Procurement review" value={tab} onChange={setTab} tabs={[{ id: 'queue', label: 'Review queue' }, { id: 'leads', label: 'Leads (admin only)' }, { id: 'rules', label: 'Search rules' }, { id: 'coverage', label: 'Coverage and go-live' }]} />
+      <Tabs label="Procurement review" value={tab} onChange={setTab} tabs={[{ id: 'queue', label: 'Review queue' }, { id: 'leads', label: 'Leads (admin only)' }, { id: 'rules', label: 'Search rules' }, { id: 'coverage', label: 'Coverage' }]} />
       {tab === 'queue' ? <Queue /> : tab === 'leads' ? <Leads /> : tab === 'rules' ? <Rules /> : <Coverage />}
     </>
   );

@@ -108,7 +108,7 @@ export function governanceRoutes(deps: Deps) {
 
   app.get('/jurisdictions', async (c) => {
     const rows = (await db.query<any>(`SELECT c.code, c.name, c.kind, EXISTS (SELECT 1 FROM gov_public_observations o WHERE o.jurisdiction = c.code) AS has_public_observations
-      FROM countries c ORDER BY c.name, c.code`)).rows;
+      FROM countries c ORDER BY c.name COLLATE "C", c.code`)).rows;
     return c.json({ items: rows, total: rows.length, note: 'Jurisdictions in scope, listed by name. A jurisdiction without a public observation has nothing collected yet; this says nothing about the jurisdiction.' });
   });
 

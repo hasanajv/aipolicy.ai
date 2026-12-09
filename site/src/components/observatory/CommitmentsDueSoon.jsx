@@ -1,7 +1,7 @@
 // Commitments Tracker — "Due soon" and "Recently checked" (Monday prompt of 7 Dec 2026, Phase 10 A), from records only:
 // GET /v1/commitments-tracker/due-soon (published promises, public status: a "not kept" not yet accepted by a person shows
 // as "not yet assessed"). Nothing is shown while the API is not reachable. Same rules for every organisation.
-import T from '../../content/debates.json';
+import T from '../../content/commitments-due-soon.json';
 import { useApi } from './lib.js';
 import { useState } from 'preact/hooks';
 import { fmtDate, fill, W } from '../dbviz/lib.js';

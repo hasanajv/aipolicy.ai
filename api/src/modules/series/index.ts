@@ -60,10 +60,6 @@ export const SERIES: readonly SeriesDef[] = [
     { measure: 'laws_adopted', label: 'Laws and standards adopted', kind: 'a', from: `FROM intel_records r WHERE r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`, period: month('r.adopted_on'), dims: [country('r.country')] },
     { measure: 'laws_in_force', label: 'Laws and standards entering into force', kind: 'a', from: `FROM intel_records r WHERE r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`, period: month('r.in_force_on'), dims: [country('r.country')] },
     { measure: 'records', label: 'Published records', kind: 'b', from: `FROM intel_records r WHERE r.state = 'published' AND r.deleted_at IS NULL AND r.merged_into IS NULL`, dims: [country('r.country'), { name: 'status', expr: NR('r.status') }] },
-    // Phase 10 B (Monday prompt, 7 Dec 2026): bills step by step (migration 383; published, current versions only)
-    { measure: 'bill_stage_dates', label: 'Bill stages reached (date of the step)', kind: 'a', from: `FROM p10_bill_steps s WHERE s.stage IS NOT NULL`, period: month('s.stage_date'),
-      dims: [{ name: 'stage', expr: NR('s.stage') }, { name: 'jurisdiction', expr: NR('s.jurisdiction') }] },
-    { measure: 'bills_by_stage', label: 'Bills by stage', kind: 'b', from: `FROM p10_bills b WHERE b.stage IS NOT NULL`, dims: [{ name: 'stage', expr: NR('b.stage') }, { name: 'jurisdiction', expr: NR('b.jurisdiction') }] },
   ] },
   { key: 'rules-in-practice', name: 'Rules in Practice Tracker', type: 'database', members: ['governance-implementation', 'standards-implementation', 'state-duties'],
     notCounted: ['Deadlines "met or missed": the duties on the state record the deadline, not yet whether it was met; only deadlines falling due are counted.'], measures: [

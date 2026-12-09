@@ -21,7 +21,24 @@ import { audit } from '../src/admin/auth.js';
 import '../src/modules/datasets/index.js';
 import { observatory } from '../src/modules/observatory/registry.js';
 import { unpublishByDecision } from '../src/modules/observatory/store.js';
-import { setState } from '../src/modules/debates/index.js';
+import crypto from 'node:crypto';
+import type { Db } from '../src/db.js';
+
+// The unpublish step of the former debates module (src/modules/debates/index.ts setState, removed 9 Dec 2026 with the
+// rest of that removed section's code): the next version of the item, unpublished with the reason, plus a history entry.
+const canon = (v: unknown): unknown => Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v as object).sort().map((k) => [k, canon((v as any)[k])])) : v;
+async function setState(db: Db, key: string, to: 'unpublished', o: { by: string; reason: string }) {
+  const prev = (await db.query<any>(`SELECT item_key, kind, version, human_review, check_status, gate, data FROM p10_items WHERE item_key = $1 AND is_current`, [key])).rows[0];
+  if (!prev) return null;
+  await db.transaction(async (tx) => {
+    await tx.query(`UPDATE p10_items SET is_current = false WHERE item_key = $1 AND version = $2`, [key, prev.version]);
+    await tx.query(`INSERT INTO p10_items (item_key, kind, version, is_current, state, held_reason, unpublished_reason, human_review, check_status, gate, data, data_hash, source_file, change_note, created_by)
+      VALUES ($1,$2,$3,true,$4,NULL,$5,$6,$7,$8,$9::jsonb,$10,NULL,$5,$11)`,
+      [key, prev.kind, prev.version + 1, to, o.reason, prev.human_review, prev.check_status, prev.gate, JSON.stringify(prev.data), crypto.createHash('sha256').update(JSON.stringify(canon(prev.data))).digest('hex'), o.by]);
+  });
+  await db.query(`INSERT INTO p10_history (item_key, kind, change, note, recorded_by) VALUES ($1,$2,$3,$4,$5)`, [key, prev.kind, to, o.reason, o.by]);
+  return true;
+}
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REASON = 'section removed (owner decision 15)';

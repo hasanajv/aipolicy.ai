@@ -124,10 +124,6 @@ export const LAW_STATUS_GROUPS: Record<'proposed' | 'adopted' | 'in_force' | 'en
   in_force: ['in_force', 'partially_applicable', 'fully_applicable', 'amended'],
   ended: ['repealed', 'withdrawn', 'superseded', 'vetoed', 'rejected', 'lapsed'],
 };
-/** The seven bill stages of Phase 10 B, in order (debates/index.ts STAGES; a test keeps them equal). */
-export const BILL_STAGES = ['introduced', 'in_committee', 'passed_first_chamber', 'passed_second_chamber', 'final_text_agreed', 'signed_or_enacted', 'in_force'];
-const BILL_STAGE_LABELS: Record<string, string> = { introduced: 'Introduced', in_committee: 'In committee', passed_first_chamber: 'Passed the first chamber',
-  passed_second_chamber: 'Passed the second chamber', final_text_agreed: 'Final text agreed', signed_or_enacted: 'Signed or enacted', in_force: 'In force' };
 const inList = (xs: string[]) => `(${xs.map((x) => `'${x}'`).join(',')})`;
 const LAW_GROUP = `(CASE ${Object.entries(LAW_STATUS_GROUPS).map(([g, xs]) => `WHEN r.status IN ${inList(xs)} THEN '${g}'`).join(' ')} ELSE 'not_recorded' END)`;
 /** An evaluation "with published results" (the database's own rule, evaluations/definition.ts hasResult). */
@@ -172,26 +168,6 @@ export const NUMBERS: readonly Def[] = [
         charts.push({ id: 'provisions_by_theme', title: 'Laws with provisions on each theme (provision matrix)', form: 'bars', unit: 'laws', rows, base: lawsCoded, percent: false, multi: true,
           note: `Of the ${lawsCoded} laws coded in the provision matrix: how many contain at least one provision of the theme, fully or partly. One law can count under several themes.` });
       } else notCounted.push('Provisions by topic: no law of the provision matrix is published yet.');
-    }
-    // Phase 10 B (prompt "In numbers": bills by stage and jurisdiction): the bills followed step by step, current
-    // published version only, counted by the highest of the seven stages their checked steps reach.
-    if (await has(db, 'p10_items')) {
-      const B = `FROM p10_items b WHERE b.kind = 'bill' AND b.is_current AND b.state = 'published'`;
-      const bills = await one(db, `SELECT count(*) AS n ${B}`);
-      if (bills > 0) {
-        const cells = (await db.query<{ j: string; s: string; n: number }>(
-          `SELECT ${NR("b.data->>'jurisdiction'")} AS j, ${NR("b.data->>'stage_reached'")} AS s, count(*)::int AS n ${B} GROUP BY 1, 2 ORDER BY 1, 2`)).rows;
-        const byJ = new Map<string, Record<string, number>>();
-        for (const c of cells) { const m = byJ.get(c.j) ?? {}; m[c.s] = Number(c.n); byJ.set(c.j, m); }
-        const stages = BILL_STAGES.filter((k) => cells.some((c) => c.s === k));
-        if (cells.some((c) => c.s === 'not_recorded')) stages.push('not_recorded');
-        figures.push(count('bills_followed', 'Bills followed step by step', bills, { unit: 'bills', headline: true }));
-        charts.push({ id: 'bills_by_stage', title: 'Bills followed step by step, by stage reached and jurisdiction', form: 'table', unit: 'bills', base: bills, percent: false,
-          rows: [...byJ.entries()].map(([j, m]) => ({ code: j, label: j, n: Object.values(m).reduce((a, x) => a + x, 0), extra: Object.fromEntries(stages.map((k) => [k, m[k] ?? 0])) }))
-            .sort((a, b) => b.n - a.n || a.code.localeCompare(b.code)),
-          columns: stages.map((k) => ({ key: k, label: BILL_STAGE_LABELS[k] ?? 'Stage not recorded' })),
-          note: 'Each bill counts once, under the furthest of the seven stages its official record shows. Only the bills we follow step by step, not every bill.' });
-      }
     }
     return { base, figures, charts, not_counted: notCounted };
   } },

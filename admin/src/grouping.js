@@ -53,8 +53,6 @@ for (const [kind, list] of [['database', DATABASES_8], ['observatory', OBSERVATO
 }
 for (const [id, label] of RESEARCH_PARTS) INDEX.set(id, { kind: 'research', entry: { name: label }, part: null });
 
-/** Where a dataset id sits in the new structure: { kind, entry, part } or null. */
-export const placeOf = (id) => INDEX.get(id) ?? null;
 /** The name to show for a dataset id: the new database or observatory name, with the part where it was merged. */
 export function newName(id, fallback) {
   const p = INDEX.get(id);

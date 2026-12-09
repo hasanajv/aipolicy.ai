@@ -70,7 +70,7 @@ export async function observationsTable(db: Db, ownLicence: string | null, use: 
   const rows = (await db.query<any>(`SELECT o.*, c.name AS jurisdiction_name,
       (SELECT string_agg(DISTINCT ${SOURCE_LICENCE_SQL}, '; ') FROM src_sources src WHERE src.website IS NOT NULL AND ${host('src.website')} = ${host('o.source_url')}) AS source_licence
     FROM gov_public_observations o JOIN countries c ON c.code = o.jurisdiction
-    ORDER BY c.name, o.jurisdiction, o.indicator_id, o.period DESC, o.id`)).rows;
+    ORDER BY c.name COLLATE "C", o.jurisdiction, o.indicator_id, o.period DESC, o.id`)).rows;
   const head = ['indicator_id', 'indicator', 'indicator_version', 'jurisdiction', 'jurisdiction_name', 'period', 'as_of', 'value_status', 'value_status_label', 'value',
     'value_code', 'value_number', 'value_currency', 'value_date', 'value_text', 'source_url', 'source_title', 'source_publisher', 'evidence_quote', 'evidence_records',
     'coding_note', 'search_note', 'searched_on', 'origin', 'confirmed_on', 'licence', 'source_licence', 'url'];

@@ -17,10 +17,6 @@ import { RESEARCH_PLACES, databaseOf, groupOf, observatoryByKey, observatoryOfSl
 /** The result groups of the grouped /v1/search (the website's groups); every other registered type is listed on request. */
 export const SEARCH_TYPES = ['record', 'institution', 'country', 'news', 'newsletter', 'research', 'incident', 'algorithm'] as const;
 export type SearchType = (typeof SEARCH_TYPES)[number];
-/** The dataset each result type belongs to (ds_datasets ids where the dataset is registered). */
-export const TYPE_DATASET: Record<SearchType, string> = {
-  record: 'law-and-standards', institution: 'law-and-standards', country: 'countries', news: 'news', newsletter: 'weekly', research: 'research', incident: 'incident-map', algorithm: 'algorithm-register',
-};
 
 /**
  * The search label of a dataset under the Phase 1 grouping (7 Dec 2026; modules/datasets/grouping.ts): the database

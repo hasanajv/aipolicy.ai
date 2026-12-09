@@ -70,5 +70,5 @@ export async function publicObservations(db: Db, f: { indicator?: string; jurisd
   if (f.indicator) { p.push(f.indicator); w.push(`o.indicator_id = $${p.length}`); }
   if (f.jurisdiction) { p.push(f.jurisdiction); w.push(`o.jurisdiction = $${p.length}`); }
   return (await db.query<any>(`SELECT o.*, c.name AS jurisdiction_name FROM gov_public_observations o JOIN countries c ON c.code = o.jurisdiction
-    ${w.length ? 'WHERE ' + w.join(' AND ') : ''} ORDER BY c.name, o.jurisdiction, o.indicator_id, o.period DESC, o.id`, p)).rows;
+    ${w.length ? 'WHERE ' + w.join(' AND ') : ''} ORDER BY c.name COLLATE "C", o.jurisdiction, o.indicator_id, o.period DESC, o.id`, p)).rows;
 }

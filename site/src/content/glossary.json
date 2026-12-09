@@ -1509,7 +1509,7 @@
       "appearsOn": [
         "governance-implementation"
       ],
-      "basis": "hub/ui.json implementation.lede",
+      "basis": "hub/ui.json implementation.lede (key removed 9 Dec 2026 with the Implementation tracker page)",
       "_check": {
         "words": 26,
         "fkGrade": 5.8

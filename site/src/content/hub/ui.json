@@ -516,30 +516,12 @@
     "eventUnknown": "event date not recorded"
   },
   "implementation": {
-    "title": "Implementation tracker",
-    "lede": "Adoption is not implementation. For each adopted AI law, what has actually happened since: implementing acts, guidance, appointments, sandboxes, enforcement — and milestones that passed without confirmation.",
-    "met": "met",
-    "scheduled": "scheduled",
-    "delayed": "delayed or missed",
-    "unconfirmed": "passed, not confirmed",
-    "updates": "Implementation steps",
-    "enforcement": "Enforcement or court records",
-    "empty": "No adopted AI laws are recorded yet.",
     "status": {
       "scheduled": "scheduled",
       "met": "met",
       "missed": "missed",
       "delayed": "delayed",
       "cancelled": "cancelled"
-    },
-    "thin": {
-      "title": "Implementation has not been assessed yet",
-      "facts": "{n} adopted AI laws are in the published records. None has a recorded milestone or implementation step, so every one of them would read “Not assessed”.",
-      "factsNone": "No adopted AI law is in the published records yet.",
-      "what": "For each adopted AI law: implementing acts, guidance, appointments of authorities, sandboxes, enforcement and court records, and the milestones that were met, are scheduled, were delayed or passed without confirmation.",
-      "why": "“Not assessed” means no milestone or implementation step has been recorded. It says nothing about whether a law is being implemented. Listing every law with that label would look like a finding, so the list appears here once the first implementation steps have been recorded and checked. The Hub is a living database, updated monthly.",
-      "linkLaws": "The laws in force",
-      "linkMethod": "How implementation is recorded"
     }
   },
   "international": {

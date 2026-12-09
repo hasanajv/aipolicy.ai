@@ -12,7 +12,6 @@
 //                             that it was not found / not checked)
 //   GET  /rules               the search rules versions (the rule-change log); POST /rules a new version (never an edit)
 //   GET  /coverage            the recorded search runs; POST /coverage records one run (what it covered, complete or not)
-//   GET  /status              the go-live threshold (jobs/public-procurement-live.ts)
 //   POST /records/:id/accept | reject | fix | approve | decline   — as Where to turn (admin/where-to-turn.ts)
 // Every decision is in the activity log. No AI. Nothing is deleted.
 import { Hono } from 'hono';
@@ -24,12 +23,13 @@ import { audit, type AdminEnv } from './auth.js';
 import { can, type Capability } from './permissions.js';
 import { PUBLIC_PROCUREMENT, NOTICE_KIND, PORTAL, reviewRisk, unquotedFields } from '../modules/datasets/public-procurement/definition.js';
 import { acceptOwnerDecisionRecord, loadRecord, moveRecord, publishRecord, submitRecord, updateRecord, ObservatoryError, NOT_DECIDED_BY_JUDGES, type Actor } from '../modules/observatory/store.js';
-import { liveStatus, PORTALS } from '../jobs/public-procurement-live.js';
 import { safeCell } from '../modules/observatory/public.js';
 
 type Db = Deps['db'];
 const iso = (v: unknown) => (v == null ? null : new Date(v as string).toISOString());
 const DS = 'public-procurement';
+/** The portals the written search rules name, per jurisdiction (docs/PROCUREMENT.md). */
+const PORTALS: Record<string, string[]> = { EU: ['ted'], US: ['sam_gov', 'usaspending'], UK: ['contracts_finder', 'find_a_tender'] };
 
 export interface ReviewItem {
   id: string; title: string; country: string | null; buyer_name: string | null; notice_kind: string | null; notice_kind_label: string | null; portal_label: string | null;
@@ -113,7 +113,7 @@ export function publicProcurementAdmin(deps: Deps) {
   app.get('/review', async (c) => {
     const items = await reviewQueue(db);
     const counts = { awaiting_review: items.filter((i) => i.queue === 'awaiting_review').length, held: items.filter((i) => i.queue === 'held').length, waiting: items.filter((i) => i.queue === 'waiting').length };
-    return c.json({ items, counts, leads: (await leads(db)).length, status: await liveStatus(db) });
+    return c.json({ items, counts, leads: (await leads(db)).length });
   });
   app.get('/review.xlsx', async (c) => {
     const buf = await reviewWorkbook(await reviewQueue(db));
@@ -122,7 +122,6 @@ export function publicProcurementAdmin(deps: Deps) {
       'Content-Disposition': `attachment; filename="public-procurement-review-${new Date().toISOString().slice(0, 10)}.xlsx"` } });
   });
   app.get('/leads', async (c) => c.json({ items: await leads(db), note: 'Bought but not registered: leads for review only. Never published as a finding.' }));
-  app.get('/status', async (c) => c.json(await liveStatus(db)));
   app.get('/rules', async (c) => c.json({ items: (await db.query(`SELECT version, jurisdiction, written_on::text, replaces, change_reason, document, recorded_by, recorded_at FROM ppr_search_rules ORDER BY jurisdiction, version`)).rows }));
   app.post('/rules', async (c) => {
     if (!mayEdit(c)) return c.json({ error: 'not_allowed' }, 403);

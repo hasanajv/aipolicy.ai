@@ -96,7 +96,7 @@ export const SECTIONS = {
       t('#/hub/directory', 'Institutions & more', 'hub'), t('#/hub/sources', 'Hub sources', 'hub'), t('#/hub/crawler', 'Crawler', 'hub'), t('#/hub/monthly', 'Country cycle', 'hub'),
       t('#/hub/archive', 'Data & verification archive', 'hub'), t('#/hub/external', 'OECD index', 'hub'), t('#/hub/briefings', 'Earlier AI briefings', 'hub'), t('#/hub/ai', 'AI & costs', 'hub'),
       t('#/hub/analytics', 'Analytics', 'hub'), t('#/hub/audit', 'Audit trail', 'hub')],
-    prefixes: ['hub', 'provision-matrix', 'provision-history', 'debates'],   // debates: Phase 10 B-E review (bills, compare proposals, key texts, debate pages)   // provision-history: S2 screen (package P4); Duties on the state moved to the Rules in Practice Tracker (Phase 1)
+    prefixes: ['hub', 'provision-matrix', 'provision-history'],   // provision-history: S2 screen (package P4); Duties on the state moved to the Rules in Practice Tracker (Phase 1)
   }),
   enforcement: obs('enforcement', 'AI Enforcement & Litigation Tracker', `Regulator actions and court cases about AI. An investigation is never a finding of wrongdoing. ${OBS_ABOUT}`),
   register: db('algorithm-register', {
