@@ -63,6 +63,9 @@ export async function importSnapshot(db: Db, o: { dir?: string; force?: boolean;
   const id: string = snap.manifest.snapshot;
   const automatic = new Set(automaticSourceIds());
   const result = await db.transaction(async (tx) => {
+    // The search documents of the entries written here are refreshed once, set-based, at the end of this transaction
+    // (migration 396): row by row, each refresh reads the whole public Register, so a full import cost the square.
+    await tx.query(`SELECT set_config('aip.search_deferred', 'on', true)`);
     const existing = (await tx.query<{ id: string }>(`SELECT id FROM algo_snapshots WHERE id = $1`, [id])).rows[0];
     const anySnapshot = (await tx.query<{ n: number }>(`SELECT count(*)::int AS n FROM algo_snapshots`)).rows[0]!.n;
     if (!existing) {
@@ -91,17 +94,25 @@ export async function importSnapshot(db: Db, o: { dir?: string; force?: boolean;
     }
 
     const inserted = await insertSystems(tx, snap.rows, id);
+    const touched = new Set(inserted);
     if (o.force && inserted.length < snap.rows.length) {
       const fresh = new Set(inserted);
-      await updateSystems(tx, snap.rows.filter((r) => !fresh.has(r.id)), id);
+      const rest = snap.rows.filter((r) => !fresh.has(r.id));
+      await updateSystems(tx, rest, id);
+      for (const r of rest) touched.add(r.id);
     }
     // The flags and the sequential ids of the deliverable are the snapshot's own, never a change of the entry.
     if (inserted.length || o.force) {
-      await tx.query(`UPDATE algo_systems s SET possible_duplicate_of = x.possible_duplicate_of, workbook_id = x.workbook_id
+      const flagged = await tx.query<{ id: string }>(`UPDATE algo_systems s SET possible_duplicate_of = x.possible_duplicate_of, workbook_id = x.workbook_id
         FROM jsonb_to_recordset($1::jsonb) AS x(id text, possible_duplicate_of text, workbook_id text)
-        WHERE s.id = x.id AND (s.possible_duplicate_of IS DISTINCT FROM x.possible_duplicate_of OR s.workbook_id IS DISTINCT FROM x.workbook_id)`,
+        WHERE s.id = x.id AND (s.possible_duplicate_of IS DISTINCT FROM x.possible_duplicate_of OR s.workbook_id IS DISTINCT FROM x.workbook_id) RETURNING s.id`,
         [JSON.stringify(snap.rows.map((r) => ({ id: r.id, possible_duplicate_of: r.possible_duplicate_of ?? null, workbook_id: r.workbook_id ?? null })))]);
+      for (const r of flagged.rows) touched.add(r.id);
     }
+    await tx.query(`SELECT set_config('aip.search_deferred', 'off', true)`);
+    // Fresh statistics after the bulk write, so the planner joins the Register as a whole instead of row by row.
+    await tx.query(`ANALYZE algo_systems`);
+    await tx.query(`SELECT aip_search_refresh_many('algorithm', $1::text[])`, [[...touched]]);
 
     await recordVersion(tx, 'algo_systems', snap.rows.map((r) => r.id), { by: `Register snapshot import ${id}`, reason: `Imported from Register snapshot ${id}`, origin: 'algorithms.import' });   // M1.11
     // Coverage and landscape are research tables of the snapshot: replaced as a whole.

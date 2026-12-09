@@ -17,7 +17,7 @@ One page, plain words (7 Dec 2026).
   published register, checks the offices' links, flags letter templates whose law page changed (they wait for a re-check)
   and counts offices and systems per month. The public tool stays off until 10 countries qualify (docs/OFFICE-LOOKUP.md).
 
-- **Bills step by step** (step "bill-stages"): re-checks the stage of every bill not yet finished from its official status
+- **Bills step by step** (step "bill-stages"; removed on 9 Dec 2026 with the rest of that part's code, owner decision 15: the step no longer runs): re-checked the stage of every bill not yet finished from its official status
   file; a bill that moved on gets a new version with the step, its date and the official link, and a dated entry in its
   history. It counts "bills by stage" (each month) and "stage dates" (when it happened). Bills whose status file cannot be
   read by a program (EU, UK) are re-checked by the research run. The Commitments Tracker's "Due soon" promises are

@@ -908,6 +908,10 @@
   {
    "file": "395_rp_topics_basis_judges.sql",
    "sha256": "3af1aa558a056c270df0b642f5b083a6039bb8a4255c24f4424535406e095898"
+  },
+  {
+   "file": "396_search_refresh_deferred.sql",
+   "sha256": "2d361a6b44e0c41aa9e8307840ab198b05095081384ae1c476cbe8c9c2eb33fb"
   }
  ]
 }
