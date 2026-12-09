@@ -144,7 +144,7 @@ export function segment(style: TextStyle, text: string, file = ''): Span[] {
 /** The span ids a citation names. `order` (the ids of the text, in order) expands ranges such as "Articles 24–26". */
 export function citedSpans(style: TextStyle, articles: string, order: string[]): string[] {
   const ids = new Set<string>();
-  const range = (a: string, b: string) => { const i = order.indexOf(a), j = order.lastIndexOf(b); if (i >= 0 && j >= i) for (const x of order.slice(i, j + 1)) if (/^(sec|art):/.test(x)) ids.add(x); else if (false) ids.add(x); ids.add(a); ids.add(b); };
+  const range = (a: string, b: string) => { const i = order.indexOf(a), j = order.lastIndexOf(b); if (i >= 0 && j >= i) for (const x of order.slice(i, j + 1)) if (/^(sec|art):/.test(x)) ids.add(x); ids.add(a); ids.add(b); };
   const numbers = (part: string, pre: string) => {
     const s = part.replace(/\([^)]*\)/g, ' ');
     for (const m of s.matchAll(/(\d+(?:-\d+)?[a-z]?)\s*[–—]\s*(\d+(?:-\d+)?[a-z]?)/g)) range(`${pre}art:${m[1]}`, `${pre}art:${m[2]}`);

@@ -149,6 +149,9 @@ describe('Accountability Index: editions from published records', () => {
     expect(e.status).toBe('draft'); expect(e.edition).toBe('2026-12-01'); expect(e.version).toBe(1); expect(e.label).toBe('Pilot edition');
     const de = e.data.units.find((u) => u.code === 'DE')!, fr = e.data.units.find((u) => u.code === 'FR')!;
     expect(de.scored, JSON.stringify(de.missing)).toBe(true);
+    // V4 names the removed Public AI Procurement Database (owner decision 15) as a source: it is listed as not used, never an error
+    expect(e.data.sources_not_used.find((x) => x.indicator === 'V4' && /Procurement/.test(x.source))?.reason).toMatch(/public-procurement|not live/);
+    expect(e.data.sources_not_used.some((x) => /query failed/.test(x.reason))).toBe(false);
     expect(fr.scored, JSON.stringify(fr.missing)).toBe(true);
     expect(de.score!).toBeGreaterThan(fr.score!);
     expect(de.rank).toBe(1); expect(de.rank_text).toMatch(/1st/);
