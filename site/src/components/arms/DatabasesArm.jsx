@@ -15,6 +15,7 @@
 // part in `cards.partItems`), each with its own live count and address: nothing becomes unreachable. The Rules in Practice
 // Tracker has no dataset of its own (`combined`): its card shows its parts only. Dataset ids are unchanged.
 // Colours: one per group from content `cards.groups`; the map uses one red ramp, light to dark. Wording: `cards` (DRAFT).
+import { coveredRows, publishedIn } from '../../lib/coverage.js';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useApi } from '../observatory/lib.js';
 import { API_BASE, apiEnabled } from '../../lib/api.js';
@@ -54,7 +55,7 @@ const getJson = (path) => fetch(`${API_BASE}${path}`, { credentials: 'omit', ref
 
 /** The per-database breakdowns and the jurisdiction list (names, and which have Hub records), loaded once. */
 function useBreakdowns(ids) {
-  const [state, set] = useState({ series: {}, juris: null, shapes: null });
+  const [state, set] = useState({ series: {}, juris: null, shapes: null, cov: null });
   const key = ids.join(',');
   useEffect(() => {
     if (!apiEnabled || !ids.length) return;
@@ -62,6 +63,7 @@ function useBreakdowns(ids) {
     Promise.all(ids.filter((id) => SERIES[id]).map((id) => getJson(SERIES[id].path).then((d) => [id, d ? SERIES[id].read(d) : null])))
       .then((pairs) => live && set((s) => ({ ...s, series: Object.fromEntries(pairs) })));
     getJson('/v1/intel/countries').then((d) => live && d && set((s) => ({ ...s, juris: d })));
+    getJson('/v1/coverage').then((d) => live && d && set((s) => ({ ...s, cov: d })));
     fetch('/intelligence-hub/map.json').then((r) => (r.ok ? r.json() : null)).catch(() => null).then((m) => live && m && set((s) => ({ ...s, shapes: m })));
     return () => { live = false; };
   }, [key]);
@@ -214,28 +216,26 @@ function CoverageMap({ shapes, perCountry, names }) {
   );
 }
 
-function Overview({ items, series, juris, shapes, groupOf, cards }) {
+function Overview({ items, juris, cov, shapes, groupOf, cards }) {
   const named = items.filter((d) => primary(d) != null);
   const total = named.reduce((a, d) => a + primary(d), 0);
   const names = useMemo(() => new Map((juris?.items ?? []).map((j) => [j.code, j.name])), [juris]);
-  // Countries per database: the database's own breakdown; the Hub law database from its jurisdiction list.
+  // Databases per country, from GET /v1/coverage: the same source and the same count as the home page's screen
+  // (lib/coverage.js; owner, 9 Dec 2026). A part of a database counts as its database.
   const perCountry = useMemo(() => {
     const m = new Map();
-    const add = (code, db) => { if (!code) return; const a = m.get(code) ?? []; if (!a.includes(db)) a.push(db); m.set(code, a); };
-    for (const d of items) {
-      const short = nameOf(d);
-      if (d.id === 'law-and-standards') (juris?.items ?? []).filter((j) => j.records > 0).forEach((j) => add(j.code, short));
-      else (series[d.id]?.countries ?? []).forEach((c) => add(c, short));
+    for (const r of coveredRows(cov)) {
+      const dbs = [...new Set(publishedIn(r).map((k) => C.items[PARENT[k] ?? k]?.name ?? items.find((d) => d.id === k)?.name ?? k))];
+      m.set(r.code, dbs);
+      if (!names.has(r.code) && r.name) names.set(r.code, r.name);
     }
     return m;
-  }, [items, series, juris]);
-  const loaded = juris && Object.keys(series).length > 0;
+  }, [cov, items, names]);
+  const loaded = !!cov;
   const latest = items.map((d) => d.data_as_of).filter(Boolean).sort().pop();
   const next = items.map((d) => d.update?.next_update).filter(Boolean).sort()[0];
-  const max = Math.max(1, ...named.map(primary));
   const byCount = [...named].sort((a, b) => primary(b) - primary(a));
   const buckets = [1, 2, 3, 4].map((k) => [...perCountry.entries()].filter(([, v]) => (k === 4 ? v.length >= 4 : v.length === k)).length);
-  const legendGroups = C.groups.filter((g) => named.some((d) => groupOf(d.id) === g.id));
   return (
     <section class="dbo" aria-labelledby="dbo-h">
       <h2 class="arm-h2" id="dbo-h">{O.title}</h2>
@@ -279,25 +279,26 @@ function Overview({ items, series, juris, shapes, groupOf, cards }) {
         </figure>
         <figure class="dbo__fig">
           <figcaption class="dbo__fig-title">{O.barsTitle}</figcaption>
-          {legendGroups.length > 1 && (
-            <div class="dbo__legend dbo__legend--bars">
-              {legendGroups.map((g) => <span><i style={`background:${g.color}`}></i>{g.title}</span>)}
-            </div>
-          )}
-          <ul class="dbo__bars">
-            {byCount.map((d) => (
-              <li>
-                <a href={`#db-card-${d.id}`} class="dbo__bar-name">{brandify(nameOf(d))}</a>
-                <span class="dbo__bar-track" title={`${nameOf(d)}: ${nf.format(primary(d))}`}>
-                  <i style={`width:${Math.max(0.6, (primary(d) / max) * 100)}%; background:${GROUP_COLOR[groupOf(d.id)] ?? OTHER};`}></i>
-                </span>
-                <span class="dbo__bar-val">{nf.format(primary(d))}</span>
-              </li>
-            ))}
-            {items.filter((d) => primary(d) == null).map((d) => (
-              <li class="is-muted"><a href={`#db-card-${d.id}`} class="dbo__bar-name">{brandify(nameOf(d))}</a><span class="dbo__bar-track"></span><span class="dbo__bar-val">{O.withheld}</span></li>
-            ))}
-          </ul>
+          {/* owner, 9 Dec 2026: one shared bar scale made every database but the largest look thin. Now each database
+              gets the same space in its group, and its number carries the size. */}
+          <div class="dbo__sizes">
+            {[...C.groups.map((g) => ({ id: g.id, title: g.title, color: g.color })), { id: 'other', title: C.otherTitle, color: OTHER }]
+              .map((g) => ({ ...g, list: byCount.filter((d) => groupOf(d.id) === g.id), wait: items.filter((d) => primary(d) == null && groupOf(d.id) === g.id) }))
+              .filter((g) => g.list.length + g.wait.length > 0)
+              .map((g) => (
+                <section class="dbo__size-g" style={`--g:${g.color}`}>
+                  <h3 class="dbo__size-h">{g.title}</h3>
+                  <ul>
+                    {g.list.map((d) => (
+                      <li><a href={`#db-card-${d.id}`} class="dbo__bar-name">{brandify(nameOf(d))}</a><b class="dbo__size-n">{nf.format(primary(d))}</b></li>
+                    ))}
+                    {g.wait.map((d) => (
+                      <li class="is-muted"><a href={`#db-card-${d.id}`} class="dbo__bar-name">{brandify(nameOf(d))}</a><span class="dbo__size-w">{O.withheld}</span></li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+          </div>
           <p class="dbo__note">{O.barsNote}</p>
           <details class="dbo__details">
             <summary>{O.tableSummary}</summary>
@@ -335,7 +336,7 @@ export default function DatabasesArm({ app = false }) {
   const shownItems = items.filter((d) => !(C.elsewhere ?? []).includes(d.id));
   const others = shownItems.filter((d) => !named.has(d.id));
   const state = !apiEnabled ? 'notConnected' : s.loading ? 'loading' : s.error ? 'offline' : 'ok';
-  const { series, juris, shapes } = useBreakdowns(items.map((d) => d.id));
+  const { series, juris, shapes, cov } = useBreakdowns(items.map((d) => d.id));
   const groupOf = (id) => C.groups.find((g) => g.items.includes(PARENT[id] ?? id))?.id ?? 'other';
   // Until the API answers (and without it), each card shows its name, what it holds and its two buttons from the
   // build-time fallback in content, with every figure as "—": no number is ever typed in.
@@ -355,7 +356,7 @@ export default function DatabasesArm({ app = false }) {
     <div class={app ? 'dba dba--app' : 'dba'}>
       {!app && <p class="arm-note dba__intro">{brandify(C.intro)}</p>}
       {state !== 'ok' && <p class="dba__state" role="status">{L[state]}</p>}
-      {state === 'ok' && shownItems.length > 0 && <Overview items={shownItems} series={series} juris={juris} shapes={shapes} groupOf={groupOf} cards={groups.reduce((n, g) => n + g.list.length, 0)} />}
+      {state === 'ok' && shownItems.length > 0 && <Overview items={shownItems} juris={juris} cov={cov} shapes={shapes} groupOf={groupOf} cards={groups.reduce((n, g) => n + g.list.length, 0)} />}
       {groups.map((g) => (
         <section class="arm-section dba__group" aria-labelledby={`db-${g.id}`} data-group={g.id} key={g.id} style={`--c:${g.color}`}>
           <div class="arm-section__head">

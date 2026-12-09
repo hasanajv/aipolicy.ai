@@ -368,12 +368,12 @@
         "next": "next monthly update {date}"
       },
       "mapTitle": "Where the databases have published entries",
-      "mapNote": "Each country is shaded by how many databases hold at least one published entry about it. Entries about the European Union or international bodies count in the totals, not on the map. The Rules in Practice Tracker and the article-by-article comparison of the AI Law & Standards Database are not mapped here: they have no country breakdown on this page yet.",
+      "mapNote": "Each country is shaded by how many databases hold at least one published entry about it. Entries about the European Union or international bodies count in the totals, not on the map. The article-by-article comparison of the AI Law & Standards Database is not mapped here: it has no country breakdown on this page yet.",
       "mapLegend": "Databases with entries",
       "mapNone": "none yet",
       "mapTip": "{name}: {n} of the databases",
       "barsTitle": "Published entries by database",
-      "barsNote": "Live counts. Bars share one scale, so the largest database sets the length.",
+      "barsNote": "Live counts.",
       "tableSummary": "Show these figures as a table",
       "table": {
         "database": "Database",

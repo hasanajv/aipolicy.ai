@@ -34,16 +34,9 @@
 .dbo__legend-t { font-weight:700; color:#161A22; }
 .dbo__legend--bars { margin:0 0 10px; }
 .dbo__note { margin:10px 0 0; font-size:0.78125rem; line-height:1.5; color:#4A4F5C; }
-.dbo__bars { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
-.dbo__bars li { display:grid; grid-template-columns:minmax(0, 17em) minmax(0,1fr) auto; gap:10px; align-items:start; font-size:0.8125rem; }
 /* Phase 8 B #4: names wrap instead of being cut to the same stem */
 .dbo__bar-name { color:#161A22; text-decoration:none; font-weight:600; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.25; }
-.dbo__bars li > .dbo__bar-track { margin-top:1px; }
 .dbo__bar-name:hover { text-decoration:underline; }
-.dbo__bar-track { height:14px; display:block; position:relative; border-left:1px solid #C9C2B2; }
-.dbo__bar-track i { display:block; height:100%; border-radius:0 4px 4px 0; }
-.dbo__bar-val { font-family:'SF Mono','Roboto Mono',monospace; font-size:0.78125rem; font-weight:700; color:#161A22; font-variant-numeric:tabular-nums; text-align:right; min-width:3.5em; }
-.dbo__bars li.is-muted .dbo__bar-val { font-family:inherit; font-weight:500; color:#4A4F5C; font-size:0.75rem; }
 .dbo__details { margin:12px 0 0; font-size:0.8125rem; }
 .dbo__details summary { cursor:pointer; font-weight:700; color:#B23B2E; padding:4px 0; }
 .dbo__details summary:focus-visible { outline:2px solid #B23B2E; outline-offset:2px; }
@@ -110,8 +103,6 @@
   .dbo__tiles { grid-template-columns:1fr; }
   .dbo__tile { flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:12px 14px; }
   .dbo__tile small { flex-basis:100%; }
-  .dbo__bars { gap:10px; }
-  .dbo__bars li { grid-template-columns:minmax(0,1fr) auto; gap:3px 10px; font-size:0.78125rem; }
   .dbo__bar-name { grid-column:1 / -1; white-space:normal; }
   .dbc { padding:16px 16px 14px; }
   .dbc__btn { flex:1 1 auto; justify-content:center; }
@@ -130,3 +121,14 @@
 
 /* Phase 8 B #36: no label under 11 px on phones */
 @media (max-width: 760px) { .dbc dt, .dbc__fact dt { font-size: 0.6875rem; } }
+
+/* Published entries by database (owner, 9 Dec 2026): grouped lists with the number as the size, no shared bar scale */
+.dbo__sizes { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px 18px; }
+.dbo__size-g { border-top:3px solid var(--g); padding-top:8px; min-width:0; }
+.dbo__size-h { margin:0 0 6px; font-size:0.75rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#4A4F5C; }
+.dbo__size-g ul { list-style:none; margin:0; padding:0; }
+.dbo__size-g li { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:6px 0; border-bottom:1px solid #E3DED2; font-size:0.8125rem; }
+.dbo__size-g li:last-child { border-bottom:0; }
+.dbo__size-n { font-family:'SF Mono','Roboto Mono',monospace; font-size:1.0625rem; font-weight:700; color:#161A22; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dbo__size-w { font-size:0.75rem; color:#4A4F5C; white-space:nowrap; }
+@media (max-width:560px) { .dbo__sizes { grid-template-columns:1fr; } }

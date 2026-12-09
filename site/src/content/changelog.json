@@ -11,7 +11,10 @@
       "bullets": [
         "Laptops and desktops: the page is shown at 80 to 100 % of its full size, chosen from the screen's width and height; screens of 1680 × 1000 or larger are unchanged; the hero heading, line, screen picture and buttons on the home page are also about 12 to 15 % smaller.",
         "The page column widens to use the space this frees.",
-        "Header: the logo now sits in the left corner, and Databases, Observatories, Research & Analysis and News & Publications sit together on the right."
+        "Header: the logo now sits in the left corner, and Databases, Observatories, Research & Analysis and News & Publications sit together on the right.",
+        "Databases page: \"Published entries by database\" no longer draws bars on one shared scale, which made every database but the largest look thin. Each database now has the same space in its group, and its number shows its size.",
+        "Correction: the home page screen showed 130 jurisdictions with published records and the Databases page 129, because the two counted in different ways (the Databases page left out the European Union and international bodies). Both now use the same count: 130.",
+        "Databases page: the \"In plain words\" box is removed."
       ]
     },
     {

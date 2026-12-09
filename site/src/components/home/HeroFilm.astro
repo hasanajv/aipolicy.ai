@@ -111,14 +111,14 @@ const subscribe = pricingListed(F5.pricing?.listed) && !hiddenHref(X.subscribeHr
 
 <script>
   import { API_BASE, apiEnabled } from '../../lib/api.js';
+  import { coveredRows } from '../../lib/coverage.js';
   // jurisdictions covered = jurisdictions in scope with at least one published record in any dataset (/v1/coverage)
   const cov = document.querySelector('[data-hf-cov]') as HTMLElement | null;
   if (cov && apiEnabled) {
     fetch(`${API_BASE}/v1/coverage`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        const rows = Array.isArray(d?.rows) ? d.rows : [];
-        const n = rows.filter((r: any) => Object.values(r?.cells || {}).some((c: any) => (c?.published ?? 0) > 0)).length;
+        const n = coveredRows(d).length;   // the same count as the Databases page (lib/coverage.js)
         if (!n) return;
         cov.textContent = (cov.dataset.hfCov || '').replace('{n}', n.toLocaleString('en-GB'));
         cov.hidden = false;

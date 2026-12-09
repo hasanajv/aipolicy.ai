@@ -13,7 +13,6 @@ import { isApp } from '../lib/app-mode.js';
 import { on } from '../lib/features.js';
 import { dbText } from '../lib/database-count.js';   // persona review 2, D1: the count of databases and groups has one source
 import DsRuntime from '../components/ds/DsRuntime.astro';
-import { PlainWords } from '../components/ds/PlainWords.jsx';   // usability review fix 21: the "In plain words" box (content/plain-words.json, DRAFT)
 import '../styles/arms.css';
 const D = F.databases, arm = F.arms[0];
 ---
@@ -22,7 +21,7 @@ const D = F.databases, arm = F.arms[0];
     <ArmHero num={arm.num} kicker={D.kicker} title={isApp ? D.appTitle : dbText(D.title)} lede={dbText(D.lede)} app={isApp}
       actions={on('biasReporting') ? [{ label: DB.biasRegistry.report.label, href: DB.biasRegistry.report.href, data: 'report' }] : []} />
     {!isApp && <DsRuntime />}
-    {!isApp && <div class="db-plain"><PlainWords page="databases" /></div>}
+    {/* owner, 9 Dec 2026: no "In plain words" box on this page (its wording stays in content/plain-words.json) */}
     <DatabasesArm client:load app={isApp} />
     {/* Ask aipolicy opens only on its own page, /ask/ (owner decision 1 Dec 2026): here a small link card, no chat window. */}
     {!isApp && on('ask') && (
@@ -37,7 +36,6 @@ const D = F.databases, arm = F.arms[0];
 </BaseLayout>
 
 <style>
-  .db-plain { margin:24px 0 28px; }
   .db-ask { margin:40px 0 0; padding:22px 24px; background:#EFEAE0; border:1px solid #DCD6C8; border-left:4px solid #161A22; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 24px; align-items:center; }
   .db-ask__k { grid-column:1 / -1; margin:0; display:flex; align-items:center; gap:10px; font-family:'Sora',sans-serif; font-weight:700; font-size:1.0625rem; }
   .db-ask__t { margin:0; font-size:0.90625rem; line-height:1.55; color:#4A4F5C; max-width:720px; }
