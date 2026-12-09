@@ -668,8 +668,8 @@ The same day the home heading was set to break in two lines for both words: "Fai
 - **Owner (9 Dec 2026):** "everything in the website … seem too big without reducing the screen size … people often do not
   know how to adjust their screens … make sure this change happens automatically in any device"; and "push the logo to the
   corner left, and keep all others (Databases, Observatories …) on the right side".
-- **Decision:** on screens 1024 px wide or more (not the app) the root element gets CSS `zoom` in steps, the smaller of a
-  width step and a height step: 0.95 below 1680 × 950, 0.9 below 1536 × 860, 0.85 below 1440 × 800, 0.8 below 1366 × 720
+- **Decision:** on screens 1024 px wide or more with a mouse or trackpad (`pointer: fine`; touch tablets keep full size; not the app) the root element gets CSS `zoom` in steps, the smaller of a
+  width step and a height step: 0.95 below 1680 × 1000, 0.9 below 1536 × 860, 0.85 below 1440 × 800, 0.8 below 1366 × 720
   (`site/src/styles/global.css`, custom property `--fit` carries the step). This is the same as the reader zooming out,
   so every length (px and rem) shrinks together and the layout stays as designed. Media queries are not affected by CSS
   zoom, so breakpoints still follow the real screen. Phones and tablets keep their own layouts. The reader's own zoom and

@@ -170,3 +170,11 @@
 .hm-built__foot > .ds-alt[open] { flex: 1 1 100%; }
 .hm-built__foot > .ds-alt[open] > summary { margin-bottom: 14px; }
 .hm > .hm-built { padding-bottom: 40px; }
+/* Hero a little smaller on laptops and desktops (owner, 9 Dec 2026: "the pc screen and text and buttons in the main page
+   seem a little bit too big"): heading, line, screen and buttons about 12-15 % smaller; phones keep their own sizes. */
+@media (min-width: 760.02px) {
+  .hm .hm-hero__tag { font-size: clamp(2.25rem, 2.6vw + 1rem, 4.125rem); margin-bottom: 20px; }
+  .hm .hm-hero__l { font-size: clamp(1.0625rem, .45vw + 0.8125rem, 1.3125rem); margin-bottom: 26px; }
+  .hm-hero__g { --hm-film: clamp(420px, min(40vw, calc((100vh - 170px) * 1.05)), clamp(600px, 30vw, 800px)); }
+  .hm-hero .ds-btn { font-size: 0.84375rem; padding: 11px 18px; min-height: 42px; }
+}

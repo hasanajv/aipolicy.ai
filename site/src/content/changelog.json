@@ -9,7 +9,7 @@
       "title": "Pages fit the screen by themselves; logo on the left",
       "desc": "On laptops and desktop screens the website now scales itself to the screen, as if the reader had zoomed out a little, so the pages no longer look too large on common laptop screens. Nobody has to change any setting. Phones, tablets and the app are unchanged, and the browser's own zoom still works.",
       "bullets": [
-        "Laptops and desktops: the page is shown at 80 to 100 % of its full size, chosen from the screen's width and height; screens of 1680 × 950 or larger are unchanged.",
+        "Laptops and desktops: the page is shown at 80 to 100 % of its full size, chosen from the screen's width and height; screens of 1680 × 1000 or larger are unchanged; the hero heading, line, screen picture and buttons on the home page are also about 12 to 15 % smaller.",
         "The page column widens to use the space this frees.",
         "Header: the logo now sits in the left corner, and Databases, Observatories, Research & Analysis and News & Publications sit together on the right."
       ]
