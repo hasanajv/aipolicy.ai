@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aipolicy app</title>
+<style>
+  :root { --paper:#F6F3EC; --ink:#161A22; --red:#B23B2E; --muted:#4A4F5C; --rule:#DCD6C8; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#1B1E25; --ink:#F1ECE2; --muted:#A7ABB4; --rule:#343843; } }
+  :root[data-theme="dark"] { --paper:#1B1E25; --ink:#F1ECE2; --muted:#A7ABB4; --rule:#343843; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: Sora, system-ui, -apple-system, sans-serif;
+    background-image: radial-gradient(60% 50% at 80% 10%, rgba(232,190,178,.35), transparent 70%), radial-gradient(50% 40% at 10% 90%, rgba(251,243,224,.6), transparent 70%);
+    display: grid; place-items: center; overflow: hidden; }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px; }
+  /* the phone: 390 × 844 screen (an iPhone 14/15), scaled down to fit the window's height */
+  .phone { --s: 1; position: relative; width: calc(414px * var(--s)); height: calc(868px * var(--s)); }
+  .phone__body { position: absolute; left: 0; top: 0; width: 414px; height: 868px; transform: scale(var(--s)); transform-origin: top left;
+    background: #0E1014; border-radius: 62px; padding: 12px; box-shadow: 0 0 0 2px #2A2E36, 0 40px 80px -30px rgba(22,26,34,.55), inset 0 0 0 1px #3A3F48; }
+  .phone__screen { position: relative; width: 390px; height: 844px; border-radius: 50px; overflow: hidden; clip-path: inset(0 round 50px); background: #F6F3EC; }
+  .phone__screen iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; display: block; background: #F6F3EC; }
+  /* the status bar above the app, as on a real phone (the app's own top bar starts under it) */
+  .phone__status { position: absolute; left: 0; right: 0; top: 0; height: 50px; z-index: 2; background: transparent; pointer-events: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 36px; font: 600 15px -apple-system, Sora, system-ui, sans-serif; color: #161A22; }
+  .phone__status svg { display: block; }
+  .phone__island { position: absolute; z-index: 3; left: 50%; top: 11px; width: 120px; height: 34px; margin-left: -60px; background: #0E1014; border-radius: 20px; pointer-events: none; }
+  .phone__btn { position: absolute; background: #2A2E36; border-radius: 3px; }
+  .phone__btn--a { left: -3px; top: 170px; width: 4px; height: 34px; }
+  .phone__btn--b { left: -3px; top: 220px; width: 4px; height: 62px; }
+  .phone__btn--c { left: -3px; top: 296px; width: 4px; height: 62px; }
+  .phone__btn--d { right: -3px; top: 250px; width: 4px; height: 96px; }
+  .bar { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .bar b { color: var(--ink); font-weight: 800; letter-spacing: -.01em; }
+  .bar b span { color: var(--red); }
+  .bar button { font: 600 13px Sora, system-ui, sans-serif; color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 14px; min-height: 36px; cursor: pointer; }
+  .bar button:hover { border-color: var(--ink); }
+  .bar button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  @media (max-width: 500px) { body { display: block; overflow: auto; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="phone__body">
+      <span class="phone__btn phone__btn--a"></span><span class="phone__btn phone__btn--b"></span><span class="phone__btn phone__btn--c"></span><span class="phone__btn phone__btn--d"></span>
+      <div class="phone__screen">
+        <iframe id="app" src="home.html" title="aipolicy app" allow="autoplay; fullscreen"></iframe>
+        <div class="phone__status" aria-hidden="true"><span>9:41</span><svg width="64" height="12" viewBox="0 0 64 12"><g fill="#161A22"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g><path d="M27 4.2a8 8 0 0 1 11 0M29.2 6.6a5 5 0 0 1 6.6 0M31.5 9a1.8 1.8 0 0 1 2 0" stroke="#161A22" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="42" y="1" width="19" height="10" rx="3" fill="none" stroke="#161A22" stroke-opacity=".5"/><rect x="44" y="3" width="14" height="6" rx="1.5" fill="#161A22"/><rect x="62" y="4" width="1.6" height="4" rx=".8" fill="#161A22" fill-opacity=".5"/></svg></div>
+        <span class="phone__island" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <div class="bar"><b><span>ai</span>policy</b> app · tap and scroll inside the phone
+    <button type="button" id="home">Home</button><button type="button" id="back">Back</button></div>
+</div>
+<script>
+  // On a real phone, open the app itself full screen instead of a phone inside a phone.
+  if (matchMedia('(max-width: 500px)').matches) location.replace('home.html');
+  const phone = document.getElementById('phone'), app = document.getElementById('app');
+  const fit = () => { const s = Math.min(1, (innerHeight - 90) / 868, (innerWidth - 32) / 414); phone.style.setProperty('--s', Math.max(.5, s).toFixed(3)); };
+  fit(); addEventListener('resize', fit);
+  document.getElementById('home').onclick = () => { app.src = 'home.html'; };
+  document.getElementById('back').onclick = () => { try { app.contentWindow.history.back(); } catch { app.src = 'home.html'; } };
+  // the app's pages are built for a phone: tell them they run on a touch screen
+  // The app runs edge to edge under the phone's status bar, as on a real phone: a desktop browser reports no notch, so the
+  // frame gives the app the 47 px a real iPhone reports (its env(safe-area-inset-top)). No band, no line at the top.
+  const SAFE = `
+    html.is-app .app-bar { padding-top: 47px !important; }
+    html.is-app .hx-first { margin-top: calc(-6px - var(--app-bar-h) - 47px) !important; padding-top: calc(10px + var(--app-bar-h) + 47px) !important; min-height: calc(844px - 84px) !important; }
+    html.is-app .app-sheet { padding-top: 47px; }
+    html.is-app body { padding-bottom: calc(84px + 20px) !important; }
+    html.is-app .app-tabs { padding-bottom: 20px !important; }`;
+  app.addEventListener('load', () => { try { const d = app.contentDocument; d.documentElement.classList.add('is-phone-frame'); const st = d.createElement('style'); st.textContent = SAFE; d.head.appendChild(st);
+    // pages that size themselves to the screen (Ask aipolicy) measure again with the phone's real bars
+    requestAnimationFrame(() => d.defaultView.dispatchEvent(new Event('resize'))); setTimeout(() => d.defaultView.dispatchEvent(new Event('resize')), 300); } catch {} });
+</script>
+</body>
+</html>
